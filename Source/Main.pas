@@ -1436,6 +1436,7 @@ begin
   STR_ONE_KB:= '1 ' + STR_FILE_SIZE_IN_KB;
 
   StatusBar.UpdateLabels(false);
+  StatusBar.ShowLanguage(ActiveLanguage);
 end;
 
 {*------------------------------------------------------------------------------
