@@ -34,20 +34,16 @@ uses
 type
   TCENewTranslationDlg = class(TForm)
     TntLabel1: TLabel;
-    edit_path: TEdit;
-    Path: TLabel;
-    but_browser: TButton;
     but_create: TButton;
     but_cancel: TButton;
     Bevel1: TBevel;
     LanguageList: TComboBox;
     procedure FormCreate(Sender: TObject);
-    procedure but_browserClick(Sender: TObject);
     procedure FormKeyPress(Sender: TObject; var Key: Char);
     procedure LanguageListChange(Sender: TObject);
-    procedure edit_pathChange(Sender: TObject);
   private
-    { Private declarations }
+    // Claude: where the new translation goes; '' while the name is unusable
+    fFolder: String;
   public
     LocalePath: WideString;
     { Public declarations }
@@ -79,7 +75,7 @@ begin
     if Result then
     begin
       Language:= Trim(dlg1.LanguageList.Text);
-      Path:= dlg1.edit_path.Text;
+      Path:= dlg1.fFolder;
     end;
   finally
     dlg1.Free;
@@ -102,27 +98,7 @@ begin
     LanguageList.Items.Objects[i]:= Pointer(i);
   end;
   LanguageList.Sorted:= true;
-  edit_pathChange(nil);
-end;
-
-// Claude: Create needs both a language name and a folder
-procedure TCENewTranslationDlg.edit_pathChange(Sender: TObject);
-begin
-  but_create.Enabled:= (Trim(edit_path.Text) <> '') and
-    (Trim(LanguageList.Text) <> '');
-end;
-
-{*------------------------------------------------------------------------------
-  On but_browser Click
--------------------------------------------------------------------------------}
-procedure TCENewTranslationDlg.but_browserClick(Sender: TObject);
-var
-  ws: WideString;
-begin
-  if WideSelectDirectory('Select folder', LocalePath, ws) then
-  begin
-    edit_path.Text:= ws;
-  end;
+  LanguageListChange(nil);
 end;
 
 {-------------------------------------------------------------------------------
@@ -157,8 +133,8 @@ end;
   On LanguageList Change
 
   Claude: runs when a name is typed or picked. A listed language uses its code
-  as the folder name, a typed one uses the name itself. An unusable name clears
-  the path, which grays out Create.
+  as the folder name, a typed one uses the name itself. Create is grayed out
+  while there is no usable name.
 -------------------------------------------------------------------------------}
 procedure TCENewTranslationDlg.LanguageListChange(Sender: TObject);
 var
@@ -173,9 +149,10 @@ begin
   s:= '';
 
   if s <> '' then
-  edit_path.Text:= LocalePath + s + '\'
+  fFolder:= LocalePath + s + '\'
   else
-  edit_path.Text:= '';
+  fFolder:= '';
+  but_create.Enabled:= fFolder <> '';
 end;
 
 end.

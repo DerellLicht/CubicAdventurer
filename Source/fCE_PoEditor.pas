@@ -138,7 +138,7 @@ type
     procedure SetActiveLanguage(const Value: WideString);
     procedure SetDomainName(const Value: String);
     procedure SetIsChanged(const Value: Boolean);
-    procedure ShowFileInTitle;
+    procedure ShowLanguageInTitle;
     procedure SwitchToFile(const AFilePath: WideString);
     procedure SetLocaleDir(const Value: WideString);
     procedure SetPOT_Rev(const Value: Integer);
@@ -436,7 +436,7 @@ begin
     if FileExists(ws) then
     begin
       WideMessageBox(Handle, _('Create New Translation'),
-        _('A translation already exists in this folder. It will be opened; nothing was overwritten.'),
+        _('A translation with this name already exists. It will be opened; nothing was overwritten.'),
         MB_ICONINFORMATION or MB_OK);
     end
     else
@@ -564,8 +564,8 @@ begin
   PoItemStrID.Clear;
   PoItemStrMsg.Clear;
   fActiveFile:= '';
-  ShowFileInTitle;
   fActiveLanguage:= '';
+  ShowLanguageInTitle;
   ResetChanged;
   GetPOLanguageList(fLocaleDir, fDomainName, poFileList);
   for i:= 0 to poFileList.Count - 1 do
@@ -613,7 +613,7 @@ begin
   if not FileExists(AFilePath) then
   Exit;
   fActiveFile:= AFilePath;
-  ShowFileInTitle;
+  ShowLanguageInTitle;
   POFile.LoadFromFile(AFilePath);
   // Header info
   HeaderInfo.Clear;
@@ -964,13 +964,14 @@ begin
   // Claude: CA follows the editor, so Apply shows the edits
   MainForm.UseEditorLanguage(Value);
   // again, so the title is in the language just selected
-  ShowFileInTitle;
+  ShowLanguageInTitle;
 end;
 
 {*------------------------------------------------------------------------------
-  Claude: show in the window title which file Save and Apply write to
+  Claude: show in the window title which language is being edited. A file that
+  is not one of CA's languages (saved elsewhere) is shown by its file name.
 -------------------------------------------------------------------------------}
-procedure TCEPoEditor.ShowFileInTitle;
+procedure TCEPoEditor.ShowLanguageInTitle;
 var
   form: TCustomForm;
   title: String;
@@ -979,8 +980,10 @@ begin
   if form = nil then
   Exit;
   title:= _('Language Editor');
-  if fActiveFile <> '' then
-  title:= title + ' - ' + fActiveFile;
+  if fActiveLanguage <> '' then
+  title:= title + ' - ' + fActiveLanguage
+  else if fActiveFile <> '' then
+  title:= title + ' - ' + ExtractFileName(fActiveFile);
   TForm(form).Caption:= title;
 end;
 
@@ -1013,7 +1016,7 @@ begin
   IsApplyed:= (fActiveLanguage <> '') and
               (fActiveLanguage <> MainForm.ActiveLanguage);
   MainForm.UseEditorLanguage(fActiveLanguage);
-  ShowFileInTitle;
+  ShowLanguageInTitle;
 end;
 
 {*------------------------------------------------------------------------------

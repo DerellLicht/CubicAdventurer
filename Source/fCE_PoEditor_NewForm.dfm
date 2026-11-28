@@ -3,7 +3,7 @@ object CENewTranslationDlg: TCENewTranslationDlg
   Top = 0
   BorderStyle = bsDialog
   Caption = 'Create New Translation'
-  ClientHeight = 168
+  ClientHeight = 117
   ClientWidth = 358
   Color = clBtnFace
   Font.Charset = DEFAULT_CHARSET
@@ -19,14 +19,14 @@ object CENewTranslationDlg: TCENewTranslationDlg
   OnKeyPress = FormKeyPress
   DesignSize = (
     358
-    168)
+    117)
   PixelsPerInch = 96
   TextHeight = 13
   object Bevel1: TBevel
     Left = 8
     Top = 8
     Width = 342
-    Height = 117
+    Height = 66
     Anchors = [akLeft, akTop, akRight, akBottom]
     Shape = bsFrame
     ExplicitWidth = 381
@@ -38,52 +38,26 @@ object CENewTranslationDlg: TCENewTranslationDlg
     Height = 13
     Caption = 'Language name (type a new one, or pick from the list)'
   end
-  object Path: TLabel
-    Left = 20
-    Top = 69
-    Width = 22
-    Height = 13
-    Caption = 'Path'
-  end
-  object edit_path: TEdit
-    Left = 20
-    Top = 88
-    Width = 242
-    Height = 21
-    Anchors = [akLeft, akTop, akRight]
-    TabOrder = 1
-    OnChange = edit_pathChange
-  end
-  object but_browser: TButton
-    Left = 268
-    Top = 88
-    Width = 69
-    Height = 21
-    Anchors = [akTop, akRight]
-    Caption = 'Browse...'
-    TabOrder = 2
-    OnClick = but_browserClick
-  end
   object but_create: TButton
     Left = 194
-    Top = 135
+    Top = 84
     Width = 75
     Height = 25
     Anchors = [akRight, akBottom]
     Caption = 'Create'
     Default = True
     ModalResult = 1
-    TabOrder = 3
+    TabOrder = 1
   end
   object but_cancel: TButton
     Left = 275
-    Top = 135
+    Top = 84
     Width = 75
     Height = 25
     Anchors = [akRight, akBottom]
     Caption = 'Cancel'
     ModalResult = 2
-    TabOrder = 4
+    TabOrder = 2
   end
   object LanguageList: TComboBox
     Left = 20
