@@ -5,8 +5,6 @@
 - Added: the status bar shows the language in use
 - Added: Options > Hotkeys can show a chart of free key combinations
 - Added: in File Search, an Exclude mask ending in \ (such as .git\) skips folders with that name
-- Fixed: Apply in the language editor did not show some new changes until CA was restarted
-- Fixed: choosing a language after another window had been opened could leave the main window untranslated
 
 ## [1.06] - 2026-11-27
 - Fixed: File Search functionality (GitHub #3)
