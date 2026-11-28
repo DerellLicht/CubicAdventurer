@@ -688,8 +688,9 @@ begin
 end;
 
 {-------------------------------------------------------------------------------
-  Claude: show the chart of free hotkeys. A combination chosen there is put in
-  the hotkey box, as if it had been pressed; Add or Replace then assigns it.
+  Claude: show the chart of free hotkeys. A combination chosen there with Use is
+  added to the selected command at once, the same as the Add button; any
+  hotkeys the command already has are kept.
 -------------------------------------------------------------------------------}
 procedure TTCEOptionsPage_Hotkeys.but_free_keysClick(Sender: TObject);
 var
@@ -698,8 +699,7 @@ begin
   if ShowHotkeyChart(CEOptionsDialog, selectedAction, chosen) then
   begin
     newHotkey:= chosen;
-    edit_hotkey.Text:= ShortCutToTextRaw(newHotkey);
-    UpdateHotkeyStatus;
+    but_addClick(Self);
   end;
 end;
 

@@ -32,8 +32,8 @@ Ctrl+Alt+Shift. He found it better and clearer than the keyboard picture he firs
 limits: "free" means nothing was found. CA's own use is reported first, so other programs are not
 checked for that key. With EPIM Mail, Ctrl+Shift+S showed as taken. Ctrl+0, also on EPIM's list,
 showed as free, and it works in CA. (It first seemed not to: the key had not been assigned with Add.
-Choosing a key, in the chart or by typing it, only fills the box; OK without Add or Replace discards
-it.)
+So at Derell's request the chart's Use button now adds the key itself. A key typed in the box still
+needs Add or Replace; OK alone discards it.)
 
 ### CA-102 [task] Test the language editor
 Opened and closed 2026-11-28 (1.07). Goal: the windows open and every control works without errors;
