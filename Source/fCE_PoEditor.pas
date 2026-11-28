@@ -961,6 +961,10 @@ begin
   fActiveLanguage:= Value;
   LoadFromFile(poFileList.Values[Value]);
   LanguagesCombo.ItemIndex:= LanguagesCombo.Items.IndexOf(Value);
+  // Claude: CA follows the editor, so Apply shows the edits
+  MainForm.UseEditorLanguage(Value);
+  // again, so the title is in the language just selected
+  ShowFileInTitle;
 end;
 
 {*------------------------------------------------------------------------------
@@ -1004,8 +1008,11 @@ begin
     end;
   end;
   LanguagesCombo.ItemIndex:= LanguagesCombo.Items.IndexOf(fActiveLanguage);
-  // CA has not shown this file's text yet
-  IsApplyed:= false;
+  // CA switches to a newly selected language. If it already used this one, or
+  // the file is not one of CA's languages, Apply stays available
+  IsApplyed:= (fActiveLanguage <> '') and
+              (fActiveLanguage <> MainForm.ActiveLanguage);
+  MainForm.UseEditorLanguage(fActiveLanguage);
   ShowFileInTitle;
 end;
 

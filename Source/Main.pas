@@ -315,6 +315,7 @@ type
     procedure StartUp;
     procedure ToggleVisibility;
     procedure TranslateUI(Sender: TObject);
+    procedure UseEditorLanguage(const AName: WideString);
     property Fullscreen: Boolean read fFullscreen write SetFullscreen;
     property ActiveLanguage: WideString read fActiveLanguage write
         SetActiveLanguage;
@@ -1603,6 +1604,20 @@ begin
   begin
     //CEActions.act_navi_refresh.Execute;
   end;
+end;
+
+{-------------------------------------------------------------------------------
+  Claude: switch CA to the language now open in the Language Editor, the same as
+  choosing it under View > Language. The list is read again first, because the
+  language may have just been created. An unknown name changes nothing.
+--------------------------------------------------------------------------------}
+procedure TMainForm.UseEditorLanguage(const AName: WideString);
+begin
+  if (AName = '') or (AName = ActiveLanguage) then
+  Exit;
+  GetLanguageList;
+  if fLanguageList.Values[AName] <> '' then
+  ActiveLanguage:= AName;
 end;
 
 {-------------------------------------------------------------------------------
