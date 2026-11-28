@@ -465,7 +465,10 @@ begin
     dlg.Filter:= 'Translation File|*.po|All Files|*.*';
     dlg.DefaultExt:= 'po';
     dlg.Options:= dlg.Options + [ofOverwritePrompt];
-    dlg.FileName:= fActiveFile;
+    // Claude: open in the current file's folder. A full path in FileName alone
+    // does not move the dialog there.
+    dlg.InitialDir:= ExtractFileDir(fActiveFile);
+    dlg.FileName:= ExtractFileName(fActiveFile);
     if dlg.Execute then
     begin
       SaveToFile(dlg.FileName);
