@@ -19,14 +19,15 @@ Last updated: 2026-11-28 (version 1.07 in progress).
   whether other menu letters behave the same way.
 
 - **CA-101 [task] Tips and Tricks: explain font settings** (from GitHub #4, a font that
-  looks larger on a high-resolution laptop). On hold until #4 has been discussed; do not
-  edit `Documents/Tips_and_Tricks.md` before then.
+  looks larger on a high-resolution laptop). The font discussion is on hold until #4 has been
+  discussed; do not add it to `Documents/Tips_and_Tricks.md` before then. Other changes to
+  that document are not on hold.
   - Cover the font settings, including that a size not in the font window's list can be
     typed into its Size box (6 point tested and works).
   - Windows display scaling above 100% makes text larger; a smaller font size offsets it.
 
 - **CA-105 [task] Tips and Tricks: how to "rename" a language file.** May be added (Derell,
-  2026-11-28); waits for the CA-101 hold on `Documents/Tips_and_Tricks.md` to be lifted.
+  2026-11-28). Not on hold.
   - In the language editor, select the language, then use **New** and type the new name.
   - This makes a copy of the last saved text. The original stays until its folder under
     `Locale` is deleted.
