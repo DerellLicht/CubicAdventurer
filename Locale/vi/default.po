@@ -41,7 +41,7 @@ msgstr "Ứng Dụng, Bản Bổ Sung:"
 msgid "Apply"
 msgstr "Áp Dụng"
 
-msgid "Apply changes."
+msgid "Apply changes"
 msgstr "Áp Dụng Thay Đổi"
 
 msgid "Attributes"
@@ -104,7 +104,7 @@ msgstr "Tạo Mới"
 msgid "Create New Translation"
 msgstr "Tạo Bản Dịch Mới"
 
-msgid "Create new translation."
+msgid "Create new translation"
 msgstr "Tạo Bản Dịch Mới"
 
 msgid "CubicExplore Home Page"
@@ -368,7 +368,7 @@ msgstr "Lưu với Tên Khác..."
 msgid "Save changes before closing?"
 msgstr "Lưu Thay Đổi Trước Khi Đóng?"
 
-msgid "Save changes."
+msgid "Save changes"
 msgstr "Lưu Thay Đổi."
 
 msgid "Save changes?"

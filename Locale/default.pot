@@ -1466,17 +1466,17 @@ msgstr ""
 
 #. CEPoEditor..ActionList..act_save..Hint
 #: fCE_PoEditor.dfm:402 
-msgid "Save changes."
+msgid "Save changes"
 msgstr ""
 
 #. CEPoEditor..ActionList..act_new..Hint
 #: fCE_PoEditor.dfm:409 
-msgid "Create new translation."
+msgid "Create new translation"
 msgstr ""
 
 #. CEPoEditor..ActionList..act_apply..Hint
 #: fCE_PoEditor.dfm:416 
-msgid "Apply changes."
+msgid "Apply changes"
 msgstr ""
 
 #. CEPoEditor..ActionList..act_saveas..Caption
@@ -2806,4 +2806,9 @@ msgid "Text Document"
 msgstr ""
 
 msgid "Contact File"
+msgstr ""
+
+#. CEPoEditor..ActionList..act_close..Hint
+#: fCE_PoEditor.dfm
+msgid "Close the editor"
 msgstr ""

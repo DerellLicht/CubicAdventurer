@@ -101,7 +101,7 @@ msgstr "应用更改"
 msgid "Apply changes now?"
 msgstr "现在应用更改?"
 
-msgid "Apply changes."
+msgid "Apply changes"
 msgstr "应用更改"
 
 msgid "Archiver"
@@ -320,7 +320,7 @@ msgstr "创建新翻译"
 msgid "Create Symbolic Link"
 msgstr "创建特征链接"
 
-msgid "Create new translation."
+msgid "Create new translation"
 msgstr "创建新翻译"
 
 msgid "Created"
@@ -1064,7 +1064,7 @@ msgstr "保存激活会话"
 msgid "Save changes before closing?"
 msgstr "是否保存更改?"
 
-msgid "Save changes."
+msgid "Save changes"
 msgstr "保存更改"
 
 msgid "Save changes?"

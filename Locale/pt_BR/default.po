@@ -104,7 +104,7 @@ msgstr "Aplicar alterações"
 msgid "Apply changes now?"
 msgstr "Aplicar alterações agora?"
 
-msgid "Apply changes."
+msgid "Apply changes"
 msgstr "Aplicar alterações."
 
 msgid "Archiver"
@@ -326,7 +326,7 @@ msgstr "Criar nova tradução"
 msgid "Create Symbolic Link"
 msgstr "Criar Link Simbólico"
 
-msgid "Create new translation."
+msgid "Create new translation"
 msgstr "Criar nova tradução"
 
 msgid "Created"
@@ -1097,7 +1097,7 @@ msgstr "Salvar sessão atual."
 msgid "Save changes before closing?"
 msgstr "Salvar alterações antes de fechar?"
 
-msgid "Save changes."
+msgid "Save changes"
 msgstr "Salvar alterações."
 
 msgid "Save changes?"

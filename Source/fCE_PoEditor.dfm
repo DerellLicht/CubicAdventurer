@@ -61,6 +61,9 @@ object CEPoEditor: TCEPoEditor
       object SpTBXItem3: TSpTBXItem
         Action = act_apply
       end
+      object SpTBXItem4: TSpTBXItem
+        Action = act_close
+      end
       object LanguagesCombo: TSpTBXComboBox
         Left = 0
         Top = 0
@@ -384,23 +387,28 @@ object CEPoEditor: TCEPoEditor
     Top = 32
     object act_save: TAction
       Caption = 'Save'
-      Hint = 'Save changes.'
+      Hint = 'Save changes'
       ImageIndex = 69
       OnExecute = act_saveExecute
       OnUpdate = act_Update
     end
     object act_new: TAction
       Caption = 'New'
-      Hint = 'Create new translation.'
+      Hint = 'Create new translation'
       ImageIndex = 36
       OnExecute = act_newExecute
       OnUpdate = act_Update
     end
     object act_apply: TAction
       Caption = 'Apply'
-      Hint = 'Apply changes.'
+      Hint = 'Apply changes'
       OnExecute = act_applyExecute
       OnUpdate = act_Update
+    end
+    object act_close: TAction
+      Caption = 'Close'
+      Hint = 'Close the editor'
+      OnExecute = act_closeExecute
     end
     object act_saveas: TAction
       Caption = 'Save As...'

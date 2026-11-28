@@ -83,7 +83,7 @@ msgstr "Programrevisjon"
 msgid "Apply"
 msgstr "Utfør"
 
-msgid "Apply changes."
+msgid "Apply changes"
 msgstr "Foreta endringer"
 
 msgid "Are you sure you want to clear session history?"
@@ -263,7 +263,7 @@ msgstr "Lag ny oversettelse"
 msgid "Create Symbolic Link"
 msgstr "Lag symbolsk lenke"
 
-msgid "Create new translation."
+msgid "Create new translation"
 msgstr "Lag ny oversettelse"
 
 msgid "Created"
@@ -782,7 +782,7 @@ msgstr "Lagre aktiv gruppe"
 msgid "Save changes before closing?"
 msgstr "Lagre endringer?"
 
-msgid "Save changes."
+msgid "Save changes"
 msgstr "Lagre endringer"
 
 msgid "Save changes?"

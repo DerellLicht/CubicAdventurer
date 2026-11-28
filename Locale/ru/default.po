@@ -107,7 +107,7 @@ msgstr "Принять изменения"
 msgid "Apply changes now?"
 msgstr "Принять изменения сейчас?"
 
-msgid "Apply changes."
+msgid "Apply changes"
 msgstr "Принять изменения."
 
 msgid "Archiver"
@@ -320,7 +320,7 @@ msgstr "Создать новый перевод"
 msgid "Create Symbolic Link"
 msgstr "Создать символическую ссылку"
 
-msgid "Create new translation."
+msgid "Create new translation"
 msgstr "Создать новый перевод."
 
 msgid "Created"
@@ -1043,7 +1043,7 @@ msgstr "Сохранить активную сессию."
 msgid "Save changes before closing?"
 msgstr "Сохранить изменения перед закрытием?"
 
-msgid "Save changes."
+msgid "Save changes"
 msgstr "Сохранить изменения."
 
 msgid "Save changes?"

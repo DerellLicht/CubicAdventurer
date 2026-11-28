@@ -104,7 +104,7 @@ msgstr "변경 적용"
 msgid "Apply changes now?"
 msgstr "변경을 지금 적용하겠습니까?"
 
-msgid "Apply changes."
+msgid "Apply changes"
 msgstr "변경 적용."
 
 msgid "Archiver"
@@ -317,7 +317,7 @@ msgstr "새 변역 생성"
 msgid "Create Symbolic Link"
 msgstr "심볼릭 링크 생성"
 
-msgid "Create new translation."
+msgid "Create new translation"
 msgstr "새 번역 생성."
 
 msgid "Created"
@@ -1019,7 +1019,7 @@ msgstr "활성 세션 저장"
 msgid "Save changes before closing?"
 msgstr "닫기 전 변경을 저장할까요?"
 
-msgid "Save changes."
+msgid "Save changes"
 msgstr "변경을 저장"
 
 msgid "Save changes?"

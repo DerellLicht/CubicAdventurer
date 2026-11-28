@@ -49,7 +49,7 @@ msgstr ""
 msgid "Apply"
 msgstr "Käytä"
 
-msgid "Apply changes."
+msgid "Apply changes"
 msgstr "Käytä muutoksia"
 
 msgid "Arrange By"
@@ -124,7 +124,7 @@ msgstr "Luo"
 msgid "Create New Translation"
 msgstr "Luo uusi käännös"
 
-msgid "Create new translation."
+msgid "Create new translation"
 msgstr ""
 
 msgid "CubicExplore Home Page"
@@ -472,7 +472,7 @@ msgstr "Tallenna aktiivinen sessio"
 msgid "Save changes before closing?"
 msgstr "Tallenna muutokset ennen sulkemista?"
 
-msgid "Save changes."
+msgid "Save changes"
 msgstr "Tallenna muutokset."
 
 msgid "Save changes?"

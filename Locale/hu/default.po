@@ -107,7 +107,7 @@ msgstr "Változások alkalmazása"
 msgid "Apply changes now?"
 msgstr "Változások alkalmazása most?"
 
-msgid "Apply changes."
+msgid "Apply changes"
 msgstr "Változások alkalmazása."
 
 msgid "Archiver"
@@ -329,7 +329,7 @@ msgstr "Új fordítás létrehozása"
 msgid "Create Symbolic Link"
 msgstr "Szimbolikus hivatkozás létrehozása"
 
-msgid "Create new translation."
+msgid "Create new translation"
 msgstr "Új fordítás létrehozása."
 
 msgid "Created"
@@ -1115,7 +1115,7 @@ msgstr "Aktív munkamenet mentése."
 msgid "Save changes before closing?"
 msgstr "Menti a változásokat bezárás előtt?"
 
-msgid "Save changes."
+msgid "Save changes"
 msgstr "Változások mentése."
 
 msgid "Save changes?"

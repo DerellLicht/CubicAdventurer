@@ -77,7 +77,7 @@ msgstr "Uygulama Revizyonu"
 msgid "Apply"
 msgstr "Uygula"
 
-msgid "Apply changes."
+msgid "Apply changes"
 msgstr "Değişiklikleri uygula"
 
 msgid "Are you sure you want to clear session history?"
@@ -233,7 +233,7 @@ msgstr "Yeni Tercüme Yarat"
 msgid "Create Symbolic Link"
 msgstr "Sembolik Bağlantı Oluştur"
 
-msgid "Create new translation."
+msgid "Create new translation"
 msgstr "Yeni tercüme yarat"
 
 msgid "Created"
@@ -746,7 +746,7 @@ msgstr "Aktif oturumu kaydet"
 msgid "Save changes before closing?"
 msgstr "Kapatırken değişiklikleri kaydetmek istiyormusunuz?"
 
-msgid "Save changes."
+msgid "Save changes"
 msgstr "Değişiklikleri kaydet."
 
 msgid "Save changes?"

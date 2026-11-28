@@ -93,7 +93,10 @@ type
     SpTBXItem1: TSpTBXItem;
     SpTBXItem5: TSpTBXItem;
     SpTBXSeparatorItem2: TSpTBXSeparatorItem;
+    SpTBXItem4: TSpTBXItem;
+    act_close: TAction;
     procedure act_applyExecute(Sender: TObject);
+    procedure act_closeExecute(Sender: TObject);
     procedure act_newExecute(Sender: TObject);
     procedure act_saveasExecute(Sender: TObject);
     procedure act_saveExecute(Sender: TObject);
@@ -290,6 +293,15 @@ begin
       IsApplyed:= true;
     end;
   end;
+end;
+
+{*------------------------------------------------------------------------------
+  Claude: the Close button works like the window's X: the form's close query
+  asks about unsaved changes and saves the window layout
+-------------------------------------------------------------------------------}
+procedure TCEPoEditor.act_closeExecute(Sender: TObject);
+begin
+  GetParentForm(Self).Close;
 end;
 
 {*------------------------------------------------------------------------------
