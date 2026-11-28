@@ -33,13 +33,6 @@ Nice-to-have ideas, taken up when there is no bug list to work on.
   later (Derell, 2026-11-28). For now the installer keeps a changed file as it is, so it gets none
   of our later corrections to that language, and new program text appears in English.
 
-- **CA-097 [feature] File Search: a trailing `\` in an Exclude mask means a folder.** Built
-  2026-11-28, awaiting Derell's test. A line such as `.git\` or `obj\` under Exclude File Masks
-  skips every folder of that name: it is not searched or listed. Include masks do not override it,
-  and the starting folder is always searched. Users learn of it from a tooltip on the Exclude box
-  and from Tips and Tricks. Full `.gitignore` syntax is not proposed: partial support would
-  mislead Git users, and others do not know it.
-
 - **CA-082 [feature] Linked Multiple Windows ("derelict mode").** Not started; on Derell's
   think-about list (2026-11-11). A third mode in Options > General, beside Single Instance
   Only and Multiple Windows (a group box with three radio buttons replaces the single check

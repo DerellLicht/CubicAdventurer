@@ -24,6 +24,15 @@ git, the commit messages, `CHANGELOG.md` and the saved chats of this project. No
 
 ## 2026-11-28
 
+### CA-097 [feature] File Search: a trailing `\` in an Exclude mask means a folder
+Opened 2026-11-27, closed 2026-11-28 (1.07). Added: a line such as `.git\` or `obj\` under Exclude
+File Masks skips every folder of that name: it is not searched or listed. The starting folder is
+always searched. Users learn of it from a tooltip on the Exclude box and from Tips and Tricks.
+Derell tested it: works very nicely. Decided: folder exclusion beats Include masks, and no more work
+goes into Include masks reaching inside excluded folders (Derell: unlikely anyone needs that). Full
+`.gitignore` syntax was not proposed: partial support would mislead Git users, and others do not
+know it.
+
 ### CA-103 [bug] Hotkeys: Alt-Shift-T was offered as available but opens the Tools menu
 Opened and closed 2026-11-28 (1.07). The menu bar takes Alt and Alt+Shift with the first letter of
 each menu name, so the keys taken depend on the language in use. The Hotkeys page checked only CA's
