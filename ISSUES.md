@@ -6,7 +6,7 @@ once confirmed. When an item is fixed, dropped or closed, move it to `HISTORY.md
 first, with how it ended) and describe the fix in `CHANGELOG.md`.
 
 Entry format: `CA-nnn  [bug|feature|task]  short title`, then a few lines of detail.
-Numbers are never reused (highest used so far: CA-104). The exception is CA-051 to CA-059,
+Numbers are never reused (highest used so far: CA-105). The exception is CA-051 to CA-059,
 which were reused before 2026-10-30; `HISTORY.md` labels those.
 
 Last updated: 2026-11-28 (version 1.07 in progress).
@@ -24,6 +24,14 @@ Last updated: 2026-11-28 (version 1.07 in progress).
   - Cover the font settings, including that a size not in the font window's list can be
     typed into its Size box (6 point tested and works).
   - Windows display scaling above 100% makes text larger; a smaller font size offsets it.
+
+- **CA-105 [task] Tips and Tricks: how to "rename" a language file.** May be added (Derell,
+  2026-11-28); waits for the CA-101 hold on `Documents/Tips_and_Tricks.md` to be lifted.
+  - In the language editor, select the language, then use **New** and type the new name.
+  - This makes a copy of the last saved text. The original stays until its folder under
+    `Locale` is deleted.
+  - Entries with no translation are filled with English. The details on the Translation tab
+    (such as the translator's name) are not copied.
 
 ## Checks still owed
 

@@ -48,9 +48,6 @@ object CEPoEditor: TCEPoEditor
       object SpTBXItem1: TSpTBXItem
         Action = act_save
       end
-      object SpTBXItem5: TSpTBXItem
-        Action = act_saveas
-      end
       object SpTBXSeparatorItem2: TSpTBXSeparatorItem
       end
       object SpTBXItem2: TSpTBXItem
@@ -409,12 +406,6 @@ object CEPoEditor: TCEPoEditor
       Caption = 'Close'
       Hint = 'Close the editor'
       OnExecute = act_closeExecute
-    end
-    object act_saveas: TAction
-      Caption = 'Save As...'
-      ImageIndex = 71
-      OnExecute = act_saveasExecute
-      OnUpdate = act_Update
     end
   end
 end

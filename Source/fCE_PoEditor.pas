@@ -89,16 +89,13 @@ type
     edit_translation_version: TEdit;
     panel_startup: TSpTBXPanel;
     label_startup: TSpTBXLabel;
-    act_saveas: TAction;
     SpTBXItem1: TSpTBXItem;
-    SpTBXItem5: TSpTBXItem;
     SpTBXSeparatorItem2: TSpTBXSeparatorItem;
     SpTBXItem4: TSpTBXItem;
     act_close: TAction;
     procedure act_applyExecute(Sender: TObject);
     procedure act_closeExecute(Sender: TObject);
     procedure act_newExecute(Sender: TObject);
-    procedure act_saveasExecute(Sender: TObject);
     procedure act_saveExecute(Sender: TObject);
     procedure act_Update(Sender: TObject);
     procedure edit_translation_versionChange(Sender: TObject);
@@ -139,7 +136,6 @@ type
     procedure SetDomainName(const Value: String);
     procedure SetIsChanged(const Value: Boolean);
     procedure ShowLanguageInTitle;
-    procedure SwitchToFile(const AFilePath: WideString);
     procedure SetLocaleDir(const Value: WideString);
     procedure SetPOT_Rev(const Value: Integer);
     { Private declarations }
@@ -455,32 +451,6 @@ begin
   end;
 end;
 
-{-------------------------------------------------------------------------------
-  On act_saveas.Execute
--------------------------------------------------------------------------------}
-procedure TCEPoEditor.act_saveasExecute(Sender: TObject);
-var
-  dlg: TSaveDialog;
-begin
-  dlg:= TSaveDialog.Create(nil);
-  try
-    dlg.Filter:= 'Translation File|*.po|All Files|*.*';
-    dlg.DefaultExt:= 'po';
-    dlg.Options:= dlg.Options + [ofOverwritePrompt];
-    // Claude: open in the current file's folder. A full path in FileName alone
-    // does not move the dialog there.
-    dlg.InitialDir:= ExtractFileDir(fActiveFile);
-    dlg.FileName:= ExtractFileName(fActiveFile);
-    if dlg.Execute then
-    begin
-      SaveToFile(dlg.FileName);
-      SwitchToFile(dlg.FileName);
-    end;
-  finally
-    dlg.Free;
-  end;
-end;
-
 {*------------------------------------------------------------------------------
   Save translatio
 -------------------------------------------------------------------------------}
@@ -499,8 +469,6 @@ procedure TCEPoEditor.act_Update(Sender: TObject);
 begin
   if Sender = act_save then
   act_save.Enabled:= IsChanged
-  else if Sender = act_saveas then
-  act_saveas.Enabled:= fActiveFile <> ''
   else if Sender = act_apply then
   act_apply.Enabled:= not IsApplyed;
 end;
@@ -968,8 +936,7 @@ begin
 end;
 
 {*------------------------------------------------------------------------------
-  Claude: show in the window title which language is being edited. A file that
-  is not one of CA's languages (saved elsewhere) is shown by its file name.
+  Claude: show in the window title which language is being edited
 -------------------------------------------------------------------------------}
 procedure TCEPoEditor.ShowLanguageInTitle;
 var
@@ -981,42 +948,8 @@ begin
   Exit;
   title:= _('Language Editor');
   if fActiveLanguage <> '' then
-  title:= title + ' - ' + fActiveLanguage
-  else if fActiveFile <> '' then
-  title:= title + ' - ' + ExtractFileName(fActiveFile);
+  title:= title + ' - ' + fActiveLanguage;
   TForm(form).Caption:= title;
-end;
-
-{*------------------------------------------------------------------------------
-  Claude: after Save As, the saved file is the one being edited. The language
-  list is read again because the file may be a new language. A file that is not
-  one of CA's languages can still be edited; the language box is then empty.
--------------------------------------------------------------------------------}
-procedure TCEPoEditor.SwitchToFile(const AFilePath: WideString);
-var
-  i: Integer;
-begin
-  fActiveFile:= AFilePath;
-  fActiveLanguage:= '';
-  poFileList.Clear;
-  LanguagesCombo.Items.Clear;
-  GetPOLanguageList(fLocaleDir, fDomainName, poFileList);
-  for i:= 0 to poFileList.Count - 1 do
-  begin
-    LanguagesCombo.Items.Add(poFileList.Names[i]);
-    if CompareText(ExpandFileName(poFileList.ValueFromIndex[i]),
-                   ExpandFileName(AFilePath)) = 0 then
-    begin
-      fActiveLanguage:= poFileList.Names[i];
-    end;
-  end;
-  LanguagesCombo.ItemIndex:= LanguagesCombo.Items.IndexOf(fActiveLanguage);
-  // CA switches to a newly selected language. If it already used this one, or
-  // the file is not one of CA's languages, Apply stays available
-  IsApplyed:= (fActiveLanguage <> '') and
-              (fActiveLanguage <> MainForm.ActiveLanguage);
-  MainForm.UseEditorLanguage(fActiveLanguage);
-  ShowLanguageInTitle;
 end;
 
 {*------------------------------------------------------------------------------
