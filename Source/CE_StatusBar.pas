@@ -39,6 +39,7 @@ type
   private
     SelectionLabel: TSpTBXLabelItem;
     SelectionSizeLabel: TSpTBXLabelItem;
+    LanguageLabel: TSpTBXLabelItem;
     CurrentItemLabel: TSpTBXLabelItem;
   protected
     procedure GlobalActivePageChange(OldPage, NewPage: TComponent); virtual;
@@ -50,6 +51,7 @@ type
   public
     constructor Create(AOwner: TComponent); override;
     procedure Initialize;
+    procedure ShowLanguage(const AName: String);
     procedure UpdateLabels(InvalidateParent: Boolean = false);
   end;
 
@@ -79,11 +81,30 @@ begin
   Self.Items.Add(SelectionSizeLabel);
 
   Self.Items.Add(TSpTBXSeparatorItem.Create(Self));
+
+  // Claude: the language in use; MainForm.DoCustomTranslate keeps it current
+  LanguageLabel:= TSpTBXLabelItem.Create(self);
+  ShowLanguage('');
+  Self.Items.Add(LanguageLabel);
+
+  Self.Items.Add(TSpTBXSeparatorItem.Create(Self));
   Self.Items.Add(TSpTBXRightAlignSpacerItem.Create(Self));
 
   CurrentItemLabel:= TSpTBXLabelItem.Create(Self);
   CurrentItemLabel.Alignment:= taRightJustify;
   Self.Items.Add(CurrentItemLabel);
+end;
+
+{*------------------------------------------------------------------------------
+  Claude: show the language name in its status bar field. '' means no language
+  file is in use, shown with the same words as the View > Language menu.
+-------------------------------------------------------------------------------}
+procedure TCEStatusBar.ShowLanguage(const AName: String);
+begin
+  if AName = '' then
+  LanguageLabel.Caption:= _('English (default)')
+  else
+  LanguageLabel.Caption:= AName;
 end;
 
 {*------------------------------------------------------------------------------
