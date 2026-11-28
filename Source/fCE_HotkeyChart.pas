@@ -30,7 +30,7 @@ uses
   TB2Item;
 
 const
-  cChartRows = 6;
+  cChartRows = 5;
   cChartKeys = 48;      // A-Z, 0-9, F1-F12
   cBandKeys = 26;       // keys in the upper band; the rest go in the lower one
 
@@ -95,9 +95,10 @@ begin
 end;
 
 {-------------------------------------------------------------------------------
-  Claude: modifier keys of chart row ARow.  Shift alone and Ctrl+Alt are left
-  out on purpose: Shift is needed for typing, and many keyboards type
-  characters with AltGr, which Windows sees as Ctrl+Alt.
+  Claude: modifier keys of chart row ARow.  Some are left out on purpose: Shift
+  alone is needed for typing; many keyboards type characters with AltGr, which
+  Windows sees as Ctrl+Alt (so Ctrl+Alt+Shift can clash too); and three
+  modifiers are too awkward to be worth offering.
 --------------------------------------------------------------------------------}
 function ChartShift(ARow: Integer): TShiftState;
 begin
@@ -106,7 +107,6 @@ begin
     2: Result:= [ssAlt];
     3: Result:= [ssCtrl, ssShift];
     4: Result:= [ssAlt, ssShift];
-    5: Result:= [ssCtrl, ssAlt, ssShift];
     else Result:= [];
   end;
 end;
@@ -340,7 +340,6 @@ begin
     2: Result:= 'Alt';
     3: Result:= 'Ctrl+Shift';
     4: Result:= 'Alt+Shift';
-    5: Result:= 'Ctrl+Alt+Shift';
     else Result:= _('Key alone');
   end;
 end;

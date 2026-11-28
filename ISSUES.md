@@ -53,7 +53,7 @@ Nice-to-have ideas, taken up when there is no bug list to work on.
   each Ctrl / Shift / Alt combination. Related: CA-103.
   **Trial built 2026-11-28, awaiting Derell's reaction:** Options > Hotkeys > Show free keys. A
   chart with modifier rows and key columns (A-Z; 0-9 and F1-F12), no scrolling. At his request
-  Shift alone and Ctrl+Alt are left out (typing; AltGr). Code: `Source/fCE_HotkeyChart.pas`.
+  Shift alone, Ctrl+Alt and Ctrl+Alt+Shift are left out (typing; AltGr; too awkward). Code: `Source/fCE_HotkeyChart.pas`.
   Other programs also take keys (his EPIM Mail uses Ctrl-Shift-T and others). Possible partial
   check, not tried: Windows `RegisterHotKey` fails for a combination already registered as a global
   hotkey (register, then unregister at once). It would not name the program, and would miss

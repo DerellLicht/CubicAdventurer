@@ -3,7 +3,7 @@ object CEHotkeyChartDlg: TCEHotkeyChartDlg
   Top = 0
   BorderStyle = bsDialog
   Caption = 'Free Hotkeys'
-  ClientHeight = 417
+  ClientHeight = 377
   ClientWidth = 860
   Color = clBtnFace
   Font.Charset = DEFAULT_CHARSET
@@ -20,7 +20,7 @@ object CEHotkeyChartDlg: TCEHotkeyChartDlg
     Left = 12
     Top = 8
     Width = 836
-    Height = 340
+    Height = 300
     OnDblClick = ChartDblClick
     OnMouseDown = ChartMouseDown
     OnMouseLeave = ChartMouseLeave
@@ -29,14 +29,14 @@ object CEHotkeyChartDlg: TCEHotkeyChartDlg
   end
   object label_detail: TLabel
     Left = 12
-    Top = 358
+    Top = 318
     Width = 836
     Height = 13
     AutoSize = False
   end
   object but_use: TButton
     Left = 692
-    Top = 382
+    Top = 342
     Width = 75
     Height = 25
     Caption = 'Use'
@@ -46,7 +46,7 @@ object CEHotkeyChartDlg: TCEHotkeyChartDlg
   end
   object but_close: TButton
     Left = 773
-    Top = 382
+    Top = 342
     Width = 75
     Height = 25
     Cancel = True
