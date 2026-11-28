@@ -153,6 +153,8 @@ type
     constructor Create(AOwner: TComponent); override;
     destructor Destroy; override;
     function ConfirmSaveChanges: Boolean;
+    procedure CreateTranslationFile(const AFileName, ALanguage, ASourceFile:
+        WideString);
     procedure GetTranslations;
     procedure LoadFromFile(AFilePath: WideString);
     procedure MergePOT(APOTFile: TCEPOFile; DeleteNonExisting: Boolean = false);
@@ -335,76 +337,118 @@ begin
 end;
 
 {*------------------------------------------------------------------------------
+  Claude: write a new translation file with every entry filled in, so it works
+  as it is and entries can be changed one at a time. Texts are copied from
+  ASourceFile as saved on disk. With no source file, and for entries the source
+  has not translated, the English text is used. The header is new.
+-------------------------------------------------------------------------------}
+procedure TCEPoEditor.CreateTranslationFile(const AFileName, ALanguage,
+    ASourceFile: WideString);
+var
+  newFile, source: TCEPOFile;
+  header: TStrings;
+  i, index: Integer;
+
+  procedure AddMissing(AFrom: TCEPOFile);
+  var
+    n: Integer;
+  begin
+    for n:= 0 to AFrom.Count - 1 do
+    begin
+      if (AFrom[n].MsgID <> '') and (newFile.IndexOf(AFrom[n].MsgID) < 0) then
+      begin
+        newFile.Add.MsgID:= AFrom[n].MsgID;
+      end;
+    end;
+  end;
+
+begin
+  newFile:= TCEPOFile.Create;
+  source:= TCEPOFile.Create;
+  header:= TStringList.Create;
+  try
+    if ASourceFile <> '' then
+    begin
+      source.LoadFromFile(ASourceFile, false);
+      source.Sort;
+      source.Pack;
+    end;
+    // the master list first, then any extra entries the source file has
+    if assigned(POTFile) then
+    begin
+      AddMissing(POTFile);
+    end;
+    AddMissing(source);
+    newFile.Sort;
+    for i:= 0 to newFile.Count - 1 do
+    begin
+      index:= source.IndexOf(newFile[i].MsgID);
+      if (index > -1) and (source[index].MsgStr <> '') then
+      begin
+        newFile[i].MsgStr:= source[index].MsgStr;
+      end
+      else
+      begin
+        newFile[i].MsgStr:= newFile[i].MsgID;
+      end;
+    end;
+
+    header.Add('Project-Id-Version: 1.0');
+    header.Add('MIME-Version: 1.0');
+    header.Add('Content-Type: text/plain; charset=UTF-8');
+    header.Add('Content-Transfer-Encoding: 8bit');
+    header.Add('CE-POT-Version: 0');
+    header.Add('CE-Language: ' + ALanguage);
+    newFile.Header.MsgStr:= EscapeString(header.Text);
+    newFile.SaveToFile(AFileName, false);
+  finally
+    header.Free;
+    source.Free;
+    newFile.Free;
+  end;
+end;
+
+{*------------------------------------------------------------------------------
   Create new translation
 -------------------------------------------------------------------------------}
 procedure TCEPoEditor.act_newExecute(Sender: TObject);
 var
   lang: WideString;
   path: WideString;
-  list: TStrings;
-  s: TStream;
   ws: WideString;
+  sourceFile: WideString;
   i: Integer;
-  utf8: TUTF8Encoding;
 begin
   if not ConfirmSaveChanges then
   Exit;
+  // Claude: the translation open now (if any) is what the new one starts from.
+  // Remember it here; reloading the list below forgets it.
+  sourceFile:= fActiveFile;
   if ShowNewTranslationDlg(fLocaleDir, lang, path) then
   begin
-    list:= TStringList.Create;
-    try
-      if not DirectoryExists(path) then
-      ForceDirectories(path);
-      // Default data
-      list.Add('# Translation for CubicAdventurer');
-      list.Add('#');
-      list.Add('msgid ""');
-      list.Add('msgstr ""');
-      list.Add('"Project-Id-Version: 1.0\n"');
-      list.Add('"MIME-Version: 1.0\n"');
-      list.Add('"Content-Type: text/plain; charset=UTF-8\n"');
-      list.Add('"Content-Transfer-Encoding: 8bit\n"');
-      list.Add('"CE-POT-Version: 0\n"');
-      list.Add('"CE-Language: ' + lang + '\n"');
-      list.Add('');
-      // Save PO
-      ws:= IncludeTrailingBackslash(path) + DomainName + '.po';
-      // Claude: never replace an existing translation with the empty template
-      if FileExists(ws) then
+    if not DirectoryExists(path) then
+    ForceDirectories(path);
+    // Save PO
+    ws:= IncludeTrailingBackslash(path) + DomainName + '.po';
+    // Claude: never replace an existing translation with the empty template
+    if FileExists(ws) then
+    begin
+      WideMessageBox(Handle, _('Create New Translation'),
+        _('A translation already exists in this folder. It will be opened; nothing was overwritten.'),
+        MB_ICONINFORMATION or MB_OK);
+    end
+    else
+    CreateTranslationFile(ws, lang, sourceFile);
+    // Load to UI
+    GetTranslations;
+    for i:= 0 to poFileList.Count-1 do
+    begin
+      if CompareText(poFileList.ValueFromIndex[i], ws) = 0 then
       begin
-        WideMessageBox(Handle, _('Create New Translation'),
-          _('A translation already exists in this folder. It will be opened; nothing was overwritten.'),
-          MB_ICONINFORMATION or MB_OK);
-      end
-      else
-      begin
-        s:= TFileStream.Create(ws, fmCreate);
-        try
-          s.Position:= 0;
-          // .po files are UTF-8 without BOM
-          utf8:= TUTF8Encoding.Create(false);
-          try
-            list.SaveToStream(s, utf8);
-          finally
-            utf8.Free;
-          end;
-        finally
-          s.Free;
-        end;
+        TabControl.ActiveTabIndex:= 0;
+        ActiveLanguage:= poFileList.Names[i];
+        break;
       end;
-      // Load to UI
-      GetTranslations;
-      for i:= 0 to poFileList.Count-1 do
-      begin
-        if CompareText(poFileList.ValueFromIndex[i], ws) = 0 then
-        begin
-          TabControl.ActiveTabIndex:= 0;
-          ActiveLanguage:= poFileList.Names[i];
-          break;
-        end;
-      end;
-    finally
-      list.Free;
     end;
   end;
 end;
