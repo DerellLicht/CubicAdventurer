@@ -1,0 +1,1552 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: 1.0\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"CE-POT-Version: 0\n"
+"CE-Language: English (dialect)\n"
+"Last-Translator: Derell Licht\n"
+
+msgid "%d file(s) failed to download!"
+msgstr "%d file(s) failed to download!"
+
+msgid "%d folder(s) searched and %d item(s) found in %.3f second(s)"
+msgstr "%d folder(s) searched and %d item(s) found in %.3f second(s)"
+
+msgid "%d of %d"
+msgstr "%d of %d"
+
+msgid "..."
+msgstr "..."
+
+msgid "A long time ago"
+msgstr "A long time ago"
+
+msgid "A month ago"
+msgstr "A month ago"
+
+msgid "About CubicExplorer"
+msgstr "About CubicExplorer"
+
+msgid "About..."
+msgstr "About..."
+
+msgid "Accessed"
+msgstr "Accessed"
+
+msgid "Actual"
+msgstr "Actual"
+
+msgid "Add"
+msgstr "Add"
+
+msgid "Add Bookmark"
+msgstr "Add Bookmark"
+
+msgid "Add Category"
+msgstr "Add Category"
+
+msgid "Add History Item"
+msgstr "Add History Item"
+
+msgid "Add Session"
+msgstr "Add Session"
+
+msgid "Add Tab"
+msgstr "Add Tab"
+
+msgid "Address"
+msgstr "Address"
+
+msgid "Address Bar"
+msgstr "Address Bar"
+
+msgid "Advanced"
+msgstr "Advanced"
+
+msgid "Advanced Settings"
+msgstr "Advanced Settings"
+
+msgid "After Date:"
+msgstr "After Date:"
+
+msgid "After Time:"
+msgstr "After Time:"
+
+msgid "All"
+msgstr "All"
+
+msgid "Allow Move"
+msgstr "Allow Move"
+
+msgid "Always On Top"
+msgstr "Always On Top"
+
+msgid "Always Show Sort Columns"
+msgstr "Always Show Sort Columns"
+
+msgid "Always sort folders first."
+msgstr "Always sort folders first."
+
+msgid "And Launch Files"
+msgstr "And Launch Files"
+
+msgid "Application Revision:"
+msgstr "Application Revision:"
+
+msgid "Apply"
+msgstr "Apply"
+
+msgid "Apply Changes"
+msgstr "Apply Changes"
+
+msgid "Apply changes"
+msgstr "Apply changes"
+
+msgid "Apply changes now?"
+msgstr "Apply changes now?"
+
+msgid "Archiver"
+msgstr "Archiver"
+
+msgid "Are you sure you want to clear session history?"
+msgstr "Are you sure you want to clear session history?"
+
+msgid "Are you sure you want to clear the list?"
+msgstr "Are you sure you want to clear the list?"
+
+msgid "Are you sure you want to delete selected bookmarks?"
+msgstr "Are you sure you want to delete selected bookmarks?"
+
+msgid "Are you sure you want to delete this session?"
+msgstr "Are you sure you want to delete this session?"
+
+msgid "Are you sure you want to do that?"
+msgstr "Are you sure you want to do that?"
+
+msgid "Are you sure you want to quit?"
+msgstr "Are you sure you want to quit?"
+
+msgid "Are you sure you want to restore default layout?"
+msgstr "Are you sure you want to restore default layout?"
+
+msgid "Are you sure you want to restore?"
+msgstr "Are you sure you want to restore?"
+
+msgid "Arrange By"
+msgstr "Arrange By"
+
+msgid "At Least:"
+msgstr "At Least:"
+
+msgid "At Most:"
+msgstr "At Most:"
+
+msgid "Attributes"
+msgstr "Attributes"
+
+msgid "Author"
+msgstr "Author"
+
+msgid "Auto"
+msgstr "Auto"
+
+msgid "Auto Save History"
+msgstr "Auto Save History"
+
+msgid "Auto collapse tree"
+msgstr "Auto collapse tree"
+
+msgid "Auto expand tree"
+msgstr "Auto expand tree"
+
+msgid "Auto fit tabs"
+msgstr "Auto fit tabs"
+
+msgid "Auto size cells in list view style."
+msgstr "Auto size cells in list view style."
+
+msgid "Automatic"
+msgstr "Automatic"
+
+msgid "Back"
+msgstr "Back"
+
+msgid "Backups"
+msgstr "Backups"
+
+msgid "Before Date:"
+msgstr "Before Date:"
+
+msgid "Before Time:"
+msgstr "Before Time:"
+
+msgid "Bookmarks"
+msgstr "Bookmarks"
+
+msgid "Bookmarks Panel Settings"
+msgstr "Bookmarks Panel Settings"
+
+msgid "Borders"
+msgstr "Borders"
+
+msgid "Bottom"
+msgstr "Bottom"
+
+msgid "Breadcrumb Navigation"
+msgstr "Breadcrumb Navigation"
+
+msgid "Browse..."
+msgstr "Browse..."
+
+msgid "Build:"
+msgstr "Build:"
+
+msgid "Buttons"
+msgstr "Buttons"
+
+msgid "Bytes"
+msgstr "Bytes"
+
+msgid "Cancel"
+msgstr "Cancel"
+
+msgid "Cancelled"
+msgstr "Cancelled"
+
+msgid "Case Sensitive"
+msgstr "Case Sensitive"
+
+msgid "Case sensitivity"
+msgstr "Case sensitivity"
+
+msgid "Change order by dragging"
+msgstr "Change order by dragging"
+
+msgid "Check For Updates"
+msgstr "Check For Updates"
+
+msgid "Check for updates"
+msgstr "Check for updates"
+
+msgid "Check for updates on startup"
+msgstr "Check for updates on startup"
+
+msgid "Checkbox Selection"
+msgstr "Checkbox Selection"
+
+msgid "Clear Filters"
+msgstr "Clear Filters"
+
+msgid "Clear History"
+msgstr "Clear History"
+
+msgid "Clear List"
+msgstr "Clear List"
+
+msgid "Clear Results"
+msgstr "Clear Results"
+
+msgid "Clear Stack"
+msgstr "Clear Stack"
+
+msgid "Clear filter history"
+msgstr "Clear filter history"
+
+msgid "Clear filters on folder change"
+msgstr "Clear filters on folder change"
+
+msgid "Clear session history?"
+msgstr "Clear session history?"
+
+msgid "Close"
+msgstr "Close"
+
+msgid "Close Other Tabs"
+msgstr "Close Other Tabs"
+
+msgid "Close Tab"
+msgstr "Close Tab"
+
+msgid "Close Tabs on Left"
+msgstr "Close Tabs on Left"
+
+msgid "Close Tabs on Right"
+msgstr "Close Tabs on Right"
+
+msgid "Close tab on double click"
+msgstr "Close tab on double click"
+
+msgid "Close the editor"
+msgstr "Close the editor"
+
+msgid "Close to tray"
+msgstr "Close to tray"
+
+msgid "Column Settings"
+msgstr "Column Settings"
+
+msgid "Compressed"
+msgstr "Compressed"
+
+msgid "Confirm"
+msgstr "Confirm"
+
+msgid "Connection error!"
+msgstr "Connection error!"
+
+msgid "Contact File"
+msgstr "Contact File"
+
+msgid "Contains hidden items"
+msgstr "Contains hidden items"
+
+msgid "Content"
+msgstr "Content"
+
+msgid "Continue from last time"
+msgstr "Continue from last time"
+
+msgid "Controls"
+msgstr "Controls"
+
+msgid "Copy"
+msgstr "Copy"
+
+msgid "Copy Path"
+msgstr "Copy Path"
+
+msgid "Copy of active tab"
+msgstr "Copy of active tab"
+
+msgid "Create"
+msgstr "Create"
+
+msgid "Create New Translation"
+msgstr "Create New Translation"
+
+msgid "Create Symbolic Link"
+msgstr "Create Symbolic Link"
+
+msgid "Create new translation"
+msgstr "Create new translation"
+
+msgid "Created"
+msgstr "Created"
+
+msgid "CubicExplorer Home Page"
+msgstr "CubicExplorer Home Page"
+
+msgid "CubicExplorer Options"
+msgstr "CubicExplorer Options"
+
+msgid "Current version:"
+msgstr "Current version:"
+
+msgid "Custom..."
+msgstr "Custom..."
+
+msgid "Customize"
+msgstr "Customize"
+
+msgid "Customizer..."
+msgstr "Customizer..."
+
+msgid "Cut"
+msgstr "Cut"
+
+msgid "Daily"
+msgstr "Daily"
+
+msgid "Date"
+msgstr "Date"
+
+msgid "Date && Time"
+msgstr "Date && Time"
+
+msgid "Date Accessed"
+msgstr "Date Accessed"
+
+msgid "Date Created"
+msgstr "Date Created"
+
+msgid "Date Modified"
+msgstr "Date Modified"
+
+msgid "Default"
+msgstr "Default"
+
+msgid "Default File Manager"
+msgstr "Default File Manager"
+
+msgid "Default hotkeys become available after restart!"
+msgstr "Default hotkeys become available after restart!"
+
+msgid "Delete"
+msgstr "Delete"
+
+msgid "Deleting multiple bookmarks!"
+msgstr "Deleting multiple bookmarks!"
+
+msgid "Desktop"
+msgstr "Desktop"
+
+msgid "Detach to Window"
+msgstr "Detach to Window"
+
+msgid "Details"
+msgstr "Details"
+
+msgid "Dialog found!"
+msgstr "Dialog found!"
+
+msgid "Direction"
+msgstr "Direction"
+
+msgid "Disconnect Network Drive..."
+msgstr "Disconnect Network Drive..."
+
+msgid "Disk Usage"
+msgstr "Disk Usage"
+
+msgid "Display"
+msgstr "Display"
+
+msgid "Display Mode"
+msgstr "Display Mode"
+
+msgid "Display Settings"
+msgstr "Display Settings"
+
+msgid "Do you really want to update?"
+msgstr "Do you really want to update?"
+
+msgid "Do you want to override existing session?"
+msgstr "Do you want to override existing session?"
+
+msgid "Do you want to override existing stack?"
+msgstr "Do you want to override existing stack?"
+
+msgid "Do you want to reset all hotkeys for this action?"
+msgstr "Do you want to reset all hotkeys for this action?"
+
+msgid "Do you want to update?"
+msgstr "Do you want to update?"
+
+msgid "Do you want to use it anyway?"
+msgstr "Do you want to use it anyway?"
+
+msgid "Donate"
+msgstr "Donate"
+
+msgid "Down"
+msgstr "Down"
+
+msgid "Download"
+msgstr "Download"
+
+msgid "Download failed!"
+msgstr "Download failed!"
+
+msgid "Drag Handle"
+msgstr "Drag Handle"
+
+msgid "Drag and Drop to reorder the columns. "
+msgstr "Drag and Drop to reorder the columns. "
+
+msgid "Drag buttons to/from toolbars"
+msgstr "Drag buttons to/from toolbars"
+
+msgid "Drives"
+msgstr "Drives"
+
+msgid "Duplicate"
+msgstr "Duplicate"
+
+msgid "Duplicate Hotkey"
+msgstr "Duplicate Hotkey"
+
+msgid "Duplicate Tab"
+msgstr "Duplicate Tab"
+
+msgid "Duplicate name"
+msgstr "Duplicate name"
+
+msgid "Dynamic Spacer"
+msgstr "Dynamic Spacer"
+
+msgid "Earlier this year"
+msgstr "Earlier this year"
+
+msgid "Edit"
+msgstr "Edit"
+
+msgid "Editor Options..."
+msgstr "Editor Options..."
+
+msgid "Empty Recycle Bin"
+msgstr "Empty Recycle Bin"
+
+msgid "Empty Stack"
+msgstr "Empty Stack"
+
+msgid "Empty folder"
+msgstr "Empty folder"
+
+msgid "Enable"
+msgstr "Enable"
+
+msgid "Enable Auto Save"
+msgstr "Enable Auto Save"
+
+msgid "English (default)"
+msgstr "English (default)"
+
+msgid "Enter each file mask on a separate line."
+msgstr "Enter each file mask on a separate line."
+
+msgid "Error"
+msgstr "Error"
+
+msgid "Error: Could not connect!"
+msgstr "Error: Could not connect!"
+
+msgid "Exclude"
+msgstr "Exclude"
+
+msgid "Exclude File Masks:"
+msgstr "Exclude File Masks:"
+
+msgid "Exit"
+msgstr "Exit"
+
+msgid "Exit program when last tab is closed"
+msgstr "Exit program when last tab is closed"
+
+msgid "Explorer"
+msgstr "Explorer"
+
+msgid "File"
+msgstr "File"
+
+msgid "File Contains:"
+msgstr "File Contains:"
+
+msgid "File Name Mask"
+msgstr "File Name Mask"
+
+msgid "File Search"
+msgstr "File Search"
+
+msgid "File operation might be still running!"
+msgstr "File operation might be still running!"
+
+msgid "File size format:"
+msgstr "File size format:"
+
+msgid "Filelist"
+msgstr "Filelist"
+
+msgid "Files to update"
+msgstr "Files to update"
+
+msgid "Fileview"
+msgstr "Fileview"
+
+msgid "Fileview Settings"
+msgstr "Fileview Settings"
+
+msgid "Filmstrip"
+msgstr "Filmstrip"
+
+msgid "Filters"
+msgstr "Filters"
+
+msgid "Find Next"
+msgstr "Find Next"
+
+msgid "Find Previous"
+msgstr "Find Previous"
+
+msgid "Finished"
+msgstr "Finished"
+
+msgid "Five months ago"
+msgstr "Five months ago"
+
+msgid "Fixed Spacer"
+msgstr "Fixed Spacer"
+
+msgid "Focus"
+msgstr "Focus"
+
+msgid "Folder"
+msgstr "Folder"
+
+msgid "Folder Path"
+msgstr "Folder Path"
+
+msgid "Folder Up"
+msgstr "Folder Up"
+
+msgid "Folders"
+msgstr "Folders"
+
+msgid "Folders Panel Settings"
+msgstr "Folders Panel Settings"
+
+msgid "For testing"
+msgstr "For testing"
+
+msgid "Format"
+msgstr "Format"
+
+msgid "Format not supported"
+msgstr "Format not supported"
+
+msgid "Forward"
+msgstr "Forward"
+
+msgid "Four months ago"
+msgstr "Four months ago"
+
+msgid "Full expand on stack load"
+msgstr "Full expand on stack load"
+
+msgid "Fullscreen"
+msgstr "Fullscreen"
+
+msgid "GB"
+msgstr "GB"
+
+msgid "General"
+msgstr "General"
+
+msgid "General Settings"
+msgstr "General Settings"
+
+msgid "Gigantic"
+msgstr "Gigantic"
+
+msgid "Global"
+msgstr "Global"
+
+msgid "Global Hotkey Settings"
+msgstr "Global Hotkey Settings"
+
+msgid "Group"
+msgstr "Group"
+
+msgid "Group By"
+msgstr "Group By"
+
+msgid "Help"
+msgstr "Assist"
+
+msgid "Hex"
+msgstr "Hex"
+
+msgid "Hibernate"
+msgstr "Hibernate"
+
+msgid "Hidden"
+msgstr "Hidden"
+
+msgid "Highlight row completely"
+msgstr "Highlight row completely"
+
+msgid "Highlighter"
+msgstr "Highlighter"
+
+msgid "History"
+msgstr "History"
+
+msgid "Hotkey Settings"
+msgstr "Hotkey Settings"
+
+msgid "Hotkeys"
+msgstr "Hotkeys"
+
+msgid "Icon above text"
+msgstr "Icon above text"
+
+msgid "Icon only"
+msgstr "Icon only"
+
+msgid "If not, all changes will be lost."
+msgstr "If not, all changes will be lost."
+
+msgid "Image"
+msgstr "Image"
+
+msgid "Include File Masks:"
+msgstr "Include File Masks:"
+
+msgid "Include Subfolders"
+msgstr "Include Subfolders"
+
+msgid "Info Bar"
+msgstr "Info Bar"
+
+msgid "Insert"
+msgstr "Insert"
+
+msgid "Invalid update!"
+msgstr "Invalid update!"
+
+msgid "Invert Selection"
+msgstr "Invert Selection"
+
+msgid "Item(s)"
+msgstr "Item(s)"
+
+msgid "KB"
+msgstr "KB"
+
+msgid "Language"
+msgstr "Language"
+
+msgid "Language Editor"
+msgstr "Language Editor"
+
+msgid "Language name (type a new one, or pick from the list)"
+msgstr "Language name (type a new one, or pick from the list)"
+
+msgid "Large"
+msgstr "Large"
+
+msgid "Large Icons"
+msgstr "Large Icons"
+
+msgid "Last check:"
+msgstr "Last check:"
+
+msgid "Last hour"
+msgstr "Last hour"
+
+msgid "Last twenty-four hours"
+msgstr "Last twenty-four hours"
+
+msgid "Launch Files Only"
+msgstr "Launch Files Only"
+
+msgid "Layouts"
+msgstr "Layouts"
+
+msgid "Left"
+msgstr "Left"
+
+msgid "Link Name"
+msgstr "Link Name"
+
+msgid "List"
+msgstr "List"
+
+msgid "Live Update"
+msgstr "Live Update"
+
+msgid "Load session"
+msgstr "Load session"
+
+msgid "Load theme from file"
+msgstr "Load theme from file"
+
+msgid "Load theme from file..."
+msgstr "Load theme from file..."
+
+msgid "Location"
+msgstr "Location"
+
+msgid "Lock"
+msgstr "Lock"
+
+msgid "Lock Toolbars"
+msgstr "Lock Toolbars"
+
+msgid "Logoff"
+msgstr "Logoff"
+
+msgid "Loop File"
+msgstr "Loop File"
+
+msgid "Loop Filelist"
+msgstr "Loop Filelist"
+
+msgid "Loop Playlist"
+msgstr "Loop Playlist"
+
+msgid "MB"
+msgstr "MB"
+
+msgid "Main Menu"
+msgstr "Main Menu"
+
+msgid "Manage Sessions"
+msgstr "Manage Sessions"
+
+msgid "Manage..."
+msgstr "Manage..."
+
+msgid "Map Network Drive..."
+msgstr "Map Network Drive..."
+
+msgid "Max Level:"
+msgstr "Max Level:"
+
+msgid "Medium"
+msgstr "Medium"
+
+msgid "Menu"
+msgstr "Menu"
+
+msgid "Min Level:"
+msgstr "Min Level:"
+
+msgid "Minimize to tray"
+msgstr "Minimize to tray"
+
+msgid "Modified"
+msgstr "Modified"
+
+msgid "Modify Hotkey"
+msgstr "Modify Hotkey"
+
+msgid "More..."
+msgstr "More..."
+
+msgid "Name"
+msgstr "Name"
+
+msgid "Name && Location"
+msgstr "Name && Location"
+
+msgid "Name Only"
+msgstr "Name Only"
+
+msgid "Navigation"
+msgstr "Navigation"
+
+msgid "New"
+msgstr "New"
+
+msgid "New Category"
+msgstr "New Category"
+
+msgid "New File"
+msgstr "New File"
+
+msgid "New Folder"
+msgstr "New Folder"
+
+msgid "New Shortcut"
+msgstr "New Shortcut"
+
+msgid "New Version Available"
+msgstr "New Version Available"
+
+msgid "New Window"
+msgstr "New Window"
+
+msgid "New text file"
+msgstr "New text file"
+
+msgid "New version (%s) is available. Do you want to update now?"
+msgstr "New version (%s) is available. Do you want to update now?"
+
+msgid "No Extension"
+msgstr "No Extension"
+
+msgid "No Looping"
+msgstr "No Looping"
+
+msgid "No Selection"
+msgstr "No Selection"
+
+msgid "No new updates"
+msgstr "No new updates"
+
+msgid "None"
+msgstr "None"
+
+msgid "Notify only about following update types"
+msgstr "Notify only about following update types"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Official"
+msgstr "Official"
+
+msgid "On Startup"
+msgstr "On Startup"
+
+msgid "One or more files are missing!"
+msgstr "One or more files are missing!"
+
+msgid "Open"
+msgstr "Open"
+
+msgid "Open All in Tabs"
+msgstr "Open All in Tabs"
+
+msgid "Open Command Prompt"
+msgstr "Open Command Prompt"
+
+msgid "Open Containing Folder"
+msgstr "Open Containing Folder"
+
+msgid "Open default tab"
+msgstr "Open default tab"
+
+msgid "Open in current tab"
+msgstr "Open in current tab"
+
+msgid "Open in new tab"
+msgstr "Open in new tab"
+
+msgid "Open in new tab by default"
+msgstr "Open in new tab by default"
+
+msgid "Open last used"
+msgstr "Open last used"
+
+msgid "Open new tab as"
+msgstr "Open new tab as"
+
+msgid "Open new tab next to current"
+msgstr "Open new tab next to current"
+
+msgid "Open selected"
+msgstr "Open selected"
+
+msgid "Open..."
+msgstr "Open..."
+
+msgid "Opening..."
+msgstr "Opening..."
+
+msgid "Options"
+msgstr "Options"
+
+msgid "Options..."
+msgstr "Options..."
+
+msgid "Original"
+msgstr "Original"
+
+msgid "Override"
+msgstr "Override"
+
+msgid "Override existing session?"
+msgstr "Override existing session?"
+
+msgid "Override existing stack?"
+msgstr "Override existing stack?"
+
+msgid "Panels"
+msgstr "Panels"
+
+msgid "Password"
+msgstr "Password"
+
+msgid "Paste"
+msgstr "Paste"
+
+msgid "Paste Shortcut"
+msgstr "Paste Shortcut"
+
+msgid "Path"
+msgstr "Path"
+
+msgid "Playlist"
+msgstr "Playlist"
+
+msgid "Please choose different hotkey."
+msgstr "Please choose different hotkey."
+
+msgid "Port"
+msgstr "Port"
+
+msgid "Properties"
+msgstr "Properties"
+
+msgid "Properties..."
+msgstr "Properties..."
+
+msgid "Proxy Login"
+msgstr "Proxy Login"
+
+msgid "Proxy Settings"
+msgstr "Proxy Settings"
+
+msgid "Publish Translation"
+msgstr "Publish Translation"
+
+msgid "Published:"
+msgstr "Published:"
+
+msgid "QuickView"
+msgstr "QuickView"
+
+msgid "Quickview"
+msgstr "Quickview"
+
+msgid "Read Only"
+msgstr "Read Only"
+
+msgid "Reboot"
+msgstr "Reboot"
+
+msgid "Recycle Bin"
+msgstr "Recycle Bin"
+
+msgid "Redo"
+msgstr "Redo"
+
+msgid "Refresh"
+msgstr "Refresh"
+
+msgid "Refresh Fileview"
+msgstr "Refresh Fileview"
+
+msgid "Register"
+msgstr "Register"
+
+msgid "Registered successfully!"
+msgstr "Registered successfully!"
+
+msgid "Registration failed!"
+msgstr "Registration failed!"
+
+msgid "Regular expression"
+msgstr "Regular expression"
+
+msgid "Relative"
+msgstr "Relative"
+
+msgid "Reload"
+msgstr "Reload"
+
+msgid "Remember"
+msgstr "Remember"
+
+msgid "Remove from Stack"
+msgstr "Remove from Stack"
+
+msgid "Removing all items from Stack!"
+msgstr "Removing all items from Stack!"
+
+msgid "Rename"
+msgstr "Rename"
+
+msgid "Replace"
+msgstr "Replace"
+
+msgid "Replace All"
+msgstr "Replace All"
+
+msgid "Reset hotkeys?"
+msgstr "Reset hotkeys?"
+
+msgid "Reset to default"
+msgstr "Reset to default"
+
+msgid "Restart CubicExplorer Now?"
+msgstr "Restart CubicExplorer Now?"
+
+msgid "Restart needed!"
+msgstr "Restart needed!"
+
+msgid "Restore"
+msgstr "Restore"
+
+msgid "Restore All"
+msgstr "Restore All"
+
+msgid "Restore Default Layout"
+msgstr "Restore Default Layout"
+
+msgid "Restore List"
+msgstr "Restore List"
+
+msgid "Restoring multiple items!"
+msgstr "Restoring multiple items!"
+
+msgid "Reuse already open tabs"
+msgstr "Reuse already open tabs"
+
+msgid "Right"
+msgstr "Right"
+
+msgid "Save"
+msgstr "Save"
+
+msgid "Save As..."
+msgstr "Save As..."
+
+msgid "Save Session"
+msgstr "Save Session"
+
+msgid "Save Stack"
+msgstr "Save Stack"
+
+msgid "Save active session."
+msgstr "Save active session."
+
+msgid "Save changes"
+msgstr "Save changes"
+
+msgid "Save changes before closing?"
+msgstr "Save changes before closing?"
+
+msgid "Save changes?"
+msgstr "Save changes?"
+
+msgid "Save settings automatically."
+msgstr "Save settings automatically."
+
+msgid "Save..."
+msgstr "Save..."
+
+msgid "Save/Load Settings"
+msgstr "Save/Load Settings"
+
+msgid "Scroll Left"
+msgstr "Scroll Left"
+
+msgid "Scroll Right"
+msgstr "Scroll Right"
+
+msgid "Search"
+msgstr "Search"
+
+msgid "Search and Replace"
+msgstr "Search and Replace"
+
+msgid "Search from cursor"
+msgstr "Search from cursor"
+
+msgid "Searching from"
+msgstr "Searching from"
+
+msgid "Seekbar"
+msgstr "Seekbar"
+
+msgid "Select All"
+msgstr "Select All"
+
+msgid "Select Session"
+msgstr "Select Session"
+
+msgid "Select default folder for new tabs."
+msgstr "Select default folder for new tabs."
+
+msgid "Select existing translation or create new."
+msgstr "Select existing translation or create new."
+
+msgid "Select first item automatically"
+msgstr "Select first item automatically"
+
+msgid "Select previous folder"
+msgstr "Select previous folder"
+
+msgid "Select target folder"
+msgstr "Select target folder"
+
+msgid "Selected"
+msgstr "Selected"
+
+msgid "Selected text only"
+msgstr "Selected text only"
+
+msgid "Separator"
+msgstr "Separator"
+
+msgid "Separators"
+msgstr "Separators"
+
+msgid "Session"
+msgstr "Session"
+
+msgid "Session Name"
+msgstr "Session Name"
+
+msgid "Session at"
+msgstr "Session at"
+
+msgid "Sessions"
+msgstr "Sessions"
+
+msgid "Set focus to address bar"
+msgstr "Set focus to address bar"
+
+msgid "Short Folder Path"
+msgstr "Short Folder Path"
+
+msgid "Short Name Only"
+msgstr "Short Name Only"
+
+msgid "Short Path"
+msgstr "Short Path"
+
+msgid "Shortcut"
+msgstr "Shortcut"
+
+msgid "Show"
+msgstr "Show"
+
+msgid "Show All Files"
+msgstr "Show All Files"
+
+msgid "Show Extensions"
+msgstr "Show Extensions"
+
+msgid "Show Folders"
+msgstr "Show Folders"
+
+msgid "Show Hidden Files"
+msgstr "Show Hidden Files"
+
+msgid "Show Hints"
+msgstr "Show Hints"
+
+msgid "Show InfoTips"
+msgstr "Show InfoTips"
+
+msgid "Show Path in Title bar"
+msgstr "Show Path in Title bar"
+
+msgid "Show Session Manager"
+msgstr "Show Session Manager"
+
+msgid "Show Statusbar"
+msgstr "Show Statusbar"
+
+msgid "Show Toolbar"
+msgstr "Show Toolbar"
+
+msgid "Show in Groups"
+msgstr "Show in Groups"
+
+msgid "Show more tabs"
+msgstr "Show more tabs"
+
+msgid "Show/Hide"
+msgstr "Show/Hide"
+
+msgid "Shut down"
+msgstr "Shut down"
+
+msgid "Single Instance Only"
+msgstr "Single Instance Only"
+
+msgid "Single click browsing"
+msgstr "Single click browsing"
+
+msgid "Single click mode"
+msgstr "Single click mode"
+
+msgid "Six months ago"
+msgstr "Six months ago"
+
+msgid "Size"
+msgstr "Size"
+
+msgid "Size && Attributes"
+msgstr "Size && Attributes"
+
+msgid "Sleep"
+msgstr "Sleep"
+
+msgid "Small"
+msgstr "Small"
+
+msgid "Small Icons"
+msgstr "Small Icons"
+
+msgid "Snapshot"
+msgstr "Snapshot"
+
+msgid "Stack"
+msgstr "Stack"
+
+msgid "Stack Name"
+msgstr "Stack Name"
+
+msgid "Stack Settings"
+msgstr "Stack Settings"
+
+msgid "Stacks"
+msgstr "Stacks"
+
+msgid "Start minimized to tray"
+msgstr "Start minimized to tray"
+
+msgid "Starting CubicExplorer..."
+msgstr "Starting CubicExplorer..."
+
+msgid "Status Bar"
+msgstr "Status Bar"
+
+msgid "Stop"
+msgstr "Stop"
+
+msgid "Stretch"
+msgstr "Stretch"
+
+msgid "Stretcher"
+msgstr "Stretcher"
+
+msgid "Strict"
+msgstr "Strict"
+
+msgid "Support Forum"
+msgstr "Support Forum"
+
+msgid "Switch to Next Tab"
+msgstr "Switch to Next Tab"
+
+msgid "Switch to Previous Tab"
+msgstr "Switch to Previous Tab"
+
+msgid "Switch to a new tab immediately"
+msgstr "Switch to a new tab immediately"
+
+msgid "System"
+msgstr "System"
+
+msgid "System Folders"
+msgstr "System Folders"
+
+msgid "System Power"
+msgstr "System Power"
+
+msgid "TB"
+msgstr "TB"
+
+msgid "Tabs"
+msgstr "Tabs"
+
+msgid "Tabs Settings"
+msgstr "Tabs Settings"
+
+msgid "Target"
+msgstr "Target"
+
+msgid "Target Folder"
+msgstr "Target Folder"
+
+msgid "Text"
+msgstr "Text"
+
+msgid "Text Document"
+msgstr "Text Document"
+
+msgid "Text Editor"
+msgstr "Text Editor"
+
+msgid "Text Filter"
+msgstr "Text Filter"
+
+msgid "Text only"
+msgstr "Text only"
+
+msgid "Theme"
+msgstr "Theme"
+
+msgid "This week"
+msgstr "This week"
+
+msgid "Three months ago"
+msgstr "Three months ago"
+
+msgid "Three weeks ago"
+msgstr "Three weeks ago"
+
+msgid "Thumbnails"
+msgstr "Thumbnails"
+
+msgid "Thumbs Position"
+msgstr "Thumbs Position"
+
+msgid "Thumbs View Style"
+msgstr "Thumbs View Style"
+
+msgid "Tiles"
+msgstr "Tiles"
+
+msgid "Tiny"
+msgstr "Tiny"
+
+msgid "Toolbars"
+msgstr "Toolbars"
+
+msgid "Tools"
+msgstr "Tools"
+
+msgid "Top"
+msgstr "Top"
+
+msgid "Total Size"
+msgstr "Total Size"
+
+msgid "Translate CubicAdventurer"
+msgstr "Translate CubicAdventurer"
+
+msgid "Translation"
+msgstr "Translation"
+
+msgid "Translation Revision:"
+msgstr "Translation Revision:"
+
+msgid "Translation Version"
+msgstr "Translation Version"
+
+msgid "Translator's Email (optional)"
+msgstr "Translator's Email (optional)"
+
+msgid "Translator's Name"
+msgstr "Translator's Name"
+
+msgid "Transparency"
+msgstr "Transparency"
+
+msgid "Tray Icon"
+msgstr "Tray Icon"
+
+msgid "Two months ago"
+msgstr "Two months ago"
+
+msgid "Two weeks ago"
+msgstr "Two weeks ago"
+
+msgid "Type"
+msgstr "Type"
+
+msgid "Undo"
+msgstr "Undo"
+
+msgid "Undo Delete"
+msgstr "Undo Delete"
+
+msgid "Undo Tab Close"
+msgstr "Undo Tab Close"
+
+msgid "Unregister"
+msgstr "Unregister"
+
+msgid "Unregistered successfully!"
+msgstr "Unregistered successfully!"
+
+msgid "Unregistration failed!"
+msgstr "Unregistration failed!"
+
+msgid "Up"
+msgstr "Up"
+
+msgid "Update"
+msgstr "Update"
+
+msgid "Update CubicExplorer"
+msgstr "Update CubicExplorer"
+
+msgid "Update type:"
+msgstr "Update type:"
+
+msgid "Updates"
+msgstr "Updates"
+
+msgid "Updates Settings"
+msgstr "Updates Settings"
+
+msgid "Use Options->Updates to change them."
+msgstr "Use Options->Updates to change them."
+
+msgid "Use strict filtering (wildcards are ? and *)"
+msgstr "Use strict filtering (wildcards are ? and *)"
+
+msgid "Use system settings"
+msgstr "Use system settings"
+
+msgid "Use this version"
+msgstr "Use this version"
+
+msgid "Username"
+msgstr "Username"
+
+msgid "Version"
+msgstr "Version"
+
+msgid "Version Manager"
+msgstr "Version Manager"
+
+msgid "Version:"
+msgstr "Version:"
+
+msgid "Versions"
+msgstr "Versions"
+
+msgid "View"
+msgstr "View"
+
+msgid "View Style"
+msgstr "View Style"
+
+msgid "WARNING! You are about to restore %d items."
+msgstr "WARNING! You are about to restore %d items."
+
+msgid "WARNING: Real file operations below"
+msgstr "WARNING: Real file operations below"
+
+msgid "Warning"
+msgstr "Warning"
+
+msgid "Warning: changes are made immediately!"
+msgstr "Warning: changes are made immediately!"
+
+msgid "Warning: password will be saved in clear text!"
+msgstr "Warning: password will be saved in clear text!"
+
+msgid "When I open folder/file in a new tab, switch to it immediately "
+msgstr "When I open folder/file in a new tab, switch to it immediately "
+
+msgid "Whole Word"
+msgstr "Whole Word"
+
+msgid "Whole words only"
+msgstr "Whole words only"
+
+msgid "Width of the selected column"
+msgstr "Width of the selected column"
+
+msgid "Word List"
+msgstr "Word List"
+
+msgid "Word Wrap"
+msgstr "Word Wrap"
+
+msgid "Word or Phrase in File Name"
+msgstr "Word or Phrase in File Name"
+
+msgid "You have no update type notifications selected."
+msgstr "You have no update type notifications selected."
+
+msgid "Zero"
+msgstr "Zero"
+
+msgid "already exists. Please choose another name."
+msgstr "already exists. Please choose another name."
+
+msgid "is already assigned to"
+msgstr "is already assigned to"
+
+msgid "is already in use!"
+msgstr "is already in use!"
+
+msgid "item"
+msgstr "item"
+
+msgid "items"
+msgstr "items"
+
