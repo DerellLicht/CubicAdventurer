@@ -2920,3 +2920,7 @@ msgstr ""
 #: fCE_SearchPage.dfm
 msgid "End a line with \\ to skip folders with that name, such as .git\\"
 msgstr ""
+
+#: fCE_PoEditor.pas
+msgid "A translation with this name already exists. It will be opened; nothing was overwritten."
+msgstr ""

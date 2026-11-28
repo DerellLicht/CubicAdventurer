@@ -297,6 +297,14 @@ Switch to another tab, or close the window, to leave edit mode.
 A command can have more than one hotkey. If the keys you pressed already belong to another
 command, you are asked before they are reassigned.
 
+**Show free keys** (below the command list) opens a chart of key combinations. An **X** means the
+key is in use, a **-** marks a key that is best avoided, and a green box means that nothing was
+found using it. Point at a box to see the details. To assign a free key, first select a command in the
+list, then open the chart, click the box and click **Use**, or just double-click the box. The key is
+added to the command right away, with no need to click **Add**. (A key that you type under
+**Modify Hotkey** still needs **Add** or **Replace**.) A green box is not a guarantee: some other
+programs take keys in ways that cannot be detected, so try a new key to make sure it works.
+
 ## Language files: copy, rename or delete
 
 **Tools > Translate CubicAdventurer** (version 1.07 and later) opens the language editor.
