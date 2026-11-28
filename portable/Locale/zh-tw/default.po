@@ -41,7 +41,7 @@ msgstr "程式更新:"
 msgid "Apply"
 msgstr "套用"
 
-msgid "Apply changes."
+msgid "Apply changes"
 msgstr "套用變更"
 
 msgid "Arrange By"
@@ -119,7 +119,7 @@ msgstr "建立"
 msgid "Create New Translation"
 msgstr "建立新的翻譯"
 
-msgid "Create new translation."
+msgid "Create new translation"
 msgstr "建立新的翻譯"
 
 msgid "CubicExplore Home Page"
@@ -449,7 +449,7 @@ msgstr "儲存目前作業區段"
 msgid "Save changes before closing?"
 msgstr "關閉前儲存變更?"
 
-msgid "Save changes."
+msgid "Save changes"
 msgstr "儲存變更"
 
 msgid "Save changes?"
@@ -608,8 +608,8 @@ msgstr "頂端"
 msgid "Total Size"
 msgstr "全部大小"
 
-msgid "Translate CubicExplorer"
-msgstr "翻譯 CubicExplorer"
+msgid "Translate CubicAdventurer"
+msgstr "翻譯 CubicAdventurer"
 
 msgid "Translation"
 msgstr "翻譯"

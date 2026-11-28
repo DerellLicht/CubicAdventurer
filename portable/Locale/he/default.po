@@ -71,7 +71,7 @@ msgstr ""
 msgid "Apply"
 msgstr "החל"
 
-msgid "Apply changes."
+msgid "Apply changes"
 msgstr ""
 
 msgid "Are you sure you want to clear session history?"
@@ -206,7 +206,7 @@ msgstr "צור"
 msgid "Create New Translation"
 msgstr "צור שפה חדשה"
 
-msgid "Create new translation."
+msgid "Create new translation"
 msgstr "צור תרגום חדש"
 
 msgid "Created"
@@ -629,7 +629,7 @@ msgstr ""
 msgid "Save changes before closing?"
 msgstr ""
 
-msgid "Save changes."
+msgid "Save changes"
 msgstr ""
 
 msgid "Save changes?"

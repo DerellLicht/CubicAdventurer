@@ -50,7 +50,7 @@ msgstr "Revize aplikace:"
 msgid "Apply"
 msgstr "Použít"
 
-msgid "Apply changes."
+msgid "Apply changes"
 msgstr "Použít změny."
 
 msgid "Arrange By"
@@ -140,7 +140,7 @@ msgstr "Vytvořit"
 msgid "Create New Translation"
 msgstr "Vytvořit nový překlad"
 
-msgid "Create new translation."
+msgid "Create new translation"
 msgstr "Vytvořit nový překlad"
 
 msgid "CubicExplore Home Page"
@@ -491,7 +491,7 @@ msgstr "Uložit aktivní sezení."
 msgid "Save changes before closing?"
 msgstr "Uložit změny před zavřením?"
 
-msgid "Save changes."
+msgid "Save changes"
 msgstr "Uložit změny."
 
 msgid "Save changes?"

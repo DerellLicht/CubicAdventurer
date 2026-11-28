@@ -107,7 +107,7 @@ msgstr "Verkställ"
 msgid "Apply changes now?"
 msgstr "Vill du verkställa ändringar nu?"
 
-msgid "Apply changes."
+msgid "Apply changes"
 msgstr "Verkställ"
 
 msgid "Archiver"
@@ -329,7 +329,7 @@ msgstr "Skapa ny översättning"
 msgid "Create Symbolic Link"
 msgstr "Skapa symbolisk länk"
 
-msgid "Create new translation."
+msgid "Create new translation"
 msgstr "Skapa ny översättning."
 
 msgid "Created"
@@ -1112,7 +1112,7 @@ msgstr "Spara aktiv session."
 msgid "Save changes before closing?"
 msgstr "Vill du spara ändringar innan avslut?"
 
-msgid "Save changes."
+msgid "Save changes"
 msgstr "Spara ändringar."
 
 msgid "Save changes?"

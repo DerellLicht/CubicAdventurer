@@ -44,7 +44,7 @@ msgstr "مراجعة البرنامج"
 msgid "Apply"
 msgstr "طبق"
 
-msgid "Apply changes."
+msgid "Apply changes"
 msgstr "طبق التعديلات"
 
 msgid "Arrange By"
@@ -119,7 +119,7 @@ msgstr "أضف جديد"
 msgid "Create New Translation"
 msgstr "ترجمة جديدة"
 
-msgid "Create new translation."
+msgid "Create new translation"
 msgstr "ترجمة جديدة"
 
 msgid "CubicExplore Home Page"
@@ -464,7 +464,7 @@ msgstr "إحفظ الجلسة الحالية."
 msgid "Save changes before closing?"
 msgstr "حفظ التعديلات قبل الإغلاق؟"
 
-msgid "Save changes."
+msgid "Save changes"
 msgstr "حفظ التعديلات."
 
 msgid "Save changes?"

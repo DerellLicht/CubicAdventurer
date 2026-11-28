@@ -75,7 +75,7 @@ msgstr "Αναθεώρηση Εφαρμογής:"
 msgid "Apply"
 msgstr "Εφαρμογή"
 
-msgid "Apply changes."
+msgid "Apply changes"
 msgstr "Εφαρμογή αλλαγών"
 
 msgid "Are you sure you want to clear session history?"
@@ -207,7 +207,7 @@ msgstr "Δημιουργία"
 msgid "Create New Translation"
 msgstr "Δημιουργία Νέας Μετάφρασης"
 
-msgid "Create new translation."
+msgid "Create new translation"
 msgstr "Δημιουργία νέας μετάφρασης:"
 
 msgid "Created"
@@ -654,7 +654,7 @@ msgstr "Αποθήκευση ενεργής συνεδρίας."
 msgid "Save changes before closing?"
 msgstr "Αποθήκευση Αλλαγών πριν την Έξοδο"
 
-msgid "Save changes."
+msgid "Save changes"
 msgstr "Αποθήκευση Αλλαγών"
 
 msgid "Save changes?"

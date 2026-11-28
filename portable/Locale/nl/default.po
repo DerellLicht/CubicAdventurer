@@ -107,7 +107,7 @@ msgstr "Wijzigingen Toepassen"
 msgid "Apply changes now?"
 msgstr "Wijzigingen nu toepassen ?"
 
-msgid "Apply changes."
+msgid "Apply changes"
 msgstr "Wijzigingen toepassen."
 
 msgid "Archiver"
@@ -329,7 +329,7 @@ msgstr "Nieuwe Vertaling Maken"
 msgid "Create Symbolic Link"
 msgstr "Creëer Snelkoppeling"
 
-msgid "Create new translation."
+msgid "Create new translation"
 msgstr "Maak nieuwe vertaling."
 
 msgid "Created"
@@ -1079,7 +1079,7 @@ msgstr "Bewaar actieve sessie"
 msgid "Save changes before closing?"
 msgstr "Wijzigingen opslaan voor sluiten ?"
 
-msgid "Save changes."
+msgid "Save changes"
 msgstr "Wijzigingen opslaan."
 
 msgid "Save changes?"

@@ -548,7 +548,7 @@ msgstr ""
 
 #. CEActions..ActionList..act_help_poedit_form..Caption
 #: dCE_Actions.dfm:443 
-msgid "Translate CubicExplorer"
+msgid "Translate CubicAdventurer"
 msgstr ""
 
 #. CEActions..ActionList..act_tools_showoptions..Caption
@@ -1466,17 +1466,17 @@ msgstr ""
 
 #. CEPoEditor..ActionList..act_save..Hint
 #: fCE_PoEditor.dfm:402 
-msgid "Save changes."
+msgid "Save changes"
 msgstr ""
 
 #. CEPoEditor..ActionList..act_new..Hint
 #: fCE_PoEditor.dfm:409 
-msgid "Create new translation."
+msgid "Create new translation"
 msgstr ""
 
 #. CEPoEditor..ActionList..act_apply..Hint
 #: fCE_PoEditor.dfm:416 
-msgid "Apply changes."
+msgid "Apply changes"
 msgstr ""
 
 #. CEPoEditor..ActionList..act_saveas..Caption
@@ -2806,4 +2806,41 @@ msgid "Text Document"
 msgstr ""
 
 msgid "Contact File"
+msgstr ""
+
+#. CEPoEditor..ActionList..act_close..Hint
+#: fCE_PoEditor.dfm
+msgid "Close the editor"
+msgstr ""
+
+#. CENewTranslationDlg..TntLabel1..Caption
+#: fCE_PoEditor_NewForm.dfm
+msgid "Language name (type a new one, or pick from the list)"
+msgstr ""
+
+#. act_delete.Hint
+#: fCE_PoEditor.dfm
+msgid "Delete a language file"
+msgstr ""
+
+#. CEDeleteTranslationDlg..Caption
+#: fCE_PoEditor_DeleteForm.dfm
+msgid "Delete Language File"
+msgstr ""
+
+#. CEDeleteTranslationDlg..label_language..Caption
+#: fCE_PoEditor_DeleteForm.dfm
+msgid "Language file to delete"
+msgstr ""
+
+#: fCE_PoEditor.pas
+msgid "The language file for %s will be deleted. Is that your intent?"
+msgstr ""
+
+#: fCE_PoEditor.pas
+msgid "Its unsaved changes will be lost."
+msgstr ""
+
+#: fCE_PoEditor.pas
+msgid "The language file could not be deleted."
 msgstr ""

@@ -1458,17 +1458,17 @@ msgstr "保存"
 
 #. CEPoEditor..ActionList..act_save..Hint
 #: fCE_PoEditor.dfm:389
-msgid "Save changes."
+msgid "Save changes"
 msgstr "変更を保存"
 
 #. CEPoEditor..ActionList..act_new..Hint
 #: fCE_PoEditor.dfm:395
-msgid "Create new translation."
+msgid "Create new translation"
 msgstr "新しい翻訳の作成"
 
 #. CEPoEditor..ActionList..act_apply..Hint
 #: fCE_PoEditor.dfm:401
-msgid "Apply changes."
+msgid "Apply changes"
 msgstr "変更を適用"
 
 #. CENewTranslationDlg..Caption
