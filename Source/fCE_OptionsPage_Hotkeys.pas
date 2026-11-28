@@ -681,7 +681,8 @@ begin
 
   ExamineShortcut(fnewHotkey, selectedAction, detail);
   // a command's name follows these words, so the keys go in front of them
-  if Pos(_('is already assigned to'), detail) = 1 then
+  // Claude: _ returns a WideString; the cast tells the compiler which Pos to use
+  if Pos(String(_('is already assigned to')), detail) = 1 then
   detail:= ShortCutToText(fnewHotkey) + ' ' + detail;
   label_status.Caption:= detail;
 end;

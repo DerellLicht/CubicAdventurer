@@ -24,7 +24,7 @@ uses
   // CE Units
   CE_LanguageEngine,
   // System Units
-  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  System.Types, Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
   StdCtrls, ExtCtrls, Menus, ActnList,
   // TB2k
   TB2Item;
