@@ -33,30 +33,6 @@ Nice-to-have ideas, taken up when there is no bug list to work on.
   later (Derell, 2026-11-28). For now the installer keeps a changed file as it is, so it gets none
   of our later corrections to that language, and new program text appears in English.
 
-- **CA-082 [feature] Linked Multiple Windows ("derelict mode").** Not started; on Derell's
-  think-about list (2026-11-11). A third mode in Options > General, beside Single Instance
-  Only and Multiple Windows (a group box with three radio buttons replaces the single check
-  box; the Options dialog may grow). Off by default; the other two modes stay as they are.
-  In Linked mode the windows act as one program: Minimize on any window minimizes all (and
-  restoring one restores all), the Close button closes all, and the next start brings back
-  every window with its own session or tab set and position. It bypasses the On Startup
-  and Tray settings. Needs a per-window record file, leader election at start, and a serial
-  Exit All (one window at a time, so only one process writes the settings files). A
-  preliminary spec with land-mines and open questions exists as `derelict_mode_spec.md`
-  (kept outside the repo, in Derell's notes).
-
-- **CA-085 [feature] Safer way to open a saved session (undecided).** Not started; Derell is not sure
-  it matters (2026-11-12), and may be the only person it affects. Picking a session name in the
-  Sessions menu loads it into the current window; Sessions > Open in New Window is a separate entry,
-  and the two are easy to mix up (Derell did, during the CA-081 test). Ideas, cheapest first:
-  (a) regroup or relabel the menu so the two look different (separator, heading), a few lines;
-  (b) one submenu per session with "Open in this window" and "Open in New Window", so a click on a
-  name never loads anything (small; the common case costs one more click, unless SpTBX allows a split
-  item); (c) right-click on a session name for the same two choices (original idea; unknown whether
-  Toolbar2000/SpTBXLib menu items report a right click, so a small test comes first; also hard to
-  discover). Every place that lists sessions (menu, "Open in New Window" submenu, sessions toolbar)
-  would need the same change.
-
 ## Deferred (not started)
 
 - **CA-086 [bug] Turning the tray icon on disables the taskbar button's window previews.** Found by

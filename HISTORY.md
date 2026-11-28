@@ -24,6 +24,38 @@ git, the commit messages, `CHANGELOG.md` and the saved chats of this project. No
 
 ## 2026-11-28
 
+### CA-082 [feature] Linked Multiple Windows ("derelict mode")
+Dropped 2026-11-28 (1.07), never started. Derell: the more he read the notes, the less he cared about it.
+
+Notes as they stood:
+
+Not started; on Derell's think-about list (2026-11-11). A third mode in Options > General, beside Single Instance
+Only and Multiple Windows (a group box with three radio buttons replaces the single check
+box; the Options dialog may grow). Off by default; the other two modes stay as they are.
+In Linked mode the windows act as one program: Minimize on any window minimizes all (and
+restoring one restores all), the Close button closes all, and the next start brings back
+every window with its own session or tab set and position. It bypasses the On Startup
+and Tray settings. Needs a per-window record file, leader election at start, and a serial
+Exit All (one window at a time, so only one process writes the settings files). A
+preliminary spec with land-mines and open questions exists as `derelict_mode_spec.md`
+(kept outside the repo, in Derell's notes).
+
+### CA-085 [feature] Safer way to open a saved session (undecided)
+Dropped 2026-11-28 (1.07), never started. Derell: the more he read the notes, the less he cared about it.
+
+Notes as they stood:
+
+Not started; Derell is not sure it matters (2026-11-12), and may be the only person it affects. Picking a session name in the
+Sessions menu loads it into the current window; Sessions > Open in New Window is a separate entry,
+and the two are easy to mix up (Derell did, during the CA-081 test). Ideas, cheapest first:
+(a) regroup or relabel the menu so the two look different (separator, heading), a few lines;
+(b) one submenu per session with "Open in this window" and "Open in New Window", so a click on a
+name never loads anything (small; the common case costs one more click, unless SpTBX allows a split
+item); (c) right-click on a session name for the same two choices (original idea; unknown whether
+Toolbar2000/SpTBXLib menu items report a right click, so a small test comes first; also hard to
+discover). Every place that lists sessions (menu, "Open in New Window" submenu, sessions toolbar)
+would need the same change.
+
 ### CA-097 [feature] File Search: a trailing `\` in an Exclude mask means a folder
 Opened 2026-11-27, closed 2026-11-28 (1.07). Added: a line such as `.git\` or `obj\` under Exclude
 File Masks skips every folder of that name: it is not searched or listed. The starting folder is
