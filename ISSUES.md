@@ -15,8 +15,10 @@ Last updated: 2026-11-28 (version 1.07 in progress).
 
 - **CA-103 [bug] Hotkeys: Alt-Shift-T is offered as available but opens the Tools menu**
   (Derell, 2026-11-28). He assigned it to Tools > Translate CubicAdventurer; the Hotkeys page
-  showed it as free, but pressing it only opens the Tools menu. Cause not investigated; check
-  whether other menu letters behave the same way.
+  showed it as unassigned, but pressing it only opens the Tools menu. His tests: Alt-Shift-letter
+  goes to the menu bar item starting with that letter. With Tools renamed to Equipment in a
+  language file, the first Alt-Shift-E went to Edit and the second to Equipment. So the keys taken
+  depend on the menu names in the language in use. The Hotkeys page only checks CA's commands.
 
 - **CA-101 [task] Tips and Tricks: explain font settings** (from GitHub #4, a font that
   looks larger on a high-resolution laptop). The font discussion is on hold until #4 has been
@@ -48,6 +50,10 @@ Nice-to-have ideas, taken up when there is no bug list to work on.
   available. The available / not available message works well, but trial and error is
   frustrating. His idea: a pop-up keyboard picture marking free and assigned keys, updated for
   each Ctrl / Shift / Alt combination. Related: CA-103.
+  Other programs also take keys (his EPIM Mail uses Ctrl-Shift-T and others). Possible partial
+  check, not tried: Windows `RegisterHotKey` fails for a combination already registered as a global
+  hotkey (register, then unregister at once). It would not name the program, and would miss
+  programs that catch keys another way; it is not known which way EPIM does it.
 
 - **CA-097 [feature] File Search: a trailing `\` in an Exclude mask means a folder.** Not started;
   to be considered at leisure (2026-11-27). Typing `.git\` or `obj\` under Exclude File Masks
