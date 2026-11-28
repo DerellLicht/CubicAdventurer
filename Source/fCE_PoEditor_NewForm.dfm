@@ -52,6 +52,7 @@ object CENewTranslationDlg: TCENewTranslationDlg
     Height = 21
     Anchors = [akLeft, akTop, akRight]
     TabOrder = 1
+    OnChange = edit_pathChange
   end
   object but_browser: TButton
     Left = 268

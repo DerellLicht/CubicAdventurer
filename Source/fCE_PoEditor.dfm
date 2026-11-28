@@ -61,16 +61,12 @@ object CEPoEditor: TCEPoEditor
       object SpTBXItem3: TSpTBXItem
         Action = act_apply
       end
-      object SpTBXItem4: TSpTBXItem
-        Caption = 'Test1'
-        Visible = False
-        OnClick = SpTBXItem4Click
-      end
       object LanguagesCombo: TSpTBXComboBox
         Left = 0
         Top = 0
         Width = 145
         Height = 21
+        Style = csDropDownList
         ItemHeight = 13
         TabOrder = 0
         OnClick = LanguagesComboItemClick

@@ -122,10 +122,9 @@ uses
 const
   // Commands that are not offered in the hotkey list, by action Tag.  Pressing a key for
   // them would do nothing, or they are leftovers, or Windows already provides the function.
-  HiddenFromHotkeys: array[0..7] of Integer = (
+  HiddenFromHotkeys: array[0..6] of Integer = (
     101,  // Show/Hide (Windows already minimizes and restores windows)
     104,  // Make Visible (same reason as Show/Hide)
-    504,  // Translate CubicAdventurer (no menu item, see CA-020)
     670,  // Tabs (a tab bar dropdown button, not a command)
     671,  // Copy Selected Here (used by dragging files onto a tab)
     672,  // Move Selected Here (used by dragging files onto a tab)

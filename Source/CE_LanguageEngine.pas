@@ -383,6 +383,12 @@ begin
   else
   po:= APOFile;
 
+  // Claude: with no language loaded there is nothing to translate. Marking the
+  // component as done anyway (e.g. a window opened while in English) made a
+  // later language choice skip the whole main window.
+  if po.Count = 0 then
+  Exit;
+
   if not OnlyThis then
   begin
     for i:= 0 to AComponent.ComponentCount - 1 do

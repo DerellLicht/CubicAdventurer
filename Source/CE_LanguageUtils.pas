@@ -56,6 +56,7 @@ type
     fTestValue: string;
     function GetCount: integer;
     function GetEntry(Index: integer): TCEPOItem;
+    function GetHeader: TCEPOItem;
   protected
     function DoBinarySearch(AList: TList; const AMsgID: string; var AIndex:
         integer): boolean; virtual;
@@ -78,7 +79,7 @@ type
     // adds the items in POFile that are not already available
     procedure Merge(POFile: TCEPOFile);
     procedure SaveToStream(Stream: TStream; SaveComments: Boolean = true);
-    property Header: TCEPOItem read FHeader;
+    property Header: TCEPOItem read GetHeader;
     property Items[Index: integer]: TCEPOItem read GetEntry; default;
     property Count: integer read GetCount;
     property Sorted: boolean read FSorted;
@@ -176,12 +177,12 @@ begin
           Result[j]:= 'n';
         end;
       #13: ; // do nothing
-      '"':
+      '"', '\': // Claude: a backslash must be escaped too, or it is lost on reload
         begin
           j:= j + 1;
           Result[j]:= '\';
           j:= j + 1;
-          Result[j]:= '"';
+          Result[j]:= S[i];
         end;
     else
       begin
@@ -208,35 +209,48 @@ begin
   begin
     case S[i] of
       '\':
-        if ((i < Length(S)) and (S[i + 1] <> '\')) then
-          case S[i + 1] of
-            'n':
+        begin
+          // Claude: \\ is one backslash; unknown escapes keep their backslash
+          if i < Length(S) then
+          begin
+            case S[i + 1] of
+              'n':
+                begin
+                  j:= j + 1;
+                  Result[j]:= #13;
+                  j:= j + 1;
+                  Result[j]:= #10;
+                  i:= i + 1;
+                end;
+              'r':
+                begin
+                  i:= i + 1;
+                end;
+              't':
+                begin
+                  j:= j + 1;
+                  Result[j]:= #9;
+                  i:= i + 1;
+                end;
+              '"', '\':
+                begin
+                  j:= j + 1;
+                  Result[j]:= S[i + 1];
+                  i:= i + 1;
+                end;
+            else
               begin
                 j:= j + 1;
-                Result[j]:= #13;
-                j:= j + 1;
-                Result[j]:= #10;
-                i:= i + 1;
+                Result[j]:= S[i];
               end;
-            'r': ; // do nothing
-            't':
-              begin
-                j:= j + 1;
-                Result[j]:= #9;
-                i:= i + 1;
-              end;
-            '"':
-              begin
-                j:= j + 1;
-                Result[j]:= '"';
-                i:= i + 1;
-              end;
+            end; // case
+          end
           else
-            begin
-              j:= j + 1;
-              Result[j]:= S[i];
-            end;
-          end; // case
+          begin
+            j:= j + 1;
+            Result[j]:= S[i];
+          end;
+        end;
       #1..#31: ; // do nothing
     else
       begin
@@ -413,6 +427,17 @@ begin
 end;
 
 {*------------------------------------------------------------------------------
+  Claude: Get the header entry (msgid ""). An empty one is created if the file
+  had none, so callers never receive nil.
+-------------------------------------------------------------------------------}
+function TCEPOFile.GetHeader: TCEPOItem;
+begin
+  if FHeader = nil then
+  FHeader:= TCEPOItem.Create;
+  Result:= FHeader;
+end;
+
+{*------------------------------------------------------------------------------
   Index of
 -------------------------------------------------------------------------------}
 function TCEPOFile.IndexOf(const AMsgID: string): integer;
@@ -571,6 +596,12 @@ end;
 
 {*------------------------------------------------------------------------------
   Load From Stream
+
+  Claude: the quoted pieces of an entry are collected still escaped, and are
+  unescaped once when the entry is complete, so line breaks written either on
+  one line or on continuation lines read the same. The header's MsgStr is left
+  escaped (the editor unescapes it itself). The last entry is also completed
+  when the file does not end with a blank line.
 -------------------------------------------------------------------------------}
 procedure TCEPOFile.LoadFromStream(Stream: TStream; LoadComments: Boolean =
     true);
@@ -581,6 +612,33 @@ var
   S: TStringlist;
   AEntry: TCEPOItem;
   AState: TEntryState;
+  HasId: Boolean;
+
+  // Files the current entry: header, normal item, or discard (no msgid line)
+  procedure FinishEntry;
+  begin
+    if AEntry <> nil then
+    begin
+      if HasId and (AEntry.MsgID <> '') then
+      begin
+        AEntry.MsgID:= UnescapeString(AEntry.MsgID);
+        AEntry.MsgStr:= UnescapeString(AEntry.MsgStr);
+      end
+      else
+      begin
+        FItems.Remove(AEntry);
+        // there can be only one header (empty msgid)
+        if HasId and (FHeader = nil) then
+        FHeader:= AEntry
+        else
+        AEntry.Free;
+      end;
+    end;
+    AEntry:= nil;
+    AState:= esNone;
+    HasId:= false;
+  end;
+
 begin
   Clear;
   if not assigned(Stream) then
@@ -590,11 +648,17 @@ begin
   try
     AEntry:= nil;
     AState:= esNone;
+    HasId:= false;
     // .po files are UTF-8 (normally without BOM); TEncoding.UTF8 is only the
     // fallback, a BOM in the file still wins
     S.LoadFromStream(Stream, TEncoding.UTF8);
     for i:= 0 to S.Count - 1 do
     begin
+      if S[i] = '' then
+      begin
+        FinishEntry;
+        Continue;
+      end;
       if AEntry = nil then
       AEntry:= Add;
       if AnsiSameText(Copy(S[i], 1, 1), '#') then
@@ -607,37 +671,26 @@ begin
       end
       else if AnsiSameText(Copy(S[i], 1, 6), 'msgid ') then
       begin
-        AEntry.MsgId:= UnescapeString(StripQuotes(Copy(S[i], 7, MaxInt), '"'));
+        AEntry.MsgId:= StripQuotes(Copy(S[i], 7, MaxInt), '"');
         AState:= esID;
+        HasId:= true;
       end
       else if AnsiSameText(Copy(S[i], 1, 7), 'msgstr ') then
       begin
-        AEntry.MsgStr:= UnescapeString(StripQuotes(Copy(S[i], 8, MaxInt), '"'));
+        AEntry.MsgStr:= StripQuotes(Copy(S[i], 8, MaxInt), '"');
         AState:= esStr;
       end
-      else if S[i] <> '' then
+      else
+      begin
         case AState of
           esID: AEntry.MsgId:= AEntry.MsgId + StripQuotes(S[i], '"');
           esStr: AEntry.MsgStr:= AEntry.MsgStr + StripQuotes(S[i], '"');
           else
-          begin
-            AEntry:= nil;
-            aState:= esNone;
-          end
-        end
-      else
-      begin
-        if (AEntry <> nil) and (AEntry.MsgID = '') then
-        begin
-          if FHeader = nil then
-          FHeader:= AEntry;
-          // remove the entry even if header is assigned: there can be only one (empty)!
-          FItems.Remove(AEntry);
+          FinishEntry;
         end;
-        AEntry:= nil;
-        aState:= esNone;
       end;
     end;
+    FinishEntry;
   finally
     S.Free;
   end;
@@ -657,6 +710,53 @@ begin
     SaveToStream(S, SaveComments);
   finally
     S.Free;
+  end;
+end;
+
+{*------------------------------------------------------------------------------
+  Claude: append one msgid or msgstr to AList. Text containing line breaks is
+  written as continuation lines, split after each (escaped) line break.
+-------------------------------------------------------------------------------}
+procedure AddPOString(AList: TStrings; const AKey, AValue: string);
+var
+  escaped: string;
+  i, start: Integer;
+  pieces: TStringList;
+begin
+  escaped:= EscapeString(AValue);
+  pieces:= TStringList.Create;
+  try
+    start:= 1;
+    i:= 1;
+    while i < Length(escaped) do
+    begin
+      if escaped[i] = '\' then
+      begin
+        if escaped[i + 1] = 'n' then
+        begin
+          pieces.Add(Copy(escaped, start, i + 2 - start));
+          start:= i + 2;
+        end;
+        i:= i + 2; // step over the whole escape pair
+      end
+      else
+      i:= i + 1;
+    end;
+    if start <= Length(escaped) then
+    pieces.Add(Copy(escaped, start, MaxInt));
+
+    if pieces.Count = 0 then
+    AList.Add(AKey + ' ""')
+    else if pieces.Count = 1 then
+    AList.Add(AKey + ' "' + pieces[0] + '"')
+    else
+    begin
+      AList.Add(AKey + ' ""');
+      for i:= 0 to pieces.Count - 1 do
+      AList.Add('"' + pieces[i] + '"');
+    end;
+  finally
+    pieces.Free;
   end;
 end;
 
@@ -720,42 +820,8 @@ begin
           S.Add(Format('#%s', [Items[i].Comments[j]]));
         end;
       end;
-      // MsgId
-      T.Text:= StringReplace(Items[i].MsgId, '\n', '\n'#13#10, [rfReplaceAll]);
-      if T.Count = 0 then
-      begin
-        S.Add('msgid ""')
-      end
-      else if T.Count > 1 then
-      begin
-        S.Add('msgid ""');
-        for j:= 0 to T.Count - 1 do
-        begin
-          S.Add(Format('"%s"', [ EscapeString(T[j]) ]));
-        end;
-      end
-      else
-      begin
-        S.Add(Format('msgid "%s"', [ EscapeString(T[0]) ]));
-      end;
-      // MsgStr
-      T.Text:= StringReplace(Items[i].MsgStr, '\n', '\n'#13#10, [rfReplaceAll]);
-      if T.Count = 0 then
-      begin
-        S.Add('msgstr ""')
-      end
-      else if T.Count > 1 then
-      begin
-        S.Add('msgstr ""');
-        for j := 0 to T.Count - 1 do
-        begin
-          S.Add(Format('"%s"', [ EscapeString(T[j]) ]));
-        end;
-      end
-      else
-      begin
-        S.Add(Format('msgstr "%s"', [ EscapeString(T[0])]));
-      end;
+      AddPOString(S, 'msgid', Items[i].MsgId);
+      AddPOString(S, 'msgstr', Items[i].MsgStr);
       // empty line between entries
       S.Add('');
     end;

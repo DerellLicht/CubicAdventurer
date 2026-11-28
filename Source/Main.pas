@@ -215,6 +215,8 @@ type
     SpTBXSeparatorItem30: TSpTBXSeparatorItem;
     SpTBXItem98: TSpTBXItem;
     but_reset_layout: TSpTBXItem;
+    SpTBXItem83: TSpTBXItem;
+    SpTBXSeparatorItem31: TSpTBXSeparatorItem;
     panel_curtain: TPanel;
     SpTBXSeparatorItem32: TSpTBXSeparatorItem;
     PanelsPopupMenu: TSpTBXPopupMenu;

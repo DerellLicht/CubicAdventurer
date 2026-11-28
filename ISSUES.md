@@ -6,10 +6,10 @@ once confirmed. When an item is fixed, dropped or closed, move it to `HISTORY.md
 first, with how it ended) and describe the fix in `CHANGELOG.md`.
 
 Entry format: `CA-nnn  [bug|feature|task]  short title`, then a few lines of detail.
-Numbers are never reused (highest used so far: CA-101). The exception is CA-051 to CA-059,
+Numbers are never reused (highest used so far: CA-102). The exception is CA-051 to CA-059,
 which were reused before 2026-10-30; `HISTORY.md` labels those.
 
-Last updated: 2026-11-27 (version 1.06 in progress).
+Last updated: 2026-11-28 (version 1.07 in progress).
 
 ## Open bugs and gaps
 
@@ -22,7 +22,10 @@ Last updated: 2026-11-27 (version 1.06 in progress).
 
 ## Checks still owed
 
-None.
+- **CA-102 [task] Test the language editor** (Help > Translate CubicAdventurer, back in 1.07).
+  Goal: the windows open and every control works without errors; translation quality is not
+  being tested. Editing changes `Locale\<language>\default.po`, so back up the `Locale`
+  folder first.
 
 ## Wishlist
 
@@ -74,14 +77,12 @@ Nice-to-have ideas, taken up when there is no bug list to work on.
   the tray reports this or feels strongly about it, take it up then. The tray icon itself still
   works for each window (tip, left click, menu).
 
-- **CA-020 [feature] Language support.** Menus partly translate (sub-menus and some items
-  do not). The Translate action and the PO (Portable Object, the gettext translation file
-  format) editor code remain in the source; the menu items are removed. Take up when someone
-  with another language asks. At that point also test loading and saving a shipped Locale `.po` in the PO translation editor (not reachable from
-  the menus now; its UTF-8 handling was changed but never exercised).
-  The `BuildCE/Tools/dxgettext` binaries (Cygwin and gettext tools that rebuilt
-  `Locale/default.pot` with `ExtractPOT.bat`) were deleted on 2026-10-27; fetch dxgettext
-  again (or use GNU gettext) when this is taken up. Commit before the deletion: bf3816f.
+- **CA-020 [feature] Language support.** The Language menu and the translation editor (CA-102)
+  are available, but translation is partial: menus partly translate (sub-menus and some items
+  do not), and the Options dialog and other text stay in English. `Locale/default.pot` (the
+  list of English strings) is old: it dates from 2012 and lacks newer strings; the dxgettext
+  tools that rebuilt it were deleted on 2026-10-27 (commit before the deletion: bf3816f; or
+  use GNU gettext). Take up when a user with another language asks.
 - **CA-022 [feature] High-DPI support** (users report it is missing; the README says it
   is not supported). Findings of 2026-11-03, from reading the repo only (nothing was run at
   a scaled display). The chat is saved as `Documents/High-DPI support plan.md`; its remark

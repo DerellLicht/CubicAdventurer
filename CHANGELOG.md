@@ -1,5 +1,10 @@
 # CubicAdventurer Changelog
 
+## [1.07] - 2026-11-28
+- Added: Help > Translate CubicAdventurer (the language file editor) is back
+- Fixed: language editor errors, and loss of line breaks and backslashes when it saved a translation
+- Fixed: choosing a language after another window had been opened could leave the main window untranslated
+
 ## [1.06] - 2026-11-27
 - Fixed: File Search functionality (GitHub #3)
 - Fixed: the column settings window (right-click a column header > More...)

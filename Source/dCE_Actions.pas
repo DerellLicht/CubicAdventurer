@@ -853,6 +853,7 @@ procedure ExecuteHelpCategory(ActionID: Integer);
 var
   form: TCEPoEditorForm;
   h: HWND;
+  i: Integer;
 begin
   case ActionID of
     509: begin
@@ -863,6 +864,16 @@ begin
     end;
     503: ShowAboutBox;
     504: begin
+      // Claude: one editor window only, two could overwrite each other's work
+      for i:= 0 to Screen.FormCount - 1 do
+      begin
+        if Screen.Forms[i] is TCEPoEditorForm then
+        begin
+          Screen.Forms[i].Show;
+          Screen.Forms[i].BringToFront;
+          Exit;
+        end;
+      end;
       form:= TCEPoEditorForm.CreateNew(MainForm,0);
       form.PoEditor.LocaleDir:= exePath + 'Locale\';
       form.PoEditor.OnTranslateUI:= MainForm.TranslateUI;

@@ -45,6 +45,7 @@ type
     procedure but_browserClick(Sender: TObject);
     procedure FormKeyPress(Sender: TObject; var Key: Char);
     procedure LanguageListChange(Sender: TObject);
+    procedure edit_pathChange(Sender: TObject);
   private
     { Private declarations }
   public
@@ -101,6 +102,13 @@ begin
     LanguageList.Items.Objects[i]:= Pointer(i);
   end;
   LanguageList.Sorted:= true;
+  edit_pathChange(nil);
+end;
+
+// Claude: Create needs a folder; with an empty path it only raised an error
+procedure TCENewTranslationDlg.edit_pathChange(Sender: TObject);
+begin
+  but_create.Enabled:= Trim(edit_path.Text) <> '';
 end;
 
 {*------------------------------------------------------------------------------

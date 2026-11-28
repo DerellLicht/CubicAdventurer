@@ -71,7 +71,6 @@ type
     PoItemStrMsg: TMemo;
     SpTBXPanel1: TSpTBXPanel;
     SpTBXButton1: TSpTBXButton;
-    SpTBXItem4: TSpTBXItem;
     TntLabel5: TLabel;
     TntLabel6: TLabel;
     LanguagesCombo: TSpTBXComboBox;
@@ -123,7 +122,6 @@ type
         TShiftState; X, Y: Integer);
     procedure PoListNewText(Sender: TBaseVirtualTree; Node: PVirtualNode; Column:
         TColumnIndex; NewText: string);
-    procedure SpTBXItem4Click(Sender: TObject);
   private
     fActiveLanguage: WideString;
     fCurrentShift: TShiftState;
@@ -145,11 +143,13 @@ type
     fIsChanged: Boolean;
     HeaderInfo: TStrings;
     procedure AssignListFromPoFile;
+    procedure ResetChanged;
   public
     POFile: TCEPOFile;
     POTFile: TCEPOFile;
     constructor Create(AOwner: TComponent); override;
     destructor Destroy; override;
+    function ConfirmSaveChanges: Boolean;
     procedure GetTranslations;
     procedure LoadFromFile(AFilePath: WideString);
     procedure MergePOT(APOTFile: TCEPOFile; DeleteNonExisting: Boolean = false);
@@ -207,7 +207,8 @@ var
 begin
   for i:= 0 to AList.Count - 1 do
   begin
-    AList.ValueFromIndex[i]:= ' ' + AList.ValueFromIndex[i];
+    // Claude: TrimLeft stops empty header fields gaining a space on every save
+    AList.ValueFromIndex[i]:= ' ' + TrimLeft(AList.ValueFromIndex[i]);
   end;
 end;
 
@@ -236,12 +237,6 @@ begin
   CEGlobalTranslator.TranslateComponent(Self);
   POList.Header.Columns[0].Text:= _('Original');
   POList.Header.Columns[1].Text:= _('Translation');
-
-  // Testing stuff!!!
-  if DebugHook <> 0 then
-  begin
-    SpTBXItem4.Visible:= true;
-  end;
 end;
 
 {*------------------------------------------------------------------------------
@@ -275,6 +270,36 @@ begin
 end;
 
 {*------------------------------------------------------------------------------
+  Claude: if there are unsaved changes, ask whether to save them. Returns False
+  if the user cancels, and the caller must then keep the current translation.
+-------------------------------------------------------------------------------}
+function TCEPoEditor.ConfirmSaveChanges: Boolean;
+var
+  res: Integer;
+begin
+  Result:= true;
+  if IsChanged then
+  begin
+    res:= WideMessageBox(Handle, _('Save changes before closing?'),
+                         _('Save changes?'), MB_ICONQUESTION or MB_YESNOCANCEL);
+    if res = idYes then
+    SaveToFile(fActiveFile)
+    else if res = idCancel then
+    Result:= false;
+  end;
+end;
+
+{*------------------------------------------------------------------------------
+  Claude: forget the "unsaved changes" state (a translation was just loaded, or
+  the list was cleared). SetIsChanged ignores calls while no file is loaded.
+-------------------------------------------------------------------------------}
+procedure TCEPoEditor.ResetChanged;
+begin
+  fIsChanged:= false;
+  fIsApplyed:= true;
+end;
+
+{*------------------------------------------------------------------------------
   Create new translation
 -------------------------------------------------------------------------------}
 procedure TCEPoEditor.act_newExecute(Sender: TObject);
@@ -287,6 +312,8 @@ var
   i: Integer;
   utf8: TUTF8Encoding;
 begin
+  if not ConfirmSaveChanges then
+  Exit;
   if ShowNewTranslationDlg(fLocaleDir, lang, path) then
   begin
     list:= TStringList.Create;
@@ -307,18 +334,28 @@ begin
       list.Add('');
       // Save PO
       ws:= IncludeTrailingBackslash(path) + DomainName + '.po';
-      s:= TFileStream.Create(ws, fmCreate);
-      try
-        s.Position:= 0;
-        // .po files are UTF-8 without BOM
-        utf8:= TUTF8Encoding.Create(false);
+      // Claude: never replace an existing translation with the empty template
+      if FileExists(ws) then
+      begin
+        WideMessageBox(Handle, _('Create New Translation'),
+          _('A translation already exists in this folder. It will be opened; nothing was overwritten.'),
+          MB_ICONINFORMATION or MB_OK);
+      end
+      else
+      begin
+        s:= TFileStream.Create(ws, fmCreate);
         try
-          list.SaveToStream(s, utf8);
+          s.Position:= 0;
+          // .po files are UTF-8 without BOM
+          utf8:= TUTF8Encoding.Create(false);
+          try
+            list.SaveToStream(s, utf8);
+          finally
+            utf8.Free;
+          end;
         finally
-          utf8.Free;
+          s.Free;
         end;
-      finally
-        s.Free;
       end;
       // Load to UI
       GetTranslations;
@@ -326,9 +363,8 @@ begin
       begin
         if CompareText(poFileList.ValueFromIndex[i], ws) = 0 then
         begin
-          LanguagesCombo.ItemIndex:= i;
           TabControl.ActiveTabIndex:= 0;
-          LoadFromFile(ws);
+          ActiveLanguage:= poFileList.Names[i];
           break;
         end;
       end;
@@ -347,6 +383,9 @@ var
 begin
   dlg:= TSaveDialog.Create(nil);
   try
+    dlg.Filter:= 'Translation File|*.po|All Files|*.*';
+    dlg.DefaultExt:= 'po';
+    dlg.Options:= dlg.Options + [ofOverwritePrompt];
     dlg.FileName:= fActiveFile;
     if dlg.Execute then
     begin
@@ -441,7 +480,7 @@ begin
   PoItemStrMsg.Clear;
   fActiveFile:= '';
   fActiveLanguage:= '';
-  IsChanged:= false;
+  ResetChanged;
   GetPOLanguageList(fLocaleDir, fDomainName, poFileList);
   for i:= 0 to poFileList.Count - 1 do
   LanguagesCombo.Items.Add(poFileList.Names[i]);
@@ -457,16 +496,22 @@ begin
 end;
 
 {*------------------------------------------------------------------------------
-  On LanguagesCombo ItemClick
+  Claude: open the translation picked in the combo box. Unsaved changes in the
+  current one are offered for saving first; Cancel puts the combo back.
 -------------------------------------------------------------------------------}
 procedure TCEPoEditor.LanguagesComboItemClick(Sender: TObject);
+var
+  index: Integer;
 begin
-  if LanguagesCombo.ItemIndex > -1 then
+  index:= LanguagesCombo.ItemIndex;
+  if index > -1 then
   begin
-    LoadFromFile(poFileList.ValueFromIndex[LanguagesCombo.ItemIndex]);
-    fActiveLanguage:= poFileList.Names[LanguagesCombo.ItemIndex];
-    TabControl.Visible:= true;
-    panel_startup.Visible:= false;
+    if poFileList.Names[index] = fActiveLanguage then
+    Exit;
+    if ConfirmSaveChanges then
+    ActiveLanguage:= poFileList.Names[index]
+    else
+    LanguagesCombo.ItemIndex:= LanguagesCombo.Items.IndexOf(fActiveLanguage);
   end;
 end;
 
@@ -502,10 +547,8 @@ begin
     end
     else
     begin
-      if ws[i-1] = ' ' then
-      edit_translators_name.Text:= Copy(ws, 1, i-2)
-      else
-      edit_translators_name.Text:= Copy(ws, 1, i-1);
+      // Claude: the name may be empty, so do not index the character before '<'
+      edit_translators_name.Text:= TrimRight(Copy(ws, 1, i-1));
 
       i:= i+1;
       i2:= Pos(WideString('>'), ws);
@@ -529,6 +572,7 @@ begin
     
     label_translation_rev.Caption:= IntToStr(TranslationRev);
   finally
+    ResetChanged;
     POFile.Sort;
     POFile.Pack;
     AssignListFromPoFile;
@@ -741,23 +785,29 @@ var
   i: Integer;
   node: PVirtualNode;
 begin
-  if (CharCode = VK_DELETE) and (Shift = []) and (not Sender.IsEditing) then
+  if (CharCode = VK_DELETE) and (Shift = []) and (not Sender.IsEditing) and
+     (Sender.FocusedNode <> nil) then
   begin
     data:= PoList.GetNodeData(Sender.FocusedNode);
-    if assigned(data) then
+    for i:= 0 to POFile.Count - 1 do
     begin
-      for i:= 0 to POFile.Count - 1 do
+      if POFile.Items[i] = data.PoItem then
       begin
-        if POFile.Items[i] = data.PoItem then
+        // Claude: pick the neighbour first (the last row has no next one), and
+        // remove the row before freeing the entry it points to
+        node:= Sender.GetNextSibling(Sender.FocusedNode);
+        if node = nil then
+        node:= Sender.GetPreviousSibling(Sender.FocusedNode);
+        Sender.DeleteNode(Sender.FocusedNode);
+        POFile.Delete(i);
+        if node <> nil then
         begin
-          POFile.Delete(i);
-          node:= Sender.FocusedNode.NextSibling;
-          Sender.DeleteNode(Sender.FocusedNode);
-          Sender.Selected[node]:= true;
           Sender.FocusedNode:= node;
-          IsChanged:= true;
-          break;
+          Sender.Selected[node]:= true;
         end;
+        PoListChange(Sender, node);
+        IsChanged:= true;
+        break;
       end;
     end;
   end;
@@ -814,6 +864,9 @@ end;
 -------------------------------------------------------------------------------}
 procedure TCEPoEditor.SetActiveLanguage(const Value: WideString);
 begin
+  // Claude: '' (English, the default) or an unknown name leaves the editor as is
+  if poFileList.Values[Value] = '' then
+  Exit;
   fActiveLanguage:= Value;
   LoadFromFile(poFileList.Values[Value]);
   LanguagesCombo.ItemIndex:= LanguagesCombo.Items.IndexOf(Value);
@@ -856,19 +909,6 @@ procedure TCEPoEditor.SetPOT_Rev(const Value: Integer);
 begin
   fPOT_Rev:= Value;
   label_pot_rev.Caption:= IntToStr(POT_Rev);
-end;
-
-procedure TCEPoEditor.SpTBXItem4Click(Sender: TObject);
-var
-  i: Integer;
-begin
-  MergePOT(POTFile);
-  for i:= 0 to PoFile.Count - 1 do
-  begin
-    PoFile.Items[i].MsgStr:= '!!!Test!!!';
-    IsChanged:= true;
-  end;
-  AssignListFromPoFile;
 end;
 
 {##############################################################################}
@@ -915,21 +955,11 @@ end;
 -------------------------------------------------------------------------------}
 procedure TCEPoEditorForm.FormCloseQuery(Sender: TObject; var CanClose:
     Boolean);
-var
-  res: Integer;
-  ws,ws2: WideString;
 begin
-  CanClose:= true;
-  if PoEditor.IsChanged then
-  begin
-    ws2:= _('Save changes before closing?');
-    ws:= _('Save changes?');
-    res:= WideMessageBox(Self.Handle, ws, ws2, MB_ICONQUESTION or MB_YESNOCANCEL);
-    if res = idYes then
-    PoEditor.act_save.Execute
-    else if res = idCancel then
-    CanClose:= false;
-  end;
+  CanClose:= PoEditor.ConfirmSaveChanges;
+  // Claude: after "No" the changes are discarded, so do not ask again
+  if CanClose then
+  PoEditor.ResetChanged;
 end;
 
 {-------------------------------------------------------------------------------
@@ -937,7 +967,8 @@ end;
 -------------------------------------------------------------------------------}
 procedure TCEPoEditorForm.HandleKeyPress(Sender: TObject; var Key: Char);
 begin
-  if (Key = #27) then
+  // Claude: while a cell is being edited, Esc cancels the edit, not the window
+  if (Key = #27) and (not PoEditor.PoList.IsEditing) then
   Self.Close;
 end;
 

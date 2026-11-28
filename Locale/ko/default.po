@@ -1368,7 +1368,7 @@ msgid "Use Options->Updates to change them."
 msgstr "그들을 변경하기 위하여 설정->업데이트 사용."
 
 msgid "Use strict filtering (wildcards are ? and *)"
-msgstr 엄격한 필터링 사용(와일드 카드는 ?와 *)""
+msgstr "엄격한 필터링 사용(와일드 카드는 ?와 *)"
 
 msgid "Use system settings"
 msgstr "시스템 설정 사용"

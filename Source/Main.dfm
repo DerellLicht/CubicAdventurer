@@ -425,6 +425,11 @@ object MainForm: TMainForm
       end
       object helpMenuItem: TSpTBXSubmenuItem
         Caption = 'Help'
+        object SpTBXItem83: TSpTBXItem
+          Action = CEActions.act_help_poedit_form
+        end
+        object SpTBXSeparatorItem31: TSpTBXSeparatorItem
+        end
         object SpTBXItemDownload: TSpTBXItem
           Action = CEActions.act_help_download
         end
