@@ -882,6 +882,7 @@ begin
       form.PoEditor.TabControl.ActiveTabIndex:= 0;
       form.PoEditor.POT_Rev:= GetFileVersionBuild(ParamStr(0));
       form.PoEditor.ActiveLanguage:= MainForm.ActiveLanguage;
+      form.RestoreLayout;
       form.Show;
     end;
     508: begin

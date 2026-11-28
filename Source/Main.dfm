@@ -422,14 +422,14 @@ object MainForm: TMainForm
         object SpTBXItem84: TSpTBXItem
           Action = CEActions.act_tools_showoptions
         end
-      end
-      object helpMenuItem: TSpTBXSubmenuItem
-        Caption = 'Help'
+        object SpTBXSeparatorItem31: TSpTBXSeparatorItem
+        end
         object SpTBXItem83: TSpTBXItem
           Action = CEActions.act_help_poedit_form
         end
-        object SpTBXSeparatorItem31: TSpTBXSeparatorItem
-        end
+      end
+      object helpMenuItem: TSpTBXSubmenuItem
+        Caption = 'Help'
         object SpTBXItemDownload: TSpTBXItem
           Action = CEActions.act_help_download
         end

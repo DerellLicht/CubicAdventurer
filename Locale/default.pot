@@ -548,7 +548,7 @@ msgstr ""
 
 #. CEActions..ActionList..act_help_poedit_form..Caption
 #: dCE_Actions.dfm:443 
-msgid "Translate CubicExplorer"
+msgid "Translate CubicAdventurer"
 msgstr ""
 
 #. CEActions..ActionList..act_tools_showoptions..Caption

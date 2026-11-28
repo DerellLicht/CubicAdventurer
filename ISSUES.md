@@ -22,7 +22,7 @@ Last updated: 2026-11-28 (version 1.07 in progress).
 
 ## Checks still owed
 
-- **CA-102 [task] Test the language editor** (Help > Translate CubicAdventurer, back in 1.07).
+- **CA-102 [task] Test the language editor** (Tools > Translate CubicAdventurer, back in 1.07).
   Goal: the windows open and every control works without errors; translation quality is not
   being tested. Editing changes `Locale\<language>\default.po`, so back up the `Locale`
   folder first.

@@ -943,7 +943,16 @@ end;
   Get's called before shutdown
 -------------------------------------------------------------------------------}
 procedure TMainForm.Shutdown;
+var
+  i: Integer;
 begin
+  // Claude: a Language Editor still open at exit gets no close event
+  for i:= 0 to Screen.FormCount - 1 do
+  begin
+    if Screen.Forms[i] is TCEPoEditorForm then
+    TCEPoEditorForm(Screen.Forms[i]).StoreLayout;
+  end;
+
   if not ReadOnlySettings and SaveSettingsOnClose then
   begin
     if GlobalFileViewSettings.PerFolderSettings then

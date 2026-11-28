@@ -1409,8 +1409,8 @@ msgstr "Oben"
 msgid "Total Size"
 msgstr "Gesamtgröße"
 
-msgid "Translate CubicExplorer"
-msgstr "Übersetze CubicExplorer"
+msgid "Translate CubicAdventurer"
+msgstr "Übersetze CubicAdventurer"
 
 msgid "Translation"
 msgstr "Übersetzung"

@@ -1,7 +1,7 @@
 # CubicAdventurer Changelog
 
 ## [1.07] - 2026-11-28
-- Added: Help > Translate CubicAdventurer (the language file editor) is back
+- Added: Tools > Translate CubicAdventurer (the language file editor) is back; it remembers its window size and column width
 - Fixed: language editor errors, and loss of line breaks and backslashes when it saved a translation
 - Fixed: choosing a language after another window had been opened could leave the main window untranslated
 

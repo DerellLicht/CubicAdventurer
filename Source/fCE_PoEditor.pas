@@ -27,7 +27,7 @@ interface
 uses
   // CE Units
   CE_LanguageUtils, CE_LanguageCodes, CE_ProcessUtils, fCE_PoEditor_NewForm,
-  CE_LanguageEngine, dCE_Images,
+  CE_LanguageEngine, dCE_Images, CE_AppSettings,
   // VSTools
   MPCommonUtilities,
   // VT
@@ -167,6 +167,24 @@ type
     property OnTranslateUI: TNotifyEvent read fOnTranslateUI write fOnTranslateUI;
   end;
 
+  // Claude: Language Editor layout, saved in settings.xml (section LanguageEditor).
+  // A value of 0 means "never saved", and the built-in size is used.
+  TCEPoEditorSettings = class(TPersistent)
+  private
+    fLeft, fTop, fWidth, fHeight: Integer;
+    fMaximized: Boolean;
+    fOriginalColumnWidth, fDetailHeight, fOriginalPaneWidth: Integer;
+  published
+    property Left: Integer read fLeft write fLeft;
+    property Top: Integer read fTop write fTop;
+    property Width: Integer read fWidth write fWidth;
+    property Height: Integer read fHeight write fHeight;
+    property Maximized: Boolean read fMaximized write fMaximized;
+    property OriginalColumnWidth: Integer read fOriginalColumnWidth write fOriginalColumnWidth;
+    property DetailHeight: Integer read fDetailHeight write fDetailHeight;
+    property OriginalPaneWidth: Integer read fOriginalPaneWidth write fOriginalPaneWidth;
+  end;
+
   TCEPoEditorForm = class(TForm)
   protected
     procedure CreateParams(var Params: TCreateParams); override;
@@ -175,13 +193,18 @@ type
   public
     PoEditor: TCEPoEditor;
     constructor CreateNew(AOwner: TComponent; Dummy: Integer); override;
+    procedure RestoreLayout;
+    procedure StoreLayout;
     procedure FormCloseQuery(Sender: TObject; var CanClose: Boolean);
   end;
+
+var
+  GlobalPoEditorSettings: TCEPoEditorSettings;
 
 implementation
 
 uses
-  CE_WideCompat;
+  Main, CE_WideCompat;
 
 
 
@@ -959,7 +982,74 @@ begin
   CanClose:= PoEditor.ConfirmSaveChanges;
   // Claude: after "No" the changes are discarded, so do not ask again
   if CanClose then
-  PoEditor.ResetChanged;
+  begin
+    PoEditor.ResetChanged;
+    StoreLayout;
+    MainForm.SaveSettingsNow;
+  end;
+end;
+
+{-------------------------------------------------------------------------------
+  Claude: apply the saved layout; call before Show. The saved position is used
+  only if it still touches a monitor, otherwise the window opens centered on
+  the main window as before.
+-------------------------------------------------------------------------------}
+procedure TCEPoEditorForm.RestoreLayout;
+var
+  placement: TWindowPlacement;
+  r: TRect;
+begin
+  with GlobalPoEditorSettings do
+  begin
+    if (Width > 0) and (Height > 0) then
+    begin
+      r:= Bounds(Left, Top, Width, Height);
+      if MonitorFromRect(@r, MONITOR_DEFAULTTONULL) <> 0 then
+      begin
+        Self.Position:= poDesigned;
+        placement.length:= SizeOf(placement);
+        if GetWindowPlacement(Self.Handle, @placement) then
+        begin
+          placement.showCmd:= SW_HIDE;
+          placement.rcNormalPosition:= r;
+          SetWindowPlacement(Self.Handle, @placement);
+        end;
+        if Maximized then
+        Self.WindowState:= wsMaximized;
+      end;
+    end;
+    if OriginalColumnWidth > 0 then
+    PoEditor.PoList.Header.Columns[0].Width:= OriginalColumnWidth;
+    if DetailHeight > 0 then
+    PoEditor.Translation_panel.Height:= DetailHeight;
+    if OriginalPaneWidth > 0 then
+    PoEditor.PoItemStrID_panel.Width:= OriginalPaneWidth;
+  end;
+end;
+
+{-------------------------------------------------------------------------------
+  Claude: remember the current layout. The position and size are those of the
+  un-maximized window, so restoring from maximized works after a restart.
+-------------------------------------------------------------------------------}
+procedure TCEPoEditorForm.StoreLayout;
+var
+  placement: TWindowPlacement;
+begin
+  with GlobalPoEditorSettings do
+  begin
+    placement.length:= SizeOf(placement);
+    if GetWindowPlacement(Self.Handle, @placement) then
+    begin
+      Left:= placement.rcNormalPosition.Left;
+      Top:= placement.rcNormalPosition.Top;
+      Width:= placement.rcNormalPosition.Right - placement.rcNormalPosition.Left;
+      Height:= placement.rcNormalPosition.Bottom - placement.rcNormalPosition.Top;
+      Maximized:= IsZoomed(Self.Handle);
+    end;
+    OriginalColumnWidth:= PoEditor.PoList.Header.Columns[0].Width;
+    DetailHeight:= PoEditor.Translation_panel.Height;
+    OriginalPaneWidth:= PoEditor.PoItemStrID_panel.Width;
+  end;
 end;
 
 {-------------------------------------------------------------------------------
@@ -971,5 +1061,14 @@ begin
   if (Key = #27) and (not PoEditor.PoList.IsEditing) then
   Self.Close;
 end;
+
+initialization
+  GlobalPoEditorSettings:= TCEPoEditorSettings.Create;
+  // save every value (the 4th argument: without it plain integers are skipped);
+  // the last argument keeps the section off the Options > Advanced page
+  GlobalAppSettings.AddItem('LanguageEditor', GlobalPoEditorSettings, false, true, '', '', false);
+
+finalization
+  GlobalPoEditorSettings.Free;
 
 end.

@@ -421,7 +421,7 @@ object CEActions: TCEActions
     end
     object act_help_poedit_form: TAction
       Tag = 504
-      Category = 'Help'
+      Category = 'Tools'
       Caption = 'Translate CubicAdventurer'
       ImageIndex = 52
       OnExecute = ActionExecute

@@ -608,8 +608,8 @@ msgstr "頂端"
 msgid "Total Size"
 msgstr "全部大小"
 
-msgid "Translate CubicExplorer"
-msgstr "翻譯 CubicExplorer"
+msgid "Translate CubicAdventurer"
+msgstr "翻譯 CubicAdventurer"
 
 msgid "Translation"
 msgstr "翻譯"
