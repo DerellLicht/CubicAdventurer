@@ -26,14 +26,6 @@ Last updated: 2026-11-28 (version 1.07 in progress).
     typed into its Size box (6 point tested and works).
   - Windows display scaling above 100% makes text larger; a smaller font size offsets it.
 
-- **CA-105 [task] Tips and Tricks: how to "rename" a language file.** May be added (Derell,
-  2026-11-28). Not on hold.
-  - In the language editor, select the language, then use **New** and type the new name.
-  - This makes a copy of the last saved text. The original stays until its folder under
-    `Locale` is deleted.
-  - Entries with no translation are filled with English. The details on the Translation tab
-    (such as the translator's name) are not copied.
-
 ## Checks still owed
 
 - **CA-102 [task] Test the language editor** (Tools > Translate CubicAdventurer, back in 1.07).
