@@ -25,7 +25,7 @@ interface
 
 uses
   // CE
-  fCE_OptionsCustomPage, CE_LanguageEngine, fCE_OptionsDialog, dCE_Images,
+  fCE_HotkeyChart, fCE_OptionsCustomPage, CE_LanguageEngine, fCE_OptionsDialog, dCE_Images,
   dCE_Actions, CE_Utils,
   // VirtualTrees
   VirtualTrees, VirtualTrees.Types, VirtualTrees.BaseTree,
@@ -56,6 +56,8 @@ type
     but_replace: TButton;
     but_delete: TButton;
     but_reset: TButton;
+    but_free_keys: TButton;
+    procedure but_free_keysClick(Sender: TObject);
     procedure HotkeyListGetText(Sender: TBaseVirtualTree; Node: PVirtualNode;
       Column: TColumnIndex; TextType: TVSTTextType; var CellText: string);
     procedure HotkeyListPaintText(Sender: TBaseVirtualTree;
@@ -663,11 +665,11 @@ end;
 {-------------------------------------------------------------------------------
   Tell the user, before Add or Replace is clicked, whether the key just pressed
   is free or already belongs to a command.
+  Claude: ExamineShortcut also finds the other uses the Free Hotkeys chart shows.
 -------------------------------------------------------------------------------}
 procedure TTCEOptionsPage_Hotkeys.UpdateHotkeyStatus;
 var
-  i: Integer;
-  act, owner: TAction;
+  detail: String;
 begin
   label_status.Caption:= '';
   // A lone Ctrl, Shift or Alt is not a usable hotkey yet
@@ -677,28 +679,26 @@ begin
     end;
   end;
 
-  owner:= nil;
-  for i:= 0 to CEActions.ActionList.ActionCount - 1 do
-  begin
-    act:= TAction(CEActions.ActionList.Actions[i]);
-    if (act.ShortCut = fnewHotkey) or (act.SecondaryShortCuts.IndexOfShortCut(fnewHotkey) > -1) then
-    begin
-      owner:= act;
-      Break;
-    end;
-  end;
+  ExamineShortcut(fnewHotkey, selectedAction, detail);
+  // a command's name follows these words, so the keys go in front of them
+  if Pos(_('is already assigned to'), detail) = 1 then
+  detail:= ShortCutToText(fnewHotkey) + ' ' + detail;
+  label_status.Caption:= detail;
+end;
 
-  if owner = nil then
+{-------------------------------------------------------------------------------
+  Claude: show the chart of free hotkeys. A combination chosen there is put in
+  the hotkey box, as if it had been pressed; Add or Replace then assigns it.
+-------------------------------------------------------------------------------}
+procedure TTCEOptionsPage_Hotkeys.but_free_keysClick(Sender: TObject);
+var
+  chosen: TShortcut;
+begin
+  if ShowHotkeyChart(CEOptionsDialog, selectedAction, chosen) then
   begin
-    label_status.Caption:= _('Not assigned to any command');
-  end
-  else if owner = selectedAction then
-  begin
-    label_status.Caption:= _('Already assigned to this command');
-  end
-  else
-  begin
-    label_status.Caption:= ShortCutToText(fnewHotkey) + ' ' + _('is already assigned to') + ': ' + owner.Caption;
+    newHotkey:= chosen;
+    edit_hotkey.Text:= ShortCutToTextRaw(newHotkey);
+    UpdateHotkeyStatus;
   end;
 end;
 

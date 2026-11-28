@@ -83,6 +83,7 @@ uses
   CE_CommonObjects in 'CE_CommonObjects.pas',
   CE_LanguageCodes in 'CE_LanguageCodes.pas',
   fCE_PoEditor_NewForm in 'fCE_PoEditor_NewForm.pas' {CENewTranslationDlg},
+  fCE_HotkeyChart in 'fCE_HotkeyChart.pas' {CEHotkeyChartDlg},
   fCE_PoEditor_DeleteForm in 'fCE_PoEditor_DeleteForm.pas' {CEDeleteTranslationDlg},
   CE_ProcessUtils in 'CE_ProcessUtils.pas',
   fCE_PoEditor in 'fCE_PoEditor.pas' {CEPoEditor: TFrame},

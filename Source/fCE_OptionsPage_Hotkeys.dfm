@@ -20,7 +20,7 @@ inherited TCEOptionsPage_Hotkeys: TTCEOptionsPage_Hotkeys
     Left = 8
     Top = 12
     Width = 301
-    Height = 313
+    Height = 282
     Align = alCustom
     DragType = dtVCL
     Header.AutoSizeIndex = 0
@@ -55,6 +55,15 @@ inherited TCEOptionsPage_Hotkeys: TTCEOptionsPage_Hotkeys
         Width = 110
         WideText = 'Shortcut'
       end>
+  end
+  object but_free_keys: TButton
+    Left = 8
+    Top = 300
+    Width = 301
+    Height = 25
+    Caption = 'Show free keys'
+    TabOrder = 1
+    OnClick = but_free_keysClick
   end
   object label_action_name: TSpTBXLabel
     Left = 321

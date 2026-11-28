@@ -18,7 +18,8 @@ Last updated: 2026-11-28 (version 1.07 in progress).
   showed it as unassigned, but pressing it only opens the Tools menu. His tests: Alt-Shift-letter
   goes to the menu bar item starting with that letter. With Tools renamed to Equipment in a
   language file, the first Alt-Shift-E went to Edit and the second to Equipment. So the keys taken
-  depend on the menu names in the language in use. The Hotkeys page only checks CA's commands.
+  depend on the menu names in the language in use. Changed in 1.07 (with the CA-104 trial): the
+  Hotkeys page now names the menu that takes a combination. Awaiting Derell's check.
 
 - **CA-101 [task] Tips and Tricks: explain font settings** (from GitHub #4, a font that
   looks larger on a high-resolution laptop). The font discussion is on hold until #4 has been
@@ -50,6 +51,9 @@ Nice-to-have ideas, taken up when there is no bug list to work on.
   available. The available / not available message works well, but trial and error is
   frustrating. His idea: a pop-up keyboard picture marking free and assigned keys, updated for
   each Ctrl / Shift / Alt combination. Related: CA-103.
+  **Trial built 2026-11-28, awaiting Derell's reaction:** Options > Hotkeys > Show free keys. A
+  chart with modifier rows and key columns (A-Z; 0-9 and F1-F12), no scrolling. At his request
+  Shift alone and Ctrl+Alt are left out (typing; AltGr). Code: `Source/fCE_HotkeyChart.pas`.
   Other programs also take keys (his EPIM Mail uses Ctrl-Shift-T and others). Possible partial
   check, not tried: Windows `RegisterHotKey` fails for a combination already registered as a global
   hotkey (register, then unregister at once). It would not name the program, and would miss

@@ -204,6 +204,9 @@
         <DCCReference Include="fCE_PoEditor_NewForm.pas">
             <Form>CENewTranslationDlg</Form>
         </DCCReference>
+        <DCCReference Include="fCE_HotkeyChart.pas">
+            <Form>CEHotkeyChartDlg</Form>
+        </DCCReference>
         <DCCReference Include="fCE_PoEditor_DeleteForm.pas">
             <Form>CEDeleteTranslationDlg</Form>
         </DCCReference>
