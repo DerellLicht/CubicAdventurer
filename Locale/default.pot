@@ -2812,3 +2812,8 @@ msgstr ""
 #: fCE_PoEditor.dfm
 msgid "Close the editor"
 msgstr ""
+
+#. CENewTranslationDlg..TntLabel1..Caption
+#: fCE_PoEditor_NewForm.dfm
+msgid "Language name (type a new one, or pick from the list)"
+msgstr ""

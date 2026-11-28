@@ -78,7 +78,7 @@ begin
     Result:= dlg1.ShowModal = mrOK;
     if Result then
     begin
-      Language:= dlg1.LanguageList.Text;
+      Language:= Trim(dlg1.LanguageList.Text);
       Path:= dlg1.edit_path.Text;
     end;
   finally
@@ -105,10 +105,11 @@ begin
   edit_pathChange(nil);
 end;
 
-// Claude: Create needs a folder; with an empty path it only raised an error
+// Claude: Create needs both a language name and a folder
 procedure TCENewTranslationDlg.edit_pathChange(Sender: TObject);
 begin
-  but_create.Enabled:= Trim(edit_path.Text) <> '';
+  but_create.Enabled:= (Trim(edit_path.Text) <> '') and
+    (Trim(LanguageList.Text) <> '');
 end;
 
 {*------------------------------------------------------------------------------
@@ -134,19 +135,47 @@ begin
 end;
 
 {*------------------------------------------------------------------------------
+  Claude: can AName be used as a new language name? It becomes a folder name,
+  and CA's language list cannot hold a name containing '='.
+-------------------------------------------------------------------------------}
+function IsValidLanguageName(const AName: String): Boolean;
+var
+  i: Integer;
+begin
+  // a trailing period is dropped by Windows; this also rejects '.' and '..'
+  Result:= (AName <> '') and (AName[Length(AName)] <> '.');
+  for i:= 1 to Length(AName) do
+  begin
+    if (AName[i] < ' ') or (Pos(AName[i], '\/:*?"<>|=') > 0) then
+    begin
+      Result:= false;
+    end;
+  end;
+end;
+
+{*------------------------------------------------------------------------------
   On LanguageList Change
+
+  Claude: runs when a name is typed or picked. A listed language uses its code
+  as the folder name, a typed one uses the name itself. An unusable name clears
+  the path, which grays out Create.
 -------------------------------------------------------------------------------}
 procedure TCENewTranslationDlg.LanguageListChange(Sender: TObject);
 var
   s: String;
   i: Integer;
 begin
-  i:= LanguageList.Items.IndexOf(LanguageList.Text);
+  s:= Trim(LanguageList.Text);
+  i:= LanguageList.Items.IndexOf(s);
   if i > -1 then
   s:= GetLanguageCode(Integer(LanguageList.Items.Objects[i]))
+  else if not IsValidLanguageName(s) then
+  s:= '';
+
+  if s <> '' then
+  edit_path.Text:= LocalePath + s + '\'
   else
-  s:= LanguageList.Text;
-  edit_path.Text:= LocalePath + s + '\';
+  edit_path.Text:= '';
 end;
 
 end.

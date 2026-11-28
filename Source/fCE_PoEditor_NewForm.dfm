@@ -34,9 +34,9 @@ object CENewTranslationDlg: TCENewTranslationDlg
   object TntLabel1: TLabel
     Left = 20
     Top = 16
-    Width = 47
+    Width = 270
     Height = 13
-    Caption = 'Language'
+    Caption = 'Language name (type a new one, or pick from the list)'
   end
   object Path: TLabel
     Left = 20
@@ -88,9 +88,9 @@ object CENewTranslationDlg: TCENewTranslationDlg
   object LanguageList: TComboBox
     Left = 20
     Top = 35
-    Width = 145
+    Width = 317
     Height = 21
-    Style = csDropDownList
+    AutoComplete = False
     ItemHeight = 13
     TabOrder = 0
     OnChange = LanguageListChange

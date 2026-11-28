@@ -639,7 +639,11 @@ begin
     // Version
     edit_translation_version.Text:= HeaderInfo.Values['Project-Id-Version'];
     // Language
-    LanguageList.ItemIndex:= LanguageList.Items.IndexOf(HeaderInfo.Values['CE-Language']);
+    // Claude: a name typed in the New dialog is not in the stock list; add it
+    ws:= HeaderInfo.Values['CE-Language'];
+    if (ws <> '') and (LanguageList.Items.IndexOf(ws) < 0) then
+    LanguageList.Items.Add(ws);
+    LanguageList.ItemIndex:= LanguageList.Items.IndexOf(ws);
     // CE Translation version
     TranslationRev:= StrToIntDef(HeaderInfo.Values['CE-POT-Version'], 0);
 
