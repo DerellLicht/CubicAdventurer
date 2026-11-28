@@ -317,6 +317,7 @@ type
     procedure TranslateUI(Sender: TObject);
     procedure UseEditorLanguage(const AName: WideString);
     procedure ForgetLanguage(const AName: WideString);
+    function CloseUnsavedLanguageEditor: Boolean;
     property Fullscreen: Boolean read fFullscreen write SetFullscreen;
     property ActiveLanguage: WideString read fActiveLanguage write
         SetActiveLanguage;
@@ -1087,6 +1088,38 @@ begin
 end;
 
 {*------------------------------------------------------------------------------
+  Claude: before CA exits, close a Language Editor that has unsaved changes.
+  Closing it asks Yes / No / Cancel, the same as its own Close button. Returns
+  False if the user cancels, and CA must then stay open. An editor with nothing
+  to save is left alone.
+-------------------------------------------------------------------------------}
+function TMainForm.CloseUnsavedLanguageEditor: Boolean;
+var
+  i: Integer;
+  form: TCEPoEditorForm;
+begin
+  Result:= true;
+  for i:= Screen.FormCount - 1 downto 0 do
+  begin
+    if Screen.Forms[i] is TCEPoEditorForm then
+    begin
+      form:= TCEPoEditorForm(Screen.Forms[i]);
+      if form.PoEditor.IsChanged then
+      begin
+        // CA may be minimized or in the tray, which hides the editor too
+        MakeVisible;
+        form.Show;
+        form.BringToFront;
+        form.Close;
+        // still unsaved means the close was cancelled
+        Result:= not form.PoEditor.IsChanged;
+        Exit;
+      end;
+    end;
+  end;
+end;
+
+{*------------------------------------------------------------------------------
   Get's called on MainForm CloseQuery.
 -------------------------------------------------------------------------------}
 procedure TMainForm.FormCloseQuery(Sender: TObject; var CanClose: Boolean);
@@ -1109,6 +1142,13 @@ begin
       CanClose:= false;
       Exit;
     end;
+  end;
+
+  // Claude: do this before anything is saved or closed, so Cancel changes nothing
+  if not CloseUnsavedLanguageEditor then
+  begin
+    CanClose:= false;
+    Exit;
   end;
 
   fCEIsClosing:= true;
