@@ -1004,7 +1004,7 @@ begin
     if (Width > 0) and (Height > 0) then
     begin
       r:= Bounds(Left, Top, Width, Height);
-      if MonitorFromRect(@r, MONITOR_DEFAULTTONULL) <> 0 then
+      if Screen.MonitorFromRect(r, mdNull) <> nil then
       begin
         Self.Position:= poDesigned;
         placement.length:= SizeOf(placement);
