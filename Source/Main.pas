@@ -316,6 +316,7 @@ type
     procedure ToggleVisibility;
     procedure TranslateUI(Sender: TObject);
     procedure UseEditorLanguage(const AName: WideString);
+    procedure ForgetLanguage(const AName: WideString);
     property Fullscreen: Boolean read fFullscreen write SetFullscreen;
     property ActiveLanguage: WideString read fActiveLanguage write
         SetActiveLanguage;
@@ -1262,10 +1263,8 @@ begin
   GetPOLanguageList(exePath + 'Locale\', 'default', fLanguageList);
 
   // Disable Language menu if there is no translations
-  if fLanguageList.Count = 0 then
-  begin
-    LanguageMenuItem.Enabled:= false;
-  end;
+  // Claude: and enable it again, as the editor can delete and create them
+  LanguageMenuItem.Enabled:= fLanguageList.Count > 0;
   // Add default menu items
   item:= TSpTBXItem.Create(self);
   item.Caption:= _('English (default)');
@@ -1618,6 +1617,17 @@ begin
   GetLanguageList;
   if fLanguageList.Values[AName] <> '' then
   ActiveLanguage:= AName;
+end;
+
+{-------------------------------------------------------------------------------
+  Claude: a language file was deleted in the Language Editor. If CA was using
+  that language, switch to English; then rebuild the View > Language menu.
+--------------------------------------------------------------------------------}
+procedure TMainForm.ForgetLanguage(const AName: WideString);
+begin
+  if AName = ActiveLanguage then
+  ActiveLanguage:= '';
+  GetLanguageList;
 end;
 
 {-------------------------------------------------------------------------------

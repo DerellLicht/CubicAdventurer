@@ -27,7 +27,7 @@ interface
 uses
   // CE Units
   CE_LanguageUtils, CE_LanguageCodes, CE_ProcessUtils, fCE_PoEditor_NewForm,
-  CE_LanguageEngine, dCE_Images, CE_AppSettings,
+  fCE_PoEditor_DeleteForm, CE_LanguageEngine, dCE_Images, CE_AppSettings,
   // VSTools
   MPCommonUtilities,
   // VT
@@ -36,7 +36,7 @@ uses
   SpTBXTabs, SpTBXControls, SpTBXDkPanels,
   SpTBXItem, TB2Item, TB2ExtItems, SpTBXEditors, TB2Dock, TB2Toolbar,
   // System Units
-  Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
+  Windows, Messages, ShellAPI, SysUtils, Variants, Classes, Graphics, Controls, Forms,
   Dialogs, ExtCtrls, StdCtrls, ComCtrls, Buttons, ActnList, fCE_TabPage;
 
 type
@@ -93,8 +93,13 @@ type
     SpTBXSeparatorItem2: TSpTBXSeparatorItem;
     SpTBXItem4: TSpTBXItem;
     act_close: TAction;
+    SpTBXItem5: TSpTBXItem;
+    SpTBXSeparatorItem3: TSpTBXSeparatorItem;
+    SpTBXSeparatorItem4: TSpTBXSeparatorItem;
+    act_delete: TAction;
     procedure act_applyExecute(Sender: TObject);
     procedure act_closeExecute(Sender: TObject);
+    procedure act_deleteExecute(Sender: TObject);
     procedure act_newExecute(Sender: TObject);
     procedure act_saveExecute(Sender: TObject);
     procedure act_Update(Sender: TObject);
@@ -132,6 +137,7 @@ type
     fOnTranslateUI: TNotifyEvent;
     fTranslationRev: Integer;
     poFileList: TStrings;
+    procedure ForgetTranslation(const AName: WideString);
     procedure SetActiveLanguage(const Value: WideString);
     procedure SetDomainName(const Value: String);
     procedure SetIsChanged(const Value: Boolean);
@@ -304,6 +310,98 @@ begin
   GetParentForm(Self).Close;
 end;
 
+{-------------------------------------------------------------------------------
+  Claude: send a file to the Recycle Bin. Windows warns first if the drive has
+  none and the file would be gone for good. Returns False if the file is still
+  there; AAborted is True when that is because the user said no to Windows.
+--------------------------------------------------------------------------------}
+function RecycleFile(AOwner: HWND; const AFileName: String;
+    out AAborted: Boolean): Boolean;
+const
+  cWantNukeWarning = $4000;   // FOF_WANTNUKEWARNING
+var
+  op: TSHFileOpStruct;
+  from: String;
+begin
+  // the list of names ends with two nulls
+  from:= AFileName + #0#0;
+  FillChar(op, SizeOf(op), 0);
+  op.Wnd:= AOwner;
+  op.wFunc:= FO_DELETE;
+  op.pFrom:= PChar(from);
+  op.fFlags:= FOF_ALLOWUNDO or FOF_NOCONFIRMATION or FOF_SILENT or
+              cWantNukeWarning;
+  Result:= (SHFileOperation(op) = 0) and not op.fAnyOperationsAborted;
+  AAborted:= op.fAnyOperationsAborted;
+  Result:= Result and not FileExists(AFileName);
+end;
+
+{-------------------------------------------------------------------------------
+  Claude: delete a translation chosen in a dialog, after a Yes/No question.
+  Its folder is removed too if nothing else is in it.
+--------------------------------------------------------------------------------}
+procedure TCEPoEditor.act_deleteExecute(Sender: TObject);
+var
+  lang, fileName, msg: String;
+  aborted: Boolean;
+begin
+  if not ShowDeleteTranslationDlg(LanguagesCombo.Items, lang) then
+  Exit;
+  fileName:= poFileList.Values[lang];
+  if fileName = '' then
+  Exit;
+  // StringReplace, not Format: a translation that lost its %s must not fail
+  msg:= StringReplace(_('The language file for %s will be deleted. Is that your intent?'),
+                      '%s', lang, []);
+  if (lang = fActiveLanguage) and IsChanged then
+  msg:= msg + sLineBreak + sLineBreak + _('Its unsaved changes will be lost.');
+  if WideMessageBox(Handle, _('Delete Language File'), msg,
+     MB_ICONWARNING or MB_YESNO or MB_DEFBUTTON2) <> idYes then
+  Exit;
+  if not RecycleFile(Handle, fileName, aborted) then
+  begin
+    if not aborted then
+    WideMessageBox(Handle, _('Delete Language File'),
+      _('The language file could not be deleted.'), MB_ICONERROR or MB_OK);
+    Exit;
+  end;
+  // succeeds only if the folder is empty
+  RemoveDir(ExtractFileDir(fileName));
+  ForgetTranslation(lang);
+end;
+
+{-------------------------------------------------------------------------------
+  Claude: take a deleted translation out of the editor and CA. If it was the one
+  being edited, the editor goes back to its starting screen; otherwise the open
+  translation and its unsaved changes are left alone.
+--------------------------------------------------------------------------------}
+procedure TCEPoEditor.ForgetTranslation(const AName: WideString);
+var
+  index: Integer;
+begin
+  if AName = fActiveLanguage then
+  begin
+    // this also drops the unsaved changes and reads the list again
+    GetTranslations;
+    TabControl.Visible:= false;
+    panel_startup.Visible:= true;
+  end
+  else
+  begin
+    index:= poFileList.IndexOfName(AName);
+    if index > -1 then
+    poFileList.Delete(index);
+    index:= LanguagesCombo.Items.IndexOf(AName);
+    if index > -1 then
+    LanguagesCombo.Items.Delete(index);
+    LanguagesCombo.ItemIndex:= LanguagesCombo.Items.IndexOf(fActiveLanguage);
+  end;
+  // if CA was using it, CA goes back to English
+  MainForm.ForgetLanguage(AName);
+  // again, in case CA's language just changed
+  ShowLanguageInTitle;
+end;
+
 {*------------------------------------------------------------------------------
   Claude: if there are unsaved changes, ask whether to save them. Returns False
   if the user cancels, and the caller must then keep the current translation.
@@ -469,6 +567,8 @@ procedure TCEPoEditor.act_Update(Sender: TObject);
 begin
   if Sender = act_save then
   act_save.Enabled:= IsChanged
+  else if Sender = act_delete then
+  act_delete.Enabled:= LanguagesCombo.Items.Count > 0
   else if Sender = act_apply then
   act_apply.Enabled:= not IsApplyed;
 end;

@@ -204,6 +204,9 @@
         <DCCReference Include="fCE_PoEditor_NewForm.pas">
             <Form>CENewTranslationDlg</Form>
         </DCCReference>
+        <DCCReference Include="fCE_PoEditor_DeleteForm.pas">
+            <Form>CEDeleteTranslationDlg</Form>
+        </DCCReference>
         <DCCReference Include="CE_ProcessUtils.pas"/>
         <DCCReference Include="fCE_PoEditor.pas">
             <Form>CEPoEditor</Form>

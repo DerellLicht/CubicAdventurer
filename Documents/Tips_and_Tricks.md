@@ -13,7 +13,7 @@ It explains the features that are easy to miss.
 - [File Search](#file-search)
 - [Toolbars and the Customize dialog](#toolbars-and-the-customize-dialog)
 - [Hotkeys](#hotkeys)
-- [Language files: copy or "rename" one](#language-files-copy-or-rename-one)
+- [Language files: copy, rename or delete](#language-files-copy-rename-or-delete)
 - [Commands with no menu item](#commands-with-no-menu-item)
 - [The tray icon](#the-tray-icon)
 - [Where your settings live](#where-your-settings-live)
@@ -291,35 +291,39 @@ Switch to another tab, or close the window, to leave edit mode.
 A command can have more than one hotkey. If the keys you pressed already belong to another
 command, you are asked before they are reassigned.
 
-## Language files: copy or "rename" one
+## Language files: copy, rename or delete
 
-**Tools > Translate CubicAdventurer** (version 1.07 and later) opens the language editor. It has no
-command to rename a language, but you can make a copy under a new name and then remove the
-original:
+**Tools > Translate CubicAdventurer** (version 1.07 and later) opens the language editor.
 
-1. In the language editor, select the language you want to rename. CubicAdventurer switches to it.
+**To make a copy under a new name:**
+1. In the language editor, select the language you want to copy. CubicAdventurer switches to it.
 2. Click **New**, type the new name, and click **Create**. If you are asked to save changes, choose
    **Yes** so that your latest edits are in the copy. The editor and CubicAdventurer switch to the
    new language.
 
-You now have both. To keep both, stop here. The copy has all the text of the original, and any
-entry the original had not translated is filled in with the English text. The details on the
-**Translation** tab, such as the translator's name, are not copied, so enter them again if you
-want them.
+The copy has all the text of the original, and any entry the original had not translated is filled
+in with the English text. The details on the **Translation** tab, such as the translator's name,
+are not copied, so enter them again if you want them.
 
-**To remove the original:**
-1. Check that the new language is the one selected under **View > Language**, then close
-   CubicAdventurer.
-2. Open the `Locale` folder inside the program folder (the folder that holds
-   `CubicAdventurer.exe`). Each language has its own folder there. A language that you named
-   yourself has a folder with that name. A language picked from the list in the **New** window has
-   a short code instead, such as `de` for German.
-3. Move the original's folder somewhere else as a backup, or delete it.
+**To delete a language file:** click **Delete**, choose the language, click **Delete**, and answer
+**Yes**. The file goes to the Recycle Bin. If CubicAdventurer was using that language, it switches
+to English. The built-in **English (default)** cannot be deleted.
 
-**Languages that came with CubicAdventurer:** installing an update replaces their files, so your
-changes to them are lost, and a language you removed comes back. To keep your own changes, make a
-copy under a new name and edit the copy. The installer does not replace or remove a language that
-has a name of your own.
+**To rename a language:** make a copy under the new name, then delete the original.
+
+**Installing an update** with the installer keeps your language files:
+- A language file that you changed is kept as it is. It does not get later corrections to that
+  language, and text that is new in the program appears in English.
+- A language file that you deleted is not brought back.
+- A language file that you have not changed is updated.
+- Languages that you created under your own names are left alone.
+
+To get back a language file that came with CubicAdventurer, restore it from the Recycle Bin if you
+deleted it. Uninstalling and then installing again also brings back all of those files, and
+replaces any of them that you changed.
+
+This protection comes from the installer. If you update by copying program files yourself, back up
+your language files first.
 
 ## Commands with no menu item
 

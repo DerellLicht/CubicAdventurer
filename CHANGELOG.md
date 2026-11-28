@@ -2,6 +2,9 @@
 
 ## [1.07] - 2026-11-28
 - Added: Tools > Translate CubicAdventurer (the language file editor) is back; it remembers its window size and column width
+- Added: a Delete button in the language editor; a deleted language file goes to the Recycle Bin
+- Changed: the buttons in the language editor now have text labels instead of icons
+- Changed: installing an update no longer replaces language files you changed, or brings back ones you deleted
 - Changed: CA switches to the language you select or create in the language editor
 - Changed: you can type your own name for a new translation
 - Changed: a new translation now starts as a complete copy of the language open in the editor, or of the English text

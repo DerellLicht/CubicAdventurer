@@ -6,7 +6,7 @@ once confirmed. When an item is fixed, dropped or closed, move it to `HISTORY.md
 first, with how it ended) and describe the fix in `CHANGELOG.md`.
 
 Entry format: `CA-nnn  [bug|feature|task]  short title`, then a few lines of detail.
-Numbers are never reused (highest used so far: CA-105). The exception is CA-051 to CA-059,
+Numbers are never reused (highest used so far: CA-107). The exception is CA-051 to CA-059,
 which were reused before 2026-10-30; `HISTORY.md` labels those.
 
 Last updated: 2026-11-28 (version 1.07 in progress).
@@ -28,6 +28,13 @@ Last updated: 2026-11-28 (version 1.07 in progress).
 
 ## Checks still owed
 
+- **CA-107 [task] Check that an update keeps changed language files** (1.07 installer). Install,
+  change one language and delete another with the language editor, create one under a new name,
+  then install a newer build over it: the changed one should be kept, the deleted one should stay
+  deleted, the new one should be untouched and the rest updated. Then uninstall and check that only
+  the new-named one is left under `Locale`. The script's keep-or-replace decisions were tested with
+  stand-ins for the installer functions; the installer itself has not been run.
+
 - **CA-102 [task] Test the language editor** (Tools > Translate CubicAdventurer, back in 1.07).
   Goal: the windows open and every control works without errors; translation quality is not
   being tested. Editing changes `Locale\<language>\default.po`, so back up the `Locale`
@@ -36,6 +43,10 @@ Last updated: 2026-11-28 (version 1.07 in progress).
 ## Wishlist
 
 Nice-to-have ideas, taken up when there is no bug list to work on.
+
+- **CA-106 [feature] Language files changed by the user miss our later fixes.** To be considered
+  later (Derell, 2026-11-28). For now the installer keeps a changed file as it is, so it gets none
+  of our later corrections to that language, and new program text appears in English.
 
 - **CA-104 [feature] Hotkeys: show which key combinations are free.** To be discussed before any
   work (Derell, 2026-11-28). He tried about five combinations before finding one reported as

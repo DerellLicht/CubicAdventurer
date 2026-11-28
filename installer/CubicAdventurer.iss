@@ -11,6 +11,8 @@
 #define MyAppPublisher "Derell Licht"
 #define MyAppURL "https://github.com/DerellLicht/CubicAdventurer"
 #define MyAppExeName "CubicAdventurer.exe"
+; Claude: where Setup records the language files it has installed (see [Code])
+#define LangRecord "{app}\LanguageFiles.ini"
 #define DoubleAmp(Value) StringChange(Value, "&", "&&")
 ; the folder that holds the repo (this script lives in <RepoRoot>\installer)
 #define RepoRoot AddBackslash(SourcePath) + ".."
@@ -56,7 +58,10 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 Source: "{#RepoRoot}\{#MyAppExeName}"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#RepoRoot}\7z.dll"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#RepoRoot}\Skins\*"; DestDir: "{app}\Skins"; Flags: ignoreversion recursesubdirs createallsubdirs
-Source: "{#RepoRoot}\Locale\*"; DestDir: "{app}\Locale"; Flags: ignoreversion recursesubdirs createallsubdirs
+; Claude: the master list of texts is always replaced.  A language file is installed only if the
+; user has not changed or deleted it: see InstallLanguageFile in [Code].
+Source: "{#RepoRoot}\Locale\default.pot"; DestDir: "{app}\Locale"; Flags: ignoreversion
+Source: "{#RepoRoot}\Locale\*"; DestDir: "{app}\Locale"; Excludes: "default.pot"; Flags: ignoreversion recursesubdirs; Check: InstallLanguageFile; AfterInstall: RecordLanguageFile
 ; The default layout and settings are built into the exe (Source\Defaults), so no XML files
 ; are installed here: a new user gets them until the program writes its own copies.
 ; Where settings live: %APPDATA%\CubicAdventurer (see the comments in the file).  Delete this
@@ -104,11 +109,82 @@ Filename: "{group}\Changelog.url"; Section: "InternetShortcut"; Key: "URL"; Stri
 
 [UninstallDelete]
 Type: files; Name: "{group}\*.url"
+; Claude: without the record, reinstalling restores all the language files
+Type: files; Name: "{#LangRecord}"
 
 [UninstallRun]
 ; Remove the Default File Manager entry (Options > General) in case the user registered it.
 ; The program does this and exits without opening a window.
 Filename: "{app}\{#MyAppExeName}"; Parameters: "/unregister"; RunOnceId: "UnregisterDefaultFileManager"; Flags: runhidden skipifdoesntexist
+
+[Code]
+// Claude: language files can be changed or deleted by the user (the Language Editor does both),
+// so an update must not undo that.  LangRecord holds a fingerprint (SHA-256) of each language
+// file as Setup last installed it:
+//   file unchanged since then ............ replaced by the new version
+//   file changed by the user ............. kept
+//   file deleted by the user ............. left deleted
+//   file not seen before ................. installed, unless the user already has one there
+// If there is no record at all (first install, or an update from 1.06 or older) every
+// language file is installed.  Files with other names are never touched.
+var
+  InstallStarted: Boolean;
+  RecordExisted: Boolean;
+
+function LangRecordName: String;
+begin
+  Result := ExpandConstant('{#LangRecord}');
+end;
+
+// Was there a record before this run?  The answer is frozen when copying starts, because
+// installing the first file creates the record.  Setup can call Check functions earlier.
+function HadLangRecord: Boolean;
+begin
+  if InstallStarted then
+    Result := RecordExisted
+  else
+    Result := FileExists(LangRecordName);
+end;
+
+procedure CurStepChanged(CurStep: TSetupStep);
+begin
+  if CurStep = ssInstall then
+  begin
+    RecordExisted := FileExists(LangRecordName);
+    InstallStarted := True;
+  end;
+end;
+
+// The record's name for a destination file: its path below the Locale folder.
+function LangKey(const FileName: String): String;
+begin
+  Result := Copy(FileName, Length(ExpandConstant('{app}\Locale\')) + 1, Length(FileName));
+end;
+
+// Check function: True if Setup should install the current language file.
+function InstallLanguageFile: Boolean;
+var
+  FileName, Recorded: String;
+begin
+  FileName := ExpandConstant(CurrentFileName);
+  Recorded := GetIniString('Files', LangKey(FileName), '', LangRecordName);
+  if not FileExists(FileName) then
+    Result := Recorded = ''
+  else if Recorded = '' then
+    Result := not HadLangRecord
+  else
+    Result := CompareText(GetSHA256OfFile(FileName), Recorded) = 0;
+end;
+
+// AfterInstall: runs only for files that were installed, so a kept file keeps its old
+// fingerprint and is still seen as changed at the next update.
+procedure RecordLanguageFile;
+var
+  FileName: String;
+begin
+  FileName := ExpandConstant(CurrentFileName);
+  SetIniString('Files', LangKey(FileName), GetSHA256OfFile(FileName), LangRecordName);
+end;
 
 [Run]
 Filename: "{app}\{#MyAppExeName}"; Description: "{cm:LaunchProgram,{#DoubleAmp(MyAppName)}}"; Flags: nowait postinstall skipifsilent

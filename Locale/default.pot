@@ -2817,3 +2817,30 @@ msgstr ""
 #: fCE_PoEditor_NewForm.dfm
 msgid "Language name (type a new one, or pick from the list)"
 msgstr ""
+
+#. act_delete.Hint
+#: fCE_PoEditor.dfm
+msgid "Delete a language file"
+msgstr ""
+
+#. CEDeleteTranslationDlg..Caption
+#: fCE_PoEditor_DeleteForm.dfm
+msgid "Delete Language File"
+msgstr ""
+
+#. CEDeleteTranslationDlg..label_language..Caption
+#: fCE_PoEditor_DeleteForm.dfm
+msgid "Language file to delete"
+msgstr ""
+
+#: fCE_PoEditor.pas
+msgid "The language file for %s will be deleted. Is that your intent?"
+msgstr ""
+
+#: fCE_PoEditor.pas
+msgid "Its unsaved changes will be lost."
+msgstr ""
+
+#: fCE_PoEditor.pas
+msgid "The language file could not be deleted."
+msgstr ""

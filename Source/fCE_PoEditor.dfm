@@ -47,19 +47,31 @@ object CEPoEditor: TCEPoEditor
       end
       object SpTBXItem1: TSpTBXItem
         Action = act_save
+        DisplayMode = nbdmTextOnly
       end
       object SpTBXSeparatorItem2: TSpTBXSeparatorItem
       end
       object SpTBXItem2: TSpTBXItem
         Action = act_new
+        DisplayMode = nbdmTextOnly
       end
       object SpTBXSeparatorItem1: TSpTBXSeparatorItem
       end
+      object SpTBXItem5: TSpTBXItem
+        Action = act_delete
+        DisplayMode = nbdmTextOnly
+      end
+      object SpTBXSeparatorItem3: TSpTBXSeparatorItem
+      end
       object SpTBXItem3: TSpTBXItem
         Action = act_apply
+        DisplayMode = nbdmTextOnly
+      end
+      object SpTBXSeparatorItem4: TSpTBXSeparatorItem
       end
       object SpTBXItem4: TSpTBXItem
         Action = act_close
+        DisplayMode = nbdmTextOnly
       end
       object LanguagesCombo: TSpTBXComboBox
         Left = 0
@@ -394,6 +406,12 @@ object CEPoEditor: TCEPoEditor
       Hint = 'Create new translation'
       ImageIndex = 36
       OnExecute = act_newExecute
+      OnUpdate = act_Update
+    end
+    object act_delete: TAction
+      Caption = 'Delete'
+      Hint = 'Delete a language file'
+      OnExecute = act_deleteExecute
       OnUpdate = act_Update
     end
     object act_apply: TAction
