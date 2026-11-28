@@ -1626,6 +1626,9 @@ begin
     CEGlobalTranslator.TranslateComponent(Self);
   end;
   CEGlobalTranslator.TranslateComponent(CEQuickViewPanel.QuickView);
+  // Claude: after Apply in the Language Editor, also refresh the text set from code
+  if Sender is TCEPoEditor then
+  DoCustomTranslate;
   EndUIUpdate;
 end;
 

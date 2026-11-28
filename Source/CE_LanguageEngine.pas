@@ -40,6 +40,8 @@ type
     Propname: String;
     OldValue: string;
     Obj: TObject;
+    // Claude: true once the translator has written to this property
+    Applied: Boolean;
   end;
 
   TCETranslationItemCollection = class(TComponent)  
@@ -47,6 +49,9 @@ type
     fList: TList;
     function GetCount: Integer;
     function GetItems(Index: Integer): TCETranslationItem;
+  protected
+    procedure Notification(AComponent: TComponent; Operation: TOperation);
+        override;
   public
     constructor Create(AOwner: TComponent); override;
     destructor Destroy; override;
@@ -70,7 +75,7 @@ type
     procedure ClearIgnoredItems;
     function IsIgnored(AObject: TObject): Boolean; virtual;
     procedure RememberProperty(Obj: TObject; PropName: String; OldValue:
-        string; ItemCollection: TCETranslationItemCollection);
+        string; ItemCollection: TCETranslationItemCollection; Applied: Boolean);
   public
     IgnoredProperties: TStringList;
     IncludeClasses: TClassList;
@@ -283,9 +288,14 @@ end;
 
 {*------------------------------------------------------------------------------
   Remember property
+
+  Claude: Obj may belong to another component than the one the collection is
+  attached to, and be freed first. The free notification lets the collection
+  drop its pointer then.
 -------------------------------------------------------------------------------}
 procedure TCETranslator.RememberProperty(Obj: TObject; PropName: String;
-    OldValue: string; ItemCollection: TCETranslationItemCollection);
+    OldValue: string; ItemCollection: TCETranslationItemCollection;
+    Applied: Boolean);
 var
   item: TCETranslationItem;
 begin
@@ -295,6 +305,11 @@ begin
     item.Propname:= PropName;
     item.OldValue:= OldValue;
     item.Obj:= Obj;
+    item.Applied:= Applied;
+    if (Obj is TComponent) and (Obj <> ItemCollection.Owner) then
+    begin
+      TComponent(Obj).FreeNotification(ItemCollection);
+    end;
   end;
 end;
 
@@ -313,7 +328,7 @@ begin
     for j:= 0 to collection.Count - 1 do
     begin
       item:= collection.Items[j];
-      if assigned(item.Obj) then
+      if assigned(item.Obj) and item.Applied then
       SetStrProp(item.Obj, item.Propname, item.OldValue);
     end;
   end;
@@ -331,6 +346,7 @@ var
   collection: TCETranslationItemCollection;
   item: TCETranslationItem;
   i,j: Integer;
+  ws: string;
 begin
   if assigned(APOFile) then
   po:= APOFile
@@ -345,8 +361,19 @@ begin
       item:= collection.Items[j];
       if assigned(item.Obj) then
       begin
-        SetStrProp(item.Obj, item.Propname, po.GetText(item.OldValue));
-        fTranslatedCount:= fTranslatedCount + 1;
+        ws:= po.GetText(item.OldValue);
+        // Claude: a property never written to is changed only while it still
+        // shows its original text; if the program has since put something else
+        // there (a tab name, a window title), it is left alone
+        if (not item.Applied) and (ws <> item.OldValue) then
+        begin
+          item.Applied:= GetStrProp(item.Obj, item.Propname) = item.OldValue;
+        end;
+        if item.Applied then
+        begin
+          SetStrProp(item.Obj, item.Propname, ws);
+          fTranslatedCount:= fTranslatedCount + 1;
+        end;
       end;
     end;
   end;
@@ -478,10 +505,15 @@ begin
               if ppi <> nil then
               begin
                 if remember then
-                RememberProperty(AObject, Propname, old, ItemCollection);
+                RememberProperty(AObject, Propname, old, ItemCollection, true);
                 SetStrProp(AObject, ppi, ws);
               end;
-            end;
+            end
+            // Claude: unchanged text is tracked too, so that a translation added
+            // later (Language Editor, Apply) can reach it. Components only: they
+            // report being freed, other objects do not.
+            else if remember and (AObject is TComponent) then
+            RememberProperty(AObject, PropName, old, ItemCollection, false);
           end;
         end;
       end;
@@ -509,7 +541,8 @@ end;
 destructor TCETranslationItemCollection.Destroy;
 begin
   ClearItems;
-  fList.Free;
+  // Claude: nil, because free notifications can still arrive during inherited
+  FreeAndNil(fList);
   inherited;
 end;
 
@@ -520,6 +553,25 @@ function TCETranslationItemCollection.Add: TCETranslationItem;
 begin
   Result:= TCETranslationItem.Create;
   fList.Add(Result);
+end;
+
+{*------------------------------------------------------------------------------
+  Claude: forget the pointer to a remembered object that is being freed
+-------------------------------------------------------------------------------}
+procedure TCETranslationItemCollection.Notification(AComponent: TComponent;
+    Operation: TOperation);
+var
+  i: Integer;
+begin
+  inherited;
+  if (Operation = opRemove) and (fList <> nil) then
+  begin
+    for i:= 0 to Count - 1 do
+    begin
+      if Items[i].Obj = AComponent then
+      Items[i].Obj:= nil;
+    end;
+  end;
 end;
 
 {*------------------------------------------------------------------------------
