@@ -24,6 +24,15 @@ git, the commit messages, `CHANGELOG.md` and the saved chats of this project. No
 
 ## 2026-11-28
 
+### CA-020 [feature] Language support
+Deferred for lack of a user with another language; taken up in 1.07 after a report of Chinese font
+trouble, and closed 2026-11-28 when Derell was content with the language editor. Tools > Translate
+CubicAdventurer is back and was reworked from his testing, using a copy of English. Known limits at
+closing: translation is partial (some menu items, sub-menus, the Options dialog and other text stay
+in English), and `Locale/default.pot` dates from 2012 and lacks many newer strings (only the editor's
+new ones were added). The dxgettext tools that rebuilt it were deleted on 2026-10-27 (the commit
+before the deletion is bf3816f; GNU gettext is an alternative).
+
 ### CA-105 [task] Tips and Tricks: how to "rename" a language file
 Opened and closed 2026-11-28 (1.07). Derell's idea after Save As was removed from the language
 editor: New already makes a copy under another name. Added a Tips and Tricks section on copying

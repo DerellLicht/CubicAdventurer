@@ -100,12 +100,6 @@ Nice-to-have ideas, taken up when there is no bug list to work on.
   the tray reports this or feels strongly about it, take it up then. The tray icon itself still
   works for each window (tip, left click, menu).
 
-- **CA-020 [feature] Language support.** The Language menu and the translation editor (CA-102)
-  are available, but translation is partial: menus partly translate (sub-menus and some items
-  do not), and the Options dialog and other text stay in English. `Locale/default.pot` (the
-  list of English strings) is old: it dates from 2012 and lacks newer strings; the dxgettext
-  tools that rebuilt it were deleted on 2026-10-27 (commit before the deletion: bf3816f; or
-  use GNU gettext). Take up when a user with another language asks.
 - **CA-022 [feature] High-DPI support** (users report it is missing; the README says it
   is not supported). Findings of 2026-11-03, from reading the repo only (nothing was run at
   a scaled display). The chat is saved as `Documents/High-DPI support plan.md`; its remark
