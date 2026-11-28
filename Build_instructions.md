@@ -239,7 +239,8 @@ After the version is built and checked (steps 1 to 3 of "Packaging a release"):
 
     make portable
 
-This first checks that `portable\` has not fallen behind the repo (see below), then copies
+This first makes `portable\Locale` match `Locale` (`make sync-locale` does only that step) and
+checks that the rest of `portable\` has not fallen behind the repo (see below). It then copies
 `CubicAdventurer.exe`, `7z.dll`, `README.md` and `CHANGELOG.md` into `portable\` and writes
 `portable\CubicAdventurerV<version>.portable.zip`. Each run first deletes the zip files already in
 `portable\`, so only the newest one is there. `make portable` does not depend on `make dist`, and
@@ -254,7 +255,10 @@ delete them anyway).
 
 The skeleton is a copy, so it can fall behind. `make portable` (or `make check-portable`) compares
 `Skins` and `Locale` with the repo root, and each file in `portable\Documents` with its twin in
-`Documents`, prints every difference and stops. Update `portable\` to match. The check cannot
+`Documents`, prints every difference and stops. Update `portable\` to match. For `Locale`,
+`make sync-locale` does this: it copies new and changed files, and deletes any that are only in
+`portable\Locale`. Commit what it changes. `make release` and `make update` check before they
+sync, so they stop if the committed copy is out of date. The check cannot
 see a change to the file list in `installer\CubicAdventurer.iss`, so when that list changes,
 update `portable\` by hand. To see exactly what the installer ships: `make installer`, uninstall the
 program (an upgrade install never removes files that a newer installer no longer ships, so only a

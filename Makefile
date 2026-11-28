@@ -11,6 +11,7 @@
 #   make install        install silently with the setup that "make installer" built (builds nothing)
 #   make dist           installer, zipped for upload
 #   make portable       portable edition (no installer), zipped for upload; see Build_instructions.md
+#   make sync-locale    make portable/Locale match Locale (make portable does it)
 #   make check-portable check that the committed portable/ folder matches Skins, Locale and Documents
 #   make release        first release of this version: tag, push, create the GitHub release
 #   make update         refresh the release notes and uploaded zip of an existing release
@@ -38,7 +39,7 @@ SETUP_ZIP = installer/output/$(APP)V$(VERSION).setup.zip
 PORTABLE_DIR = portable
 PORTABLE_ZIP = $(PORTABLE_DIR)/$(APP)V$(VERSION).portable.zip
 
-.PHONY: all version sync-version check check-exe installer install install_raw do_inst dist portable check-portable stop release update retag re-release check-clean sha256 clean help
+.PHONY: all version sync-version check check-exe installer install install_raw do_inst dist portable sync-locale check-portable stop release update retag re-release check-clean sha256 clean help
 
 all: help
 
@@ -51,6 +52,7 @@ help:
 	@echo "make install_raw    install the built setup interactively"
 	@echo "make dist           the installer, zipped for upload"
 	@echo "make portable       the portable edition ($(PORTABLE_ZIP)), zipped for upload"
+	@echo "make sync-locale    make portable/Locale match Locale (make portable does it)"
 	@echo "make check-portable check portable/ matches Skins, Locale and Documents (make portable does it)"
 	@echo "make release        first release of $(TAG): tag, push, GitHub release"
 	@echo "make update         refresh the notes and zip of an existing release"
@@ -108,15 +110,21 @@ dist: installer
 # clean installed program folder without the files that change with every version (and
 # without 7z.dll, which is large), and with a settings.path that holds just ".\".  The exe,
 # 7z.dll, README and CHANGELOG are copied in here, and .gitignore keeps them out of git.
-# check-portable first makes sure the committed copies have not fallen behind the repo.
+# Claude: sync-locale first brings portable/Locale up to date; then check-portable makes
+# sure the other committed copies have not fallen behind the repo.
 # Settings files that a
 # test run inside portable/ may have written are left out of the zip.  The zip is left in
 # portable/ too; each run first deletes the zip files already there (and never packs them).
 # Independent of "dist": it reads nothing from installer/output and writes nothing there.
-portable: check check-portable
+portable: check sync-locale check-portable
 	cp $(EXE) 7z.dll README.md CHANGELOG.md $(PORTABLE_DIR)/
 	rm -f $(PORTABLE_DIR)/*.zip
 	cd $(PORTABLE_DIR) && zip -r $(notdir $(PORTABLE_ZIP)) . -x 'unins*' settings.xml layout.xml sessions.xml bookmarks.xml perfolder.dat '*.zip'
+
+# Claude: makes portable/Locale an exact copy of Locale; files only in portable/Locale are
+# deleted.  The changes still have to be committed.
+sync-locale:
+	@$(PYTHON) tools/sync_locale.py Locale $(PORTABLE_DIR)/Locale
 
 # portable/ holds copies of repo files, so it can fall behind.  Skins and Locale are shipped whole,
 # so they are compared as folders.  The installer ships only some of Documents, so each file in
@@ -145,10 +153,12 @@ check-clean:
 		exit 1; \
 	fi
 
+# Claude: release and update run check-portable first, before sync-locale can change anything,
+# so they never go ahead while the committed portable/ folder is out of date.
 # First release of a version: tag HEAD, push the tag, create the GitHub release with the notes
 # from CHANGELOG.md and the zipped installer.  Fails at "git tag" if the tag already exists;
 # use "make update" for that.  Needs the gh CLI, signed in.
-release: check-clean dist portable stop
+release: check-portable check-clean dist portable stop
 	@echo Preparing GitHub release $(TAG)...
 	$(PYTHON) tools/release_notes.py $(VERSION) > temp_notes.md
 	git tag $(TAG)
@@ -159,7 +169,7 @@ release: check-clean dist portable stop
 
 # Refreshes an existing release: replaces the notes and (with --clobber) the uploaded zip; creates
 # the release if it does not exist yet.  Does not move the tag; see "retag".
-update: check-clean dist portable stop
+update: check-portable check-clean dist portable stop
 	@echo Updating release $(TAG)...
 	$(PYTHON) tools/release_notes.py $(VERSION) > temp_notes.md
 	@if gh release view $(TAG) -R $(GH_REPO) >/dev/null 2>&1; then \
