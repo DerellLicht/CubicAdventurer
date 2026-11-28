@@ -2844,3 +2844,7 @@ msgstr ""
 #: fCE_PoEditor.pas
 msgid "The language file could not be deleted."
 msgstr ""
+
+#: fCE_PoEditor.pas
+msgid "data changed"
+msgstr ""

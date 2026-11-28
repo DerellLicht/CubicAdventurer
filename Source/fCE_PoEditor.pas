@@ -413,8 +413,11 @@ begin
   Result:= true;
   if IsChanged then
   begin
-    res:= WideMessageBox(Handle, _('Save changes before closing?'),
-                         _('Save changes?'), MB_ICONQUESTION or MB_YESNOCANCEL);
+    // Claude: the title comes first. It names the editor, because this box can
+    // appear away from the editor window, for instance when CA is exiting
+    res:= WideMessageBox(Handle, _('Language Editor') + ': ' + _('data changed'),
+                         _('Save changes before closing?'),
+                         MB_ICONQUESTION or MB_YESNOCANCEL);
     if res = idYes then
     SaveToFile(fActiveFile)
     else if res = idCancel then
