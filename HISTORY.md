@@ -22,6 +22,13 @@ git, the commit messages, `CHANGELOG.md` and the saved chats of this project. No
   CA-060 on is unique.
 - CA-016 once held four unrelated items. It was split on 2026-10-27 (see that day).
 
+## 2026-11-28
+
+### CA-105 [task] Tips and Tricks: how to "rename" a language file
+Opened and closed 2026-11-28 (1.07). Derell's idea after Save As was removed from the language
+editor: New already makes a copy under another name. Added a Tips and Tricks section on copying
+a language, removing the original, and what an update does to the language files.
+
 ## 2026-11-27
 
 ### CA-100 [bug] Non-English text is garbled after restarting CA

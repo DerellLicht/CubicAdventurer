@@ -48,9 +48,6 @@ object CEPoEditor: TCEPoEditor
       object SpTBXItem1: TSpTBXItem
         Action = act_save
       end
-      object SpTBXItem5: TSpTBXItem
-        Action = act_saveas
-      end
       object SpTBXSeparatorItem2: TSpTBXSeparatorItem
       end
       object SpTBXItem2: TSpTBXItem
@@ -219,7 +216,7 @@ object CEPoEditor: TCEPoEditor
           Header.Font.Style = []
           Header.MainColumn = 1
           Header.Options = [hoAutoResize, hoColumnResize, hoDrag, hoShowSortGlyphs, hoVisible]
-          Header.SortColumn = 1
+          Header.SortColumn = 0
           Header.Style = hsPlates
           LineStyle = lsSolid
           TabOrder = 0
@@ -409,12 +406,6 @@ object CEPoEditor: TCEPoEditor
       Caption = 'Close'
       Hint = 'Close the editor'
       OnExecute = act_closeExecute
-    end
-    object act_saveas: TAction
-      Caption = 'Save As...'
-      ImageIndex = 71
-      OnExecute = act_saveasExecute
-      OnUpdate = act_Update
     end
   end
 end
