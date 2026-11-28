@@ -20,9 +20,6 @@ Last updated: 2026-11-28 (version 1.07 in progress).
   language file, the first Alt-Shift-E went to Edit and the second to Equipment. So the keys taken
   depend on the menu names in the language in use. Changed in 1.07 (with the CA-104 trial): the
   Hotkeys page now names the menu that takes a combination. Awaiting Derell's check.
-  Also seen 2026-11-28: the chart showed Ctrl+0 as free, but pressing it did not open the Language
-  Editor, and nothing happened in EPIM Mail, which lists Ctrl+0 as one of its shortcuts. Cause
-  unknown; Derell is turning EPIM's shortcuts off and will try it here.
 
 - **CA-101 [task] Tips and Tricks: explain font settings** (from GitHub #4, a font that
   looks larger on a high-resolution laptop). The font discussion is on hold until #4 has been
