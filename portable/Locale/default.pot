@@ -2844,3 +2844,75 @@ msgstr ""
 #: fCE_PoEditor.pas
 msgid "The language file could not be deleted."
 msgstr ""
+
+#: fCE_PoEditor.pas
+msgid "data changed"
+msgstr ""
+
+#: fCE_OptionsPage_Hotkeys.dfm
+msgid "Show free keys"
+msgstr ""
+
+#: fCE_HotkeyChart.pas
+msgid "Free Hotkeys"
+msgstr ""
+
+#: fCE_HotkeyChart.pas
+msgid "Use"
+msgstr ""
+
+#: fCE_HotkeyChart.pas
+msgid "Key alone"
+msgstr ""
+
+#: fCE_HotkeyChart.pas
+msgid "Free"
+msgstr ""
+
+#: fCE_HotkeyChart.pas
+msgid "Used"
+msgstr ""
+
+#: fCE_HotkeyChart.pas
+msgid "Best avoided"
+msgstr ""
+
+#: fCE_HotkeyChart.pas
+msgid "Point at a box to see what it is."
+msgstr ""
+
+#: fCE_HotkeyChart.pas
+msgid "Already assigned to this command"
+msgstr ""
+
+#: fCE_HotkeyChart.pas
+msgid "Used by the %s menu"
+msgstr ""
+
+#: fCE_HotkeyChart.pas
+msgid "Used by Windows to close a window"
+msgstr ""
+
+#: fCE_HotkeyChart.pas
+msgid "Needed for typing"
+msgstr ""
+
+#: fCE_HotkeyChart.pas
+msgid "Needed for editing text"
+msgstr ""
+
+#: fCE_HotkeyChart.pas
+msgid "Windows uses it for menus"
+msgstr ""
+
+#: fCE_HotkeyChart.pas
+msgid "Types a character on some keyboards (AltGr)"
+msgstr ""
+
+#: fCE_HotkeyChart.pas
+msgid "Taken by Windows or another program"
+msgstr ""
+
+#: fCE_HotkeyChart.pas
+msgid "Free: nothing found using it"
+msgstr ""
