@@ -32,19 +32,15 @@ Nice-to-have ideas, taken up when there is no bug list to work on.
 - **CA-106 [feature] Language files changed by the user miss our later fixes.** To be considered
   later (Derell, 2026-11-28). For now the installer keeps a changed file as it is, so it gets none
   of our later corrections to that language, and new program text appears in English.
+  Why it is tricky (Derell, 2026-11-28):
+  - A user's own update may be sent to us and become the official file. Replacing their copy would
+    then be fine, but the installer cannot tell that this is the case.
+  - Our updated file may have only some strings translated, while the user has edited the same file.
+    That needs a merge, including strings that both sides translated differently.
+  **On hold until someone actually produces a translation file** (in his experience many ask for
+  them, but few type in all the strings).
 
 ## Deferred (not started)
-
-- **CA-086 [bug] Turning the tray icon on disables the taskbar button's window previews.** Found by
-  Derell on 2026-11-12 while testing CA-081. With the tray icon off and several windows open,
-  hovering the CubicAdventurer taskbar button shows a preview of every window, and one can be
-  clicked to pick it. With the tray icon on, the hover shows nothing at all, and the taskbar button
-  is not drawn as active even when its window is. Derell did not click the button to see if anything
-  else happens. Cause not investigated (the tray component, `TJvTrayIcon` with Visibility
-  `tvVisibleTaskBar, tvVisibleTaskList`, is only a suspect, unverified). Derell decided on
-  2026-11-12 to give up on the tray icon, which he finds of little use; if a user who relies on
-  the tray reports this or feels strongly about it, take it up then. The tray icon itself still
-  works for each window (tip, left click, menu).
 
 - **CA-022 [feature] High-DPI support** (users report it is missing; the README says it
   is not supported). Findings of 2026-11-03, from reading the repo only (nothing was run at
@@ -65,6 +61,20 @@ Nice-to-have ideas, taken up when there is no bug list to work on.
     when settings are used at a different scale; pixel sizes hard-coded in the code.
   - First step when taken up: screenshots at 150% (main window with a few panels open, and
     the Options dialog) from the Windows 11 laptop or a user; not from the desktop.
+  - Derell, 2026-11-28: to be talked about at some point. The first display-scaling report
+    (GitHub #4) looks solved by choosing a smaller font. He expects the controls, which use the
+    system desktop font, probably to scale like other dialog-based programs (not tested).
+
+- **CA-086 [bug] Turning the tray icon on disables the taskbar button's window previews.** Found by
+  Derell on 2026-11-12 while testing CA-081. With the tray icon off and several windows open,
+  hovering the CubicAdventurer taskbar button shows a preview of every window, and one can be
+  clicked to pick it. With the tray icon on, the hover shows nothing at all, and the taskbar button
+  is not drawn as active even when its window is. Derell did not click the button to see if anything
+  else happens. Cause not investigated (the tray component, `TJvTrayIcon` with Visibility
+  `tvVisibleTaskBar, tvVisibleTaskList`, is only a suspect, unverified). Derell decided on
+  2026-11-12 to give up on the tray icon, which he finds of little use; if a user who relies on
+  the tray reports this or feels strongly about it, take it up then. The tray icon itself still
+  works for each window (tip, left click, menu).
 
 ## Misc tasks
 
