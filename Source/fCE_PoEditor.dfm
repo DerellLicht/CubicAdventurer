@@ -219,7 +219,7 @@ object CEPoEditor: TCEPoEditor
           Header.Font.Style = []
           Header.MainColumn = 1
           Header.Options = [hoAutoResize, hoColumnResize, hoDrag, hoShowSortGlyphs, hoVisible]
-          Header.SortColumn = 1
+          Header.SortColumn = 0
           Header.Style = hsPlates
           LineStyle = lsSolid
           TabOrder = 0
