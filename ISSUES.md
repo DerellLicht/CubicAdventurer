@@ -6,12 +6,17 @@ once confirmed. When an item is fixed, dropped or closed, move it to `HISTORY.md
 first, with how it ended) and describe the fix in `CHANGELOG.md`.
 
 Entry format: `CA-nnn  [bug|feature|task]  short title`, then a few lines of detail.
-Numbers are never reused (highest used so far: CA-102). The exception is CA-051 to CA-059,
+Numbers are never reused (highest used so far: CA-104). The exception is CA-051 to CA-059,
 which were reused before 2026-10-30; `HISTORY.md` labels those.
 
 Last updated: 2026-11-28 (version 1.07 in progress).
 
 ## Open bugs and gaps
+
+- **CA-103 [bug] Hotkeys: Alt-Shift-T is offered as available but opens the Tools menu**
+  (Derell, 2026-11-28). He assigned it to Tools > Translate CubicAdventurer; the Hotkeys page
+  showed it as free, but pressing it only opens the Tools menu. Cause not investigated; check
+  whether other menu letters behave the same way.
 
 - **CA-101 [task] Tips and Tricks: explain font settings** (from GitHub #4, a font that
   looks larger on a high-resolution laptop). On hold until #4 has been discussed; do not
@@ -30,6 +35,12 @@ Last updated: 2026-11-28 (version 1.07 in progress).
 ## Wishlist
 
 Nice-to-have ideas, taken up when there is no bug list to work on.
+
+- **CA-104 [feature] Hotkeys: show which key combinations are free.** To be discussed before any
+  work (Derell, 2026-11-28). He tried about five combinations before finding one reported as
+  available. The available / not available message works well, but trial and error is
+  frustrating. His idea: a pop-up keyboard picture marking free and assigned keys, updated for
+  each Ctrl / Shift / Alt combination. Related: CA-103.
 
 - **CA-097 [feature] File Search: a trailing `\` in an Exclude mask means a folder.** Not started;
   to be considered at leisure (2026-11-27). Typing `.git\` or `obj\` under Exclude File Masks
