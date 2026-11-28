@@ -64,6 +64,9 @@ Nice-to-have ideas, taken up when there is no bug list to work on.
   - Derell, 2026-11-28: to be talked about at some point. The first display-scaling report
     (GitHub #4) looks solved by choosing a smaller font. He expects the controls, which use the
     system desktop font, probably to scale like other dialog-based programs (not tested).
+    Code check the same day: the main window, file lists, several panels and a few other places
+    take the desktop icon font (`SetDesktopIconFonts`). Not all do: for example, the Options dialog
+    and the new hotkey chart specify Tahoma in their form files and do not call it.
 
 - **CA-086 [bug] Turning the tray icon on disables the taskbar button's window previews.** Found by
   Derell on 2026-11-12 while testing CA-081. With the tray icon off and several windows open,
