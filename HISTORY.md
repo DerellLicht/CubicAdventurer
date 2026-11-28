@@ -24,6 +24,15 @@ git, the commit messages, `CHANGELOG.md` and the saved chats of this project. No
 
 ## 2026-11-28
 
+### CA-103 [bug] Hotkeys: Alt-Shift-T was offered as available but opens the Tools menu
+Opened and closed 2026-11-28 (1.07). The menu bar takes Alt and Alt+Shift with the first letter of
+each menu name, so the keys taken depend on the language in use. The Hotkeys page checked only CA's
+commands. Fixed with CA-104: the message and the chart now name the menu. Derell: resolved.
+
+### CA-107 [task] Check that an update keeps changed language files
+Opened and closed 2026-11-28 (1.07). Derell tested the installer: updates do not touch his own
+`English (dialect)` language file.
+
 ### CA-104 [feature] Hotkeys: show which key combinations are free
 Opened and closed 2026-11-28 (1.07). Added: Options > Hotkeys > Show free keys, a chart with
 modifier rows (key alone, Ctrl, Alt, Ctrl+Shift, Alt+Shift) and key columns (A-Z; 0-9 and F1-F12).

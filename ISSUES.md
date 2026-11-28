@@ -13,14 +13,6 @@ Last updated: 2026-11-28 (version 1.07 in progress).
 
 ## Open bugs and gaps
 
-- **CA-103 [bug] Hotkeys: Alt-Shift-T is offered as available but opens the Tools menu**
-  (Derell, 2026-11-28). He assigned it to Tools > Translate CubicAdventurer; the Hotkeys page
-  showed it as unassigned, but pressing it only opens the Tools menu. His tests: Alt-Shift-letter
-  goes to the menu bar item starting with that letter. With Tools renamed to Equipment in a
-  language file, the first Alt-Shift-E went to Edit and the second to Equipment. So the keys taken
-  depend on the menu names in the language in use. Changed in 1.07 (with the CA-104 trial): the
-  Hotkeys page now names the menu that takes a combination. Awaiting Derell's check.
-
 - **CA-101 [task] Tips and Tricks: explain font settings** (from GitHub #4, a font that
   looks larger on a high-resolution laptop). The font discussion is on hold until #4 has been
   discussed; do not add it to `Documents/Tips_and_Tricks.md` before then. Other changes to
@@ -31,12 +23,7 @@ Last updated: 2026-11-28 (version 1.07 in progress).
 
 ## Checks still owed
 
-- **CA-107 [task] Check that an update keeps changed language files** (1.07 installer). Install,
-  change one language and delete another with the language editor, create one under a new name,
-  then install a newer build over it: the changed one should be kept, the deleted one should stay
-  deleted, the new one should be untouched and the rest updated. Then uninstall and check that only
-  the new-named one is left under `Locale`. The script's keep-or-replace decisions were tested with
-  stand-ins for the installer functions; the installer itself has not been run.
+(none at the moment)
 
 ## Wishlist
 
@@ -46,14 +33,12 @@ Nice-to-have ideas, taken up when there is no bug list to work on.
   later (Derell, 2026-11-28). For now the installer keeps a changed file as it is, so it gets none
   of our later corrections to that language, and new program text appears in English.
 
-- **CA-097 [feature] File Search: a trailing `\` in an Exclude mask means a folder.** Not started;
-  to be considered at leisure (2026-11-27). Typing `.git\` or `obj\` under Exclude File Masks
-  would skip any folder of that name without searching it. Today `*\.git\*` only hides the
-  results (the folder is still searched), and `.git\` matches nothing. Full `.gitignore` syntax
-  is not proposed: partial support would mislead Git users, and others do not know it. Open
-  points: how users learn of it (an example on the Filters tab, or Tips and Tricks), and what
-  happens when Include masks are also given. Workaround for hidden folders such as `.git`:
-  clear the Hidden box on the Size & Attributes tab (this also leaves out hidden files).
+- **CA-097 [feature] File Search: a trailing `\` in an Exclude mask means a folder.** Built
+  2026-11-28, awaiting Derell's test. A line such as `.git\` or `obj\` under Exclude File Masks
+  skips every folder of that name: it is not searched or listed. Include masks do not override it,
+  and the starting folder is always searched. Users learn of it from a tooltip on the Exclude box
+  and from Tips and Tricks. Full `.gitignore` syntax is not proposed: partial support would
+  mislead Git users, and others do not know it.
 
 - **CA-082 [feature] Linked Multiple Windows ("derelict mode").** Not started; on Derell's
   think-about list (2026-11-11). A third mode in Options > General, beside Single Instance

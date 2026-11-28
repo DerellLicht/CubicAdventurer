@@ -154,6 +154,7 @@ type
     procedure Clear; override;
     procedure Assign(Source: TPersistent); override;
     function Matches(const Folder, FileName: WideString): Boolean;
+    function IsExcludedFolder(const Folder, FolderName: WideString): Boolean;
   published
     property FileName: WideString read fFileName write SetFileName;
     property Location: WideString read fLocation write SetLocation;
@@ -1165,6 +1166,45 @@ begin
   end;
 end;
 
+// Claude: True if an exclude mask ending in '\' (such as .git\) names this folder,
+// so it must be neither searched nor listed.  Folder is its parent, ending in '\'.
+// As with file masks, a mask with another '\' in it is compared with the whole path,
+// any other with the folder's name only.  Include masks do not override this.
+function TFileCriteria.IsExcludedFolder(const Folder, FolderName: WideString): Boolean;
+var
+  I: Integer;
+  Mask: WideString;
+  Target: WideString;
+begin
+  Result := False;
+  for I := 0 to Filters.Count - 1 do
+  begin
+    Mask := Trim(Filters[I]);
+    if (Length(Mask) > 0) and (Mask[1] = ExcludeSign) then
+    begin
+      Delete(Mask, 1, 1);
+    end;
+    if (Length(Mask) < 2) or (Mask[1] = IncludeSign) or (Mask[Length(Mask)] <> '\') then
+    begin
+      Continue;
+    end;
+    Delete(Mask, Length(Mask), 1);
+    if Pos('\', Mask) > 0 then
+    begin
+      Target := Folder + FolderName;
+    end
+    else
+    begin
+      Target := FolderName;
+    end;
+    if WildcardMatches(PWideChar(Target), PWideChar(Mask)) then
+    begin
+      Result := True;
+      Exit;
+    end;
+  end;
+end;
+
 function TFileCriteria.GetTargetPaths: TTargetPaths;
 var
   I: Integer;
@@ -1777,6 +1817,9 @@ begin
                   (not LongBool(FindData.dwFileAttributes and FILE_ATTRIBUTE_DIRECTORY) or
                   ((FindData.cFileName[0] <> '.') or ((FindData.cFileName[1] <> #0) and
                   ((FindData.cFileName[1] <> '.') or (FindData.cFileName[2] <> #0))))) and
+                  // Claude: a folder excluded by name is not listed either
+                  not (LongBool(FindData.dwFileAttributes and FILE_ATTRIBUTE_DIRECTORY) and
+                    ActiveCriteria.Files.IsExcludedFolder(Path, WideString(FindData.cFileName))) and
                   IsAcceptable(Path, FindData)
                then
                begin
@@ -1807,7 +1850,8 @@ begin
               if LongBool(FindData.dwFileAttributes and FILE_ATTRIBUTE_DIRECTORY) and
                  not LongBool(FindData.dwFileAttributes and SubfolderOffAttrs) and
                 ((FindData.cFileName[0] <> '.') or ((FindData.cFileName[1] <> #0) and
-                ((FindData.cFileName[1] <> '.') or (FindData.cFileName[2] <> #0))))
+                ((FindData.cFileName[1] <> '.') or (FindData.cFileName[2] <> #0)))) and
+                not ActiveCriteria.Files.IsExcludedFolder(Path, WideString(FindData.cFileName))
               then
                 SearchIn(Path + WideString(FindData.cFileName) + '\');
             until not Windows.FindNextFileW(Handle, FindData);

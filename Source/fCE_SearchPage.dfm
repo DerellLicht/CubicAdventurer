@@ -162,7 +162,10 @@ inherited CESearchPage: TCESearchPage
           Width = 199
           Height = 108
           Anchors = [akLeft, akTop, akRight, akBottom]
+          Hint = 'End a line with \ to skip folders with that name, such as .git\'
+          ParentShowHint = False
           ScrollBars = ssVertical
+          ShowHint = True
           TabOrder = 1
           WordWrap = False
         end

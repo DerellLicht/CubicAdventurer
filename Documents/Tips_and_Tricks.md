@@ -260,6 +260,12 @@ folder names and background colors for files with the System, Read-only or Hidde
 location box starts out with the folder shown in the tab you were in, so searching "from here"
 needs no typing.
 
+**Skipping folders.** On the **Filters** tab, end a line under **Exclude File Masks** with `\` to
+skip every folder with that name. For example, `.git\` leaves out Git's folders, and `obj\` leaves
+out build output. The search does not look inside a skipped folder, so Include masks cannot bring
+back files from it. Wildcards work too: `backup*\` skips `backup`, `backup2` and `backup-old`. The
+folder you start the search in is always searched.
+
 ## Toolbars and the Customize dialog
 
 **Tools > Customize...** opens a small window with three tabs.
