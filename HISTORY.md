@@ -24,6 +24,15 @@ git, the commit messages, `CHANGELOG.md` and the saved chats of this project. No
 
 ## 2026-11-28
 
+### CA-104 [feature] Hotkeys: show which key combinations are free
+Opened and closed 2026-11-28 (1.07). Added: Options > Hotkeys > Show free keys, a chart with
+modifier rows (key alone, Ctrl, Alt, Ctrl+Shift, Alt+Shift) and key columns (A-Z; 0-9 and F1-F12).
+The rows and keys-across layout were Derell's choices, as was leaving out Shift alone, Ctrl+Alt and
+Ctrl+Alt+Shift. He found it better and clearer than the keyboard picture he first imagined. Known
+limits: "free" means nothing was found. CA's own use is reported first, so other programs are not
+checked for that key. With EPIM Mail, Ctrl+Shift+S showed as taken, while Ctrl+0, also on EPIM's
+list, showed as free (see CA-103).
+
 ### CA-102 [task] Test the language editor
 Opened and closed 2026-11-28 (1.07). Goal: the windows open and every control works without errors;
 translation quality was not tested. Derell tested with a copy of English that he could read. His

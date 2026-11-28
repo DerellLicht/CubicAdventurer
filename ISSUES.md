@@ -20,6 +20,9 @@ Last updated: 2026-11-28 (version 1.07 in progress).
   language file, the first Alt-Shift-E went to Edit and the second to Equipment. So the keys taken
   depend on the menu names in the language in use. Changed in 1.07 (with the CA-104 trial): the
   Hotkeys page now names the menu that takes a combination. Awaiting Derell's check.
+  Also seen 2026-11-28: the chart showed Ctrl+0 as free, but pressing it did not open the Language
+  Editor, and nothing happened in EPIM Mail, which lists Ctrl+0 as one of its shortcuts. Cause
+  unknown; Derell is turning EPIM's shortcuts off and will try it here.
 
 - **CA-101 [task] Tips and Tricks: explain font settings** (from GitHub #4, a font that
   looks larger on a high-resolution laptop). The font discussion is on hold until #4 has been
@@ -45,19 +48,6 @@ Nice-to-have ideas, taken up when there is no bug list to work on.
 - **CA-106 [feature] Language files changed by the user miss our later fixes.** To be considered
   later (Derell, 2026-11-28). For now the installer keeps a changed file as it is, so it gets none
   of our later corrections to that language, and new program text appears in English.
-
-- **CA-104 [feature] Hotkeys: show which key combinations are free.** To be discussed before any
-  work (Derell, 2026-11-28). He tried about five combinations before finding one reported as
-  available. The available / not available message works well, but trial and error is
-  frustrating. His idea: a pop-up keyboard picture marking free and assigned keys, updated for
-  each Ctrl / Shift / Alt combination. Related: CA-103.
-  **Trial built 2026-11-28, awaiting Derell's reaction:** Options > Hotkeys > Show free keys. A
-  chart with modifier rows and key columns (A-Z; 0-9 and F1-F12), no scrolling. At his request
-  Shift alone, Ctrl+Alt and Ctrl+Alt+Shift are left out (typing; AltGr; too awkward). Code: `Source/fCE_HotkeyChart.pas`.
-  Other programs also take keys (his EPIM Mail uses Ctrl-Shift-T and others). Possible partial
-  check, not tried: Windows `RegisterHotKey` fails for a combination already registered as a global
-  hotkey (register, then unregister at once). It would not name the program, and would miss
-  programs that catch keys another way; it is not known which way EPIM does it.
 
 - **CA-097 [feature] File Search: a trailing `\` in an Exclude mask means a folder.** Not started;
   to be considered at leisure (2026-11-27). Typing `.git\` or `obj\` under Exclude File Masks
