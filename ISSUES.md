@@ -35,11 +35,6 @@ Last updated: 2026-11-28 (version 1.07 in progress).
   the new-named one is left under `Locale`. The script's keep-or-replace decisions were tested with
   stand-ins for the installer functions; the installer itself has not been run.
 
-- **CA-102 [task] Test the language editor** (Tools > Translate CubicAdventurer, back in 1.07).
-  Goal: the windows open and every control works without errors; translation quality is not
-  being tested. Editing changes `Locale\<language>\default.po`, so back up the `Locale`
-  folder first.
-
 ## Wishlist
 
 Nice-to-have ideas, taken up when there is no bug list to work on.

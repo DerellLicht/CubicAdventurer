@@ -24,6 +24,12 @@ git, the commit messages, `CHANGELOG.md` and the saved chats of this project. No
 
 ## 2026-11-28
 
+### CA-102 [task] Test the language editor
+Opened and closed 2026-11-28 (1.07). Goal: the windows open and every control works without errors;
+translation quality was not tested. Derell tested with a copy of English that he could read. His
+testing led to the fixes and design changes in 1.07, including Delete, no Save As or file paths, and
+a warning about unsaved changes when CA exits.
+
 ### CA-020 [feature] Language support
 Deferred for lack of a user with another language; taken up in 1.07 after a report of Chinese font
 trouble, and closed 2026-11-28 when Derell was content with the language editor. Tools > Translate
