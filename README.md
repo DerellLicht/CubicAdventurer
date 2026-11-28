@@ -54,11 +54,9 @@ The libraries built into the program, and their authors and licenses, are listed
 
 ## NOTE regarding project status
 
-***This is a beta release of this program !!***
+***This is an early release of this program***
 
-I have tested what I can think of, but I'm one user, on one computer.  
-
-This build is a Debug build, which will generate error dialogs in some cases.  
+I have tested what I can think of, but new users can always find more !!  
 Please report any such errors, and any other issues you observe, on the
 [Issues](https://github.com/DerellLicht/CubicAdventurer/issues)
 page of this repository.  
@@ -80,19 +78,6 @@ Another, more complete repository was found in the
 [Google Code](https://code.google.com/archive/p/cubicexplorer/source/default/source) 
 archive, which is where the sources for version 1582 were located.
 We ultimately merged the two versions together to create `CubicAdventurer`.
-
-##  Missing or changed elements
-Some elements of the original are either removed from this program, or simply are not tested yet.
-
-- Language support is only partial. The Language menu lists many languages and most menu items get translated, but the Options dialog and some other text stay in English. 
-- No support for high-DPI displays
-- The built-in text editor is very rudimentary; there is no built-in support for 
-  configuring syntax-highlighting settings, and other aspects are minimal.  
-  It remains available (via F7 key, after clicking on a filename), but most users are
-  better off dragging a file to their own program editors.
-- not tested: treat zip (etc) archives as folders
-- not tested: File search, the media player and the image viewer.
-- not tested: non-English (non-ASCII) text in saved settings and in thumbnails of text files.
 
 ##  Introducing the development team
 
