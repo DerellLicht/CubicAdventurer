@@ -138,6 +138,8 @@ type
     procedure SetActiveLanguage(const Value: WideString);
     procedure SetDomainName(const Value: String);
     procedure SetIsChanged(const Value: Boolean);
+    procedure ShowFileInTitle;
+    procedure SwitchToFile(const AFilePath: WideString);
     procedure SetLocaleDir(const Value: WideString);
     procedure SetPOT_Rev(const Value: Integer);
     { Private declarations }
@@ -472,6 +474,7 @@ begin
     if dlg.Execute then
     begin
       SaveToFile(dlg.FileName);
+      SwitchToFile(dlg.FileName);
     end;
   finally
     dlg.Free;
@@ -497,7 +500,7 @@ begin
   if Sender = act_save then
   act_save.Enabled:= IsChanged
   else if Sender = act_saveas then
-  act_saveas.Enabled:= fActiveLanguage <> ''
+  act_saveas.Enabled:= fActiveFile <> ''
   else if Sender = act_apply then
   act_apply.Enabled:= not IsApplyed;
 end;
@@ -561,6 +564,7 @@ begin
   PoItemStrID.Clear;
   PoItemStrMsg.Clear;
   fActiveFile:= '';
+  ShowFileInTitle;
   fActiveLanguage:= '';
   ResetChanged;
   GetPOLanguageList(fLocaleDir, fDomainName, poFileList);
@@ -609,6 +613,7 @@ begin
   if not FileExists(AFilePath) then
   Exit;
   fActiveFile:= AFilePath;
+  ShowFileInTitle;
   POFile.LoadFromFile(AFilePath);
   // Header info
   HeaderInfo.Clear;
@@ -956,6 +961,52 @@ begin
   fActiveLanguage:= Value;
   LoadFromFile(poFileList.Values[Value]);
   LanguagesCombo.ItemIndex:= LanguagesCombo.Items.IndexOf(Value);
+end;
+
+{*------------------------------------------------------------------------------
+  Claude: show in the window title which file Save and Apply write to
+-------------------------------------------------------------------------------}
+procedure TCEPoEditor.ShowFileInTitle;
+var
+  form: TCustomForm;
+  title: String;
+begin
+  form:= GetParentForm(Self);
+  if form = nil then
+  Exit;
+  title:= _('Language Editor');
+  if fActiveFile <> '' then
+  title:= title + ' - ' + fActiveFile;
+  TForm(form).Caption:= title;
+end;
+
+{*------------------------------------------------------------------------------
+  Claude: after Save As, the saved file is the one being edited. The language
+  list is read again because the file may be a new language. A file that is not
+  one of CA's languages can still be edited; the language box is then empty.
+-------------------------------------------------------------------------------}
+procedure TCEPoEditor.SwitchToFile(const AFilePath: WideString);
+var
+  i: Integer;
+begin
+  fActiveFile:= AFilePath;
+  fActiveLanguage:= '';
+  poFileList.Clear;
+  LanguagesCombo.Items.Clear;
+  GetPOLanguageList(fLocaleDir, fDomainName, poFileList);
+  for i:= 0 to poFileList.Count - 1 do
+  begin
+    LanguagesCombo.Items.Add(poFileList.Names[i]);
+    if CompareText(ExpandFileName(poFileList.ValueFromIndex[i]),
+                   ExpandFileName(AFilePath)) = 0 then
+    begin
+      fActiveLanguage:= poFileList.Names[i];
+    end;
+  end;
+  LanguagesCombo.ItemIndex:= LanguagesCombo.Items.IndexOf(fActiveLanguage);
+  // CA has not shown this file's text yet
+  IsApplyed:= false;
+  ShowFileInTitle;
 end;
 
 {*------------------------------------------------------------------------------
