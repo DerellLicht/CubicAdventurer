@@ -13,19 +13,7 @@ Last updated: 2026-11-29 (version 1.08 in progress).
 
 ## Open bugs and gaps
 
-- **CA-110 [bug] Top two Bookmarks menu entries clipped at 150% display scaling.** Found by
-  Derell on 2026-11-29 on his laptop. "Bookmark current folder" and "Open All in Tabs" were cut
-  off at the bottom; no other bookmarks menu entry was. Did not happen on his desktop. Likely cause
-  (from the code, not tested): a fixed height of 24 pixels. Change: removed it from these two, and
-  from the two Sessions menu entries that also had it. Owed: Derell's check at 150%.
-
-- **CA-101 [task] Tips and Tricks: explain font settings** (from GitHub #4, a font that
-  looks larger on a high-resolution laptop). The font discussion is on hold until #4 has been
-  discussed; do not add it to `Documents/Tips_and_Tricks.md` before then. Other changes to
-  that document are not on hold.
-  - Cover the font settings, including that a size not in the font window's list can be
-    typed into its Size box (6 point tested and works).
-  - Windows display scaling above 100% makes text larger; a smaller font size offsets it.
+(none at the moment)
 
 ## Checks still owed
 
@@ -75,7 +63,7 @@ Nice-to-have ideas, taken up when there is no bug list to work on.
   - First step when taken up: screenshots at 150% (main window with a few panels open, and
     the Options dialog) from the Windows 11 laptop or a user; not from the desktop.
   - Derell, 2026-11-28: to be talked about at some point. The first display-scaling report
-    (GitHub #4) looks solved by choosing a smaller font. He expects the controls, which use the
+    (GitHub #4) looks solved by choosing a smaller font. (2026-11-29: CA-108 in 1.08 may be the real fix; the reporter has not confirmed it.) He expects the controls, which use the
     system desktop font, probably to scale like other dialog-based programs (not tested).
     Code check the same day: the main window, file lists, several panels and a few other places
     take the desktop icon font (`SetDesktopIconFonts`). Not all do: for example, the Options dialog

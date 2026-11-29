@@ -24,6 +24,19 @@ git, the commit messages, `CHANGELOG.md` and the saved chats of this project. No
 
 ## 2026-11-29
 
+### CA-101 [task] Tips and Tricks: explain font settings
+Closed 2026-11-29 (1.08) with no action; the font text was not added to `Documents/Tips_and_Tricks.md`.
+It came from GitHub #4 (a font that looks too large on a high-resolution laptop). CA-108 probably
+fixes what was reported there; neither reporter has confirmed it with 1.08. Reopen if #4 shows a need.
+Notes as they stood: cover the font settings, including that a size not in the font window's list can
+be typed into its Size box (6 point tested and works); Windows display scaling above 100% makes text
+larger, and a smaller font size offsets it.
+
+### CA-110 [bug] Top two Bookmarks menu entries clipped at 150% display scaling
+Opened 2026-11-29, closed 2026-11-29 (1.08). Fixed; Derell checked it at 150%.
+"Bookmark current folder" and "Open All in Tabs" had a fixed height of 24 pixels. It was removed from
+them, and from the two Sessions menu entries that also had it (36ba989).
+
 ### CA-112 [bug] Startup hung with the Bookmarks panel open
 Opened 2026-11-29, closed 2026-11-29 (1.08). Fixed; Derell checked it.
 Seen on his laptop; his desktop did not hang, even with copies of the laptop's layout and bookmarks.
