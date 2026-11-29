@@ -376,7 +376,8 @@ constructor TJvDockVSNETTreeTBX.Create(DockSite: TWinControl;
   DockZoneClass: TJvDockZoneClass; ADockStyle: TJvDockObservableStyle);
 begin
   inherited Create(DockSite, DockZoneClass, ADockStyle);;
-  GrabberSize := 22;
+  // Claude: panel title bar height, was 22. Titles nearly touched the frame at 150% scaling.
+  GrabberSize := 24;
   ButtonHeight := 15;
   ButtonWidth := 15; //15
   LeftOffset := 0; //0
