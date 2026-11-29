@@ -32,7 +32,8 @@ Last updated: 2026-11-29 (version 1.08 in progress).
   (Delphi scaling), not confirmed. He then saw names cut off with "..." in List view, even after
   F5. Loading the list font before measuring (c7cd730) did not help. Second fix: the column
   padding now grows with the icon size. Derell confirmed both problems resolved. Then added:
-  row and caption heights are also measured with the list font; waiting for his check.
+  row and caption heights are also measured with the list font. Names were still cut off with
+  Checkbox Selection on; a fix (room for the box) is in, waiting for his check.
 
 - **CA-101 [task] Tips and Tricks: explain font settings** (from GitHub #4, a font that
   looks larger on a high-resolution laptop). The font discussion is on hold until #4 has been

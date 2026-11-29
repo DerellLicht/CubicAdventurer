@@ -585,8 +585,6 @@ begin
       begin
         fCellWidth:= Max(fCellWidth, Canvas.TextWidth(Self.Items.Items[i].Caption));
       end;
-      if CheckBoxSelection then
-      fCellWidth:= fCellWidth + Self.PaintInfoItem.CheckSize;
       if fCellWidth > 0 then
       Self.CellSizes.List.Width:= fCellWidth + ListCellPadding;
       fCellWidth:= 0;
@@ -757,8 +755,6 @@ begin
   begin
     if fCellWidth > 0 then
     begin
-      if CheckBoxSelection then
-      fCellWidth:= fCellWidth + Self.PaintInfoItem.CheckSize;
       CellSizes.List.Width:= fCellWidth + ListCellPadding
     end
     else
@@ -1366,8 +1362,6 @@ begin
         for i:= 0 to Self.ItemCount - 1 do
         begin
           fCellWidth:= Max(fCellWidth, Canvas.TextWidth(Self.Items.Items[i].Caption));
-          if Self.CheckBoxSelection then
-          fCellWidth:= Self.PaintInfoItem.CheckSize + fCellWidth;
         end;
         if fCellWidth > 0 then
         Self.CellSizes.List.Width:= fCellWidth + ListCellPadding;
@@ -1381,7 +1375,7 @@ end;
   ListCellPadding
 
   Width of a List view cell beyond the file name: the small icon plus 16 pixels
-  for the margins.
+  for the margins, plus the check box when Checkbox Selection is on.
 -------------------------------------------------------------------------------}
 function TCEFileView.ListCellPadding: Integer;
 begin
@@ -1391,6 +1385,13 @@ begin
   if Assigned(ImagesSmall) then
   begin
     Result:= ImagesSmall.Width + 16;
+  end;
+  // Claude: CA-108. Room for the check box as the library lays it out: its indent
+  // plus the width of the drawn box.
+  if CheckBoxSelection then
+  begin
+    Result:= Result + PaintInfoItem.CheckIndent +
+      RectWidth(Checks.Bound[PaintInfoItem.CheckSize]);
   end;
 end;
 
@@ -1418,9 +1419,6 @@ begin
     w:= Max(w, Canvas.TextWidth(Self.Items.Items[i].Caption));
   end;
   if w > 0 then begin
-    if CheckBoxSelection then begin
-      w:= w + Self.PaintInfoItem.CheckSize;
-    end;
     Self.CellSizes.List.Width:= w + ListCellPadding;
   end;
 end;
