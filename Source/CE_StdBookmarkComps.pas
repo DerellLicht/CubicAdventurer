@@ -647,11 +647,66 @@ begin
 end;
 
 {*------------------------------------------------------------------------------
+  Claude: CA-109. True if APath is a drive or network share path that does not
+  exist. Returns false for anything else (special locations such as Control
+  Panel), and for a path inside a ZIP or other container file.
+-------------------------------------------------------------------------------}
+function IsMissingPath(const APath: WideString): Boolean;
+var
+  current, parent: string;
+begin
+  Result:= false;
+  if not (((Length(APath) >= 3) and (APath[2] = ':') and (APath[3] = '\')) or
+          ((Copy(APath, 1, 2) = '\\') and (Pos('\', Copy(APath, 3, MaxInt)) > 0))) then
+  Exit;
+
+  if DirectoryExists(APath) or FileExists(APath) then
+  Exit;
+
+  // Walk up the path: a parent that is a file means APath is inside a container.
+  current:= ExcludeTrailingPathDelimiter(APath);
+  repeat
+    parent:= ExcludeTrailingPathDelimiter(ExtractFileDir(current));
+    if (parent = '') or (parent = current) then
+    break;
+    if FileExists(parent) then
+    Exit;
+    current:= parent;
+  until DirectoryExists(current);
+
+  Result:= true;
+end;
+
+{*------------------------------------------------------------------------------
   Handle mouse click
 -------------------------------------------------------------------------------}
 procedure TCENormalItemComp.MouseClick(Shift: TShiftState; Button:
     TMouseButton);
+var
+  isMissing: Boolean;
+  selectTab: Boolean;
 begin
+  // Claude: CA-109. A missing folder opens a Desktop tab, as a saved tab does at
+  // program start. Checked at click time, so a drive connected later still works.
+  // A "ghosted" bookmark (target not found when loaded) has no Namespace.
+  if assigned(Namespace) then
+  isMissing:= Namespace.Folder and not IsSameText(Namespace.Extension,'.zip') and
+              IsMissingPath(Namespace.NameForParsing)
+  else
+  isMissing:= fGhosted;
+
+  if isMissing then
+  begin
+    if (Shift = [ssDouble,ssLeft]) or (Shift = [ssAlt,ssLeft]) or (Shift = [ssMiddle]) then
+    selectTab:= MainForm.TabSet.Settings.OpenTabSelect
+    else if (Shift = [ssShift,ssMiddle]) or (Shift = [ssShift,ssAlt,ssLeft]) then
+    selectTab:= not MainForm.TabSet.Settings.OpenTabSelect
+    else
+    Exit;
+    OpenFolderInTab(nil, PItemIDList(nil), selectTab);
+    Exit;
+  end;
+
   if not assigned(Namespace) then
   Exit;
   

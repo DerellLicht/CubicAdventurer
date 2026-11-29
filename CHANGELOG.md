@@ -2,6 +2,7 @@
 
 ## [1.08] - 2026-11-29
 - Fixed: with display scaling above 100%, a too-large font in the file list and file names cut off in List view
+- Fixed: a bookmark to a folder that does not exist now opens a tab on Desktop
 
 ## [1.07] - 2026-11-28
 - Added: Tools > Translate CubicAdventurer (the language file editor) is back; it remembers its window size and column width
