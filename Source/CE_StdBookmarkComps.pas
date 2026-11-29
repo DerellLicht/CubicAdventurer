@@ -329,7 +329,8 @@ end;
 function TCENormalItemComp.GetImageIndex(Open: Boolean = false; Overlay: Boolean
     = false): Integer;
 begin
-  CETrace('bookmark icon: ' + fTitle); // Claude: TEMPORARY startup trace
+  CETrace('bookmark icon: ' + fTitle + ' open=' + BoolToStr(Open, true) +
+    ' overlay=' + BoolToStr(Overlay, true)); // Claude: TEMPORARY startup trace
   if assigned(Namespace) then
   begin
     if LastBookmarkIconRefresh > fLastIconRefresh then
@@ -345,6 +346,7 @@ begin
   end
   else
   Result:= 4;
+  CETrace('bookmark icon done: ' + fTitle + ' index=' + IntToStr(Result)); // Claude: TEMPORARY startup trace
 end;
 
 {*------------------------------------------------------------------------------
