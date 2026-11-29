@@ -82,6 +82,7 @@ type
     fSingleClickExecute: Boolean;
     fSortAfterPaste: Boolean;
     fUseMouseRocker: Boolean;
+    function ListCellPadding: Integer;
     procedure SetAutosizeListViewStyle(const Value: Boolean);
     procedure SetUseKernelNotification(const Value: Boolean);
   protected
@@ -587,7 +588,7 @@ begin
       if CheckBoxSelection then
       fCellWidth:= fCellWidth + Self.PaintInfoItem.CheckSize;
       if fCellWidth > 0 then
-      Self.CellSizes.List.Width:= fCellWidth + 32;
+      Self.CellSizes.List.Width:= fCellWidth + ListCellPadding;
       fCellWidth:= 0;
     end
     else
@@ -758,7 +759,7 @@ begin
     begin
       if CheckBoxSelection then
       fCellWidth:= fCellWidth + Self.PaintInfoItem.CheckSize;
-      CellSizes.List.Width:= fCellWidth + 32
+      CellSizes.List.Width:= fCellWidth + ListCellPadding
     end
     else
     CellSizes.List.RestoreDefaults;
@@ -1369,10 +1370,27 @@ begin
           fCellWidth:= Self.PaintInfoItem.CheckSize + fCellWidth;
         end;
         if fCellWidth > 0 then
-        Self.CellSizes.List.Width:= fCellWidth + 32;
+        Self.CellSizes.List.Width:= fCellWidth + ListCellPadding;
         fCellWidth:= 0;
       end;
     end;
+  end;
+end;
+
+{-------------------------------------------------------------------------------
+  ListCellPadding
+
+  Width of a List view cell beyond the file name: the small icon plus 16 pixels
+  for the margins.
+-------------------------------------------------------------------------------}
+function TCEFileView.ListCellPadding: Integer;
+begin
+  // Claude: CA-108. This was a fixed 32, which only allows for a 16 pixel icon.
+  // A larger icon (display scaling) cut off the longest names with "...".
+  Result:= 32;
+  if Assigned(ImagesSmall) then
+  begin
+    Result:= ImagesSmall.Width + 16;
   end;
 end;
 
@@ -1403,7 +1421,7 @@ begin
     if CheckBoxSelection then begin
       w:= w + Self.PaintInfoItem.CheckSize;
     end;
-    Self.CellSizes.List.Width:= w + 32;
+    Self.CellSizes.List.Width:= w + ListCellPadding;
   end;
 end;
 
