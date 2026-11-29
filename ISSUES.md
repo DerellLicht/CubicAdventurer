@@ -6,12 +6,17 @@ once confirmed. When an item is fixed, dropped or closed, move it to `HISTORY.md
 first, with how it ended) and describe the fix in `CHANGELOG.md`.
 
 Entry format: `CA-nnn  [bug|feature|task]  short title`, then a few lines of detail.
-Numbers are never reused (highest used so far: CA-109). The exception is CA-051 to CA-059,
+Numbers are never reused (highest used so far: CA-110). The exception is CA-051 to CA-059,
 which were reused before 2026-10-30; `HISTORY.md` labels those.
 
 Last updated: 2026-11-29 (version 1.08 in progress).
 
 ## Open bugs and gaps
+
+- **CA-110 [bug] Top two Bookmarks menu entries clipped at 150% display scaling.** Found by
+  Derell on 2026-11-29 on his laptop. "Bookmark current folder" and "Open All in Tabs" are cut
+  off at the bottom; no other menu entry is. Does not happen on his desktop. Likely cause (from
+  the code, not tested): these two have a fixed height of 24 pixels (`CE_BookmarkBar.pas`).
 
 - **CA-109 [bug] A bookmark to a missing folder opens a tab for it.** Found by Derell on
   2026-11-29 after copying his settings from his desktop (has a D: drive) to his laptop (C:
