@@ -6,6 +6,7 @@
 - Fixed: CA could hang at startup with the Bookmarks panel open
 - Fixed: with display scaling at 150%, two Bookmarks menu entries were cut off
 - Added: resting the mouse on a bookmark in a bookmarks menu or the Bookmarks panel shows its full path
+- Changed: faster startup, especially with several tabs
 
 ## [1.07] - 2026-11-28
 - Added: Tools > Translate CubicAdventurer (the language file editor) is back; it remembers its window size and column width

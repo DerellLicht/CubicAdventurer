@@ -307,7 +307,6 @@ type
 implementation
 
 uses
-  CE_StartupTimer, // Claude: TEMPORARY (CA-111)
   System.Types,
   Main, dCE_Actions, fCE_FileView, CE_LanguageEngine, dCE_Images, Math,
   CE_VistaFuncs;
@@ -529,23 +528,17 @@ begin
 
   Result:= TCESpTabItem.Create(nil);
   Result.UseToolbarFont:= true;
-  StartupMark('  create: tab item'); // Claude: TEMPORARY (CA-111)
   page:= TabPageClass.Create(nil);
   TCECustomTabPageAccess(page).fTabItem:= Result;
   Result.fPage:= page;
   page.Visible:= false;
-  StartupMark('  create: page hidden'); // Claude: TEMPORARY (CA-111)
   page.Parent:= fTabPageHost;
-  StartupMark('  create: page given its parent'); // Claude: TEMPORARY (CA-111)
   page.Align:= alClient;
-  StartupMark('  create: page aligned'); // Claude: TEMPORARY (CA-111)
   page.BoundsRect:= fTabPageHost.ClientRect;
-  StartupMark('  create: place page in window'); // Claude: TEMPORARY (CA-111)
   if ActivatePage then
   page.UpdateCaption;
   page.Active:= ActivatePage;
 
-  StartupMark('  create: set inactive'); // Claude: TEMPORARY (CA-111)
   if ATabIndex > -1 then
   begin
     if ATabIndex < Items.Count then
@@ -569,7 +562,6 @@ begin
   else
   Items.Add(Result);
 
-  StartupMark('  create: add to tab bar'); // Claude: TEMPORARY (CA-111)
   if SelectTab then
   begin
     Result.Checked:= true;
@@ -821,7 +813,6 @@ var
   tab: TCESpTabItem;
 begin
   inherited;
-  StartupMark('  select: tab bar'); // Claude: TEMPORARY (CA-111)
   if (ItemIndex < 0) or (ItemIndex >= Items.Count) then
   Exit;
 
@@ -835,7 +826,6 @@ begin
     tab.PageVisibility:= true;
     if assigned(tab.Page) then
     begin
-      StartupMark('  select: show page'); // Claude: TEMPORARY (CA-111)
       if CompareText(tab.Page.Layout, LayoutController.CurrentLayout) <> 0 then
       begin
         // Save old layout
@@ -857,9 +847,7 @@ begin
                                     tab.Page.Settings.RememberPanelLayout);
         LayoutController.CurrentLayout:= tab.page.Layout;
       end;
-      StartupMark('  select: layout save and load'); // Claude: TEMPORARY (CA-111)
       tab.Page.SelectPage;
-      StartupMark('  select: make page current'); // Claude: TEMPORARY (CA-111)
       TCESpTabToolbar(Toolbar).ScrollToView(tab);
     end;
 
@@ -874,7 +862,6 @@ begin
     fActivePopupTab:= tab;
   end;
 
-  StartupMark('  select: scroll tab bar, history'); // Claude: TEMPORARY (CA-111)
   // Hide everything else
   for i:= 0 to Items.Count - 1 do
   begin
@@ -884,7 +871,6 @@ begin
       TCESpTabItem(Items.Items[i]).PageVisibility:= false;
     end;
   end;
-  StartupMark('  select: hide other pages'); // Claude: TEMPORARY (CA-111)
 end;
 
 {-------------------------------------------------------------------------------

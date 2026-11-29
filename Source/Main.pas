@@ -432,7 +432,6 @@ var
 implementation
 
 uses
-  CE_StartupTimer, // Claude: TEMPORARY (CA-111)
   {$IFDEF madExcept}madExcept,{$ENDIF} Clipbrd, CE_Stacks, MPResources,
   fCE_OptionsDialog, fCE_StackPanel, CE_Consts, CE_CommonObjects,
   CE_ElevatedActions, CE_FileUtils, CE_WideCompat, fCE_TextEditorOptions,
@@ -586,13 +585,11 @@ end;
 procedure TMainForm.InitializeUI;
 begin
   SetDesktopIconFonts(Font);
-  StartupMark('UI: fonts'); // Claude: TEMPORARY (CA-111)
   // Create Data Modules
   CEActions:= TCEActions.Create(self);
   CE_Images:= TCE_Images.Create(self);
   CEInput:= TCEInput.Create(self);
 
-  StartupMark('UI: actions and images'); // Claude: TEMPORARY (CA-111)
   // Assign settings
   GlobalAppSettings.AddItem('TextEditor', GlobalTextEditorSettings, true);
 
@@ -627,7 +624,6 @@ begin
 
   //TCESpTabToolbar(TabSet.Toolbar).OnMouseWheel:= GlobalFocusCtrl.DoMouseWheel;
 
-  StartupMark('UI: docking frame and tab bar'); // Claude: TEMPORARY (CA-111)
   // Create FolderCombo Toolbar
   AddressBarToolbar:= TCEAddressBarToolbar.Create(self);
   AddressBarToolbar.Name:= 'AddressBarToolbar';
@@ -644,9 +640,7 @@ begin
   DriveToolbar.ChevronMoveItems:= false;
   DriveToolbar.Visible:= false;
   DriveToolbar.CurrentDock:= TopToolDock;
-  StartupMark('UI: address bar'); // Claude: TEMPORARY (CA-111)
   DriveToolbar.Populate;
-  StartupMark('UI: drive toolbar'); // Claude: TEMPORARY (CA-111)
   DriveToolbar.PopupMenu:= ToolbarPopupMenu;
   DriveToolbar.Tag:= 1;
   // Create BookmarkBar
@@ -716,9 +710,7 @@ begin
     wvWin2000, wvWinXP, wvWin2003, wvWinVista: AlphaSubmenuItem.Visible:= true;
   end;
 
-  StartupMark('UI: other toolbars, status bar, menus'); // Claude: TEMPORARY (CA-111)
   InitLanguage;
-  StartupMark('UI: language'); // Claude: TEMPORARY (CA-111)
 end;
 
 {*------------------------------------------------------------------------------
@@ -804,7 +796,6 @@ begin
     end;
   end;
 
-  StartupMark('start: panel toolbars'); // Claude: TEMPORARY (CA-111)
   // Populate menu items
   CELayoutItems.PopulateMenuItem(toolbarsMenuItem);
   CELayoutItems.PopulateMenuItem(ToolbarPopupMenu.Items);  
@@ -813,7 +804,6 @@ begin
   GetSkinsFromFolder(exePath + 'Skins\');
   SkinGroupItem.Recreate;
 
-  StartupMark('start: menus and skin list'); // Claude: TEMPORARY (CA-111)
   // Load Sessions
   if FileExists(SettingsDirPath + 'sessions.xml') then
   GlobalSessions.LoadFromFile(SettingsDirPath + 'sessions.xml')
@@ -821,7 +811,6 @@ begin
   GlobalSessions.LoadFromFile(exePath + 'sessions.xml');
   SessionsToolbar.Recreate;
   
-  StartupMark('start: sessions.xml'); // Claude: TEMPORARY (CA-111)
   // Set PerFolder Storage path
   GlobalFileViewSettings.StorageFilePath:= SettingsDirPath + 'perfolder.dat';
 
@@ -837,7 +826,6 @@ begin
   finally
     GlobalFileViewSettings.EndUpdate(true);
   end;
-  StartupMark('start: settings.xml (includes skin)'); // Claude: TEMPORARY (CA-111)
   // "Start minimized to tray" only applies while the tray icon is shown,
   // otherwise there would be no way to bring the window back.
   fHiddenInTray:= Settings.StartInTray and TrayIcon.Active;
@@ -847,7 +835,6 @@ begin
     MainForm.Show;
   end;
 
-  StartupMark('start: window shown'); // Claude: TEMPORARY (CA-111)
   // Load Bookmarks
   CEBookmarkPanel.BookmarkMenuItems.Add(BookmarkToolbar.Items);
   CEBookmarkPanel.BookmarkMenuItems.Add(bookmarkMenuItem);
@@ -858,7 +845,6 @@ begin
   CEBookmarkPanel.LoadBookmarks;
   CEBookmarkPanel.BookmarksPath:= SettingsDirPath + 'bookmarks.xml';
 
-  StartupMark('start: bookmarks'); // Claude: TEMPORARY (CA-111)
   // Load Layouts
   Layouts.AutoSave:= false;
   if FileExists(SettingsDirPath + 'layout.xml') then
@@ -868,7 +854,6 @@ begin
   Layouts.LoadSettingsForToolbars;
   Layouts.FilePath:= SettingsDirPath + 'layout.xml';
 
-  StartupMark('start: layout.xml'); // Claude: TEMPORARY (CA-111)
   // "/session:<name>" (Sessions > Open in New Window): load that session
   TabsOpened:= GlobalSessions.LoadSessionFromCommandLine;
   if ParamCount > 0 then
@@ -900,7 +885,6 @@ begin
     CEActions.act_tabs_addtab.Execute;
   end;
 
-  StartupMark('start: tabs opened'); // Claude: TEMPORARY (CA-111)
   // remember the tabs as opened, so an unchanged tab set can be recognised at exit
   GlobalSessions.MarkTabsBaseline;
 
@@ -927,9 +911,7 @@ end;
 procedure TMainForm.StartUpTimerTimer(Sender: TObject);
 begin
   StartUpTimer.Enabled:= false;
-  StartupMark('finish: startup timer fired'); // Claude: TEMPORARY (CA-111)
   EndUIUpdate;
-  StartupMark('finish: UI update and dock layout'); // Claude: TEMPORARY (CA-111)
 
   if GlobalPathCtrl.ActivePage is TCEFileViewPage then
   TCEFileViewPage(GlobalPathCtrl.ActivePage).FileView.SetFocus;
@@ -942,7 +924,6 @@ begin
 
   // Load Startup Stack
   CEStackPanel.LoadStartupStack;
-  StartupMark('finish: startup stack'); // Claude: TEMPORARY (CA-111)
 
   if Settings.AutoCheckUpdates then
   AutoUpdateTimer.Enabled:= true;
@@ -950,8 +931,6 @@ begin
   // destroy curtain
   panel_curtain.Free;
   panel_curtain:= nil;
-  StartupMark('finish: curtain removed'); // Claude: TEMPORARY (CA-111)
-  StartupReportWhenIdle; // Claude: TEMPORARY (CA-111)
 end;
 
 {-------------------------------------------------------------------------------

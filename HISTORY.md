@@ -24,6 +24,38 @@ git, the commit messages, `CHANGELOG.md` and the saved chats of this project. No
 
 ## 2026-11-29
 
+### CA-111 [task] Document where startup time goes
+Opened 2026-11-29, closed 2026-11-29 (1.08). Done: startup was timed and one delay fixed.
+Temporary stage timing, on Derell's desktop (Windows 10 Pro, 8 tabs, installed copy, no recent
+reboot), showed that each tab's file list window was made twice. Measuring the row height used the
+file list's drawing surface, which created the window before the tab was in the main window. The
+height is now measured without it (62717ee). Total startup went from 5.9-6.5 seconds (seven runs)
+to 5.0 (two runs). Derell checked List view, with and without check boxes.
+
+The two runs after the fix, in milliseconds:
+
+| Component | Run 1 | Run 2 |
+|---|---|---|
+| Loading the program and creating the main window | 190 | 198 |
+| Toolbars, icons, status bar and language | 469 | 437 |
+| Side panels | 397 | 1135 |
+| Menus, sessions and settings (including skin) | 198 | 141 |
+| Showing the window | 616 | 393 |
+| Bookmarks and the layout file | 97 | 106 |
+| Opening 8 tabs: building them | 1096 | 801 |
+| Opening 8 tabs: activating them (makes each file list window) | 759 | 628 |
+| Opening 8 tabs: loading their settings and folders | 125 | 87 |
+| Applying the active tab's layout (about 320 of it docking panels) | 605 | 604 |
+| Rest of selecting the active tab (mostly the folder tree) | 233 | 224 |
+| Final updates and screen painting | 226 | 274 |
+| **Total** | **5011** | **5028** |
+
+Not tried: waiting to activate the 7 hidden tabs until they are clicked (estimated saving 0.5-0.7
+seconds). Stage times vary between runs (see the side panels). A start right after a reboot was not
+timed. Wrong turns: the icon cache flush first suspected is not run at startup, and Claude's guess
+that reading each tab's folder was the main cost did not hold. The timing code
+(`CE_StartupTimer.pas`) was removed afterwards; it is in git at 5a027aa.
+
 ### CA-101 [task] Tips and Tricks: explain font settings
 Closed 2026-11-29 (1.08) with no action; the font text was not added to `Documents/Tips_and_Tricks.md`.
 It came from GitHub #4 (a font that looks too large on a high-resolution laptop). CA-108 probably

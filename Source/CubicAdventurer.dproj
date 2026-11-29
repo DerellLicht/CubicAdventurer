@@ -309,7 +309,6 @@
             <Form>CELoginPromptDlg</Form>
         </DCCReference>
         <DCCReference Include="CE_SystemUtils.pas"/>
-        <DCCReference Include="CE_StartupTimer.pas"/>
         <DCCReference Include="CE_SpTBXItems.pas"/>
         <DCCReference Include="fCE_QuickView.pas">
             <Form>CEQuickView</Form>

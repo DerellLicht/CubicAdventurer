@@ -413,7 +413,6 @@ implementation
 {$R *.dfm}
 
 uses
-  CE_StartupTimer, // Claude: TEMPORARY (CA-111)
   System.Types,
   dCE_Actions, CE_VistaFuncs, fCE_FolderPanel, CE_CommonObjects, CE_SpTabBar,
   GR32_Math, Math, Main, ccClasses, ccStrings, CE_FileViewColors;
@@ -424,7 +423,6 @@ uses
 constructor TCEFileViewPage.Create(AOwner: TComponent);
 begin
   inherited;
-  StartupMark('  create: page frame'); // Claude: TEMPORARY (CA-111)
   TCEFileViewPageSettings(Settings).FileViewPage:= Self;
   fThumbViewSize:= 100;
   fThumbPosition:= alBottom;
@@ -437,14 +435,11 @@ begin
 
   // create FileView
   FileView:= TCEFileView.Create(Self);
-  StartupMark('  create: file list object'); // Claude: TEMPORARY (CA-111)
   FileView.BeginUpdate;
   try
     fViewStyle:= FileView.View;
     FileView.View:= GlobalFileViewSettings.ViewStyle;
-    StartupMark('  create: file list view style'); // Claude: TEMPORARY (CA-111)
     FileView.Parent:= self;
-    StartupMark('  create: file list put on page'); // Claude: TEMPORARY (CA-111)
     FileView.Align:= alClient;
     FileView.Themed:= false;
     FileView.BorderStyle:= bsNone;
@@ -486,9 +481,7 @@ begin
     GlobalFileViewSettings.RegisterNotify(Self);
 
   finally
-    StartupMark('  create: file list options'); // Claude: TEMPORARY (CA-111)
     FileView.EndUpdate;
-    StartupMark('  create: file list end of update'); // Claude: TEMPORARY (CA-111)
   end;
 
 
@@ -510,10 +503,8 @@ begin
   InfoBarSplitter.Visible:= false;
 
   ShowInfoBar:= false;
-  StartupMark('  create: info bar'); // Claude: TEMPORARY (CA-111)
 
   GlobalFileViewSettings.AssignSettingsTo(Self);
-  StartupMark('  create: apply file list settings'); // Claude: TEMPORARY (CA-111)
   fShowItemContextMenu:= true;
 end;
 
@@ -842,14 +833,11 @@ begin
     // Load column settings
     GlobalFileViewSettings.AssignColumnSettingsTo(FileView);
   end;
-  StartupMark('    current: column settings'); // Claude: TEMPORARY (CA-111)
   // Set Page as active
   GlobalPathCtrl.ActivePage:= Self;
   GlobalPathCtrl.ChangeGlobalPathPIDL(Self, FileView.RootFolderNamespace.AbsolutePIDL);
   GlobalPathCtrl.GlobalPathCaption:= FileView.RootFolderNamespace.NameParseAddress;
-  StartupMark('    current: tell the other parts the folder'); // Claude: TEMPORARY (CA-111)
   FileView.SetFocus;
-  StartupMark('    current: focus the file list'); // Claude: TEMPORARY (CA-111)
 
   // Change focued path
   if assigned(FileView.Selection.FocusedItem) and (FileView.Selection.Count > 0) then
@@ -865,7 +853,6 @@ begin
   end
   else
   GlobalPathCtrl.ChangeFocusedPath(Self, '');
-  StartupMark('    current: selected item'); // Claude: TEMPORARY (CA-111)
 end;
 
 {*------------------------------------------------------------------------------

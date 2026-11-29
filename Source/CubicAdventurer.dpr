@@ -30,7 +30,6 @@ uses
   // ControlResizeBugFix,
   // madExcept,
   // madLinkDisAsm,
-  CE_StartupTimer in 'CE_StartupTimer.pas', // Claude: TEMPORARY (CA-111), keep first
   Forms,
   Controls,
   Messages,
@@ -168,7 +167,6 @@ begin
 {##############################################################################}
 // Handle command line parameters
 
-  StartupMark('unit start-up code'); // Claude: TEMPORARY (CA-111)
   // Handle elevated commands
   if HandleElevatedCommands then
   Exit;
@@ -215,7 +213,6 @@ begin
   // Enable memory leak reporting if run on Debugger
   ReportMemoryLeaksOnShutdown:= DebugHook <> 0;
 
-  StartupMark('command line and single-instance check'); // Claude: TEMPORARY (CA-111)
   Application.Initialize;
   // The main form owns the taskbar button (the modern, supported model).
   // Must be set before the main form is created. The old 2006-era hack of
@@ -226,9 +223,7 @@ begin
   Application.ShowMainForm:= false;
 
   // Create Main Form
-  StartupMark('Application.Initialize'); // Claude: TEMPORARY (CA-111)
   Application.CreateForm(TMainForm, MainForm);
-  StartupMark('main window created'); // Claude: TEMPORARY (CA-111)
   MainForm.InitializeUI;
   MainForm.BeginUIUpdate;
 
@@ -238,27 +233,22 @@ begin
   // Create Folder Panel
   CEFolderPanel:= TCEFolderPanel.Create(MainForm);
   CEFolderPanel.Name:= 'FolderPanel';
-  StartupMark('panel: Folders'); // Claude: TEMPORARY (CA-111)
 
   // Create Bookmark Panel
   CEBookmarkPanel:= TCEBookmarkPanel.Create(MainForm);
   CEBookmarkPanel.Name:= 'BookmarkPanel';
-  StartupMark('panel: Bookmarks'); // Claude: TEMPORARY (CA-111)
 
   // Create 'QuickView Panel
   CEQuickViewPanel:= TCEQuickViewPanel.Create(MainForm);
   CEQuickViewPanel.Name:= 'QuickViewPanel';
-  StartupMark('panel: QuickView'); // Claude: TEMPORARY (CA-111)
 
   // Create Filters Panel
   CEFiltersPanel:= TCEFiltersPanel.Create(MainForm);
   CEFiltersPanel.Name:= 'FiltersPanel';
-  StartupMark('panel: Filters'); // Claude: TEMPORARY (CA-111)
 
   // Create DropStack Panel
   CEStackPanel:= TCEStackPanel.Create(MainForm);
   CEStackPanel.Name:= 'StackPanel';
-  StartupMark('panel: Stack'); // Claude: TEMPORARY (CA-111)
 
   // Create Archiver Panel
 //  CEArchiverPanel:= TCEArchiverPanel.Create(MainForm);
@@ -267,7 +257,6 @@ begin
   // Create Workspace Panel
   CEWorkspacePanel:= TCEWorkspacePanel.Create(MainForm);
   CEWorkspacePanel.Name:= 'WorkspacePanel';
-  StartupMark('panel: Workspace'); // Claude: TEMPORARY (CA-111)
 
 {##############################################################################}
 // Run
