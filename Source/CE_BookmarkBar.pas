@@ -145,6 +145,26 @@ begin
 end;
 
 {*------------------------------------------------------------------------------
+  Claude: give a bookmark menu entry a tooltip with its drive and path. Menus
+  only show a tooltip when tboShowHint is set on the item. Entries without a
+  target of their own (categories, sessions) are left alone.
+-------------------------------------------------------------------------------}
+procedure SetPathHint(Item: TSpTBXItem; Comp: TCECustomBookComp);
+var
+  path: WideString;
+begin
+  if not (Comp is TCENormalItemComp) then
+  Exit;
+
+  path:= TCENormalItemComp(Comp).NameParseAddress;
+  if path <> '' then
+  begin
+    Item.Hint:= path;
+    Item.Options:= Item.Options + [tboShowHint];
+  end;
+end;
+
+{*------------------------------------------------------------------------------
   Populate BookmarkItem
 -------------------------------------------------------------------------------}
 procedure PopulateBookmarkItem(RootItem: TTBCustomItem; BookmarkTree:
@@ -224,6 +244,7 @@ begin
       chItem.Images:= data.BookComp.ImageList;
       
       chItem.ImageIndex:= data.BookComp.GetImageIndex;
+      SetPathHint(chItem, data.BookComp);
 
       RootItem.Add(chItem);
       chNode:= chNode.NextSibling;
@@ -477,6 +498,7 @@ begin
     chItem.Images:= data.BookComp.ImageList;
 
     chItem.ImageIndex:= data.BookComp.GetImageIndex;
+    SetPathHint(chItem, data.BookComp);
 
     Sender.Add(chItem);
     chNode:= chNode.NextSibling;
