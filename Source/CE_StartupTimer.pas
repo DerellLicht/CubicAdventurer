@@ -19,11 +19,12 @@ uses
   Winapi.Windows, System.SysUtils, System.Classes;
 
 var
-  Names: array[0..199] of string;
-  Times: array[0..199] of Int64;
+  Names: array[0..999] of string;
+  Times: array[0..999] of Int64;
   MarkCount: Integer = 0;
   CreateTime: Int64 = 0;
   IdleTimer: UINT_PTR = 0;
+  Finished: Boolean = false; // the report is written; ignore later marks
 
 // Claude: a FILETIME as one number, in 100 nanosecond units
 function FileTimeValue(const AValue: TFileTime): Int64;
@@ -52,7 +53,7 @@ procedure StartupMark(const AStage: string);
 var
   previous: Int64;
 begin
-  if MarkCount > High(Names) then
+  if Finished or (MarkCount > High(Names)) then
   begin
     Exit;
   end;
@@ -119,6 +120,7 @@ begin
   KillTimer(0, IdleTimer);
   StartupMark('first idle: waiting messages and painting done');
   WriteReport;
+  Finished:= true;
 end;
 
 procedure StartupReportWhenIdle;

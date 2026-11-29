@@ -243,6 +243,7 @@ function GlobalSessions: TCESessions;
 implementation
 
 uses
+  CE_StartupTimer, // Claude: TEMPORARY (CA-111)
   fCE_TabPage, WideSupport, XMLRead, XMLWrite, Main, CE_SpTabBar,
   fCE_SessionManager, CE_LanguageEngine, dCE_Images, fCE_FileView,
   CE_VistaFuncs, CE_Utils, Forms, ShellAPI;
@@ -939,6 +940,7 @@ begin
   begin
     SnapshotPlainTabs;
   end;
+  StartupMark('tabs: refresh sessions.xml, save previous'); // Claude: TEMPORARY (CA-111)
   // Load session (the automatic-save timer must not run meanwhile)
   Inc(fAutoSaveBlock);
   try
@@ -968,6 +970,7 @@ begin
   ActiveChanged;
   // record which session is active, so the next start can return to it
   Flush;
+  StartupMark('tabs: write sessions.xml'); // Claude: TEMPORARY (CA-111)
 end;
 
 {-------------------------------------------------------------------------------
@@ -1534,24 +1537,35 @@ procedure TCESessionList.LoadSession(ASession: TCESessionItem);
     chNode: TDOMNode;
     pageClass: TCECustomTabPageClass;
     page: TCECustomTabPage;
+    tabNumber: Integer; // Claude: TEMPORARY (CA-111)
+    tabLabel: string; // Claude: TEMPORARY (CA-111)
   begin
+    tabNumber:= 0; // Claude: TEMPORARY (CA-111)
     chNode:= ATabsNode.FirstChild;
     while assigned(chNode) do
     begin
       pageClass:= TabPageClassList.GetClass(chNode.NodeName);
       if pageClass <> nil then
       begin
+        Inc(tabNumber); // Claude: TEMPORARY (CA-111)
+        tabLabel:= 'tab ' + IntToStr(tabNumber) + ': '; // Claude: TEMPORARY (CA-111)
         page:= MainForm.TabSet.AddTab(pageClass, false, false).Page;
+        StartupMark(tabLabel + 'create'); // Claude: TEMPORARY (CA-111)
 
         AStorage.LoadObjectProperties(page.Settings, chNode);
+        StartupMark(tabLabel + 'load settings and path'); // Claude: TEMPORARY (CA-111)
 
         page.Active:= true;
+        StartupMark(tabLabel + 'activate'); // Claude: TEMPORARY (CA-111)
         page.UpdateCaption;
+        StartupMark(tabLabel + 'caption and icon: ' + string(page.TabCaption)); // Claude: TEMPORARY (CA-111)
       end;
       chNode:= chNode.NextSibling;
     end;
+    StartupMark('tabs: all created'); // Claude: TEMPORARY (CA-111)
     MainForm.TabSet.CEActiveTabIndex:= StrToIntDef(TDOMElement(ATabsNode).AttribStrings['active'], 0);
     MainForm.TabSet.MakeSureTabIsSelected;
+    StartupMark('tabs: select the active tab'); // Claude: TEMPORARY (CA-111)
   end;
 
 var
@@ -1563,6 +1577,7 @@ begin
     MainForm.BeginUIUpdate;
     try
       MainForm.TabSet.CloseAllTabs;
+      StartupMark('tabs: close old tabs'); // Claude: TEMPORARY (CA-111)
       chNode:= ASession.Node.FirstChild;
       while assigned(chNode) do
       begin
@@ -1579,7 +1594,9 @@ begin
         tabsNode.Free;
       end;
     finally
+      StartupMark('tabs: session bookkeeping'); // Claude: TEMPORARY (CA-111)
       MainForm.EndUIUpdate;
+      StartupMark('tabs: UI update'); // Claude: TEMPORARY (CA-111)
     end;
   end;
 end;
