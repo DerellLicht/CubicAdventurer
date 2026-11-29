@@ -30,7 +30,8 @@ Reported by Aenon1: large font after a restart and in new tabs. The settings are
 once a tab is in the window (why the font grew is a guess: Delphi scaling). Names then showed "...":
 measuring with the list font (also now done for row height) did not fix it by itself. The column
 width allowed too little room for a larger icon, and for the check box with Checkbox Selection on.
-The Workspace panel's file list was not covered by the font fix and was not reported as checked.
+The Workspace panel's file list was not covered by the font fix; Derell checked it afterwards and it
+looks fine.
 
 ## 2026-11-28
 
