@@ -695,18 +695,6 @@ begin
   else
   isMissing:= fGhosted;
 
-  // Claude: TEMPORARY CA-109 diagnostic, to be removed.
-  if assigned(Namespace) then
-  ShowMessage('CA-109 test' + sLineBreak +
-    'NameForParsing: [' + Namespace.NameForParsing + ']' + sLineBreak +
-    'NameParseAddress: [' + Namespace.NameParseAddress + ']' + sLineBreak +
-    'Folder: ' + BoolToStr(Namespace.Folder, true) + sLineBreak +
-    'Extension: [' + Namespace.Extension + ']' + sLineBreak +
-    'isMissing: ' + BoolToStr(isMissing, true))
-  else
-  ShowMessage('CA-109 test' + sLineBreak + 'No Namespace' + sLineBreak +
-    'isMissing: ' + BoolToStr(isMissing, true));
-
   if isMissing then
   begin
     if (Shift = [ssDouble,ssLeft]) or (Shift = [ssAlt,ssLeft]) or (Shift = [ssMiddle]) then
