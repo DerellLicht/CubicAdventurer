@@ -24,6 +24,14 @@ git, the commit messages, `CHANGELOG.md` and the saved chats of this project. No
 
 ## 2026-11-29
 
+### CA-112 [bug] Startup hung with the Bookmarks panel open
+Opened 2026-11-29, closed 2026-11-29 (1.08). Fixed; Derell checked it.
+Seen on his laptop; his desktop did not hang, even with copies of the laptop's layout and bookmarks.
+The panel had to be open at startup, with bookmarks; valid folders were enough. A DbgView log stopped
+inside the first request for a folder's icon overlay. The panel no longer asks for overlays (c0c4640),
+and its icons still show. Derell confirmed the fix, also with the temporary logging removed (911b41a).
+Why the request never returned is not known.
+
 ### CA-109 [bug] A bookmark to a missing folder opens a tab for it
 Opened 2026-11-29, closed 2026-11-29 (1.08). Fixed; Derell checked it.
 Such a bookmark now opens a tab on Desktop, as a saved tab does at program start. Bookmarks are saved

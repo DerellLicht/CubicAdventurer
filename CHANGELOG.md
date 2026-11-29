@@ -3,6 +3,7 @@
 ## [1.08] - 2026-11-29
 - Fixed: with display scaling above 100%, a too-large font in the file list and file names cut off in List view
 - Fixed: a bookmark to a folder that does not exist now opens a tab on Desktop
+- Fixed: CA could hang at startup with the Bookmarks panel open
 - Added: resting the mouse on a bookmark in a bookmarks menu shows its full path
 
 ## [1.07] - 2026-11-28

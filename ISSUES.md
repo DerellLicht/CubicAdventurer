@@ -13,12 +13,6 @@ Last updated: 2026-11-29 (version 1.08 in progress).
 
 ## Open bugs and gaps
 
-- **CA-112 [bug] Startup hangs with the Bookmarks panel open.** Found by Derell on 2026-11-29 on
-  his laptop (not seen on his desktop). The panel had to be open at startup, with bookmarks; valid
-  folders were enough. A DbgView log stopped inside the first request for a folder's icon overlay.
-  Fix: the panel no longer asks for overlays; Derell confirmed it, with logging still in. Why
-  the request never returns is not known. Owed: a check of the build with the logging removed.
-
 - **CA-110 [bug] Top two Bookmarks menu entries clipped at 150% display scaling.** Found by
   Derell on 2026-11-29 on his laptop. "Bookmark current folder" and "Open All in Tabs" are cut
   off at the bottom; no other menu entry is. Does not happen on his desktop. Likely cause (from
