@@ -456,8 +456,10 @@ begin
 
   // CA-007: Virtual Treeview 8 asks for the state image too (ikState). The
   // bookmark icon was returned for it as well, so every entry showed its icon
-  // twice. Only the normal/selected image and the overlay are wanted.
-  if (Kind = ikState) then
+  // twice. Only the normal/selected image is wanted.
+  // Claude: CA-112. No overlay either. Asking the shell for a folder's overlay
+  // never returned on one laptop, freezing startup with this panel open.
+  if (Kind = ikState) or (Kind = ikOverlay) then
   begin
     Index:= -1;
     Exit;
@@ -466,7 +468,7 @@ begin
   data:= GetNodeData(Node);
   if assigned(data.BookComp) then
   begin
-    Index:= data.BookComp.GetImageIndex(Expanded[Node], (Kind = ikOverlay));
+    Index:= data.BookComp.GetImageIndex(Expanded[Node], false);
     Ghosted:= data.BookComp.Ghosted;
     Result:= data.BookComp.ImageList;
   end;

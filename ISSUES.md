@@ -6,12 +6,18 @@ once confirmed. When an item is fixed, dropped or closed, move it to `HISTORY.md
 first, with how it ended) and describe the fix in `CHANGELOG.md`.
 
 Entry format: `CA-nnn  [bug|feature|task]  short title`, then a few lines of detail.
-Numbers are never reused (highest used so far: CA-111). The exception is CA-051 to CA-059,
+Numbers are never reused (highest used so far: CA-112). The exception is CA-051 to CA-059,
 which were reused before 2026-10-30; `HISTORY.md` labels those.
 
 Last updated: 2026-11-29 (version 1.08 in progress).
 
 ## Open bugs and gaps
+
+- **CA-112 [bug] Startup hangs with the Bookmarks panel open.** Found by Derell on 2026-11-29 on
+  his laptop (not seen on his desktop). The panel had to be open at startup, with bookmarks; valid
+  folders were enough. A DbgView log stopped inside the first request for a folder's icon overlay.
+  Fix in testing: the panel no longer asks for overlays. Why the request never returns is not
+  known. Temporary "CA-trace" logging is in the code and must be removed before a release.
 
 - **CA-110 [bug] Top two Bookmarks menu entries clipped at 150% display scaling.** Found by
   Derell on 2026-11-29 on his laptop. "Bookmark current folder" and "Open All in Tabs" are cut
