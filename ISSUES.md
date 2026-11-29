@@ -27,8 +27,10 @@ Nice-to-have ideas, taken up when there is no bug list to work on.
   about 5 seconds to start, and CubicExplorer took even longer, on a modern 8-core PC with M.2
   SSDs. Take up after higher-priority items. First goal: time each stage of startup and record
   the results.
-  - One possible contributor, seen in the code and not timed: the icon cache flush in
-    `Main.pas` (changes the registry "Shell Icon Size" and back, reloading icons each time).
+  - The icon cache flush in `Main.pas` is not a startup cost: from the code, it runs only after
+    Windows reports a file type change.
+  - Temporary stage timing is in the program (`CE_StartupTimer.pas`; marks tagged
+    `Claude: TEMPORARY (CA-111)`). Each run appends a report to `%TEMP%\ca_startup.log`.
 
 - **CA-106 [feature] Language files changed by the user miss our later fixes.** To be considered
   later (Derell, 2026-11-28). For now the installer keeps a changed file as it is, so it gets none
