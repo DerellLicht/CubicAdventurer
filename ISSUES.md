@@ -6,12 +6,18 @@ once confirmed. When an item is fixed, dropped or closed, move it to `HISTORY.md
 first, with how it ended) and describe the fix in `CHANGELOG.md`.
 
 Entry format: `CA-nnn  [bug|feature|task]  short title`, then a few lines of detail.
-Numbers are never reused (highest used so far: CA-107). The exception is CA-051 to CA-059,
+Numbers are never reused (highest used so far: CA-108). The exception is CA-051 to CA-059,
 which were reused before 2026-10-30; `HISTORY.md` labels those.
 
-Last updated: 2026-11-28 (version 1.07 in progress).
+Last updated: 2026-11-29 (version 1.07 in progress).
 
 ## Open bugs and gaps
+
+- **CA-108 [bug] File list font too large in new tabs at 150% display scaling.** Reported by
+  Aenon1; Derell reproduced it on 2026-11-29 (Windows 11, JhengHei 9 pt). Large after a restart
+  and in each new tab; the Folders panel is right. Options > Display > Fileview, then OK, fixes
+  the tabs already open. A fix is in (settings applied again once a tab is in the window);
+  waiting for Derell's check. Why the font grows is a guess (Delphi scaling), not confirmed.
 
 - **CA-101 [task] Tips and Tricks: explain font settings** (from GitHub #4, a font that
   looks larger on a high-resolution laptop). The font discussion is on hold until #4 has been

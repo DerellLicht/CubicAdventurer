@@ -105,6 +105,7 @@ type
     procedure SetShowCaptionsInFilmstrip(const Value: Boolean);
     procedure SetShowCaptionsInThumbnails(const Value: Boolean);
     procedure SetThumbViewSize(const Value: Integer);
+    procedure SetParent(AParent: TWinControl); override;
   public
     FileView: TCEFileView;
     fThumbViewSize: Integer;
@@ -518,6 +519,22 @@ begin
   InfoBar.Free;
   InfoBarSplitter.Free;
   inherited;
+end;
+
+{-------------------------------------------------------------------------------
+  SetParent
+-------------------------------------------------------------------------------}
+procedure TCEFileViewPage.SetParent(AParent: TWinControl);
+begin
+  inherited SetParent(AParent);
+  // Claude: CA-108. A new tab gets its settings in Create, before it is in the
+  // window. At 150% display scaling the file list font then shows too large, so
+  // apply the settings again here (columns are left alone), as Options > OK does.
+  if (AParent <> nil) and (FileView <> nil) and
+    not (csDestroying in ComponentState) then
+  begin
+    GlobalFileViewSettings.AssignSettingsTo(Self, false);
+  end;
 end;
 
 {-------------------------------------------------------------------------------
