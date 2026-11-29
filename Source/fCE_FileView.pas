@@ -1369,6 +1369,27 @@ begin
   Filmstrip.ThumbSize:= FileViewPage.ThumbViewSize;
 end;
 
+// Claude: CA-111. Line height of a font in pixels, measured on a memory device
+// context. Using the file list's own Canvas would create its window, and for a
+// new tab that is before the page is in the main window, so the window was then
+// made a second time.
+function FontLineHeight(AFont: TFont): Integer;
+var
+  dc: HDC;
+  oldFont: HGDIOBJ;
+  metrics: TTextMetric;
+begin
+  dc:= CreateCompatibleDC(0);
+  try
+    oldFont:= SelectObject(dc, AFont.Handle);
+    GetTextMetrics(dc, metrics);
+    Result:= metrics.tmHeight;
+    SelectObject(dc, oldFont);
+  finally
+    DeleteDC(dc);
+  end;
+end;
+
 {*------------------------------------------------------------------------------
   Assign options to FileView.
 -------------------------------------------------------------------------------}
@@ -1581,9 +1602,8 @@ begin
 
 
     // ==== Cell Sizes ====
-      // Claude: CA-108. Measure with the list font; the canvas may hold another one.
-      fileView.Canvas.Font.Assign(fileView.Font);
-      textHeight:= fileView.Canvas.TextHeight('|');
+      // Claude: CA-108. Measure with the list font (CA-111: see FontLineHeight).
+      textHeight:= FontLineHeight(fileView.Font);
 
       // Large icons
       if (CellSizes.LargeIcons_Width < 1) or (CellSizes.LargeIcons_Height < 1) then

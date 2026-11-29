@@ -579,14 +579,18 @@ begin
     if AutosizeListViewStyle then
     begin
       fCellWidth:= 0;
-      // Claude: CA-108. Measure with the list font; the canvas may hold another one.
-      Canvas.Font.Assign(Self.Font);
-      for i:= 0 to Self.ItemCount - 1 do
+      // Claude: CA-111. An empty list leaves the Canvas, and so the window, alone.
+      if Self.ItemCount > 0 then
       begin
-        fCellWidth:= Max(fCellWidth, Canvas.TextWidth(Self.Items.Items[i].Caption));
+        // Claude: CA-108. Measure with the list font; the canvas may hold another one.
+        Canvas.Font.Assign(Self.Font);
+        for i:= 0 to Self.ItemCount - 1 do
+        begin
+          fCellWidth:= Max(fCellWidth, Canvas.TextWidth(Self.Items.Items[i].Caption));
+        end;
+        if fCellWidth > 0 then
+        Self.CellSizes.List.Width:= fCellWidth + ListCellPadding;
       end;
-      if fCellWidth > 0 then
-      Self.CellSizes.List.Width:= fCellWidth + ListCellPadding;
       fCellWidth:= 0;
     end
     else
@@ -1357,14 +1361,18 @@ begin
       else
       begin
         fCellWidth:= 0;
-        // Claude: CA-108. Measure with the list font; the canvas may hold another one.
-        Canvas.Font.Assign(Self.Font);
-        for i:= 0 to Self.ItemCount - 1 do
+        // Claude: CA-111. An empty list leaves the Canvas, and so the window, alone.
+        if Self.ItemCount > 0 then
         begin
-          fCellWidth:= Max(fCellWidth, Canvas.TextWidth(Self.Items.Items[i].Caption));
+          // Claude: CA-108. Measure with the list font; the canvas may hold another one.
+          Canvas.Font.Assign(Self.Font);
+          for i:= 0 to Self.ItemCount - 1 do
+          begin
+            fCellWidth:= Max(fCellWidth, Canvas.TextWidth(Self.Items.Items[i].Caption));
+          end;
+          if fCellWidth > 0 then
+          Self.CellSizes.List.Width:= fCellWidth + ListCellPadding;
         end;
-        if fCellWidth > 0 then
-        Self.CellSizes.List.Width:= fCellWidth + ListCellPadding;
         fCellWidth:= 0;
       end;
     end;
@@ -1407,7 +1415,9 @@ procedure TCEFileView.UpdateAutosizeListWidth;
 var
   i, w: Integer;
 begin
-  if (View <> elsList) or not AutosizeListViewStyle then begin
+  // Claude: CA-111. With no items there is nothing to measure, and touching the
+  // Canvas would create the window too early (see TCEFileViewPage.Create).
+  if (View <> elsList) or not AutosizeListViewStyle or (ItemCount = 0) then begin
     Exit;
   end;
 
