@@ -1146,7 +1146,6 @@ begin
     Exit;
   end;
 
-  CETrace('dock check: ' + AForm.Name + ' ' + AForm.ClassName); // Claude: TEMPORARY startup trace
   prev:= nil;
   c:= AForm;
   n:= 0;

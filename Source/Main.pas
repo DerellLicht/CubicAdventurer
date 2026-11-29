@@ -787,28 +787,23 @@ var
 begin
   //Wow64Enabled:= IsWindows64;
 
-  CETrace('StartUp: panel startup'); // Claude: TEMPORARY startup trace
   // Do panel startup
   for i:= 0 to Panels.Count - 1 do
   begin
     if Panels.Items[i] is TCECustomDockableForm then
     begin
-      CETrace('  panel ' + TComponent(Panels.Items[i]).Name); // Claude: TEMPORARY startup trace
       TCECustomDockableForm(Panels.Items[i]).DoStartUp;
     end;
   end;
 
-  CETrace('StartUp: menu items'); // Claude: TEMPORARY startup trace
   // Populate menu items
   CELayoutItems.PopulateMenuItem(toolbarsMenuItem);
   CELayoutItems.PopulateMenuItem(ToolbarPopupMenu.Items);  
 
-  CETrace('StartUp: skins'); // Claude: TEMPORARY startup trace
   // Load skins
   GetSkinsFromFolder(exePath + 'Skins\');
   SkinGroupItem.Recreate;
 
-  CETrace('StartUp: sessions'); // Claude: TEMPORARY startup trace
   // Load Sessions
   if FileExists(SettingsDirPath + 'sessions.xml') then
   GlobalSessions.LoadFromFile(SettingsDirPath + 'sessions.xml')
@@ -819,7 +814,6 @@ begin
   // Set PerFolder Storage path
   GlobalFileViewSettings.StorageFilePath:= SettingsDirPath + 'perfolder.dat';
 
-  CETrace('StartUp: settings'); // Claude: TEMPORARY startup trace
   // Load Settings
   GlobalFileViewSettings.BeginUpdate;
   try
@@ -832,7 +826,6 @@ begin
   finally
     GlobalFileViewSettings.EndUpdate(true);
   end;
-  CETrace('StartUp: show window'); // Claude: TEMPORARY startup trace
   // "Start minimized to tray" only applies while the tray icon is shown,
   // otherwise there would be no way to bring the window back.
   fHiddenInTray:= Settings.StartInTray and TrayIcon.Active;
@@ -842,7 +835,6 @@ begin
     MainForm.Show;
   end;
 
-  CETrace('StartUp: bookmarks'); // Claude: TEMPORARY startup trace
   // Load Bookmarks
   CEBookmarkPanel.BookmarkMenuItems.Add(BookmarkToolbar.Items);
   CEBookmarkPanel.BookmarkMenuItems.Add(bookmarkMenuItem);
@@ -853,7 +845,6 @@ begin
   CEBookmarkPanel.LoadBookmarks;
   CEBookmarkPanel.BookmarksPath:= SettingsDirPath + 'bookmarks.xml';
 
-  CETrace('StartUp: layouts'); // Claude: TEMPORARY startup trace
   // Load Layouts
   Layouts.AutoSave:= false;
   if FileExists(SettingsDirPath + 'layout.xml') then
@@ -863,7 +854,6 @@ begin
   Layouts.LoadSettingsForToolbars;
   Layouts.FilePath:= SettingsDirPath + 'layout.xml';
 
-  CETrace('StartUp: tabs'); // Claude: TEMPORARY startup trace
   // "/session:<name>" (Sessions > Open in New Window): load that session
   TabsOpened:= GlobalSessions.LoadSessionFromCommandLine;
   if ParamCount > 0 then
@@ -889,7 +879,6 @@ begin
     end;
   end;
 
-  CETrace('StartUp: tab check'); // Claude: TEMPORARY startup trace
   // Atleast one tab has to be open
   if TabSet.TabCount = 0 then
   begin
@@ -902,7 +891,6 @@ begin
   if Application.MainForm.AlphaBlendValue < 255 then
   Application.MainForm.AlphaBlend:= true;
 
-  CETrace('StartUp: StartUp ready'); // Claude: TEMPORARY startup trace
   fIsReady:= true;
 
   // Start Update timer
@@ -922,7 +910,6 @@ end;
 -------------------------------------------------------------------------------}
 procedure TMainForm.StartUpTimerTimer(Sender: TObject);
 begin
-  CETrace('StartUpTimer: begin'); // Claude: TEMPORARY startup trace
   StartUpTimer.Enabled:= false;
   EndUIUpdate;
 
@@ -944,7 +931,6 @@ begin
   // destroy curtain
   panel_curtain.Free;
   panel_curtain:= nil;
-  CETrace('StartUpTimer: startup message removed'); // Claude: TEMPORARY startup trace
 end;
 
 {-------------------------------------------------------------------------------

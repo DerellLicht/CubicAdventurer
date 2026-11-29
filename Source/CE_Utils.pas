@@ -240,9 +240,6 @@ var
     SmkcDown, SmkcIns, SmkcDel, SmkcShift, SmkcCtrl, SmkcAlt);
 
 
-// Claude: TEMPORARY startup trace (to find a startup hang), to be removed.
-procedure CETrace(const Msg: string);
-
 implementation
 
 var
@@ -2091,22 +2088,6 @@ begin
 end;
 
 {##############################################################################}
-
-{*------------------------------------------------------------------------------
-  Claude: TEMPORARY. Send a line to the debug output (watch it with DbgView, or
-  in the Delphi Event Log). Each line starts with "CA-trace: " so it can be
-  filtered. Stops after 3000 lines.
--------------------------------------------------------------------------------}
-var
-  fTraceLines: Integer = 0;
-
-procedure CETrace(const Msg: string);
-begin
-  if fTraceLines >= 3000 then
-  Exit;
-  Inc(fTraceLines);
-  OutputDebugString(PChar('CA-trace: ' + Msg));
-end;
 
 initialization
   ExePath:= ExtractFilePath(ParamStr(0));

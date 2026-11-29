@@ -389,9 +389,7 @@ end;
 -------------------------------------------------------------------------------}
 procedure TCEBookmarkTree.DoGetText(var pEventArgs: TVSTGetCellTextEventArgs);
 begin
-  CETrace('tree get text begin'); // Claude: TEMPORARY startup trace
   GetTextLegacy(pEventArgs.Node, pEventArgs.Column, ttNormal, pEventArgs.CellText);
-  CETrace('tree get text end'); // Claude: TEMPORARY startup trace
 end;
 
 procedure TCEBookmarkTree.GetTextLegacy(Node: PVirtualNode; Column: TColumnIndex;
@@ -427,7 +425,6 @@ procedure TCEBookmarkTree.DoPaintText(Node: PVirtualNode; const Canvas:
 var
   data: PCEBookData;
 begin
-  CETrace('tree paint text begin'); // Claude: TEMPORARY startup trace
   data:= Self.GetNodeData(Node);
   if assigned(data.BookComp) then
   begin
@@ -435,7 +432,6 @@ begin
     Canvas.Font.Color:= Colors.DisabledColor;
   end;
   inherited;
-  CETrace('tree paint text end'); // Claude: TEMPORARY startup trace
 end;
 
 {*------------------------------------------------------------------------------
@@ -446,7 +442,6 @@ function TCEBookmarkTree.DoGetImageIndex(Node: PVirtualNode; Kind:
 var
   data: PCEBookData;
 begin
-  CETrace('tree image begin, kind=' + IntToStr(Ord(Kind))); // Claude: TEMPORARY startup trace
   Result:= inherited DoGetImageIndex(Node, Kind, Column, Ghosted, Index);
   if (Column > 0) then
   begin
@@ -472,7 +467,6 @@ begin
     Ghosted:= data.BookComp.Ghosted;
     Result:= data.BookComp.ImageList;
   end;
-  CETrace('tree image end'); // Claude: TEMPORARY startup trace
 end;
 
 {*------------------------------------------------------------------------------
