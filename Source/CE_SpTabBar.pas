@@ -534,8 +534,11 @@ begin
   TCECustomTabPageAccess(page).fTabItem:= Result;
   Result.fPage:= page;
   page.Visible:= false;
+  StartupMark('  create: page hidden'); // Claude: TEMPORARY (CA-111)
   page.Parent:= fTabPageHost;
+  StartupMark('  create: page given its parent'); // Claude: TEMPORARY (CA-111)
   page.Align:= alClient;
+  StartupMark('  create: page aligned'); // Claude: TEMPORARY (CA-111)
   page.BoundsRect:= fTabPageHost.ClientRect;
   StartupMark('  create: place page in window'); // Claude: TEMPORARY (CA-111)
   if ActivatePage then

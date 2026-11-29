@@ -84,6 +84,7 @@ type
   protected
     fHideShortcutExtension: Boolean;
     function BrowseObject(pidl: PItemIDList; flags: UINT): HResult; stdcall;
+    procedure CreateWnd; override; // Claude: TEMPORARY (CA-111)
     procedure CEColumnHeaderMenuItemClick(Sender: TObject);
     procedure CEColumnSettingCallback(Sender: TObject);
     procedure UseRealShortcutName(NS: TNamespace);
@@ -212,6 +213,7 @@ type
 implementation
 
 uses
+  CE_StartupTimer, // Claude: TEMPORARY (CA-111)
   Main, CE_LanguageEngine, fCE_ColumnFormSpTBX, dCE_Actions, CE_FontFallback,
   CE_FileViewColors;
 
@@ -2035,6 +2037,15 @@ procedure TCEViewColumn.PaintBkGnd(Column: TEasyColumn;
 begin
   inherited;
   SpDrawXPHeader(Column.OwnerListview, ACanvas, RectArray.BoundsRect, Column.PaintMouseHovering, Column.Clicking, Column.OwnerListview.CurrentPPI);
+end;
+
+// Claude: TEMPORARY (CA-111). Times the creation of the file list window,
+// which runs mostly in the library code this class is built on.
+procedure TCECustomFileView.CreateWnd;
+begin
+  StartupMark('    window: before the file list window');
+  inherited CreateWnd;
+  StartupMark('    window: file list window made');
 end;
 
 end.

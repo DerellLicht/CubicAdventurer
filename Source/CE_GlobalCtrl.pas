@@ -93,6 +93,7 @@ function GlobalFocusCtrl: TCEMouseCtrl;
 implementation
 
 uses
+  CE_StartupTimer, // Claude: TEMPORARY (CA-111)
   Main, dCE_Actions, fCE_FileView, CE_FileUtils;
 
 var
@@ -213,6 +214,7 @@ begin
       begin
         try
           PathHandler.GlobalPIDLChanged(Sender, APIDL);
+          StartupMark('      folder sent to ' + fGlobalPathCtrls.Items[i].ClassName); // Claude: TEMPORARY (CA-111)
         except
         end;
       end;
@@ -225,6 +227,7 @@ begin
    begin
      try
        PathHandler.GlobalPIDLChanged(Sender, APIDL);
+       StartupMark('      folder sent to active page'); // Claude: TEMPORARY (CA-111)
      except
      end;
    end;
@@ -233,6 +236,7 @@ begin
   fCurrentPath:= PIDLToCEPath(APIDL);
   if ChangeCurrentDirVar then
   SetCurrentDir(fCurrentPath);
+  StartupMark('      folder set as current directory'); // Claude: TEMPORARY (CA-111)
   fPathChanging:= false;
 end;
 
@@ -302,7 +306,10 @@ begin
     for i:= 0 to fGlobalPathCtrls.Count - 1 do
     begin
       if Supports(fGlobalPathCtrls.Items[i], ICEPathChangeHandler, PathHandler) then
-      PathHandler.GlobalActivePageChange(fActivePage, Value);
+      begin
+        PathHandler.GlobalActivePageChange(fActivePage, Value);
+        StartupMark('      active page sent to ' + fGlobalPathCtrls.Items[i].ClassName); // Claude: TEMPORARY (CA-111)
+      end;
     end;
   finally
     fActivePage:= Value;

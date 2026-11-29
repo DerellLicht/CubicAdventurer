@@ -142,6 +142,7 @@ var
 implementation
 
 uses
+  CE_StartupTimer, // Claude: TEMPORARY (CA-111)
   System.Types,
   fCE_DockHostForm, fCE_Customizer, Main, fCE_DockableForm, CE_SpTabBar,
   CE_StatusBar, dCE_Actions, CE_TBActions, dCE_Images, CE_ToolbarEditorItems,
@@ -357,6 +358,7 @@ begin
   begin
     fCurrentLayout:= LayoutName;
     MainForm.BeginUIUpdate;
+    StartupMark('    layout: begin update'); // Claude: TEMPORARY (CA-111)
     try
       // Load Form Layout
       if LoadFormLayout then
@@ -369,6 +371,7 @@ begin
         CurrentFormLayout:= s;
       end;
 
+      StartupMark('    layout: panels'); // Claude: TEMPORARY (CA-111)
       // Load Toolbar Layout
       if LoadInnerToolbarLayout and LoadOuterToolbarLayout then
       begin
@@ -413,7 +416,9 @@ begin
         end;
       end;
     finally
+      StartupMark('    layout: toolbars'); // Claude: TEMPORARY (CA-111)
       MainForm.EndUIUpdate;
+      StartupMark('    layout: end update'); // Claude: TEMPORARY (CA-111)
     end;
   end;
 end;
@@ -956,6 +961,7 @@ begin
   try
     CE_DoFloatAllForm;
     HideAllPopupPanel(nil);
+    StartupMark('      panels: undock all'); // Claude: TEMPORARY (CA-111)
 
     DockInfoTree:= TCEDockInfoTree.Create(TCEDockInfoZone);
     DockInfoTree.HandleMainForm:= HandleMainForm;
@@ -971,6 +977,7 @@ begin
       DockInfoTree.Free;
     end;
 
+    StartupMark('      panels: read and dock'); // Claude: TEMPORARY (CA-111)
     for I := 0 to Screen.CustomFormCount - 1 do
     begin
       form:= Screen.CustomForms[I];
@@ -992,7 +999,9 @@ begin
       end;
     end;
   finally
+    StartupMark('      panels: show or hide each'); // Claude: TEMPORARY (CA-111)
     EndDockLoading;
+    StartupMark('      panels: finish docking'); // Claude: TEMPORARY (CA-111)
   end;
 end;
 
