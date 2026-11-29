@@ -57,6 +57,7 @@ Type
     procedure DrawCloseButton(Canvas: TCanvas;
      Zone: TJvDockZone; Left, Top: Integer); override;
     procedure DrawSplitterRect(const ARect: TRect); override;
+    procedure SyncWithStyle; override;
     // TODO(revival): HideControl is no longer virtual in current JVCL; MakeHideEvent hook disabled.
     // procedure HideControl(Control: TControl); override;
     //procedure GetCaptionRect(var Rect: TRect); override;
@@ -376,8 +377,6 @@ constructor TJvDockVSNETTreeTBX.Create(DockSite: TWinControl;
   DockZoneClass: TJvDockZoneClass; ADockStyle: TJvDockObservableStyle);
 begin
   inherited Create(DockSite, DockZoneClass, ADockStyle);;
-  // Claude: panel title bar height, was 22. Titles nearly touched the frame at 150% scaling.
-  GrabberSize := 24;
   ButtonHeight := 15;
   ButtonWidth := 15; //15
   LeftOffset := 0; //0
@@ -389,6 +388,15 @@ begin
   CaptionRightOffset := 5;
   GrabberBottomEdgeColor := clNone;
   SkinManager.AddSkinNotification(Self);
+end;
+
+// Claude: panel title bar height. JVCL calls this after the constructor and
+// resets GrabberSize to its default of 18, so a value set in the constructor
+// never takes effect. Titles nearly touched the frame at 150% scaling.
+procedure TJvDockVSNETTreeTBX.SyncWithStyle;
+begin
+  inherited SyncWithStyle;
+  GrabberSize := 20;
 end;
 
 Type
