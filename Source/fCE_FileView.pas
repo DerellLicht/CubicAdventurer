@@ -1568,6 +1568,8 @@ begin
 
 
     // ==== Cell Sizes ====
+      // Claude: CA-108. Measure with the list font; the canvas may hold another one.
+      fileView.Canvas.Font.Assign(fileView.Font);
       textHeight:= fileView.Canvas.TextHeight('|');
 
       // Large icons
