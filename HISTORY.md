@@ -22,6 +22,16 @@ git, the commit messages, `CHANGELOG.md` and the saved chats of this project. No
   CA-060 on is unique.
 - CA-016 once held four unrelated items. It was split on 2026-10-27 (see that day).
 
+## 2026-11-29
+
+### CA-108 [bug] File list font too large and List view names cut off at 150% scaling
+Opened 2026-11-29, closed 2026-11-29 (1.08). Fixed; Derell checked it at 150%.
+Reported by Aenon1: large font after a restart and in new tabs. The settings are now applied again
+once a tab is in the window (why the font grew is a guess: Delphi scaling). Names then showed "...":
+measuring with the list font (also now done for row height) did not fix it by itself. The column
+width allowed too little room for a larger icon, and for the check box with Checkbox Selection on.
+The Workspace panel's file list was not covered by the font fix and was not reported as checked.
+
 ## 2026-11-28
 
 ### CA-082 [feature] Linked Multiple Windows ("derelict mode")
