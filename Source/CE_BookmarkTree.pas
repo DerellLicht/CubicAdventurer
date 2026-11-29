@@ -68,6 +68,8 @@ type
     function DoGetImageIndex(Node: PVirtualNode; Kind: TVTImageKind; Column:
         TColumnIndex; var Ghosted: Boolean; var Index: TImageIndex): TCustomImageList;
         override;
+    function DoGetNodeHint(Node: PVirtualNode; Column: TColumnIndex; var
+        LineBreakStyle: TVTTooltipLineBreakStyle): string; override;
     procedure DoGetText(var pEventArgs: TVSTGetCellTextEventArgs); override;
     procedure GetTextLegacy(Node: PVirtualNode; Column: TColumnIndex; TextType: TVSTTextType; var Text: UnicodeString);
     function DoKeyAction(var CharCode: Word; var Shift: TShiftState): Boolean;
@@ -140,6 +142,9 @@ begin
   Self.TreeOptions.MiscOptions:= [toAcceptOLEDrop,toEditable,toFullRepaintOnResize,toInitOnSave];
   Self.Header.Options:= [hoAutoResize,hoColumnResize];
   Self.ButtonFillMode:= fmShaded;
+  // Claude: hovering over a folder bookmark shows its full path (DoGetNodeHint).
+  Self.HintMode:= hmHint;
+  Self.ShowHint:= true;
   Self.Images:= SmallSysImages;
   Self.IncrementalSearch:= isAll;
   Self.DefaultNodeHeight:= SmallShellIconSize + 1;
@@ -432,6 +437,25 @@ begin
     Canvas.Font.Color:= Colors.DisabledColor;
   end;
   inherited;
+end;
+
+{*------------------------------------------------------------------------------
+  Claude: Get the hint for a node. A folder or file bookmark shows its full
+  path, the same text as in the bookmarks menus. Other entries (categories,
+  sessions) get no hint of their own.
+-------------------------------------------------------------------------------}
+function TCEBookmarkTree.DoGetNodeHint(Node: PVirtualNode; Column: TColumnIndex;
+    var LineBreakStyle: TVTTooltipLineBreakStyle): string;
+var
+  comp: TCECustomBookComp;
+begin
+  Result:= inherited DoGetNodeHint(Node, Column, LineBreakStyle);
+  comp:= GetNodeComp(Node);
+  if comp is TCENormalItemComp then
+  begin
+    LineBreakStyle:= hlbForceSingleLine;
+    Result:= TCENormalItemComp(comp).NameParseAddress;
+  end;
 end;
 
 {*------------------------------------------------------------------------------
