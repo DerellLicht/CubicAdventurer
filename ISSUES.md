@@ -6,12 +6,18 @@ once confirmed. When an item is fixed, dropped or closed, move it to `HISTORY.md
 first, with how it ended) and describe the fix in `CHANGELOG.md`.
 
 Entry format: `CA-nnn  [bug|feature|task]  short title`, then a few lines of detail.
-Numbers are never reused (highest used so far: CA-108). The exception is CA-051 to CA-059,
+Numbers are never reused (highest used so far: CA-109). The exception is CA-051 to CA-059,
 which were reused before 2026-10-30; `HISTORY.md` labels those.
 
 Last updated: 2026-11-29 (version 1.07 in progress).
 
 ## Open bugs and gaps
+
+- **CA-109 [bug] A bookmark to a missing folder opens a tab for it.** Found by Derell on
+  2026-11-29 after copying his settings from his desktop (has a D: drive) to his laptop (C:
+  only). Opening a bookmark to `d:\notes` gives a tab for that path, shown in the tab's
+  tooltip, with "Empty folder" in the file list. In contrast, saved tabs for missing folders or
+  drives open on the Desktop at program start. Not tried: working inside such a tab.
 
 - **CA-108 [bug] File list font too large in new tabs at 150% display scaling.** Reported by
   Aenon1; Derell reproduced it on 2026-11-29 (Windows 11, JhengHei 9 pt). Large after a restart
