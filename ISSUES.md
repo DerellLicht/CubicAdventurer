@@ -6,7 +6,7 @@ once confirmed. When an item is fixed, dropped or closed, move it to `HISTORY.md
 first, with how it ended) and describe the fix in `CHANGELOG.md`.
 
 Entry format: `CA-nnn  [bug|feature|task]  short title`, then a few lines of detail.
-Numbers are never reused (highest used so far: CA-110). The exception is CA-051 to CA-059,
+Numbers are never reused (highest used so far: CA-111). The exception is CA-051 to CA-059,
 which were reused before 2026-10-30; `HISTORY.md` labels those.
 
 Last updated: 2026-11-29 (version 1.08 in progress).
@@ -49,6 +49,13 @@ Last updated: 2026-11-29 (version 1.08 in progress).
 ## Wishlist
 
 Nice-to-have ideas, taken up when there is no bug list to work on.
+
+- **CA-111 [task] Document where startup time goes.** Derell, 2026-11-29: CubicAdventurer takes
+  about 5 seconds to start, and CubicExplorer took even longer, on a modern 8-core PC with M.2
+  SSDs. Take up after higher-priority items. First goal: time each stage of startup and record
+  the results.
+  - One possible contributor, seen in the code and not timed: the icon cache flush in
+    `Main.pas` (changes the registry "Shell Icon Size" and back, reloading icons each time).
 
 - **CA-106 [feature] Language files changed by the user miss our later fixes.** To be considered
   later (Derell, 2026-11-28). For now the installer keeps a changed file as it is, so it gets none
