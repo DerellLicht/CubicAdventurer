@@ -14,9 +14,10 @@ Last updated: 2026-11-29 (version 1.08 in progress).
 ## Open bugs and gaps
 
 - **CA-110 [bug] Top two Bookmarks menu entries clipped at 150% display scaling.** Found by
-  Derell on 2026-11-29 on his laptop. "Bookmark current folder" and "Open All in Tabs" are cut
-  off at the bottom; no other menu entry is. Does not happen on his desktop. Likely cause (from
-  the code, not tested): these two have a fixed height of 24 pixels (`CE_BookmarkBar.pas`).
+  Derell on 2026-11-29 on his laptop. "Bookmark current folder" and "Open All in Tabs" were cut
+  off at the bottom; no other bookmarks menu entry was. Did not happen on his desktop. Likely cause
+  (from the code, not tested): a fixed height of 24 pixels. Change: removed it from these two, and
+  from the two Sessions menu entries that also had it. Owed: Derell's check at 150%.
 
 - **CA-101 [task] Tips and Tricks: explain font settings** (from GitHub #4, a font that
   looks larger on a high-resolution laptop). The font discussion is on hold until #4 has been

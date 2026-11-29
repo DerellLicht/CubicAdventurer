@@ -123,7 +123,6 @@ constructor TCEAddCurrentFolderItem.Create(AOwner: TComponent);
 begin
   inherited;
   Self.Caption:= _('Bookmark current folder');
-  Self.CustomHeight:= 24;
   Self.DisplayMode:= nbdmImageAndText;
   Self.Images:= CE_Images.SmallIcons;
   Self.ImageIndex:= 18; // same icon as the Bookmarks panel
@@ -202,7 +201,6 @@ begin
     if CEBookmarkPanel.Settings.ShowOpenAllItem and OpenAllToRoot and CEBookmarkPanel.Settings.ShowOpenAllAtTop then
     begin
       openAll:= TCEOpenAllBookmarksItem.Create(RootItem);
-      openAll.CustomHeight:= 24;
       RootItem.Add(openAll);
       sep:= TSpTBXSeparatorItem.Create(RootItem);
       RootItem.Add(sep);
@@ -256,7 +254,6 @@ begin
       sep:= TSpTBXSeparatorItem.Create(RootItem);
       RootItem.Add(sep);
       openAll:= TCEOpenAllBookmarksItem.Create(RootItem);
-      openAll.CustomHeight:= 24;
       RootItem.Add(openAll);
     end;
   finally
@@ -456,7 +453,6 @@ begin
   begin
     // open all item
     openAll:= TCEOpenAllBookmarksItem.Create(Sender);
-    openAll.CustomHeight:= 24;
     Sender.Add(openAll);
     // separator
     sep:= TSpTBXSeparatorItem.Create(Sender);
@@ -512,7 +508,6 @@ begin
     Sender.Add(sep);
     // open all item
     openAll:= TCEOpenAllBookmarksItem.Create(Sender);
-    openAll.CustomHeight:= 24;
     Sender.Add(openAll);
   end;  
 end;

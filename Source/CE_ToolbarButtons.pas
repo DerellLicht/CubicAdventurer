@@ -778,12 +778,10 @@ begin
   Add(TSpTBXSeparatorItem.Create(self));
   // save item
   item:= TSpTBXItem.Create(self);
-  item.CustomHeight:= 24;
   item.Action:= CEActions.act_sessions_save;
   Add(item);
   // manage item
   item:= TSpTBXItem.Create(self);
-  item.CustomHeight:= 24;
   item.Action:= CEActions.act_sessions_manage;
   Add(item);
 end;
