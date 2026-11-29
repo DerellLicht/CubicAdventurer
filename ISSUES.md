@@ -18,12 +18,6 @@ Last updated: 2026-11-29 (version 1.08 in progress).
   off at the bottom; no other menu entry is. Does not happen on his desktop. Likely cause (from
   the code, not tested): these two have a fixed height of 24 pixels (`CE_BookmarkBar.pas`).
 
-- **CA-109 [bug] A bookmark to a missing folder opens a tab for it.** Found by Derell on
-  2026-11-29 after copying his settings from his desktop (has a D: drive) to his laptop (C:
-  only). Opening a bookmark to `d:\notes` gives a tab for that path, shown in the tab's
-  tooltip, with "Empty folder" in the file list. In contrast, saved tabs for missing folders or
-  drives open on the Desktop at program start. Not tried: working inside such a tab.
-
 - **CA-101 [task] Tips and Tricks: explain font settings** (from GitHub #4, a font that
   looks larger on a high-resolution laptop). The font discussion is on hold until #4 has been
   discussed; do not add it to `Documents/Tips_and_Tricks.md` before then. Other changes to

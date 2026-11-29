@@ -24,6 +24,13 @@ git, the commit messages, `CHANGELOG.md` and the saved chats of this project. No
 
 ## 2026-11-29
 
+### CA-109 [bug] A bookmark to a missing folder opens a tab for it
+Opened 2026-11-29, closed 2026-11-29 (1.08). Fixed; Derell checked it.
+Such a bookmark now opens a tab on Desktop, as a saved tab does at program start. Bookmarks are saved
+as Windows item IDs by default, which load whether or not the folder exists; the check is made at
+click time. Derell's first try still opened the missing folder, then a temporary diagnostic build and
+the build after removing it both worked. The cause of the first failure was never found.
+
 ### CA-108 [bug] File list font too large and List view names cut off at 150% scaling
 Opened 2026-11-29, closed 2026-11-29 (1.08). Fixed; Derell checked it at 150%.
 Reported by Aenon1: large font after a restart and in new tabs. The settings are now applied again
