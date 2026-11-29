@@ -452,6 +452,7 @@ var
   node: PVirtualNode;
   data: PCEBookData;
 begin
+  CETrace('RefreshBookmarks'); // Claude: TEMPORARY startup trace
   BookmarkTree.BeginUpdate;
   try
     node:= BookmarkTree.GetFirst;

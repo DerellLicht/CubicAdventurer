@@ -329,6 +329,7 @@ end;
 function TCENormalItemComp.GetImageIndex(Open: Boolean = false; Overlay: Boolean
     = false): Integer;
 begin
+  CETrace('bookmark icon: ' + fTitle); // Claude: TEMPORARY startup trace
   if assigned(Namespace) then
   begin
     if LastBookmarkIconRefresh > fLastIconRefresh then
@@ -532,6 +533,7 @@ var
   PIDL: PItemIDList;
 begin
   inherited;
+  CETrace('bookmark load begin: ' + fTitle); // Claude: TEMPORARY startup trace
   if assigned(Namespace) then
   FreeAndNil(Namespace);
   fIsPIDL:= XmlNode.Properties.ItemNamed['pidl'] <> nil;
@@ -579,6 +581,7 @@ begin
   end;
   fSupportsDragDrop:= IsExecutable;
   fLastIconRefresh:= GetTickCount;
+  CETrace('bookmark load end: ' + fTitle); // Claude: TEMPORARY startup trace
 end;
 
 {*------------------------------------------------------------------------------
@@ -757,6 +760,7 @@ procedure TCENormalItemComp.Refresh(OnlyIfLocal: Boolean = false);
 var
   PIDL: PItemIDList;
 begin
+  CETrace('bookmark refresh: ' + fTitle); // Claude: TEMPORARY startup trace
   if assigned(Namespace) then
   begin
     if OnlyIfLocal and Namespace.IsNetworkNeighborhoodChild then

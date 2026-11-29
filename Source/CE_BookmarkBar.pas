@@ -156,7 +156,9 @@ begin
   if not (Comp is TCENormalItemComp) then
   Exit;
 
+  CETrace('tooltip path begin: ' + Comp.Title); // Claude: TEMPORARY startup trace
   path:= TCENormalItemComp(Comp).NameParseAddress;
+  CETrace('tooltip path end: ' + path); // Claude: TEMPORARY startup trace
   if path <> '' then
   begin
     Item.Hint:= path;

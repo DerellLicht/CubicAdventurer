@@ -176,7 +176,7 @@ implementation
 
 Uses                                        // TODO: Fix this
   System.Types,
-  JvDockVIDStyle;//, fCE_DockableForm;
+  JvDockVIDStyle, CE_Utils;//, fCE_DockableForm;
 
 {*------------------------------------------------------------------------------
   Native UxTheme handle of a themed element.
@@ -720,7 +720,9 @@ begin
   begin
     CEDockShowGuard(DockWindow);
   end;
+  CETrace('DoShowDockForm begin: ' + DockWindow.Name + ' ' + DockWindow.ClassName); // Claude: TEMPORARY startup trace
   inherited DoShowDockForm(DockWindow);
+  CETrace('DoShowDockForm end'); // Claude: TEMPORARY startup trace
 end;
 
 {*------------------------------------------------------------------------------
@@ -732,7 +734,9 @@ begin
   begin
     CEDockShowGuard(DockWindow);
   end;
+  CETrace('DoUnAutoHideDockForm begin: ' + DockWindow.Name + ' ' + DockWindow.ClassName); // Claude: TEMPORARY startup trace
   inherited DoUnAutoHideDockForm(DockWindow);
+  CETrace('DoUnAutoHideDockForm end'); // Claude: TEMPORARY startup trace
 end;
 
 constructor TJvDockVSNetStyleTBX.Create(AOwner: TComponent);

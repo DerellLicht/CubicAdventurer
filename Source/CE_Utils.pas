@@ -240,6 +240,9 @@ var
     SmkcDown, SmkcIns, SmkcDel, SmkcShift, SmkcCtrl, SmkcAlt);
 
 
+// Claude: TEMPORARY startup trace (to find a startup hang), to be removed.
+procedure CETrace(const Msg: string);
+
 implementation
 
 var
@@ -2088,6 +2091,40 @@ begin
 end;
 
 {##############################################################################}
+
+{*------------------------------------------------------------------------------
+  Claude: TEMPORARY. Append a line to %TEMP%\ca_trace.log. The file is started
+  afresh by each run and closed after every line, so a hang loses nothing.
+  Stops after 3000 lines. Errors are ignored.
+-------------------------------------------------------------------------------}
+var
+  fTraceLines: Integer = 0;
+
+procedure CETrace(const Msg: string);
+var
+  name: string;
+  stream: TFileStream;
+  bytes: TBytes;
+begin
+  if fTraceLines >= 3000 then
+  Exit;
+  try
+    name:= IncludeTrailingPathDelimiter(SysUtils.GetEnvironmentVariable('TEMP')) + 'ca_trace.log';
+    if (fTraceLines = 0) or not FileExists(name) then
+    stream:= TFileStream.Create(name, fmCreate)
+    else
+    stream:= TFileStream.Create(name, fmOpenReadWrite or fmShareDenyNone);
+    try
+      Inc(fTraceLines);
+      stream.Seek(0, soEnd);
+      bytes:= TEncoding.UTF8.GetBytes(IntToStr(GetTickCount) + '  ' + Msg + sLineBreak);
+      stream.WriteBuffer(bytes[0], Length(bytes));
+    finally
+      stream.Free;
+    end;
+  except
+  end;
+end;
 
 initialization
   ExePath:= ExtractFilePath(ParamStr(0));
