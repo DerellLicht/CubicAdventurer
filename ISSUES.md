@@ -22,8 +22,10 @@ Last updated: 2026-11-29 (version 1.08 in progress).
 - **CA-108 [bug] File list font too large in new tabs at 150% display scaling.** Reported by
   Aenon1; Derell reproduced it on 2026-11-29 (Windows 11, JhengHei 9 pt). Large after a restart
   and in each new tab; the Folders panel is right. Options > Display > Fileview, then OK, fixes
-  the tabs already open. A fix is in (settings applied again once a tab is in the window);
-  waiting for Derell's check. Why the font grows is a guess (Delphi scaling), not confirmed.
+  the tabs already open. A fix is in (settings applied again once a tab is in the window).
+  Derell confirmed on 2026-11-29 that this fixes the font size. Why the font grew is a guess
+  (Delphi scaling), not confirmed. He then saw names cut off with "..." in List view, even after
+  F5; a fix for the column width is in, waiting for his check.
 
 - **CA-101 [task] Tips and Tricks: explain font settings** (from GitHub #4, a font that
   looks larger on a high-resolution laptop). The font discussion is on hold until #4 has been

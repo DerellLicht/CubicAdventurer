@@ -578,6 +578,8 @@ begin
     if AutosizeListViewStyle then
     begin
       fCellWidth:= 0;
+      // Claude: CA-108. Measure with the list font; the canvas may hold another one.
+      Canvas.Font.Assign(Self.Font);
       for i:= 0 to Self.ItemCount - 1 do
       begin
         fCellWidth:= Max(fCellWidth, Canvas.TextWidth(Self.Items.Items[i].Caption));
@@ -829,6 +831,8 @@ begin
   begin
     // measure the name that will be shown (shortcuts include '.lnk')
     UseRealShortcutName(Namespace);
+    // Claude: CA-108. Measure with the list font; the canvas may hold another one.
+    Canvas.Font.Assign(Self.Font);
     fCellWidth:= Max(fCellWidth, Canvas.TextWidth(Namespace.NameInFolder));
   end;
   
@@ -1356,6 +1360,8 @@ begin
       else
       begin
         fCellWidth:= 0;
+        // Claude: CA-108. Measure with the list font; the canvas may hold another one.
+        Canvas.Font.Assign(Self.Font);
         for i:= 0 to Self.ItemCount - 1 do
         begin
           fCellWidth:= Max(fCellWidth, Canvas.TextWidth(Self.Items.Items[i].Caption));
@@ -1387,6 +1393,8 @@ begin
   end;
 
   w:= 0;
+  // Claude: CA-108. Measure with the list font; the canvas may hold another one.
+  Canvas.Font.Assign(Self.Font);
   for i:= 0 to Self.ItemCount - 1 do
   begin
     w:= Max(w, Canvas.TextWidth(Self.Items.Items[i].Caption));
