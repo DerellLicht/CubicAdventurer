@@ -13,6 +13,27 @@ Last updated: 2026-12-01 (version 1.10 in progress).
 
 ## Open bugs and gaps
 
+- **CA-114 [feature] Session groups: Manage Open Windows as a Group (MSAG).** A different way of
+  using CA, for a fixed family of sessions, each in its own window. At first for Derell only; to
+  be discussed again if he does not like how it works. Rules agreed 2026-12-01, no code yet:
+
+  | Subject | Rule with MSAG on |
+  |---|---|
+  | Setting | **Sessions > Manage Open Windows as a Group**. One setting for all windows. |
+  | Closing | Every way of closing a window closes all of them and saves the group. |
+  | Saved group | Every open window: session name (if any), its tabs as they are now, position and size. |
+  | Starting CA | All windows in the group come back as they were. No saved group yet: one default tab. |
+  | On Startup | Not used; its choices are greyed out. |
+  | Saved sessions | Changed only as they are now. A restored window may differ from its saved session. |
+  | History | Not needed for restoring. The automatic history setting works as before; "Continue from last time" adds nothing. |
+  | Last tab closed | Always opens a Desktop tab; the exit-on-last-tab option is not used. |
+  | Single Instance Only on | MSAG is greyed out. |
+  | Individual windows | No special handling. Any window open at closing time joins the group. To drop one: turn MSAG off, close it, turn MSAG on. |
+  | CA started with a folder or session on its command line, including as default file manager | Not designed for; no special handling. |
+
+  When it works, add a short part to `Documents/Tips_and_Tricks.md` that says plainly that in
+  this mode closing one window closes them all.
+
 - **CA-120 [feature] Reorganize how tabs and sessions are managed** (Derell, 2026-12-01).
   Start after CA-114. Tabs are the center of the program and sessions are a core tool for
   managing them, so an ordinary user (including an elderly one) must be able to understand the
@@ -30,15 +51,6 @@ Last updated: 2026-12-01 (version 1.10 in progress).
     not come back, which looks like a fault.
   When the design is agreed to be right, update the Sessions part of `Documents/Tips_and_Tricks.md`
   to say, concisely, what the user needs to keep in mind to avoid confusion.
-
-- **CA-114 [feature] Open and close a set of sessions in one operation.** Derell now uses three
-  sessions, each in its own window. Wanted: an option to open, at startup, all the sessions that
-  were open before. That also needs one operation that closes all the windows and saves the list
-  of their sessions (File > Exit All already closes all windows, but saves no list).
-  CA-113 (multiple rows) is done; Derell still wants this, to keep his sessions separate.
-  To be decided: what happens to a window with no
-  saved session, whether each window's position and size must be restored (only one is saved
-  now), and what closing a single window does to the list.
 
 ## Checks still owed
 
