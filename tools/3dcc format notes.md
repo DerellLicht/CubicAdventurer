@@ -10,7 +10,7 @@ Ticket CA-122 in `ISSUES.md`. Derell wants his ~43 old 3DCC schemes (e.g. `deser
 - 3DCC itself: JaSMiN Co (Jan Szulew), 3dcc.jote.eu, last release 4.00.2050.0.
 
 ## The .3dl scheme library (3DCC 4, early 2003)
-- Text file, one scheme per line: `Name"683019200"c1|c2|...|c29"`. The number was the same in every row seen (meaning unknown, ignored); the 29 colors are in the same order as a `.3dc` file. Checked on Derell's `Jote's Stuff.3dl` (5 schemes): a row converts to exactly the same skin as the equivalent `.3dc`.
+- Text file, one scheme per line: `Name"683019200"c1|c2|...|c29"`. The number is 683019200 in most rows but differs in some (776228683 and 776228877 in `Tutorial.3dl`'s Win Captionless and Win Frameless); meaning unknown, ignored. The 29 colors are in the same order as a `.3dc` file. Those two rows carry **31** numbers: the extra two are taken to be Menu Bar and Menu Highlight (the two colors 3DCC lists but a .3dc lacks; order is a guess), both 0 in the samples, and 0 is treated as not set. Checked on Derell's `Jote's Stuff.3dl` (5 schemes) and `Tutorial.3dl` (12): a row converts to exactly the same skin as the equivalent `.3dc`.
 
 ## Converter
 - `tools/3dc2skn.py`: `python 3dc2skn.py [-o OUTDIR] [--name N] [--author A] [-f] [--dump] INPUT...` (`.3dc` files, `.3dl` libraries, or folders; a library makes one skin per scheme, named after it). Writes one complete .skn per scheme with literal `$00BBGGRR` colors (not `cl` names, so it looks the same on any machine), CRLF, all components and states. Samples: `tools/desert.3dc` and its output `tools/desert.skn`.

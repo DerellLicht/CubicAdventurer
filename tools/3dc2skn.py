@@ -17,13 +17,17 @@ The .3dc format (JaSMiN "3D Color Changer", 1998-2004) is undocumented.  What is
 the bbColor3dc plugin for Blackbox (grischka, GPL), which reads and writes these files, plus
 checking real schemes: a text file with one Windows COLORREF per line, as an unsigned decimal
 number (0x00BBGGRR, so 255 is pure red), in a fixed order of 29 entries, listed in SLOTS below.
-Menu Bar and Menu Highlight, which the program's color list also shows, are not stored.  Older
-program versions may write fewer than 29 lines; the missing ones are taken to be the last ones.
+Menu Bar and Menu Highlight, which the program's color list also shows, are normally not stored.
+Older program versions may write fewer than 29 lines; the missing ones are taken to be the last
+ones.  A scheme can also carry 31 numbers (seen in .3dl libraries): the two extra ones are taken
+to be Menu Bar and Menu Highlight, in that order (a guess: only zeros have been seen there).
+A zero in either place means "not set", and the scheme's Menu and Selected Item colors are used.
 
 The .3dl scheme library (3DCC 4, early 2003) is a text file with one scheme per line:
     Name"683019200"c1|c2|...|c29"
-that is, the scheme's name, a number that is the same in every row seen (ignored here), and the
-same 29 colors as a .3dc file in the same order, separated by '|'.
+that is, the scheme's name, a number (683019200 in most rows, other values in some rows that have
+31 colors; meaning unknown, ignored here), and the same 29 colors as a .3dc file in the same
+order, separated by '|', optionally followed by the two extra ones described above.
 
 How the colors are used: a .skn holds literal colors, not Windows color names, so the skin looks
 the same whatever the Windows colors of the machine it runs on.  Roles follow Windows' own use
@@ -74,6 +78,8 @@ SLOTS = [
     ("windowtext",   "Window Text",              (0x00, 0x00, 0x00)),
 ]
 NSLOTS = len(SLOTS)
+# The two entries a 31-number scheme has after the 29 (zero = not set).
+EXTRA_SLOTS = [("menubar", "Menu Bar"), ("menuhilite", "Menu Highlight")]
 MIN_SLOTS = NSLOTS - 5          # fewer lines than this is not a .3dc file we understand
 
 # Skin names that are built into the program (SpTBXLib, CubicAdventurer's Chrome, and Default).
@@ -179,7 +185,7 @@ def parse_3dc(path):
         if value > 0xFFFFFF:
             raise SchemeError("%s: color %d is not a 24-bit color" % (path, value))
         numbers.append(value)
-        if len(numbers) == NSLOTS:
+        if len(numbers) == NSLOTS + len(EXTRA_SLOTS):
             break
     return palette_from_numbers(numbers, path)
 
@@ -188,7 +194,8 @@ def palette_from_numbers(numbers, label):
     """Turn the list of color numbers of one scheme into a dict key -> COLORREF.
 
     `label` names the scheme in messages.  Fewer than MIN_SLOTS numbers raises SchemeError;
-    a shorter than full list leaves the Windows Standard defaults in the entries it lacks.
+    a shorter than full list leaves the Windows Standard defaults in the entries it lacks;
+    one or two numbers beyond the 29 are Menu Bar and Menu Highlight (zero = not set).
     """
     if len(numbers) < MIN_SLOTS:
         raise SchemeError("%s: found %d color numbers, a scheme has %d"
@@ -196,6 +203,12 @@ def palette_from_numbers(numbers, label):
     palette = {key: colorref(*default) for key, _name, default in SLOTS}
     for (key, _name, _default), value in zip(SLOTS, numbers):
         palette[key] = value
+    for (key, _name), value in zip(EXTRA_SLOTS, numbers[NSLOTS:]):
+        if value:
+            palette[key] = value
+    if len(numbers) > NSLOTS + len(EXTRA_SLOTS):
+        print("note: %s has %d numbers; the ones after the first %d are ignored"
+              % (label, len(numbers), NSLOTS + len(EXTRA_SLOTS)), file=sys.stderr)
     if len(numbers) < NSLOTS:
         print("note: %s has only %d colors; the last %d are the Windows Standard defaults"
               % (label, len(numbers), NSLOTS - len(numbers)), file=sys.stderr)
@@ -238,6 +251,10 @@ def dump(path, palette):
         c = palette[key]
         r, g, b = rgb(c)
         print("  %2d  %-26s %9d   #%02X%02X%02X" % (i, name, c, r, g, b))
+    for i, (key, name) in enumerate(EXTRA_SLOTS, NSLOTS + 1):
+        if key in palette:
+            r, g, b = rgb(palette[key])
+            print("  %2d  %-26s %9d   #%02X%02X%02X" % (i, name, palette[key], r, g, b))
 
 
 # --- building the skin -----------------------------------------------------------------------
@@ -279,9 +296,9 @@ def build_skin(p, name, author):
     hilite, hltext = p["hilite"], p["hilitetext"]
     btntext, graytext = p["btntext"], p["graytext"]
     menu, menutext = p["menu"], p["menutext"]
-    # Menu Bar and Menu Highlight are not stored in a .3dc file; a classic scheme has them equal
-    # to Menu and Selected Item.
-    menubar, menuhilite = menu, hilite
+    # Menu Bar and Menu Highlight are normally not stored in a scheme; a classic scheme has them
+    # equal to Menu and Selected Item.
+    menubar, menuhilite = p.get("menubar", menu), p.get("menuhilite", hilite)
 
     # Windows' own 3D edge styles.
     raised = frame(light, dk, hi, shadow)
