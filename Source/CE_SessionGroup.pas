@@ -36,7 +36,7 @@ implementation
 
 uses
   // fcl-xml
-  DOM, XMLRead, XMLWrite,
+  DOM, XMLRead, XMLWrite, WideSupport,
   // CE units
   Main, CE_Sessions, CE_Utils, CE_WideCompat, CE_LanguageEngine, dCE_Actions,
   fCE_PoEditor, ShellAPI;
