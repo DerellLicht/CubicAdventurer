@@ -50,8 +50,10 @@ type
     check_autofit_switch: TCheckBox;
     check_dblclick_switch: TCheckBox;
     check_exit: TCheckBox;
+    check_multirow: TCheckBox;
     procedure radio_newtab_1Click(Sender: TObject);
     procedure but_newtabClick(Sender: TObject);
+    procedure check_multirowClick(Sender: TObject);
   private
     fNewTabNamespace: TNamespace;
     { Private declarations }
@@ -146,6 +148,7 @@ begin
   // setting (AutoFit = stretch all tabs to fill the tab bar). The XML key keeps
   // its old meaning so existing settings.xml files still load correctly.
   MainForm.TabSet.Settings.AutoFit:= not check_autofit_switch.Checked;
+  MainForm.TabSet.Settings.MultiRow:= check_multirow.Checked;
   MainForm.TabSet.Settings.DblClickCloseTab:= check_dblclick_switch.Checked;
   MainForm.Settings.ExitOnLastTabClose:= check_exit.Checked;
 end;
@@ -157,6 +160,13 @@ procedure TCEOptionsPage_Tabs.radio_newtab_1Click(Sender: TObject);
 begin
   edit_newtab.Enabled:= radio_newtab_3.Checked;
   but_newtab.Enabled:= radio_newtab_3.Checked;
+  HandleChange(Sender);
+end;
+
+// Claude: with tabs on multiple rows, tabs are always sized to their labels
+procedure TCEOptionsPage_Tabs.check_multirowClick(Sender: TObject);
+begin
+  check_autofit_switch.Enabled:= not check_multirow.Checked;
   HandleChange(Sender);
 end;
 
@@ -223,6 +233,9 @@ begin
   check_nexttocur_switch.Checked:= MainForm.TabSet.Settings.OpenNextToCurrent;
   // Fit tabs to labels (inverse of the stored AutoFit setting, see ApplySettings)
   check_autofit_switch.Checked:= not MainForm.TabSet.Settings.AutoFit;
+  // Claude: tabs on multiple rows; "Fit tabs to labels" then has no effect
+  check_multirow.Checked:= MainForm.TabSet.Settings.MultiRow;
+  check_autofit_switch.Enabled:= not check_multirow.Checked;
   // Switch to close on double click
   check_dblclick_switch.Checked:= MainForm.TabSet.Settings.DblClickCloseTab;
   // Switch to Exit on last tab close

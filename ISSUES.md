@@ -9,7 +9,7 @@ Entry format: `CA-nnn  [bug|feature|task]  short title`, then a few lines of det
 Numbers are never reused (highest used so far: CA-114). The exception is CA-051 to CA-059,
 which were reused before 2026-10-30; `HISTORY.md` labels those.
 
-Last updated: 2026-11-30 (version 1.08 in progress).
+Last updated: 2026-11-30 (version 1.09 in progress).
 
 ## Open bugs and gaps
 
@@ -30,7 +30,9 @@ Last updated: 2026-11-30 (version 1.08 in progress).
   - To check on screen: the tab bar growing and shrinking with the window, how upper rows look in
     the themes, dragging tabs between rows, dropping files on tabs.
   - If separators have been added to the tab bar, Toolbar2000 prefers to start new rows at them.
-  - Proposed: a check box on Options > Tabs, off by default. Start with a small trial build.
+  - Trial built (2026-11-30): Options > Tabs > "Show tabs on multiple rows", off by default.
+    The scroll arrows are hidden, the gap in the line under the tabs is handled, and "Fit tabs
+    to labels" is greyed out while it is ticked. Waiting for Derell's test.
 
 - **CA-114 [feature] Open and close a set of sessions in one operation.** Derell now uses three
   sessions, each in its own window. Wanted: an option to open, at startup, all the sessions that

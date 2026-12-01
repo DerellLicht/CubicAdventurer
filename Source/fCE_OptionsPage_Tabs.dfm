@@ -109,22 +109,31 @@ inherited CEOptionsPage_Tabs: TCEOptionsPage_Tabs
     TabOrder = 5
     OnClick = HandleChange
   end
-  object check_dblclick_switch: TCheckBox
+  object check_multirow: TCheckBox
     Left = 16
     Top = 267
     Width = 409
     Height = 17
-    Caption = 'Close tab on double click'
+    Caption = 'Show tabs on multiple rows'
     TabOrder = 6
-    OnClick = HandleChange
+    OnClick = check_multirowClick
   end
-  object check_exit: TCheckBox
+  object check_dblclick_switch: TCheckBox
     Left = 16
     Top = 290
     Width = 409
     Height = 17
-    Caption = 'Exit program when last tab is closed'
+    Caption = 'Close tab on double click'
     TabOrder = 7
+    OnClick = HandleChange
+  end
+  object check_exit: TCheckBox
+    Left = 16
+    Top = 313
+    Width = 409
+    Height = 17
+    Caption = 'Exit program when last tab is closed'
+    TabOrder = 8
     OnClick = HandleChange
   end
 end

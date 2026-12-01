@@ -108,11 +108,14 @@ type
     centerTab: TSpTBXTabItem;
     fAutofitting: Boolean;
     fCEAutoFit: Boolean;
+    fCEMultiRow: Boolean;
     firstTab: TSpTBXTabItem;
     fPreventLastTabClosing: Boolean;
     lastTab: TSpTBXTabItem;
     function GetTabCount: Integer;
     procedure SetCEAutoFit(const Value: Boolean);
+    procedure SetCEMultiRow(const Value: Boolean);
+    function IsActiveTabAboveBottomRow: Boolean;
   protected
     FLastDropMark: TRect;
     function CanDragCustomize(Button: TMouseButton; Shift: TShiftState; X, Y:
@@ -125,6 +128,8 @@ type
     function GetNextTab(ANextFrom: TTBCustomItem): TSpTBXTabItem;
     function GetPrevTab(APrevFrom: TTBCustomItem): TSpTBXTabItem;
     procedure HandleArrowClick(Sender: TObject); virtual;
+    procedure InternalDrawBackground(ACanvas: TCanvas; ARect: TRect;
+        PaintOnNCArea: Boolean; PaintBorders: Boolean = True); override;
     procedure RightAlignItems; override;
     procedure Scroll(ToRight: Boolean = true);
     procedure ScrollToView(AItem: TSpTBXTabItem; ACenter: Boolean = false);
@@ -138,6 +143,7 @@ type
     function GetTab(Index: Integer): TCESpTabItem;
     function GetTabAt(X, Y: Integer): TCESpTabItem;
     property CEAutoFit: Boolean read fCEAutoFit write SetCEAutoFit;
+    property CEMultiRow: Boolean read fCEMultiRow write SetCEMultiRow;
     property TabCount: Integer read GetTabCount;
   published
     property OnMouseWheel;
@@ -164,6 +170,8 @@ type
     function GetCloseButton: TSpTBXTabCloseButton;
     function GetMaxTabSize: Integer;
     procedure SetNewTabPath(const Value: WideString);
+    function GetMultiRow: Boolean;
+    procedure SetMultiRow(const Value: Boolean);
     procedure SetAutoFit(const Value: Boolean);
     procedure SetAutoFitMaxSize(const Value: Integer);
     procedure SetCloseButton(const Value: TSpTBXTabCloseButton);
@@ -194,6 +202,7 @@ type
         fDblClickCloseTab;
     property FontSize: Integer read fFontSize write SetFontSize;
     property MaxTabSize: Integer read GetMaxTabSize write SetMaxTabSize;
+    property MultiRow: Boolean read GetMultiRow write SetMultiRow;
     property OpenNextToCurrent: Boolean read fOpenNextToCurrent write
         fOpenNextToCurrent;
     property SwitchTabOnDragHover: Boolean read fSwitchTabOnDragHover write
@@ -223,6 +232,8 @@ type
     function GetCEActiveTabIndex: Integer;
     function GetCEAutoFit: Boolean;
     function GetTabCount: Integer;
+    function GetCEMultiRow: Boolean;
+    procedure SetCEMultiRow(const Value: Boolean);
     procedure SetCEActiveTabIndex(const Value: Integer);
     procedure SetCEAutoFit(const Value: Boolean);
     procedure WMSpSkinChange(var Message: TMessage); message WM_SPSKINCHANGE;
@@ -292,6 +303,7 @@ type
     property CEAutoFit: Boolean read GetCEAutoFit write SetCEAutoFit;
     property LayoutController: TCELayoutController read fLayoutController write
         fLayoutController;
+    property CEMultiRow: Boolean read GetCEMultiRow write SetCEMultiRow;
     property TabCount: Integer read GetTabCount;
     property TabPageHost: TWinControl read fTabPageHost write fTabPageHost;
     property TabPopupMenu: TPopupMenu read fTabPopupMenu write fTabPopupMenu;
@@ -862,6 +874,11 @@ begin
     fActivePopupTab:= tab;
   end;
 
+  // Claude: on multiple rows the line under the tabs depends on which row the
+  // active tab is in, so repaint it (SpTBXLib's own test can miss this).
+  if CEMultiRow then
+  TCESpTabToolbar(Toolbar).InvalidateNC;
+
   // Hide everything else
   for i:= 0 to Items.Count - 1 do
   begin
@@ -1402,6 +1419,16 @@ begin
   SelectTab(GetFirstTab);
 end;
 
+// Claude: Get/Set CEMultiRow
+function TCESpTabSet.GetCEMultiRow: Boolean;
+begin
+  Result:= TCESpTabToolbar(Toolbar).CEMultiRow;
+end;
+procedure TCESpTabSet.SetCEMultiRow(const Value: Boolean);
+begin
+  TCESpTabToolbar(Toolbar).CEMultiRow:= Value;
+end;
+
 {-------------------------------------------------------------------------------
   Set CEAutoFit
 -------------------------------------------------------------------------------}
@@ -1919,6 +1946,104 @@ end;
 
 // TODO(revival): the custom InternalDrawBackground override was removed; SpTBXLib's own tab-toolbar background
 // drawing (same logic, no FBackground bitmap) is used instead. Revisit if tab borders look wrong.
+
+// Claude: switch between one row of tabs (with scroll arrows) and as many rows as
+// needed (CA-113). Wrapping is Toolbar2000's own tbsmWrap mode. In that mode
+// RightAlignItems does nothing, so no tab gets hidden, and "stretch tabs" and
+// stretch spacers have no effect; widths left over from them are reset here.
+procedure TCESpTabToolbar.SetCEMultiRow(const Value: Boolean);
+var
+  i: Integer;
+  item: TTBCustomItem;
+begin
+  if fCEMultiRow = Value then
+  Exit;
+
+  fCEMultiRow:= Value;
+  BeginUpdate;
+  try
+    if Value then
+    begin
+      for i:= 0 to Items.Count - 1 do
+      begin
+        item:= Items.Items[i];
+        if item is TSpTBXTabItem then
+        begin
+          TSpTBXTabItem(item).CustomWidth:= -1;
+          item.Visible:= true;
+        end
+        else if item is TCEToolbarDynamicSpacerItem then
+        TCEToolbarDynamicSpacerItem(item).CustomWidth:= 0;
+      end;
+      LeftArrow.Visible:= false;
+      RightArrow.Visible:= false;
+      firstTab:= nil;
+      lastTab:= nil;
+      centerTab:= nil;
+      ShrinkMode:= tbsmWrap;
+    end
+    else
+    ShrinkMode:= tbsmNone;
+  finally
+    EndUpdate;
+  end;
+  if not Value then
+  RightAlignItems;
+end;
+
+// Claude: true when tabs are on multiple rows and the active one is not in the
+// row next to the folder view.
+function TCESpTabToolbar.IsActiveTabAboveBottomRow: Boolean;
+var
+  i: Integer;
+  activeIV, IV: TTBItemViewer;
+begin
+  Result:= false;
+  if not fCEMultiRow or (TabPosition <> ttpTop) or not assigned(ActiveTab) then
+  Exit;
+  activeIV:= View.Find(ActiveTab);
+  if not assigned(activeIV) then
+  Exit;
+  for i:= 0 to View.ViewerCount - 1 do
+  begin
+    IV:= View.Viewers[i];
+    if (IV.Item is TSpTBXTabItem) and IV.Item.Visible and
+       (IV.BoundsRect.Top >= activeIV.BoundsRect.Bottom) then
+    begin
+      Result:= true;
+      Exit;
+    end;
+  end;
+end;
+
+// Claude: SpTBXLib leaves a gap in the line under the tabs below the active tab.
+// With the active tab in an upper row that gap would be under some other tab, so
+// in that case draw the line unbroken. All other cases use SpTBXLib's drawing.
+procedure TCESpTabToolbar.InternalDrawBackground(ACanvas: TCanvas; ARect: TRect;
+    PaintOnNCArea: Boolean; PaintBorders: Boolean = True);
+var
+  bmp: TBitmap;
+  r, lineRect: TRect;
+begin
+  if not (PaintOnNCArea and assigned(FOwnerTabControl) and IsActiveTabAboveBottomRow) then
+  begin
+    inherited InternalDrawBackground(ACanvas, ARect, PaintOnNCArea, PaintBorders);
+    Exit;
+  end;
+
+  bmp:= TBitmap.Create;
+  try
+    bmp.SetSize(ARect.Right - ARect.Left, ARect.Bottom - ARect.Top);
+    r:= Rect(0, 0, bmp.Width, bmp.Height);
+    SpDrawXPToolbar(Self, bmp.Canvas, r, PaintOnNCArea,
+        TabBackgroundBorders and (SkinManager.GetSkinType(Self) <> sknNone), skncTabToolbar);
+    lineRect:= Bounds(r.Left, r.Bottom - DockedBorderSize, r.Right - r.Left, 10);
+    SpDrawXPTabControlBackground(Self, bmp.Canvas, lineRect, Color, false);
+    ACanvas.Draw(ARect.Left, ARect.Top, bmp);
+  finally
+    bmp.Free;
+  end;
+end;
 
 {-------------------------------------------------------------------------------
   RightAlignItems
@@ -2502,6 +2627,16 @@ end;
 procedure TCETabSettings.SetAutoFit(const Value: Boolean);
 begin
   TabSet.CEAutoFit:= Value;
+end;
+
+// Claude: Get/Set MultiRow (tabs on more than one row)
+function TCETabSettings.GetMultiRow: Boolean;
+begin
+  Result:= TabSet.CEMultiRow;
+end;
+procedure TCETabSettings.SetMultiRow(const Value: Boolean);
+begin
+  TabSet.CEMultiRow:= Value;
 end;
 
 {-------------------------------------------------------------------------------

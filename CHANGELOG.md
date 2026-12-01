@@ -1,5 +1,8 @@
 # CubicAdventurer Changelog
 
+## [1.09] - 2026-11-30
+- Added: Options > Tabs can show tabs on multiple rows
+
 ## [1.08] - 2026-11-29
 - Fixed: with display scaling above 100%, a too-large font in the file list and file names cut off in List view
 - Fixed: a bookmark to a folder that does not exist now opens a tab on Desktop
