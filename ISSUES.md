@@ -6,7 +6,7 @@ once confirmed. When an item is fixed, dropped or closed, move it to `HISTORY.md
 first, with how it ended) and describe the fix in `CHANGELOG.md`.
 
 Entry format: `CA-nnn  [bug|feature|task]  short title`, then a few lines of detail.
-Numbers are never reused (highest used so far: CA-120). The exception is CA-051 to CA-059,
+Numbers are never reused (highest used so far: CA-121). The exception is CA-051 to CA-059,
 which were reused before 2026-10-30; `HISTORY.md` labels those.
 
 Last updated: 2026-12-01 (version 1.09 in progress).
@@ -80,6 +80,12 @@ Last updated: 2026-12-01 (version 1.09 in progress).
 
 Nice-to-have ideas, taken up when there is no bug list to work on.
 
+- **CA-121 [feature] Give stretched tabs a readable minimum width** (Derell, 2026-12-01). With
+  one row and "Fit tabs to labels" unticked, the bar's width is divided among all the tabs (there
+  is a maximum width but in practice no minimum), so with many tabs the names are cut to
+  uselessness. Idea: a reasonable minimum width, with the scroll arrows once the tabs no longer
+  fit. This means changing the scroll-arrow code in `CE_SpTabBar.pas`. Low priority: ticking "Fit
+  tabs to labels" or using multiple rows avoids it.
 - **CA-117 [task] Remove unused source files** (Derell, 2026-11-30: for later, when no live code
   changes are in progress). Found by following `uses` clauses from `CubicAdventurer.dpr`; not yet
   checked by building without them. Do the removal on a separate branch, then rebuild both CA and
