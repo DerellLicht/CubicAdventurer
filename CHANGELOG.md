@@ -1,6 +1,6 @@
 # CubicAdventurer Changelog
 
-## [1.09] - 2026-11-30
+## [1.09] - 2026-12-01
 - Added: Options > Tabs can show tabs on multiple rows
 - Fixed: closing a tab with its close button could also click what moved under the pointer, such as Add Tab
 - Added: Sessions > Append to Current Session adds a saved session's tabs to the open ones

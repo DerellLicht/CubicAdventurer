@@ -25,56 +25,24 @@ Last updated: 2026-12-01 (version 1.09 in progress).
      but the menu is long and confusing.
   5. Tooltips on every Sessions menu entry.
   6. Give some thought to what else would make this area more natural.
+  - Also to clarify (Derell, 2026-12-01): "Continue from last time" only chooses which session
+    opens. With Save Session Changes Automatically off, tab changes made since the last save do
+    not come back, which looks like a fault.
   When the design is agreed to be right, update the Sessions part of `Documents/Tips_and_Tricks.md`
   to say, concisely, what the user needs to keep in mind to avoid confusion.
-
-- **CA-113 [feature] Tabs on more than one row.** Asked for by user Aenon1, who keeps 12 tabs open
-  (Tablacus Explorer has this), and wanted by Derell. Look at this one before CA-114.
-  Research of 2026-11-30, from reading source only (nothing was run):
-  - CA's tab bar is not the Windows (Common Controls) tab control, so its multi-line style is not
-    available without replacing the whole tab bar. SpTBXLib's tab unit has no multi-row option.
-  - SpTBXLib tabs are Toolbar2000 toolbar items, and Toolbar2000 has a wrap mode
-    (`ShrinkMode = tbsmWrap`). CA sets `tbsmNone`. Read in a public copy of Toolbar2000 2.1.6,
-    not the installed one.
-  - In wrap mode tabs keep their order and rows do not move when a tab is clicked.
-  - Wrap mode turns off the code that hides tabs and works the scroll arrows, so the arrows must
-    be hidden. It also turns off tab stretching ("Fit tabs to labels" unticked) and the sizing of
-    stretch spacers on the tab bar.
-  - Likely drawing fault: the line under the tabs would get a gap below an active tab that is not
-    in the bottom row. `InternalDrawBackground` can be overridden to fix it.
-  - To check on screen: the tab bar growing and shrinking with the window, how upper rows look in
-    the themes, dragging tabs between rows, dropping files on tabs.
-  - If separators have been added to the tab bar, Toolbar2000 prefers to start new rows at them.
-  - Trial built (2026-11-30): Options > Tabs > "Show tabs on multiple rows", off by default.
-    The scroll arrows are hidden, the gap in the line under the tabs is handled, and "Fit tabs
-    to labels" is greyed out while it is ticked. Waiting for Derell's test.
 
 - **CA-114 [feature] Open and close a set of sessions in one operation.** Derell now uses three
   sessions, each in its own window. Wanted: an option to open, at startup, all the sessions that
   were open before. That also needs one operation that closes all the windows and saves the list
   of their sessions (File > Exit All already closes all windows, but saves no list).
-  Wait for CA-113, which may change the approach. To be decided: what happens to a window with no
+  CA-113 (multiple rows) is done; Derell still wants this, to keep his sessions separate.
+  To be decided: what happens to a window with no
   saved session, whether each window's position and size must be restored (only one is saved
   now), and what closing a single window does to the list.
 
 ## Checks still owed
 
-- **CA-119 [task] Test: drag a tab into the empty space at the end of a row** (Derell,
-  2026-12-01). With multiple rows on, the dragged tab should move to the end of that row as soon
-  as the pointer is in the empty space, without flickering between rows.
-- **CA-118 [bug] Test: a tab's close button also clicked what slid under the pointer** (Derell,
-  2026-12-01). Closing Desktop seemed to move it to the end: it closed, Add Tab moved under the
-  pointer and the same press clicked it, opening a new Desktop tab. The press now ends at the
-  close button.
-- **CA-116 [task] Test: one automatic-save setting for all sessions** (Derell, 2026-11-30).
-  Sessions > Save Session Changes Automatically replaces the per-session check box in the Save
-  dialog and Session Manager. It is kept in `sessions.xml`; on first run it is on only if every
-  saved session had it on. Check that it stays set after a restart, and that with it off, tab
-  changes are not saved into the active session.
-- **CA-115 [task] Test: Sessions > Append to Current Session** (asked for by Derell, 2026-11-30,
-  as a quick way to fill multiple tab rows). Check that the tabs of the chosen session are added
-  after the open ones, and that the active tab and active session do not change. If the active
-  session saves changes automatically, the added tabs are saved into it.
+(none at the moment)
 
 ## Wishlist
 

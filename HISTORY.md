@@ -22,6 +22,33 @@ git, the commit messages, `CHANGELOG.md` and the saved chats of this project. No
   CA-060 on is unique.
 - CA-016 once held four unrelated items. It was split on 2026-10-27 (see that day).
 
+## 2026-12-01
+
+### CA-113 [feature] Tabs on more than one row
+Opened 2026-11-30, closed 2026-12-01 (1.09). Done; tested by Derell. Asked for by user Aenon1, who
+keeps 12 tabs open, and wanted by Derell. CA's tab bar is not the Windows tab control, and
+SpTBXLib has no multi-row option, but its tabs are Toolbar2000 items, so Toolbar2000's wrap mode
+(`ShrinkMode = tbsmWrap`) does the work. Options > Tabs > "Show tabs on multiple rows", off by
+default. While it is on there are no scroll arrows and tabs are sized to their labels.
+
+### CA-115 [task] Sessions > Append to Current Session
+Opened 2026-11-30, closed 2026-12-01 (1.09). Done; tested by Derell. Adds a saved session's tabs
+after the open ones without changing the active tab or session.
+
+### CA-116 [task] One automatic-save setting for all sessions
+Opened 2026-11-30, closed 2026-12-01 (1.09). Done; tested by Derell. The per-session setting was
+hard to see and keep track of. Sessions > Save Session Changes Automatically replaces it and is
+kept in `sessions.xml`.
+
+### CA-118 [bug] A tab's close button also clicked what slid under the pointer
+Opened and closed 2026-12-01 (1.09). Fixed; tested by Derell. Closing a tab seemed only to move it
+to the end: it closed, Add Tab moved under the pointer, and the same press clicked it. The tab was
+closed on mouse down and the press was then passed on; now it ends at the close button.
+
+### CA-119 [task] Drag a tab into the empty space at the end of a row
+Opened and closed 2026-12-01 (1.09). Done; tested by Derell. With multiple rows, the dragged tab
+now moves as soon as the pointer is in the empty space.
+
 ## 2026-11-29
 
 ### CA-111 [task] Document where startup time goes
