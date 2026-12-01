@@ -6,7 +6,7 @@ once confirmed. When an item is fixed, dropped or closed, move it to `HISTORY.md
 first, with how it ended) and describe the fix in `CHANGELOG.md`.
 
 Entry format: `CA-nnn  [bug|feature|task]  short title`, then a few lines of detail.
-Numbers are never reused (highest used so far: CA-117). The exception is CA-051 to CA-059,
+Numbers are never reused (highest used so far: CA-119). The exception is CA-051 to CA-059,
 which were reused before 2026-10-30; `HISTORY.md` labels those.
 
 Last updated: 2026-11-30 (version 1.09 in progress).
@@ -44,6 +44,13 @@ Last updated: 2026-11-30 (version 1.09 in progress).
 
 ## Checks still owed
 
+- **CA-119 [task] Test: drag a tab into the empty space at the end of a row** (Derell,
+  2026-12-01). With multiple rows on, the dragged tab should move to the end of that row as soon
+  as the pointer is in the empty space, without flickering between rows.
+- **CA-118 [bug] Test: a tab's close button also clicked what slid under the pointer** (Derell,
+  2026-12-01). Closing Desktop seemed to move it to the end: it closed, Add Tab moved under the
+  pointer and the same press clicked it, opening a new Desktop tab. The press now ends at the
+  close button.
 - **CA-116 [task] Test: one automatic-save setting for all sessions** (Derell, 2026-11-30).
   Sessions > Save Session Changes Automatically replaces the per-session check box in the Save
   dialog and Session Manager. It is kept in `sessions.xml`; on first run it is on only if every

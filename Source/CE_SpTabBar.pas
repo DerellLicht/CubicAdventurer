@@ -116,6 +116,7 @@ type
     procedure SetCEAutoFit(const Value: Boolean);
     procedure SetCEMultiRow(const Value: Boolean);
     function IsActiveTabAboveBottomRow: Boolean;
+    function RowEndDropPos(const P: TPoint; ASourcePos: Integer): Integer;
   protected
     FLastDropMark: TRect;
     function CanDragCustomize(Button: TMouseButton; Shift: TShiftState; X, Y:
@@ -1573,6 +1574,9 @@ begin
       if (TabIV.TabCloseButtonState = sknsHotTrack) and TabIV.IsTabCloseButtonVisible then
       begin
         TCESpTabItem(TabIV.Item).CloseTab;
+        // Claude: stop here (CA-118). The tabs have just moved, so passing the
+        // press on would click whatever is under the pointer now, e.g. Add Tab.
+        Result:= True;
       end
       else
       begin
@@ -1772,7 +1776,7 @@ var
   D: TSpTBXTabItemDragObject;
   DestIV: TTBItemViewer;
   OrigItem: TTBCustomItem;
-  OrigPos, DestPos: Integer;
+  OrigPos, DestPos, rowEndPos: Integer;
   DropMark: TRect;
 begin
   // Draw drop mark
@@ -1804,8 +1808,12 @@ begin
       begin
         Accept:= true;
         SpGetDropPosItemViewer(Items, View, Point(X, Y), OrigPos, DestIV, DestPos);
+        rowEndPos:= RowEndDropPos(Point(X, Y), OrigPos);
+        if rowEndPos > -1 then
+        DestPos:= rowEndPos;
 
-        if (OrigPos <> DestPos) and (DestPos > -1) and (DestPos < Items.Count) and (OrigItem <> DestIV.Item) and
+        if (OrigPos <> DestPos) and (DestPos > -1) and (DestPos < Items.Count) and
+          ((rowEndPos > -1) or (assigned(DestIV) and (OrigItem <> DestIV.Item))) and
           (DestPos > Items.IndexOf(LeftArrow)) and (DestPos < Items.IndexOf(RightArrow)) then
         begin
           if TSpTBXCustomTabSetAccess(FOwnerTabControl).CanActiveTabReorder(OrigPos, DestPos) then
@@ -2014,6 +2022,44 @@ begin
       Exit;
     end;
   end;
+end;
+
+// Claude: for dragging a tab on multiple rows (CA-119). When P is in the empty
+// space to the right of a row's last tab, returns the item index that moves the
+// tab at ASourcePos to the end of that row. Otherwise returns -1, also when it
+// is at the end of that row already.
+function TCESpTabToolbar.RowEndDropPos(const P: TPoint; ASourcePos: Integer): Integer;
+var
+  i, lastPos: Integer;
+  IV, lastIV: TTBItemViewer;
+  r: TRect;
+begin
+  Result:= -1;
+  if not fCEMultiRow then
+  Exit;
+
+  lastIV:= nil;
+  for i:= 0 to View.ViewerCount - 1 do
+  begin
+    IV:= View.Viewers[i];
+    if (IV.Item is TSpTBXTabItem) and IV.Item.Visible then
+    begin
+      r:= IV.BoundsRect;
+      if (P.Y >= r.Top) and (P.Y < r.Bottom) then
+      begin
+        if not assigned(lastIV) or (r.Right > lastIV.BoundsRect.Right) then
+        lastIV:= IV;
+      end;
+    end;
+  end;
+  if not assigned(lastIV) or (P.X < lastIV.BoundsRect.Right) then
+  Exit;
+
+  lastPos:= Items.IndexOf(lastIV.Item);
+  if lastPos > ASourcePos then
+  Result:= lastPos // removing the dragged tab first shifts the last tab down one
+  else if lastPos < ASourcePos - 1 then
+  Result:= lastPos + 1;
 end;
 
 // Claude: SpTBXLib leaves a gap in the line under the tabs below the active tab.
