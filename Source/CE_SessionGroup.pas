@@ -291,23 +291,42 @@ begin
   end;
 end;
 
+// Waits until AWnd is gone, or ATimeout milliseconds have passed. A window that
+// is closing may send a message to this one and wait for the reply (when focus
+// moves between windows, for one), so sent messages must still be answered here;
+// a plain Sleep stalls both. Clicks, keys and posted messages stay in the queue.
+procedure WaitForWindowGone(AWnd: HWND; ATimeout: Cardinal);
+const
+  // PM_QS_SENDMESSAGE: handle sent messages only
+  SentOnly = QS_SENDMESSAGE shl 16;
+var
+  start: Cardinal;
+  noHandle: THandle;
+  msg: TMsg;
+begin
+  noHandle:= 0;
+  start:= GetTickCount;
+  while IsWindow(AWnd) and (GetTickCount - start < ATimeout) do
+  begin
+    // wakes early when a message is sent to this window
+    MsgWaitForMultipleObjects(0, noHandle, false, 50, QS_SENDMESSAGE);
+    // this call delivers the waiting sent messages
+    PeekMessage(msg, 0, 0, 0, PM_NOREMOVE or SentOnly);
+  end;
+end;
+
 // Closes the other windows one after another, waiting up to 10 seconds for each,
 // so that no two of them write the settings files at the same moment.
 procedure CloseMembers(const AWindows: TWindowArray);
 var
-  i, waited: Integer;
+  i: Integer;
 begin
   for i:= High(AWindows) downto 0 do
   begin
     if AWindows[i] <> MainForm.Handle then
     begin
       PostMessage(AWindows[i], fGroupMessage, gcClose, 0);
-      waited:= 0;
-      while IsWindow(AWindows[i]) and (waited < 10000) do
-      begin
-        Sleep(50);
-        Inc(waited, 50);
-      end;
+      WaitForWindowGone(AWindows[i], 10000);
     end;
   end;
 end;
