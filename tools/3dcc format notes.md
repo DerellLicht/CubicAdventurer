@@ -9,8 +9,11 @@ Ticket CA-122 in `ISSUES.md`. Derell wants his ~43 old 3DCC schemes (e.g. `deser
 - Menu Bar and Menu Highlight (shown in the 3DCC color list) are NOT stored in the file.
 - 3DCC itself: JaSMiN Co (Jan Szulew), 3dcc.jote.eu, last release 4.00.2050.0.
 
+## The .3dl scheme library (3DCC 4, early 2003)
+- Text file, one scheme per line: `Name"683019200"c1|c2|...|c29"`. The number was the same in every row seen (meaning unknown, ignored); the 29 colors are in the same order as a `.3dc` file. Checked on Derell's `Jote's Stuff.3dl` (5 schemes): a row converts to exactly the same skin as the equivalent `.3dc`.
+
 ## Converter
-- `tools/3dc2skn.py`: `python 3dc2skn.py [-o OUTDIR] [--name N] [--author A] [-f] [--dump] INPUT...` (files or folders). Writes one complete .skn per scheme with literal `$00BBGGRR` colors (not `cl` names, so it looks the same on any machine), CRLF, all components and states. Samples: `tools/desert.3dc` and its output `tools/desert.skn`.
+- `tools/3dc2skn.py`: `python 3dc2skn.py [-o OUTDIR] [--name N] [--author A] [-f] [--dump] INPUT...` (`.3dc` files, `.3dl` libraries, or folders; a library makes one skin per scheme, named after it). Writes one complete .skn per scheme with literal `$00BBGGRR` colors (not `cl` names, so it looks the same on any machine), CRLF, all components and states. Samples: `tools/desert.3dc` and its output `tools/desert.skn`.
 - Mapping follows Windows' own use of each color; Mouse Highlight is the hot text color for tabs, toolbar items and headers when readable; checked fills are blends of 3D Hi-Light and 3D Face; unreadable text/surface pairs in the scheme itself are reported as notes.
 - The preview .png is made by CA itself (Options > Display creates missing pictures) or by `tools/SkinPreview`.
 - Not yet seen running in CA: `desert.skn` still needs a look in the program.

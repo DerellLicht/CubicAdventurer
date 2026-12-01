@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Convert 3D Color Changer (.3dc) colour schemes into CubicAdventurer skins (.skn).
+"""Convert 3D Color Changer (.3dc, .3dl) colour schemes into CubicAdventurer skins (.skn).
 
 usage: python 3dc2skn.py [-o OUTDIR] [--name NAME] [--author NAME] [-f] [--dump] INPUT...
 
-INPUT is a .3dc file or a folder holding .3dc files (not searched recursively).  Each scheme
-becomes OUTDIR/<scheme>.skn (OUTDIR defaults to the current folder).  An existing .skn is left
+INPUT is a .3dc file, a .3dl library, or a folder holding them (not searched recursively).  Each
+scheme becomes OUTDIR/<scheme>.skn (OUTDIR defaults to the current folder); a .3dl library
+makes one skin per scheme in it, named after the scheme.  An existing .skn is left
 alone unless -f is given.  --dump only prints the scheme's colors (name, number, RGB), which is
 a quick way to look at a .3dc file; nothing is written.
 
@@ -18,6 +19,11 @@ checking real schemes: a text file with one Windows COLORREF per line, as an uns
 number (0x00BBGGRR, so 255 is pure red), in a fixed order of 29 entries, listed in SLOTS below.
 Menu Bar and Menu Highlight, which the program's color list also shows, are not stored.  Older
 program versions may write fewer than 29 lines; the missing ones are taken to be the last ones.
+
+The .3dl scheme library (3DCC 4, early 2003) is a text file with one scheme per line:
+    Name"683019200"c1|c2|...|c29"
+that is, the scheme's name, a number that is the same in every row seen (ignored here), and the
+same 29 colors as a .3dc file in the same order, separated by '|'.
 
 How the colors are used: a .skn holds literal colors, not Windows color names, so the skin looks
 the same whatever the Windows colors of the machine it runs on.  Roles follow Windows' own use
@@ -175,16 +181,54 @@ def parse_3dc(path):
         numbers.append(value)
         if len(numbers) == NSLOTS:
             break
+    return palette_from_numbers(numbers, path)
+
+
+def palette_from_numbers(numbers, label):
+    """Turn the list of color numbers of one scheme into a dict key -> COLORREF.
+
+    `label` names the scheme in messages.  Fewer than MIN_SLOTS numbers raises SchemeError;
+    a shorter than full list leaves the Windows Standard defaults in the entries it lacks.
+    """
     if len(numbers) < MIN_SLOTS:
-        raise SchemeError("%s: found %d color numbers, a .3dc file has %d"
-                          % (path, len(numbers), NSLOTS))
+        raise SchemeError("%s: found %d color numbers, a scheme has %d"
+                          % (label, len(numbers), NSLOTS))
     palette = {key: colorref(*default) for key, _name, default in SLOTS}
     for (key, _name, _default), value in zip(SLOTS, numbers):
         palette[key] = value
     if len(numbers) < NSLOTS:
         print("note: %s has only %d colors; the last %d are the Windows Standard defaults"
-              % (os.path.basename(path), len(numbers), NSLOTS - len(numbers)), file=sys.stderr)
+              % (label, len(numbers), NSLOTS - len(numbers)), file=sys.stderr)
     return palette
+
+
+def parse_3dl(path):
+    """Read a .3dl library and return a list of (scheme name, palette), one per line.
+
+    A line is Name"number"c1|c2|...|c29" (the closing quote may be missing).  Blank lines are
+    skipped.  A line that does not fit, or has a color that is not 24-bit, raises SchemeError
+    naming the line.
+    """
+    try:
+        with open(path, "rb") as f:
+            text = f.read().decode("latin-1")
+    except OSError as e:
+        raise SchemeError("cannot read %s: %s" % (path, e))
+    schemes = []
+    for lineno, line in enumerate(text.splitlines(), 1):
+        if not line.strip():
+            continue
+        label = "%s line %d" % (path, lineno)
+        m = re.match(r'^(.*?)"(\d+)"([\d|\s]+)"?\s*$', line)
+        if not m:
+            raise SchemeError("%s: not a Name\"number\"colors\" scheme line" % label)
+        numbers = [int(v) for v in m.group(3).split("|") if v.strip()]
+        if any(v > 0xFFFFFF for v in numbers):
+            raise SchemeError("%s: a color is not a 24-bit color" % label)
+        schemes.append((m.group(1).strip(), palette_from_numbers(numbers, label)))
+    if not schemes:
+        raise SchemeError("%s: no schemes found" % path)
+    return schemes
 
 
 def dump(path, palette):
@@ -408,12 +452,19 @@ def skin_name(stem):
     return name.title() if name.islower() else name
 
 
+def safe_stem(name):
+    """Make a scheme name usable as a Windows file name (no \\ / : * ? " < > |, no trailing dot)."""
+    stem = re.sub(r'[\\/:*?"<>|]', "_", name).strip().rstrip(".")
+    return stem or "scheme"
+
+
 def collect_inputs(args):
-    """Expand the INPUT arguments (files and folders) into a sorted list of .3dc paths."""
+    """Expand the INPUT arguments (files and folders) into a sorted list of .3dc/.3dl paths."""
     paths = []
     for a in args:
         if os.path.isdir(a):
-            paths += sorted(os.path.join(a, f) for f in os.listdir(a) if f.lower().endswith(".3dc"))
+            paths += sorted(os.path.join(a, f) for f in os.listdir(a)
+                            if f.lower().endswith((".3dc", ".3dl")))
         else:
             paths.append(a)
     return paths
@@ -421,9 +472,9 @@ def collect_inputs(args):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Convert 3D Color Changer (.3dc) schemes to CubicAdventurer skins.")
-    ap.add_argument("inputs", nargs="+", metavar="INPUT", help=".3dc files or folders of them")
+    ap.add_argument("inputs", nargs="+", metavar="INPUT", help=".3dc / .3dl files or folders of them")
     ap.add_argument("-o", "--outdir", default=".", help="folder for the .skn files (default: current folder)")
-    ap.add_argument("--name", help="skin name (only with a single input; default: from the file name)")
+    ap.add_argument("--name", help="skin name (only with a single scheme; default: from the file or scheme name)")
     ap.add_argument("--author", help="Author= line to put in the skin")
     ap.add_argument("-f", "--force", action="store_true", help="overwrite existing .skn files")
     ap.add_argument("--dump", action="store_true", help="print the colors of each scheme and stop")
@@ -431,31 +482,45 @@ def main(argv=None):
 
     paths = collect_inputs(opts.inputs)
     if not paths:
-        print("no .3dc files found", file=sys.stderr)
-        return 1
-    if opts.name and len(paths) != 1:
-        print("--name needs exactly one input file", file=sys.stderr)
+        print("no .3dc or .3dl files found", file=sys.stderr)
         return 1
 
-    taken = existing_names(opts.outdir) | BUILT_IN_NAMES
-    written = skipped = failed = 0
+    # Load everything first: a list of (source path, skin name, file stem, palette).
+    schemes = []
+    failed = 0
     for path in paths:
         stem = os.path.splitext(os.path.basename(path))[0]
         try:
-            palette = parse_3dc(path)
+            if path.lower().endswith(".3dl"):
+                for sname, palette in parse_3dl(path):
+                    schemes.append((path, sname, safe_stem(sname), palette))
+            else:
+                schemes.append((path, skin_name(stem), stem, parse_3dc(path)))
         except SchemeError as e:
             print("error: %s" % e, file=sys.stderr)
             failed += 1
-            continue
+    if opts.name and len(schemes) != 1:
+        print("--name needs exactly one scheme", file=sys.stderr)
+        return 1
+
+    taken = existing_names(opts.outdir) | BUILT_IN_NAMES
+    used_stems = set()
+    written = skipped = 0
+    for path, name, stem, palette in schemes:
         if opts.dump:
-            dump(path, palette)
+            dump(name if path.lower().endswith(".3dl") else path, palette)
             continue
+        base, n = stem, 2
+        while stem.lower() in used_stems:       # two schemes of a library with the same name
+            stem = "%s (%d)" % (base, n)
+            n += 1
+        used_stems.add(stem.lower())
         target = os.path.join(opts.outdir, stem + ".skn")
         if os.path.exists(target) and not opts.force:
             print("skipped %s (exists; -f replaces it)" % target)
             skipped += 1
             continue
-        name = opts.name or skin_name(stem)
+        name = opts.name or name
         if name.lower() in taken and not os.path.exists(target):
             print("note: a skin named %r already exists or is built in; using %r"
                   % (name, name + " 3DC"), file=sys.stderr)
@@ -465,8 +530,8 @@ def main(argv=None):
         with open(target, "w", encoding="cp1252", errors="replace", newline="") as f:
             f.write("\r\n".join(lines) + "\r\n")
         taken.add(name.lower())
-        for n in notes:
-            print("note: %s: %s" % (stem, n), file=sys.stderr)
+        for note in notes:
+            print("note: %s: %s" % (stem, note), file=sys.stderr)
         print("wrote %s" % target)
         written += 1
     if not opts.dump:
