@@ -322,7 +322,7 @@ implementation
 uses
   System.Types,
   Main, dCE_Actions, fCE_FileView, CE_LanguageEngine, dCE_Images, Math,
-  CE_VistaFuncs;
+  CE_VistaFuncs, CE_SessionGroup;
 
 {##############################################################################}
 
@@ -1753,7 +1753,8 @@ begin
           // Exit app or open new tab if last tab has closed.
           if not Self.IsUpdating and not MainForm.CEIsClosing and (GetTabsCount(true) = 0) then
           begin
-            if MainForm.Settings.ExitOnLastTabClose then
+            // Claude: not while windows are managed as a group (CA-114)
+            if MainForm.Settings.ExitOnLastTabClose and not GroupModeActive then
             PostMessage(MainForm.Handle, WM_Close, 0, 0)
             else
             CEActions.act_tabs_addtab.Execute;

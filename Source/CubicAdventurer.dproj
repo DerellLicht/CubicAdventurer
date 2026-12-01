@@ -275,6 +275,7 @@
         <DCCReference Include="CE_FileUtils.pas"/>
         <DCCReference Include="CE_FontFallback.pas"/>
         <DCCReference Include="CE_FileViewColors.pas"/>
+        <DCCReference Include="CE_SessionGroup.pas"/>
         <DCCReference Include="fCE_CreateSymlink.pas">
             <Form>CreateSymlinkDlg</Form>
         </DCCReference>

@@ -1,6 +1,7 @@
 # CubicAdventurer Changelog
 
 ## [1.10] - 2026-12-01
+- Added: Sessions > Manage Open Windows as a Group closes all windows together and brings them back at the next start
 
 ## [1.09] - 2026-12-01
 - Added: Options > Tabs can show tabs on multiple rows

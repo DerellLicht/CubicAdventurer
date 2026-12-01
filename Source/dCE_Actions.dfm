@@ -475,6 +475,13 @@ object CEActions: TCEActions
       Hint = 'Save tab changes into the active session as you make them.'
       OnExecute = ActionExecute
     end
+    object act_sessions_group: TAction
+      Tag = 862
+      Category = 'Sessions'
+      Caption = 'Manage Open Windows as a Group'
+      Hint = 'Closing one window closes all of them; the next start brings them back.'
+      OnExecute = ActionExecute
+    end
     object act_sessions_save: TAction
       Tag = 851
       Category = 'Sessions'

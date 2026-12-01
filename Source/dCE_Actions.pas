@@ -179,6 +179,7 @@ type
     act_sessions_newwindow: TAction;
     act_sessions_append: TAction;
     act_sessions_autosave: TAction;
+    act_sessions_group: TAction;
     act_sessions_save: TAction;
     act_sessions_manage: TAction;
     act_view_dropstack: TAction;
@@ -372,7 +373,7 @@ uses
   fCE_PoEditor, fCE_OptionsDialog, CE_Sessions, fCE_StackPanel,
   CE_BaseFileView, fCE_QuickViewTab, fCE_SearchPage, fCE_CreateSymlink,
   fCE_ArchivePanel, CE_CommonObjects, fCE_QuickView, CE_WideCompat,
-  fCE_WorkspacePanel, VirtualShellNotifier;
+  fCE_WorkspacePanel, VirtualShellNotifier, CE_SessionGroup;
 
 {##############################################################################}
 
@@ -530,6 +531,9 @@ begin
     105: begin
       // Exit All: close the other windows first (each saves its own state), then
       // this one. A window's own Close button closes only that window.
+      // Claude: with windows managed as a group, any close does that and saves
+      // the group first (CA-114)
+      if not GroupModeActive then
       MainForm.CloseOtherWindows;
       Application.MainForm.Close;
     end;
@@ -1366,6 +1370,7 @@ begin
     857: GlobalSessions.DetachSession;
     858: GlobalSessions.UpdateActiveSession;
     861: GlobalSessions.ToggleAutoSave;
+    862: GlobalSessions.ToggleGroupMode;
   end;
 end;
 
@@ -1379,6 +1384,12 @@ begin
   TargetAction.Checked:= GlobalSessions.AutoSaveHistory;
   if ActionID = 861 then
   TargetAction.Checked:= GlobalSessions.AutoSave;
+  // Claude: session groups need more than one window (CA-114)
+  if ActionID = 862 then
+  begin
+    TargetAction.Enabled:= not IsSingleInstance;
+    TargetAction.Checked:= GlobalSessions.GroupMode and not IsSingleInstance;
+  end;
   if (ActionID = 857) or (ActionID = 858) then
   begin
     // only meaningful while a saved session is active

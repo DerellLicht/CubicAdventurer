@@ -131,6 +131,7 @@ type
     fDialogBlock: Integer;
     fDiskStamp: TDateTime;
     fDiskStampValid: Boolean;
+    fGroupMode: Boolean;
     fKeepItem: TCESessionItem;
     fLastActiveName: string;
     fLastSyncTick: Cardinal;
@@ -161,6 +162,11 @@ type
     procedure AppendSession(ASession: TCESessionItem);
     procedure ClearHistory;
     function CloseTabsForNewSession: Boolean;
+    // Claude: session groups (CA-114): this window's tabs, for the saved group
+    function CreateGroupTabs(ADoc: TXMLDocument): TDOMNode;
+    // Claude: opens the tabs of a saved group record (CA-114)
+    procedure LoadGroupTabs(const ASessionName: WideString; ATabsNode: TDOMElement);
+    procedure ToggleGroupMode;
     procedure DetachSession;
     procedure Flush;
     procedure LoadAutoSession;
@@ -183,6 +189,9 @@ type
         SetActiveSession;
     // Claude: one setting for all sessions, kept in sessions.xml (CA-116)
     property AutoSave: Boolean read fAutoSave;
+    // Claude: Sessions > Manage Open Windows as a Group, also in sessions.xml.
+    // Use GroupModeActive (CE_SessionGroup) to see if it applies.
+    property GroupMode: Boolean read fGroupMode;
     property ActiveSessionIndex: Integer read GetActiveSessionIndex;
     property ActiveSessionIsHistory: Boolean read fActiveSessionIsHistory;
     // Name of the saved session that was active when sessions.xml was last written
@@ -367,6 +376,7 @@ begin
   fSessionHistory.AStorage:= Self;
 
   fAutoSave:= false;
+  fGroupMode:= false;
   fAutoSaveHistory:= false;
   fHistoryCount:= 30;
   fActiveSessionIsHistory:= false;
@@ -610,6 +620,7 @@ var
 begin
   Result:= inherited LoadFromFile(AFilePath);
   fLastActiveName:= '';
+  fGroupMode:= false;
   fDiskStampValid:= Result and FileAge(AFilePath, fDiskStamp);
   if Result and assigned(XML.DocumentElement) then
   begin
@@ -625,7 +636,10 @@ begin
     end;
     node:= FindOptionsNode(XML.DocumentElement);
     if assigned(node) then
-    fAutoSave:= StrToBoolDef(TDOMElement(node).AttribStrings['autosave'], false)
+    begin
+      fAutoSave:= StrToBoolDef(TDOMElement(node).AttribStrings['autosave'], false);
+      fGroupMode:= StrToBoolDef(TDOMElement(node).AttribStrings['group'], false);
+    end
     else
     fAutoSave:= AllSessionsWereAutoSaved;
   end;
@@ -683,6 +697,72 @@ begin
     XML.DocumentElement.AppendChild(elem);
   end;
   elem.AttribStrings['autosave']:= BoolToStr(fAutoSave, true);
+  elem.AttribStrings['group']:= BoolToStr(fGroupMode, true);
+end;
+
+// Claude: Sessions > Manage Open Windows as a Group (CA-114)
+procedure TCESessions.ToggleGroupMode;
+begin
+  SyncFromDisk;
+  fGroupMode:= not fGroupMode;
+  Flush;
+end;
+
+// Claude: a copy of the open tabs, as an element that belongs to ADoc
+function TCESessions.CreateGroupTabs(ADoc: TXMLDocument): TDOMNode;
+var
+  tabsNode: TDOMElement;
+begin
+  tabsNode:= Sessions.CreateTabsNode;
+  try
+    // ImportNode is not implemented in fcl-xml
+    Result:= tabsNode.CloneNode(true, ADoc);
+  finally
+    tabsNode.Free;
+  end;
+end;
+
+// Claude: opens the tabs of a saved group record in a window that has none yet.
+// The tabs come from the record, not from the saved session; if a session of
+// that name still exists it becomes the active one, otherwise the tabs are a
+// plain set. Neither the session nor History is changed here.
+procedure TCESessions.LoadGroupTabs(const ASessionName: WideString; ATabsNode: TDOMElement);
+var
+  session: TCESessionItem;
+  node, tabsNode: TDOMElement;
+begin
+  session:= nil;
+  if ASessionName <> '' then
+  begin
+    session:= Sessions.FindSession(ASessionName);
+  end;
+  Inc(fAutoSaveBlock);
+  try
+    node:= TDOMElement(ATabsNode.CloneNode(true, XML));
+    MainForm.BeginUIUpdate;
+    try
+      Sessions.AddSavedTabs(node);
+      MainForm.TabSet.CEActiveTabIndex:= StrToIntDef(node.AttribStrings['active'], 0);
+      MainForm.TabSet.MakeSureTabIsSelected;
+    finally
+      MainForm.EndUIUpdate;
+      node.Free;
+    end;
+    fActiveSession:= session;
+    fActiveSessionIsHistory:= false;
+    if assigned(session) then
+    begin
+      tabsNode:= Sessions.CreateTabsNode;
+      try
+        session.LastSig:= Sessions.NodeToSig(tabsNode);
+      finally
+        tabsNode.Free;
+      end;
+    end;
+  finally
+    Dec(fAutoSaveBlock);
+  end;
+  ActiveChanged;
 end;
 
 // Claude: Sessions > Save Session Changes Automatically
@@ -1282,7 +1362,10 @@ begin
     listChanged:= Sessions.MergeFromDisk(sessNode, true, fActiveSession, AKeep);
     node:= FindOptionsNode(doc.DocumentElement);
     if assigned(node) then
-    fAutoSave:= StrToBoolDef(TDOMElement(node).AttribStrings['autosave'], fAutoSave);
+    begin
+      fAutoSave:= StrToBoolDef(TDOMElement(node).AttribStrings['autosave'], fAutoSave);
+      fGroupMode:= StrToBoolDef(TDOMElement(node).AttribStrings['group'], fGroupMode);
+    end;
     histChanged:= SessionHistory.MergeFromDisk(histNode, false, fActiveSession, AKeep);
     if histChanged then
     begin

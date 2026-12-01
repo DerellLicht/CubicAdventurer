@@ -56,6 +56,7 @@ type
   private
     { Private declarations }
     function OwnerWindow: HWND;
+    procedure UpdateStartupControls;
   public
     constructor Create(AOwner: TComponent); override;
     class procedure GetPageInfo(out AName, ATitle, APath: WideString;
@@ -70,7 +71,8 @@ implementation
 {$R *.dfm}
 
 uses
-  Main, CE_Sessions, MPCommonUtilities, CE_FileUtils, CE_WideCompat;
+  Main, CE_Sessions, MPCommonUtilities, CE_FileUtils, CE_WideCompat,
+  CE_SessionGroup;
 
 {-------------------------------------------------------------------------------
   Create an instance of TCEOptionsPage_General
@@ -128,6 +130,20 @@ begin
   check_tray_minimize.Enabled:= check_tray_enable.Checked;
   check_tray_close.Enabled:= check_tray_enable.Checked;
   check_tray_start.Enabled:= check_tray_enable.Checked;
+  UpdateStartupControls;
+end;
+
+// Claude: On Startup is greyed out while windows are managed as a group (CA-114).
+// The Single Instance Only box counts as shown, before Apply.
+procedure TCEOptionsPage_General.UpdateStartupControls;
+var
+  usable: Boolean;
+begin
+  usable:= not GlobalSessions.GroupMode or check_single.Checked;
+  radio_default.Enabled:= usable;
+  radio_lasttime.Enabled:= usable;
+  radio_session.Enabled:= usable;
+  combo_sessions.Enabled:= usable and radio_session.Checked;
 end;
 
 {-------------------------------------------------------------------------------
@@ -171,7 +187,8 @@ begin
 
   check_tray_minimize.Enabled:= check_tray_enable.Checked;
   check_tray_close.Enabled:= check_tray_enable.Checked;
-  check_tray_start.Enabled:= check_tray_enable.Checked;  
+  check_tray_start.Enabled:= check_tray_enable.Checked;
+  UpdateStartupControls;
 end;
 
 {-------------------------------------------------------------------------------
@@ -180,7 +197,6 @@ end;
 procedure TCEOptionsPage_General.radioClick(Sender: TObject);
 begin
   HandleChange(Sender);
-  combo_sessions.Enabled:= radio_session.Checked;
 end;
 
 {-------------------------------------------------------------------------------

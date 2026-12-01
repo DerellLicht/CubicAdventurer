@@ -15,7 +15,8 @@ Last updated: 2026-12-01 (version 1.10 in progress).
 
 - **CA-114 [feature] Session groups: Manage Open Windows as a Group (MSAG).** A different way of
   using CA, for a fixed family of sessions, each in its own window. At first for Derell only; to
-  be discussed again if he does not like how it works. Rules agreed 2026-12-01, no code yet:
+  be discussed again if he does not like how it works. Rules agreed 2026-12-01; coded on branch
+  `session-groups`, awaiting testing (see Checks still owed):
 
   | Subject | Rule with MSAG on |
   |---|---|
@@ -26,7 +27,7 @@ Last updated: 2026-12-01 (version 1.10 in progress).
   | On Startup | Not used; its choices are greyed out. |
   | Saved sessions | Changed only as they are now. A restored window may differ from its saved session. |
   | History | Not needed for restoring. The automatic history setting works as before; "Continue from last time" adds nothing. |
-  | Last tab closed | Always opens a Desktop tab; the exit-on-last-tab option is not used. |
+  | Last tab closed | Always opens a new tab, as now; the exit-on-last-tab option is not used. |
   | Single Instance Only on | MSAG is greyed out. |
   | Individual windows | No special handling. Any window open at closing time joins the group. To drop one: turn MSAG off, close it, turn MSAG on. |
   | CA started with a folder or session on its command line, including as default file manager | Not designed for; no special handling. |
@@ -54,7 +55,21 @@ Last updated: 2026-12-01 (version 1.10 in progress).
 
 ## Checks still owed
 
-(none at the moment)
+CA-114, session groups. Turn Single Instance Only off, then:
+
+1. Sessions > Manage Open Windows as a Group can be ticked, and the tick shows in every window.
+2. With three windows, move and size each differently (one maximized). Close one with its X:
+   all close. Start CA: all three come back with their sessions, tabs, positions and sizes.
+3. Repeat 2 using File > Exit, File > Exit All and the taskbar's "Close all windows".
+4. A window with no saved session comes back with its tabs.
+5. With automatic saving off, change a tab in a named session, close and restart: the changed
+   tab is there. Reload that session from the menu: the saved version returns.
+6. Restart Windows with the windows open, then start CA: all of them come back.
+7. Open a dialog (such as Options) in one window and close another: a message says a window is
+   busy, and nothing closes.
+8. Close the last tab in a window: a new tab opens.
+9. Options > General: On Startup is greyed out. Ticking Single Instance Only ungreys it.
+10. Turn the setting off: closing a window closes only that window.
 
 ## Wishlist
 

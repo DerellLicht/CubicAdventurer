@@ -165,6 +165,7 @@ type
     sessionNewWindowMenuItem: TSpTBXSubmenuItem;
     sessionAppendMenuItem: TSpTBXSubmenuItem;
     sessionAutoSaveItem: TSpTBXItem;
+    sessionGroupItem: TSpTBXItem;
     SpTBXItem51: TSpTBXItem;
     SpTBXSeparatorItem18: TSpTBXSeparatorItem;
     SpTBXItem72: TSpTBXItem;
@@ -291,6 +292,8 @@ type
         Longint; var hr: HResult);
     procedure WMAppCommand(var Message: TWMAppCommand); message WM_APPCOMMAND;
     procedure WMHotkey(var Message: TMessage); message WM_HOTKEY;
+    // Claude: receives the session group messages (CA-114)
+    procedure WndProc(var Message: TMessage); override;
   public
     DockHostForm: TCEDockHostForm;
     Layouts: TCELayoutController;
@@ -390,7 +393,7 @@ type
     Form: TMainForm;
     constructor Create;
     procedure UpdatePositionInfo;
-    procedure ApplyPositionInfo(AHideForm: Boolean = false);
+    procedure ApplyPositionInfo(AHideForm: Boolean = false; ACascade: Boolean = true);
   published
     property AlphaBlend: Integer read GetAlphaBlend write SetAlphaBlend;
     property AlwaysOnTop: Boolean read GetAlwaysOnTop write SetAlwaysOnTop;
@@ -428,6 +431,9 @@ type
     property Wow64Enabled: Boolean read fWow64Enabled write SetWow64Enabled;
   end;
 
+// Claude: is Wnd the main window of another running copy of this program?
+function IsOtherCopyWindow(Wnd: HWND): Boolean;
+
 var
   MainForm: TMainForm;
   
@@ -437,7 +443,7 @@ uses
   {$IFDEF madExcept}madExcept,{$ENDIF} Clipbrd, CE_Stacks, MPResources,
   fCE_OptionsDialog, fCE_StackPanel, CE_Consts, CE_CommonObjects,
   CE_ElevatedActions, CE_FileUtils, CE_WideCompat, fCE_TextEditorOptions,
-  fCE_WorkspacePanel, ComCtrls;
+  fCE_WorkspacePanel, CE_SessionGroup, ComCtrls;
 
 {$R *.dfm}
 
@@ -548,6 +554,13 @@ begin
   MP_SHSetInstanceExplorer(ExplorerThreadInstance);
   if Assigned(MP_SHSetThreadRef) then
   MP_SHSetThreadRef(ExplorerThreadInstance);
+end;
+
+// Claude: session group messages from other windows (CA-114)
+procedure TMainForm.WndProc(var Message: TMessage);
+begin
+  if not GroupHandleMessage(Message) then
+  inherited WndProc(Message);
 end;
 
 {-------------------------------------------------------------------------------
@@ -832,6 +845,11 @@ begin
   // "Start minimized to tray" only applies while the tray icon is shown,
   // otherwise there would be no way to bring the window back.
   fHiddenInTray:= Settings.StartInTray and TrayIcon.Active;
+  // Claude: session groups (CA-114): is this window one of a saved group?
+  GroupStartUp;
+  if GroupRestoring then
+  GroupRestorePosition(fHiddenInTray)
+  else
   Settings.ApplyPositionInfo(fHiddenInTray);
   if not fHiddenInTray then
   begin
@@ -857,9 +875,13 @@ begin
   Layouts.LoadSettingsForToolbars;
   Layouts.FilePath:= SettingsDirPath + 'layout.xml';
 
+  // Claude: a window of a saved group opens the tabs it had (CA-114)
+  if GroupRestoring then
+  TabsOpened:= GroupRestoreTabs
+  else
   // "/session:<name>" (Sessions > Open in New Window): load that session
   TabsOpened:= GlobalSessions.LoadSessionFromCommandLine;
-  if ParamCount > 0 then
+  if (ParamCount > 0) and not GroupRestoring then
   begin
     for i:= 1 to ParamCount do
     begin
@@ -873,7 +895,9 @@ begin
     end;
   end;
 
-  if not TabsOpened then
+  // Claude: On Startup is not used while windows are managed as a group; with
+  // nothing to restore, the "at least one tab" step below opens a default tab
+  if not TabsOpened and not GroupModeActive then
   begin
     case Settings.StartupType of
       stNormal: CEActions.act_tabs_addtab.Execute;
@@ -934,6 +958,9 @@ begin
   // destroy curtain
   panel_curtain.Free;
   panel_curtain:= nil;
+
+  // Claude: this window is up; start the next one of a saved group (CA-114)
+  GroupStartNextWindow;
 end;
 
 {-------------------------------------------------------------------------------
@@ -1143,12 +1170,21 @@ begin
                       MB_ICONQUESTION or MB_YESNO) <> idYes then
     begin      
       CanClose:= false;
+      GroupCloseCancelled;
       Exit;
     end;
   end;
 
   // Claude: do this before anything is saved or closed, so Cancel changes nothing
   if not CloseUnsavedLanguageEditor then
+  begin
+    CanClose:= false;
+    GroupCloseCancelled;
+    Exit;
+  end;
+
+  // Claude: session groups (CA-114): save the group and close the other windows
+  if not GroupBeforeClose then
   begin
     CanClose:= false;
     Exit;
@@ -1184,7 +1220,7 @@ begin
   begin
     if GlobalSessions.AutoSaveHistory then
     GlobalSessions.AddHistorySession
-    else if Settings.StartupType = stLastSession then
+    else if (Settings.StartupType = stLastSession) and not GroupModeActive then
     GlobalSessions.AddHistorySession(true);
   end;
 
@@ -1196,6 +1232,7 @@ begin
   begin
     CEActions.UpdateTimer.Enabled:= true;
     fCEIsClosing:= false;
+    GroupCloseCancelled;
   end;
 end;
 
@@ -2364,7 +2401,7 @@ end;
 {-------------------------------------------------------------------------------
   SetP ositionInfo
 -------------------------------------------------------------------------------}
-procedure TMainFormSettings.ApplyPositionInfo(AHideForm: Boolean = false);
+procedure TMainFormSettings.ApplyPositionInfo(AHideForm: Boolean = false; ACascade: Boolean = true);
 var
   Placement: TWindowPlacement;
   r: TRect;
@@ -2373,6 +2410,8 @@ begin
   r.Top:= Top;
   r.Right:= Left + Max(Width, 50);
   r.Bottom:= Top + Max(Height, 50);
+  // Claude: a window of a saved group goes exactly where it was (CA-114)
+  if ACascade then
   CascadeFromOtherWindow(r);
   Placement.Length := SizeOf(TWindowPlacement);
   GetWindowPlacement(MainForm.Handle, @Placement);
