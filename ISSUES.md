@@ -65,8 +65,8 @@ CA-114, session groups. Turn Single Instance Only off, then:
 5. With automatic saving off, change a tab in a named session, close and restart: the changed
    tab is there. Reload that session from the menu: the saved version returns.
 6. Restart Windows with the windows open, then start CA: all of them come back.
-7. Open a dialog (such as Options) in one window and close another: a message says a window is
-   busy, and nothing closes.
+7. Open Sessions > Session Manager in one window and close another: a message says a window is
+   busy, and nothing closes. (Options does not count: it does not block closing.)
 8. Close the last tab in a window: a new tab opens.
 9. Options > General: On Startup is greyed out. Ticking Single Instance Only ungreys it.
 10. Turn the setting off: closing a window closes only that window.
