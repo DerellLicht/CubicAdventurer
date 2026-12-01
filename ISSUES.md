@@ -6,14 +6,39 @@ once confirmed. When an item is fixed, dropped or closed, move it to `HISTORY.md
 first, with how it ended) and describe the fix in `CHANGELOG.md`.
 
 Entry format: `CA-nnn  [bug|feature|task]  short title`, then a few lines of detail.
-Numbers are never reused (highest used so far: CA-112). The exception is CA-051 to CA-059,
+Numbers are never reused (highest used so far: CA-114). The exception is CA-051 to CA-059,
 which were reused before 2026-10-30; `HISTORY.md` labels those.
 
-Last updated: 2026-11-29 (version 1.08 in progress).
+Last updated: 2026-11-30 (version 1.08 in progress).
 
 ## Open bugs and gaps
 
-(none at the moment)
+- **CA-113 [feature] Tabs on more than one row.** Asked for by user Aenon1, who keeps 12 tabs open
+  (Tablacus Explorer has this), and wanted by Derell. Look at this one before CA-114.
+  Research of 2026-11-30, from reading source only (nothing was run):
+  - CA's tab bar is not the Windows (Common Controls) tab control, so its multi-line style is not
+    available without replacing the whole tab bar. SpTBXLib's tab unit has no multi-row option.
+  - SpTBXLib tabs are Toolbar2000 toolbar items, and Toolbar2000 has a wrap mode
+    (`ShrinkMode = tbsmWrap`). CA sets `tbsmNone`. Read in a public copy of Toolbar2000 2.1.6,
+    not the installed one.
+  - In wrap mode tabs keep their order and rows do not move when a tab is clicked.
+  - Wrap mode turns off the code that hides tabs and works the scroll arrows, so the arrows must
+    be hidden. It also turns off tab stretching ("Fit tabs to labels" unticked) and the sizing of
+    stretch spacers on the tab bar.
+  - Likely drawing fault: the line under the tabs would get a gap below an active tab that is not
+    in the bottom row. `InternalDrawBackground` can be overridden to fix it.
+  - To check on screen: the tab bar growing and shrinking with the window, how upper rows look in
+    the themes, dragging tabs between rows, dropping files on tabs.
+  - If separators have been added to the tab bar, Toolbar2000 prefers to start new rows at them.
+  - Proposed: a check box on Options > Tabs, off by default. Start with a small trial build.
+
+- **CA-114 [feature] Open and close a set of sessions in one operation.** Derell now uses three
+  sessions, each in its own window. Wanted: an option to open, at startup, all the sessions that
+  were open before. That also needs one operation that closes all the windows and saves the list
+  of their sessions (File > Exit All already closes all windows, but saves no list).
+  Wait for CA-113, which may change the approach. To be decided: what happens to a window with no
+  saved session, whether each window's position and size must be restored (only one is saved
+  now), and what closing a single window does to the list.
 
 ## Checks still owed
 
