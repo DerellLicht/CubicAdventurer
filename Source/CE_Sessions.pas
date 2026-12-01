@@ -189,7 +189,7 @@ type
         SetActiveSession;
     // Claude: one setting for all sessions, kept in sessions.xml (CA-116)
     property AutoSave: Boolean read fAutoSave;
-    // Claude: Sessions > Manage Open Windows as a Group, also in sessions.xml.
+    // Claude: Sessions > Manage Open Sessions as a Group, also in sessions.xml.
     // Use GroupModeActive (CE_SessionGroup) to see if it applies.
     property GroupMode: Boolean read fGroupMode;
     property ActiveSessionIndex: Integer read GetActiveSessionIndex;
@@ -700,7 +700,7 @@ begin
   elem.AttribStrings['group']:= BoolToStr(fGroupMode, true);
 end;
 
-// Claude: Sessions > Manage Open Windows as a Group (CA-114)
+// Claude: Sessions > Manage Open Sessions as a Group (CA-114)
 procedure TCESessions.ToggleGroupMode;
 begin
   SyncFromDisk;

@@ -478,7 +478,7 @@ object CEActions: TCEActions
     object act_sessions_group: TAction
       Tag = 862
       Category = 'Sessions'
-      Caption = 'Manage Open Windows as a Group'
+      Caption = 'Manage Open Sessions as a Group'
       Hint = 'Closing one window closes all of them; the next start brings them back.'
       OnExecute = ActionExecute
     end

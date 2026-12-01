@@ -13,14 +13,14 @@ Last updated: 2026-12-01 (version 1.10 in progress).
 
 ## Open bugs and gaps
 
-- **CA-114 [feature] Session groups: Manage Open Windows as a Group (MSAG).** A different way of
+- **CA-114 [feature] Session groups: Manage Open Sessions as a Group (MSAG).** A different way of
   using CA, for a fixed family of sessions, each in its own window. At first for Derell only; to
   be discussed again if he does not like how it works. Rules agreed 2026-12-01; coded on branch
   `session-groups`, awaiting testing (see Checks still owed):
 
   | Subject | Rule with MSAG on |
   |---|---|
-  | Setting | **Sessions > Manage Open Windows as a Group**. One setting for all windows. |
+  | Setting | **Sessions > Manage Open Sessions as a Group**. One setting for all windows. |
   | Closing | Every way of closing a window closes all of them and saves the group. |
   | Saved group | Every open window: session name (if any), its tabs as they are now, position and size. |
   | Starting CA | All windows in the group come back as they were. No saved group yet: one default tab. |
@@ -57,7 +57,7 @@ Last updated: 2026-12-01 (version 1.10 in progress).
 
 CA-114, session groups. Turn Single Instance Only off, then:
 
-1. Sessions > Manage Open Windows as a Group can be ticked, and the tick shows in every window.
+1. Sessions > Manage Open Sessions as a Group can be ticked, and the tick shows in every window.
 2. With three windows, move and size each differently (one maximized). Close one with its X:
    all close. Start CA: all three come back with their sessions, tabs, positions and sizes.
 3. Repeat 2 using File > Exit, File > Exit All and the taskbar's "Close all windows".

@@ -1,4 +1,4 @@
-// Claude: session groups (CA-114), Sessions > Manage Open Windows as a Group.
+// Claude: session groups (CA-114), Sessions > Manage Open Sessions as a Group.
 //
 // Each window is a separate process. When one of them is closed in this mode, it
 // takes the lead: it checks that no other window is busy, has every window write
