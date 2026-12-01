@@ -13,31 +13,9 @@ Last updated: 2026-12-01 (version 1.10 in progress).
 
 ## Open bugs and gaps
 
-- **CA-114 [feature] Session groups: Manage Open Sessions as a Group (MSAG).** A different way of
-  using CA, for a fixed family of sessions, each in its own window. At first for Derell only; to
-  be discussed again if he does not like how it works. Rules agreed 2026-12-01; coded on branch
-  `session-groups`, awaiting testing (see Checks still owed):
-
-  | Subject | Rule with MSAG on |
-  |---|---|
-  | Setting | **Sessions > Manage Open Sessions as a Group**. One setting for all windows. |
-  | Closing | Every way of closing a window closes all of them and saves the group, except File > Close This Window Only. |
-  | Saved group | Every open window: session name (if any), its tabs as they are now, position and size. |
-  | Starting CA | All windows in the group come back as they were. No saved group yet: one default tab. |
-  | On Startup | Not used; its choices are greyed out. |
-  | Saved sessions | Changed only as they are now. A restored window may differ from its saved session. |
-  | History | Not needed for restoring. The automatic history setting works as before; "Continue from last time" adds nothing. |
-  | Last tab closed | Always opens a new tab, as now; the exit-on-last-tab option is not used. |
-  | Single Instance Only on | MSAG is greyed out. |
-  | Individual windows | Any window open at closing time joins the group. File > Close This Window Only (named session or not) closes one window, which then drops out. On the only window it works like Exit. Greyed with MSAG off. |
-  | CA started with a folder or session on its command line, including as default file manager | Not designed for; no special handling. |
-
-  When it works, add a short part to `Documents/Tips_and_Tricks.md` that says plainly that in
-  this mode closing one window closes them all.
-
 - **CA-120 [feature] Reorganize how tabs and sessions are managed** (Derell, 2026-12-01).
-  Start after CA-114. Tabs are the center of the program and sessions are a core tool for
-  managing them, so an ordinary user (including an elderly one) must be able to understand the
+  To be released together with CA-114 (Derell, 2026-12-01: no release before then).
+  Tabs are the center of the program and sessions are a core tool for managing them, so an ordinary user (including an elderly one) must be able to understand the
   whole group of functions. Now the controls are spread over Options > General (On Startup),
   Options > Tabs and the Sessions menu, which is utterly confusing. Derell's first ideas:
   1. A separate "Tabs / Sessions Options" dialog (TSO), opened from the Sessions menu.
@@ -55,24 +33,7 @@ Last updated: 2026-12-01 (version 1.10 in progress).
 
 ## Checks still owed
 
-CA-114, session groups. Turn Single Instance Only off, then:
-
-1. Sessions > Manage Open Sessions as a Group can be ticked, and the tick shows in every window.
-2. With three windows, move and size each differently (one maximized). Close one with its X:
-   all close. Start CA: all three come back with their sessions, tabs, positions and sizes. Overlap them too: they come back stacked in the same order.
-3. Repeat 2 using File > Exit, File > Exit All and the taskbar's "Close all windows".
-4. A window with no saved session comes back with its tabs.
-5. With automatic saving off, change a tab in a named session, close and restart: the changed
-   tab is there. Reload that session from the menu: the saved version returns.
-6. Restart Windows with the windows open, then start CA: all of them come back.
-7. Open Sessions > Session Manager in one window and close another: a message says a window is
-   busy, and nothing closes. (Options does not count: it does not block closing.)
-8. Close the last tab in a window: a new tab opens.
-9. Options > General: On Startup is greyed out. Ticking Single Instance Only makes On Startup
-   available again.
-10. Untick Sessions > Manage Open Sessions as a Group: closing a window closes only that window.
-11. With three windows, File > Close This Window Only closes just that one. Close the rest and
-    start CA: two come back. On the only window, it saves that window as the group.
+(none at the moment)
 
 ## Wishlist
 

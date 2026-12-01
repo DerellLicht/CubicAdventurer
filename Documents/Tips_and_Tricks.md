@@ -5,6 +5,8 @@ It explains the features that are easy to miss.
 
 - [Small things worth knowing](#small-things-worth-knowing)
 - [Bookmarks and Sessions](#bookmarks-and-sessions): get back to where you were
+- [Managing open sessions as a group](#managing-open-sessions-as-a-group): several windows that
+  close and come back together
 - [Panels at a glance](#panels-at-a-glance) (Ctrl+1 to Ctrl+6)
 - [Workspace: a second file list](#workspace-a-second-file-list) (dual-pane layout)
 - [The address bar: breadcrumbs or typing](#the-address-bar-breadcrumbs-or-typing)
@@ -139,7 +141,8 @@ Each item is listed as **Tabs saved at** with the date and time.
 History is for tabs that are *not* part of a saved session. While a saved session is active,
 exiting adds nothing to History; the program remembers the session's name instead.
 
-**Start with your tabs back**: Tools > Options > General > **On Startup**:
+**Start with your tabs back**: Tools > Options > General > **On Startup** (not used while
+[open sessions are managed as a group](#managing-open-sessions-as-a-group)):
 - **Open default tab**: the normal start.
 - **Continue from last time**: if a saved session was active when you closed the program, that
   session is loaded again exactly as saved (with **Save Session Changes Automatically**
@@ -149,6 +152,37 @@ exiting adds nothing to History; the program remembers the session's name instea
 - **Load session**: starts with a saved session of your choice.
 
 Note: a session holds only your open **tabs**.
+
+## Managing open sessions as a group
+
+This is for working with the same few windows every day, for example three windows, each with its
+own session (version 1.10 and later). To turn it on, tick
+**Sessions > Manage Open Sessions as a Group**. It is one setting for all windows. It is greyed out
+while **Single Instance Only** is ticked.
+
+**While it is on, closing one window closes them all.** That includes the window's X button,
+**File > Exit**, **File > Exit All** and the taskbar's **Close all windows**. (With **Close to
+tray** on, the X still only hides its window.) Before closing, CubicAdventurer saves the group:
+each window's session (if it has one), its tabs as they are then, and its size and position. The
+next time you start the program, all the windows come back, including after Windows restarts.
+Start it normally for this, without a folder name or other switch.
+
+- **To close just one window**, use **File > Close This Window Only**. That window is no longer in
+  the group the next time it is saved. If it is the only window, this works like **Exit**.
+- **To add a window**, just open it. Every window that is open when the group is closed is saved.
+- **On Startup** (Tools > Options > General) is not used, so it is greyed out.
+- **Closing the last tab** of a window always opens a new one. **Exit program when last tab is
+  closed** is not used.
+- **Saved sessions are saved as before.** With **Save Session Changes Automatically** off, a window
+  comes back with the tabs it had, which may differ from its saved session. Pick the session from
+  the **Sessions** menu to get the saved version.
+- **"Another window is busy"** means nothing was closed. Finish what that window is doing, such as
+  an open **Session Manager** or a message box, or unsaved changes in the language editor, then
+  close again. An open Options window does not count, and changes you have not applied there are
+  lost.
+- **Save your work in Text Editor tabs first.** If you are asked about an unsaved one while the
+  group is closing and choose **Cancel**, that window may stay open after others have closed.
+  Closing it then saves a group of only the windows that were still open.
 
 ## Panels at a glance
 

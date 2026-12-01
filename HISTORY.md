@@ -24,6 +24,27 @@ git, the commit messages, `CHANGELOG.md` and the saved chats of this project. No
 
 ## 2026-12-01
 
+### CA-114 [feature] Session groups: Manage Open Sessions as a Group
+Opened and closed 2026-12-01 (1.10, not yet released). Done; tested by Derell, all checks passed. A
+different way of using CA, for a fixed family of sessions, each in its own window. At first for
+Derell only; to be discussed again if he does not like how it works. With **Sessions > Manage Open
+Sessions as a Group** ticked, closing any window closes all of them and saves each one's session
+name, tabs, position and size, and the next start brings them back. Details for users are in
+`Documents/Tips_and_Tricks.md`; the logic is in `Source/CE_SessionGroup.pas`.
+
+Changed while testing:
+- Closing from some windows took about 30 seconds: the lead window slept while waiting and did not
+  answer messages from the closing windows (b089ca8).
+- Windows started one after another, which was tedious; now the first starts all the others at
+  once and the last one up restores the stacking order (43ba48c).
+- Added **File > Close This Window Only** after Derell used the feature (9d57e34). The first design
+  had no way to close a single window.
+- The menu item was first called "Manage Open Windows as a Group".
+
+Known limit: pressing Cancel for an unsaved Text Editor tab during a group close can leave that
+window open after others have closed; closing it later saves a group of only the windows then open.
+CA started with a folder or session on its command line was not designed for.
+
 ### CA-113 [feature] Tabs on more than one row
 Opened 2026-11-30, closed 2026-12-01 (1.09). Done; tested by Derell. Asked for by user Aenon1, who
 keeps 12 tabs open, and wanted by Derell. CA's tab bar is not the Windows tab control, and
