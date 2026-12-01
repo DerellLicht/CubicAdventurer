@@ -68,8 +68,9 @@ CA-114, session groups. Turn Single Instance Only off, then:
 7. Open Sessions > Session Manager in one window and close another: a message says a window is
    busy, and nothing closes. (Options does not count: it does not block closing.)
 8. Close the last tab in a window: a new tab opens.
-9. Options > General: On Startup is greyed out. Ticking Single Instance Only ungreys it.
-10. Turn the setting off: closing a window closes only that window.
+9. Options > General: On Startup is greyed out. Ticking Single Instance Only makes On Startup
+   available again.
+10. Untick Sessions > Manage Open Sessions as a Group: closing a window closes only that window.
 11. With three windows, File > Close This Window Only closes just that one. Close the rest and
     start CA: two come back. On the only window, it saves that window as the group.
 
