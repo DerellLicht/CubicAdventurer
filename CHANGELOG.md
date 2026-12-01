@@ -1,5 +1,7 @@
 # CubicAdventurer Changelog
 
+## [1.10] - 2026-12-01
+
 ## [1.09] - 2026-12-01
 - Added: Options > Tabs can show tabs on multiple rows
 - Fixed: closing a tab with its close button could also click what moved under the pointer, such as Add Tab
