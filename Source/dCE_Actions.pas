@@ -177,6 +177,7 @@ type
     act_sessions_detach: TAction;
     act_sessions_update: TAction;
     act_sessions_newwindow: TAction;
+    act_sessions_append: TAction;
     act_sessions_save: TAction;
     act_sessions_manage: TAction;
     act_view_dropstack: TAction;

@@ -6,7 +6,7 @@ once confirmed. When an item is fixed, dropped or closed, move it to `HISTORY.md
 first, with how it ended) and describe the fix in `CHANGELOG.md`.
 
 Entry format: `CA-nnn  [bug|feature|task]  short title`, then a few lines of detail.
-Numbers are never reused (highest used so far: CA-114). The exception is CA-051 to CA-059,
+Numbers are never reused (highest used so far: CA-115). The exception is CA-051 to CA-059,
 which were reused before 2026-10-30; `HISTORY.md` labels those.
 
 Last updated: 2026-11-30 (version 1.09 in progress).
@@ -44,7 +44,10 @@ Last updated: 2026-11-30 (version 1.09 in progress).
 
 ## Checks still owed
 
-(none at the moment)
+- **CA-115 [task] Test: Sessions > Append to Current Session** (asked for by Derell, 2026-11-30,
+  as a quick way to fill multiple tab rows). Check that the tabs of the chosen session are added
+  after the open ones, and that the active tab and active session do not change. If the active
+  session saves changes automatically, the added tabs are saved into it.
 
 ## Wishlist
 

@@ -82,6 +82,7 @@ type
     AStorage: TCEAppSettings;
     fItems: TObjectList;
     function CreateTabsNode: TDOMElement;
+    procedure AddSavedTabs(ATabsNode: TDOMNode);
     function NodeToSig(ANode: TDOMNode): AnsiString;
     function EntryKey(ANode: TDOMNode; ANamed: Boolean): string;
     function EnsureRootNode: TDOMNode;
@@ -90,6 +91,8 @@ type
   public
     constructor Create;
     destructor Destroy; override;
+    // Claude: add a session's tabs after the open ones (CA-115)
+    procedure AppendSession(ASession: TCESessionItem);
     function AddSession: TCESessionItem;
     procedure ClearSessions;
     function DeleteOldestSession: Boolean;
@@ -154,6 +157,7 @@ type
     constructor Create;
     destructor Destroy; override;
     procedure AddHistorySession(AIsLastTimeSession: Boolean = false);
+    procedure AppendSession(ASession: TCESessionItem);
     procedure ClearHistory;
     function CloseTabsForNewSession: Boolean;
     procedure DetachSession;
@@ -198,10 +202,12 @@ type
   TCESessionsMenuItem = class(TTBGroupItem)
   protected
     fNewWindow: Boolean;
+    fAppend: Boolean;
     procedure FillList; virtual;
   public
     constructor Create(AOwner: TComponent); override;
     constructor CreateForNewWindow(AOwner: TComponent);
+    constructor CreateForAppend(AOwner: TComponent);
     procedure InitiateAction; override;
     procedure OnSessionClick(Sender: TObject);
     procedure Recreate; virtual;
@@ -1527,29 +1533,62 @@ end;
 {-------------------------------------------------------------------------------
   Load Session
 -------------------------------------------------------------------------------}
+// Claude: open the tabs listed in a saved <Tabs> node, after any tabs already open
+procedure TCESessionList.AddSavedTabs(ATabsNode: TDOMNode);
+var
+  chNode: TDOMNode;
+  pageClass: TCECustomTabPageClass;
+  page: TCECustomTabPage;
+begin
+  chNode:= ATabsNode.FirstChild;
+  while assigned(chNode) do
+  begin
+    pageClass:= TabPageClassList.GetClass(chNode.NodeName);
+    if pageClass <> nil then
+    begin
+      // the explicit last position keeps "Open new tab next to current" from
+      // reordering appended tabs
+      page:= MainForm.TabSet.AddTab(pageClass, false, false,
+          MainForm.TabSet.Items.Count).Page;
+
+      AStorage.LoadObjectProperties(page.Settings, chNode);
+
+      page.Active:= true;
+      page.UpdateCaption;
+    end;
+    chNode:= chNode.NextSibling;
+  end;
+end;
+
+// Claude: add a session's tabs after the open ones. The active tab and the active
+// session stay as they are, and the appended session is not modified.
+procedure TCESessionList.AppendSession(ASession: TCESessionItem);
+var
+  chNode: TDOMNode;
+begin
+  if not assigned(ASession) then
+  Exit;
+
+  MainForm.BeginUIUpdate;
+  try
+    chNode:= ASession.Node.FirstChild;
+    while assigned(chNode) do
+    begin
+      if chNode.NodeName = 'Tabs' then
+      AddSavedTabs(chNode);
+      chNode:= chNode.NextSibling;
+    end;
+    MainForm.TabSet.MakeSureTabIsSelected;
+  finally
+    MainForm.EndUIUpdate;
+  end;
+end;
+
 procedure TCESessionList.LoadSession(ASession: TCESessionItem);
 
   procedure LoadTabs(ATabsNode: TDOMNode);
-  var
-    chNode: TDOMNode;
-    pageClass: TCECustomTabPageClass;
-    page: TCECustomTabPage;
   begin
-    chNode:= ATabsNode.FirstChild;
-    while assigned(chNode) do
-    begin
-      pageClass:= TabPageClassList.GetClass(chNode.NodeName);
-      if pageClass <> nil then
-      begin
-        page:= MainForm.TabSet.AddTab(pageClass, false, false).Page;
-
-        AStorage.LoadObjectProperties(page.Settings, chNode);
-
-        page.Active:= true;
-        page.UpdateCaption;
-      end;
-      chNode:= chNode.NextSibling;
-    end;
+    AddSavedTabs(ATabsNode);
     MainForm.TabSet.CEActiveTabIndex:= StrToIntDef(TDOMElement(ATabsNode).AttribStrings['active'], 0);
     MainForm.TabSet.MakeSureTabIsSelected;
   end;
@@ -2073,6 +2112,22 @@ begin
       PChar(ExtractFilePath(ParamStr(0))), SW_SHOWNORMAL);
 end;
 
+// Claude: append a saved session's tabs to this window (CA-115). If the active
+// session saves changes automatically, the added tabs become part of it, the same
+// as tabs added by hand.
+procedure TCESessions.AppendSession(ASession: TCESessionItem);
+begin
+  // another window may have saved the session since sessions.xml was last read
+  SyncFromDisk(ASession);
+  // the automatic-save timer must not run while tabs are being added
+  Inc(fAutoSaveBlock);
+  try
+    Sessions.AppendSession(ASession);
+  finally
+    Dec(fAutoSaveBlock);
+  end;
+end;
+
 {-------------------------------------------------------------------------------
   Create an instance of TCESessionsMenuItem
 -------------------------------------------------------------------------------}
@@ -2088,6 +2143,13 @@ constructor TCESessionsMenuItem.CreateForNewWindow(AOwner: TComponent);
 begin
   Create(AOwner);
   fNewWindow:= true;
+end;
+
+// Claude: an instance that lists the sessions for "Append to Current Session"
+constructor TCESessionsMenuItem.CreateForAppend(AOwner: TComponent);
+begin
+  Create(AOwner);
+  fAppend:= true;
 end;
 
 {-------------------------------------------------------------------------------
@@ -2108,8 +2170,8 @@ begin
     item.Images:= CE_Images.SmallIcons;
     item.ImageIndex:= 41;
     item.OnClick:= OnSessionClick;
-    // the "open in new window" list never marks the session active in this window
-    if (not fNewWindow) and (not GlobalSessions.ActiveSessionIsHistory) then
+    // only the plain list marks the session that is active in this window
+    if (not fNewWindow) and (not fAppend) and (not GlobalSessions.ActiveSessionIsHistory) then
     item.Checked:= GlobalSessions.ActiveSession = session;
     Add(item);
   end;
@@ -2140,6 +2202,10 @@ begin
     if fNewWindow then
     begin
       OpenSessionInNewWindow(session.Name);
+    end
+    else if fAppend then
+    begin
+      GlobalSessions.AppendSession(session);
     end
     else
     begin

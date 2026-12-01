@@ -163,6 +163,7 @@ type
     SpTBXItem84: TSpTBXItem;
     sessionsMenuItem: TSpTBXSubmenuItem;
     sessionNewWindowMenuItem: TSpTBXSubmenuItem;
+    sessionAppendMenuItem: TSpTBXSubmenuItem;
     SpTBXItem51: TSpTBXItem;
     SpTBXSeparatorItem18: TSpTBXSeparatorItem;
     SpTBXItem72: TSpTBXItem;
@@ -695,6 +696,7 @@ begin
   // Add Session menu items
   sessionsMenuItem.Add(TCESessionsMenuItem.Create(self));
   sessionNewWindowMenuItem.Add(TCESessionsMenuItem.CreateForNewWindow(self));
+  sessionAppendMenuItem.Add(TCESessionsMenuItem.CreateForAppend(self));
   sessionHistoryMenuItem.Add(TCESessionHistoryMenuItem.Create(self));
 
   // Add custom menu items

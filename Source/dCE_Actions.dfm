@@ -461,6 +461,13 @@ object CEActions: TCEActions
       Hint = 'Start another window and load a saved session in it.'
       OnExecute = ActionExecute
     end
+    object act_sessions_append: TAction
+      Tag = 860
+      Category = 'Sessions'
+      Caption = 'Append to Current Session'
+      Hint = 'Add the tabs of a saved session after the open tabs.'
+      OnExecute = ActionExecute
+    end
     object act_sessions_save: TAction
       Tag = 851
       Category = 'Sessions'

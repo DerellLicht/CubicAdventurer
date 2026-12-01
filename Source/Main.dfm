@@ -385,6 +385,9 @@ object MainForm: TMainForm
         object sessionNewWindowMenuItem: TSpTBXSubmenuItem
           Action = CEActions.act_sessions_newwindow
         end
+        object sessionAppendMenuItem: TSpTBXSubmenuItem
+          Action = CEActions.act_sessions_append
+        end
         object SpTBXSeparatorItem26: TSpTBXSeparatorItem
         end
         object sessionHistoryMenuItem: TSpTBXSubmenuItem
