@@ -75,6 +75,7 @@ type
     ViewToolbar: TCEToolbar;
     SpTBXItem3: TSpTBXItem;
     SpTBXItemNewWindow: TSpTBXItem;
+    SpTBXItemCloseWindow: TSpTBXItem;
     SpTBXItemExitAll: TSpTBXItem;
     SpTBXItemDownload: TSpTBXItem;
     SpTBXSubmenuItem6: TSpTBXSubmenuItem;

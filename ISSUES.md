@@ -21,7 +21,7 @@ Last updated: 2026-12-01 (version 1.10 in progress).
   | Subject | Rule with MSAG on |
   |---|---|
   | Setting | **Sessions > Manage Open Sessions as a Group**. One setting for all windows. |
-  | Closing | Every way of closing a window closes all of them and saves the group. |
+  | Closing | Every way of closing a window closes all of them and saves the group, except File > Close This Window Only. |
   | Saved group | Every open window: session name (if any), its tabs as they are now, position and size. |
   | Starting CA | All windows in the group come back as they were. No saved group yet: one default tab. |
   | On Startup | Not used; its choices are greyed out. |
@@ -29,7 +29,7 @@ Last updated: 2026-12-01 (version 1.10 in progress).
   | History | Not needed for restoring. The automatic history setting works as before; "Continue from last time" adds nothing. |
   | Last tab closed | Always opens a new tab, as now; the exit-on-last-tab option is not used. |
   | Single Instance Only on | MSAG is greyed out. |
-  | Individual windows | No special handling. Any window open at closing time joins the group. To drop one: turn MSAG off, close it, turn MSAG on. |
+  | Individual windows | Any window open at closing time joins the group. File > Close This Window Only (named session or not) closes one window, which then drops out. On the only window it works like Exit. Greyed with MSAG off. |
   | CA started with a folder or session on its command line, including as default file manager | Not designed for; no special handling. |
 
   When it works, add a short part to `Documents/Tips_and_Tricks.md` that says plainly that in
@@ -70,6 +70,8 @@ CA-114, session groups. Turn Single Instance Only off, then:
 8. Close the last tab in a window: a new tab opens.
 9. Options > General: On Startup is greyed out. Ticking Single Instance Only ungreys it.
 10. Turn the setting off: closing a window closes only that window.
+11. With three windows, File > Close This Window Only closes just that one. Close the rest and
+    start CA: two come back. On the only window, it saves that window as the group.
 
 ## Wishlist
 

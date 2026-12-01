@@ -19,6 +19,8 @@ uses
 function GroupMemberStart: Boolean;
 // true when the setting is on and can be used
 function GroupModeActive: Boolean;
+// File > Close This Window Only: closes this window and leaves the others open
+procedure GroupCloseThisWindow;
 // Called from the main form's CloseQuery. False: this window must stay open.
 function GroupBeforeClose: Boolean;
 // the close was cancelled after GroupBeforeClose had allowed it
@@ -71,6 +73,7 @@ var
   fGroupMessage: UINT = 0;
   fLeading: Boolean = false;      // this window has saved the group and is closing
   fFollowing: Boolean = false;    // another window told this one to close
+  fClosingAlone: Boolean = false; // only this window is to close
   fSavedElsewhere: Boolean = false;
   fMutex: THandle = 0;
   fRestoreDoc: TXMLDocument = nil;
@@ -350,6 +353,15 @@ begin
       MB_ICONINFORMATION or MB_OK);
 end;
 
+// The window closed this way is not saved in a group, so it drops out when the
+// others are closed later. The only window left closes the normal way, which
+// saves it as the group.
+procedure GroupCloseThisWindow;
+begin
+  fClosingAlone:= Length(GetGroupWindows) > 1;
+  MainForm.Close;
+end;
+
 // See the interface. When Windows is shutting down, it closes each window
 // itself: the first one asked saves the group, nothing is ever refused, and the
 // others are told not to save a smaller group.
@@ -360,7 +372,7 @@ var
   shuttingDown: Boolean;
 begin
   Result:= true;
-  if fFollowing or fLeading then
+  if fFollowing or fLeading or fClosingAlone then
   begin
     SetClosingMark(true);
     Exit;
@@ -461,6 +473,7 @@ begin
   end;
   fLeading:= false;
   fFollowing:= false;
+  fClosingAlone:= false;
   SetClosingMark(false);
 end;
 

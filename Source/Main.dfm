@@ -130,6 +130,9 @@ object MainForm: TMainForm
         object SpTBXItemNewWindow: TSpTBXItem
           Action = CEActions.act_gen_newwindow
         end
+        object SpTBXItemCloseWindow: TSpTBXItem
+          Action = CEActions.act_gen_closewindow
+        end
         object SpTBXItem3: TSpTBXItem
           Action = CEActions.act_gen_exit
         end

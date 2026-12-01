@@ -32,6 +32,12 @@ object CEActions: TCEActions
       Caption = 'New Window'
       OnExecute = ActionExecute
     end
+    object act_gen_closewindow: TAction
+      Tag = 106
+      Category = 'General'
+      Caption = 'Close This Window Only'
+      OnExecute = ActionExecute
+    end
     object act_gen_exitall: TAction
       Tag = 105
       Category = 'General'

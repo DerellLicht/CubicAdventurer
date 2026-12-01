@@ -106,6 +106,7 @@ type
     ActionList: TActionList;
     act_gen_exit: TAction;
     act_gen_newwindow: TAction;
+    act_gen_closewindow: TAction;
     act_gen_exitall: TAction;
     UpdateTimer: TTimer;
     act_navi_folderup: TAction;
@@ -537,6 +538,8 @@ begin
       MainForm.CloseOtherWindows;
       Application.MainForm.Close;
     end;
+    // Claude: close just this window of a managed group (CA-114)
+    106: GroupCloseThisWindow;
   end;
 end;
 
@@ -550,6 +553,8 @@ begin
     // New Window only makes sense when more than one window is allowed
     103: TargetAction.Enabled:= not IsSingleInstance;
     105: TargetAction.Enabled:= not IsSingleInstance;
+    // without group management, Exit already closes only this window
+    106: TargetAction.Enabled:= GroupModeActive;
   end;
 end;
 
