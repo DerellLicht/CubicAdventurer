@@ -6,7 +6,7 @@ once confirmed. When an item is fixed, dropped or closed, move it to `HISTORY.md
 first, with how it ended) and describe the fix in `CHANGELOG.md`.
 
 Entry format: `CA-nnn  [bug|feature|task]  short title`, then a few lines of detail.
-Numbers are never reused (highest used so far: CA-116). The exception is CA-051 to CA-059,
+Numbers are never reused (highest used so far: CA-117). The exception is CA-051 to CA-059,
 which were reused before 2026-10-30; `HISTORY.md` labels those.
 
 Last updated: 2026-11-30 (version 1.09 in progress).
@@ -58,6 +58,15 @@ Last updated: 2026-11-30 (version 1.09 in progress).
 
 Nice-to-have ideas, taken up when there is no bug list to work on.
 
+- **CA-117 [task] Remove unused source files** (Derell, 2026-11-30: for later, when no live code
+  changes are in progress). Found by following `uses` clauses from `CubicAdventurer.dpr`; not yet
+  checked by building without them. Do the removal on a separate branch, then rebuild both CA and
+  `CE_Design.dpk`.
+  - In `Source`: `CE_AppStorage`, `CE_PaneHost`, `CE_SettingsIntf`, `CE_SettingsStorage`,
+    `ControlResizeBugFix`, `dCE_Settings` (`.pas`, plus any `.dfm`).
+  - Under `Source/Components`: `CubicCore/ccConsts`, `ccLog`, `ccPlugins`, `ccTimers`, and
+    `fcl-xml/XMLConf`.
+  - Keep `CE_ActionsReg` and `CE_ToolbarReg`: CA does not use them, but `CE_Design.dpk` does.
 - **CA-106 [feature] Language files changed by the user miss our later fixes.** To be considered
   later (Derell, 2026-11-28). For now the installer keeps a changed file as it is, so it gets none
   of our later corrections to that language, and new program text appears in English.
