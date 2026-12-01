@@ -6,12 +6,27 @@ once confirmed. When an item is fixed, dropped or closed, move it to `HISTORY.md
 first, with how it ended) and describe the fix in `CHANGELOG.md`.
 
 Entry format: `CA-nnn  [bug|feature|task]  short title`, then a few lines of detail.
-Numbers are never reused (highest used so far: CA-119). The exception is CA-051 to CA-059,
+Numbers are never reused (highest used so far: CA-120). The exception is CA-051 to CA-059,
 which were reused before 2026-10-30; `HISTORY.md` labels those.
 
-Last updated: 2026-11-30 (version 1.09 in progress).
+Last updated: 2026-12-01 (version 1.09 in progress).
 
 ## Open bugs and gaps
+
+- **CA-120 [feature] Reorganize how tabs and sessions are managed** (Derell, 2026-12-01).
+  Start after CA-114. Tabs are the center of the program and sessions are a core tool for
+  managing them, so an ordinary user (including an elderly one) must be able to understand the
+  whole group of functions. Now the controls are spread over Options > General (On Startup),
+  Options > Tabs and the Sessions menu, which is utterly confusing. Derell's first ideas:
+  1. A separate "Tabs / Sessions Options" dialog (TSO), opened from the Sessions menu.
+  2. No tab or session settings left in Tools > Options.
+  3. All session options move from the Sessions menu into TSO.
+  4. Add "Session" to the "Save..." and "Open in New Window" menu items. It sounds redundant,
+     but the menu is long and confusing.
+  5. Tooltips on every Sessions menu entry.
+  6. Give some thought to what else would make this area more natural.
+  When the design is agreed to be right, update the Sessions part of `Documents/Tips_and_Tricks.md`
+  to say, concisely, what the user needs to keep in mind to avoid confusion.
 
 - **CA-113 [feature] Tabs on more than one row.** Asked for by user Aenon1, who keeps 12 tabs open
   (Tablacus Explorer has this), and wanted by Derell. Look at this one before CA-114.
