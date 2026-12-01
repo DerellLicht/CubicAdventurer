@@ -104,29 +104,29 @@ saved session they are first copied to History) and opens a single tab at **This
 folders you want, then use **Sessions > Save...** to give the session a name.
 
 **Update a session once**: **Sessions > Update Current Session** saves the open tabs into the active
-session right away. Use it for a one-time change (for example, adding a drive to a session that
-does not have **Save changes to this session automatically**).
+session right away. Use it for a one-time change (for example, adding a drive while
+**Sessions > Save Session Changes Automatically** is off).
 
 **Leave a session, keeping the tabs**: **Sessions > Detach from Session**. The tabs stay open but
 are no longer part of the session; they are a plain tab set again (and are handled like one at
-exit). A session with **Save changes to this session automatically** is brought up to date
-first; any other keeps what was saved.
+exit). With **Save Session Changes Automatically** on, the session is brought up to date
+first; otherwise it keeps what was saved.
 
 **Save the current tabs**: **Sessions > Save...**, type a name, OK. Using an existing name
 overwrites that session. The session is written to disk at once, and it becomes the active
-session (the one shown with a check mark in the Sessions menu). Tick **Save changes to this
-session automatically** in the same dialog if the session should follow your tabs from now on
-(see Manage, below).
+session (the one shown with a check mark in the Sessions menu).
 
 **Load a session**: pick it from the **Sessions** menu (saved sessions are listed there) or from
 the Sessions toolbar. **Loading closes all current tabs first**, then opens the saved ones.
 If the tabs you had open were not part of a saved session, a copy of them is put in **History**
 first, so you can get them back from there.
 
-**Sessions > Manage...** lets you delete and rename sessions, change their order by dragging, and
-switch **Save changes to this session automatically** for a session. While that session is the
-active one, any change to your tabs (a folder, a tab added, closed or moved, the selected tab) is
-saved into it within a few seconds, and again when you switch to another session or exit.
+**Sessions > Manage...** lets you delete and rename sessions and change their order by dragging.
+
+**Save automatically**: tick **Sessions > Save Session Changes Automatically** if sessions should
+follow your tabs. It is one setting for all sessions and windows. While it is on, any change to
+your tabs (a folder, a tab added, closed or moved, the selected tab) is saved into the active
+session within a few seconds, and again when you switch to another session or exit.
 
 **History** (a submenu of **Sessions**) keeps automatic snapshots:
 - **Add History Item** takes a snapshot now.
@@ -142,7 +142,7 @@ exiting adds nothing to History; the program remembers the session's name instea
 **Start with your tabs back**: Tools > Options > General > **On Startup**:
 - **Open default tab**: the normal start.
 - **Continue from last time**: if a saved session was active when you closed the program, that
-  session is loaded again exactly as saved (with **Save changes to this session automatically**
+  session is loaded again exactly as saved (with **Save Session Changes Automatically**
   off, it returns to the folders you saved, whatever you changed since; with it on, it returns
   to where you left off). Otherwise the tabs you had when you last closed the program are
   restored.

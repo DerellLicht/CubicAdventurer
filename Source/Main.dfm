@@ -388,6 +388,9 @@ object MainForm: TMainForm
         object sessionAppendMenuItem: TSpTBXSubmenuItem
           Action = CEActions.act_sessions_append
         end
+        object sessionAutoSaveItem: TSpTBXItem
+          Action = CEActions.act_sessions_autosave
+        end
         object SpTBXSeparatorItem26: TSpTBXSeparatorItem
         end
         object sessionHistoryMenuItem: TSpTBXSubmenuItem

@@ -37,7 +37,6 @@ type
   TCESessionManager = class(TForm)
     SpTBXLabel1: TSpTBXLabel;
     edit_name: TSpTBXEdit;
-    check_autosave: TSpTBXCheckBox;
     but_delete: TSpTBXButton;
     SpTBXPanel2: TSpTBXPanel;
     but_close: TSpTBXButton;
@@ -48,7 +47,6 @@ type
     SpTBXLabel2: TSpTBXLabel;
     label_name_locked: TSpTBXLabel;
     procedure but_deleteClick(Sender: TObject);
-    procedure check_autosaveClick(Sender: TObject);
     procedure edit_nameChange(Sender: TObject);
     procedure FormCreate(Sender: TObject);
     procedure list_sessionsClick(Sender: TObject);
@@ -118,12 +116,10 @@ procedure TCESessionManager.SetSessionPropertiesEnabled(const Value: Boolean);
 begin
   fSessionPropertiesEnabled:= Value;
   edit_name.Enabled:= SessionPropertiesEnabled;
-  check_autosave.Enabled:= SessionPropertiesEnabled;
   but_delete.Enabled:= SessionPropertiesEnabled;
   if not SessionPropertiesEnabled then
   begin
     edit_name.Text:= '';
-    check_autosave.Checked:= false;
   end;
 end;
 
@@ -153,15 +149,6 @@ begin
 end;
 
 {-------------------------------------------------------------------------------
-  On AutoSave Click
--------------------------------------------------------------------------------}
-procedure TCESessionManager.check_autosaveClick(Sender: TObject);
-begin
-  if SessionPropertiesEnabled and assigned(fSelectedSession) then
-  fSelectedSession.AutoSave:= check_autosave.Checked;
-end;
-
-{-------------------------------------------------------------------------------
   On list_sessions Click
 -------------------------------------------------------------------------------}
 procedure TCESessionManager.list_sessionsClick(Sender: TObject);
@@ -178,7 +165,6 @@ begin
   if assigned(fSelectedSession) then
   begin
     edit_name.Text:= fSelectedSession.Name;
-    check_autosave.Checked:= fSelectedSession.AutoSave;
 
     SessionPropertiesEnabled:= true;
   end

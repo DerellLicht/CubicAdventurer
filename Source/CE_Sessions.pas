@@ -39,13 +39,11 @@ type
 
   TCESessionItem = class(TPersistent)
   private
-    fAutoSave: Boolean;
     fIsLastTimeSession: Boolean;
     fName: WideString;
     fSaveLoadItems: TCESessionSaveLoadItems;
     fTime: TDateTime;
     function GetTimeStr: string;
-    procedure SetAutoSave(const Value: Boolean);
     procedure SetIsLastTimeSession(const Value: Boolean);
     procedure SetTimeStr(const Value: string);
     procedure SetName(const Value: WideString);
@@ -62,7 +60,6 @@ type
     OnDisk: Boolean;
     property Node: TDOMElement read fNode write fNode;
   published
-    property AutoSave: Boolean read fAutoSave write SetAutoSave;
     property IsLastTimeSession: Boolean read fIsLastTimeSession write
         SetIsLastTimeSession;
     property TimeStr: string read GetTimeStr write SetTimeStr;
@@ -124,6 +121,7 @@ type
     fActiveSession: TCESessionItem;
     fActiveSessionIsHistory: Boolean;
     fAutoLoadSession: TCESessionItem;
+    fAutoSave: Boolean;
     fAutoSaveBlock: Integer;
     fAutoSaveHistory: Boolean;
     fAutoSaveTimer: TTimer;
@@ -149,8 +147,11 @@ type
     procedure NormalizeLastTimeFlag;
     procedure SnapshotPlainTabs;
     procedure StoreActiveName;
+    procedure StoreAutoSave;
+    function FindOptionsNode(ARoot: TDOMNode): TDOMElement;
+    function AllSessionsWereAutoSaved: Boolean;
+    function ActiveSessionAutoSaves: Boolean;
     procedure AutoSaveTimerTick(Sender: TObject);
-    procedure SaveDlgNameChange(Sender: TObject);
     procedure SetActiveSession(const Value: TCESessionItem);
     procedure SetHistoryCount(const Value: Integer);
   public
@@ -176,9 +177,12 @@ type
     procedure SyncFromDisk(AKeep: TCESessionItem = nil; AMinInterval: Cardinal =
         0);
     function TabsUnchangedSinceLoad: Boolean;
+    procedure ToggleAutoSave;
     procedure UpdateActiveSession;
     property ActiveSession: TCESessionItem read fActiveSession write
         SetActiveSession;
+    // Claude: one setting for all sessions, kept in sessions.xml (CA-116)
+    property AutoSave: Boolean read fAutoSave;
     property ActiveSessionIndex: Integer read GetActiveSessionIndex;
     property ActiveSessionIsHistory: Boolean read fActiveSessionIsHistory;
     // Name of the saved session that was active when sessions.xml was last written
@@ -362,13 +366,14 @@ begin
   AddItem('SessionHistory', fSessionHistory);
   fSessionHistory.AStorage:= Self;
 
+  fAutoSave:= false;
   fAutoSaveHistory:= false;
   fHistoryCount:= 30;
   fActiveSessionIsHistory:= false;
   fActiveSession:= nil;
 
   // Timer that writes the active session when its tabs have changed
-  // (only for sessions with the "save changes automatically" flag).
+  // (only while "Save Session Changes Automatically" is on).
   fAutoSaveBlock:= 0;
   fAutoSaveTimer:= TTimer.Create(nil);
   fAutoSaveTimer.Interval:= 3000;
@@ -470,11 +475,17 @@ begin
   begin
     Exit;
   end;
-  if not assigned(fActiveSession) or fActiveSessionIsHistory or not fActiveSession.AutoSave then
+  if not assigned(fActiveSession) or fActiveSessionIsHistory then
   begin
     Exit;
   end;
   if not assigned(MainForm) or not MainForm.IsReady or MainForm.CEIsClosing then
+  begin
+    Exit;
+  end;
+  // another window may have switched automatic saving on or off
+  SyncFromDisk(nil, 1000);
+  if not ActiveSessionAutoSaves then
   begin
     Exit;
   end;
@@ -487,7 +498,7 @@ begin
     begin
       // another window may have saved sessions.xml since we last looked
       SyncFromDisk;
-      if Sessions.SaveSessionIfChanged(fActiveSession) then
+      if ActiveSessionAutoSaves and Sessions.SaveSessionIfChanged(fActiveSession) then
       begin
         Flush;
       end;
@@ -513,7 +524,7 @@ begin
   SyncFromDisk;
   Inc(fAutoSaveBlock);
   try
-    if assigned(fActiveSession) and not fActiveSessionIsHistory and fActiveSession.AutoSave then
+    if ActiveSessionAutoSaves then
     begin
       SaveActiveSession;
     end;
@@ -565,7 +576,7 @@ begin
   begin
     Exit;
   end;
-  if fActiveSession.AutoSave then
+  if ActiveSessionAutoSaves then
   begin
     SaveActiveSession;
   end;
@@ -612,7 +623,74 @@ begin
       end;
       node:= node.NextSibling;
     end;
+    node:= FindOptionsNode(XML.DocumentElement);
+    if assigned(node) then
+    fAutoSave:= StrToBoolDef(TDOMElement(node).AttribStrings['autosave'], false)
+    else
+    fAutoSave:= AllSessionsWereAutoSaved;
   end;
+end;
+
+// Claude: the <Options> element of a sessions.xml document, or nil
+function TCESessions.FindOptionsNode(ARoot: TDOMNode): TDOMElement;
+var
+  node: TDOMNode;
+begin
+  Result:= nil;
+  node:= ARoot.FirstChild;
+  while assigned(node) do
+  begin
+    if node.NodeName = 'Options' then
+    begin
+      Result:= TDOMElement(node);
+      Exit;
+    end;
+    node:= node.NextSibling;
+  end;
+end;
+
+// Claude: for a sessions.xml from before 1.09, which had the setting per session.
+// True only if every saved session had it on, so a session that was protected
+// from automatic saving does not start being overwritten.
+function TCESessions.AllSessionsWereAutoSaved: Boolean;
+var
+  i: Integer;
+begin
+  Result:= Sessions.Count > 0;
+  for i:= 0 to Sessions.Count - 1 do
+  begin
+    if not StrToBoolDef(Sessions.Items[i].Node.AttribStrings['autosave'], false) then
+    Result:= false;
+  end;
+end;
+
+// Claude: true when changes to the open tabs are to be saved into the active
+// session. History entries are never saved this way.
+function TCESessions.ActiveSessionAutoSaves: Boolean;
+begin
+  Result:= fAutoSave and assigned(fActiveSession) and not fActiveSessionIsHistory;
+end;
+
+// Claude: write the automatic-save setting into the XML document
+procedure TCESessions.StoreAutoSave;
+var
+  elem: TDOMElement;
+begin
+  elem:= FindOptionsNode(XML.DocumentElement);
+  if not assigned(elem) then
+  begin
+    elem:= XML.CreateElement('Options');
+    XML.DocumentElement.AppendChild(elem);
+  end;
+  elem.AttribStrings['autosave']:= BoolToStr(fAutoSave, true);
+end;
+
+// Claude: Sessions > Save Session Changes Automatically
+procedure TCESessions.ToggleAutoSave;
+begin
+  SyncFromDisk;
+  fAutoSave:= not fAutoSave;
+  Flush;
 end;
 
 {-------------------------------------------------------------------------------
@@ -820,31 +898,6 @@ begin
 end;
 
 {-------------------------------------------------------------------------------
-  Save Dlg Name Change
-
-  When the name in the Save Session dialog matches an existing session, the
-  automatic-save check box shows that session's current setting; for a new
-  name it is cleared.
--------------------------------------------------------------------------------}
-procedure TCESessions.SaveDlgNameChange(Sender: TObject);
-var
-  dlg: TCEItemSelectSaveDlg;
-  session: TCESessionItem;
-begin
-  dlg:= TCEItemSelectSaveDlg(Sender);
-  session:= Sessions.FindSession(dlg.combo.Text);
-  if assigned(session) then
-  begin
-    dlg.OptionChecked:= session.AutoSave;
-  end
-  else
-  begin
-    // a new name means a new session, which starts with the option off
-    dlg.OptionChecked:= false;
-  end;
-end;
-
-{-------------------------------------------------------------------------------
   Save Session Dlg
 -------------------------------------------------------------------------------}
 procedure TCESessions.SaveSessionDlg;
@@ -857,9 +910,6 @@ begin
   SyncFromDisk;
   dlg:= CreateSaveSessionDlg;
   try
-    dlg.ShowOption(_('Save changes to this session automatically'), false);
-    SaveDlgNameChange(dlg);
-    dlg.OnNameChange:= SaveDlgNameChange;
     Inc(fDialogBlock);
     try
       res:= dlg.ShowModal;
@@ -876,10 +926,9 @@ begin
         session:= Sessions.AddSession;
         session.Name:= dlg.combo.Text;
       end;
-      session.AutoSave:= dlg.OptionChecked;
       Sessions.SaveSession(session);
-      // The session just saved becomes the active one (so its automatic-save
-      // flag applies from now on), and sessions.xml is written immediately.
+      // The session just saved becomes the active one, and sessions.xml is
+      // written immediately.
       fActiveSession:= session;
       fActiveSessionIsHistory:= false;
       Flush;
@@ -911,6 +960,7 @@ begin
     if not assigned(XML.DocumentElement) then
     XML.AppendChild(XML.CreateElement('CubicExplorer'));
     StoreActiveName;
+    StoreAutoSave;
     WriteXML(XML.DocumentElement, FileStream);
   finally
     FileStream.Free;
@@ -935,11 +985,8 @@ begin
   SyncFromDisk(Value);
   fKeepItem:= Value;
   // AutoSave Previous session
-  if assigned(ActiveSession) then
-  begin
-    if ActiveSession.AutoSave then
-    SaveActiveSession;
-  end;
+  if ActiveSessionAutoSaves then
+  SaveActiveSession;
   // Leaving a plain tab set for a session: keep a copy of it in History
   if assigned(Value) then
   begin
@@ -1233,6 +1280,9 @@ begin
       node:= node.NextSibling;
     end;
     listChanged:= Sessions.MergeFromDisk(sessNode, true, fActiveSession, AKeep);
+    node:= FindOptionsNode(doc.DocumentElement);
+    if assigned(node) then
+    fAutoSave:= StrToBoolDef(TDOMElement(node).AttribStrings['autosave'], fAutoSave);
     histChanged:= SessionHistory.MergeFromDisk(histNode, false, fActiveSession, AKeep);
     if histChanged then
     begin
@@ -1887,7 +1937,6 @@ begin
   AItem.Node:= nil;
   AItem.fName:= ANode.AttribStrings['name'];
   AItem.TimeStr:= ANode.AttribStrings['time'];
-  AItem.fAutoSave:= StrToBoolDef(ANode.AttribStrings['autosave'], false);
   AItem.fIsLastTimeSession:= StrToBoolDef(ANode.AttribStrings['last'], false);
 
   sli:= [];
@@ -2035,16 +2084,6 @@ begin
   except
 
   end;
-end;
-
-{-------------------------------------------------------------------------------
-  Set AutoSave
--------------------------------------------------------------------------------}
-procedure TCESessionItem.SetAutoSave(const Value: Boolean);
-begin
-  fAutoSave:= Value;
-  if assigned(fNode) then
-  fNode.AttribStrings['autosave']:= BoolToStr(fAutoSave, true);
 end;
 
 {-------------------------------------------------------------------------------

@@ -164,6 +164,7 @@ type
     sessionsMenuItem: TSpTBXSubmenuItem;
     sessionNewWindowMenuItem: TSpTBXSubmenuItem;
     sessionAppendMenuItem: TSpTBXSubmenuItem;
+    sessionAutoSaveItem: TSpTBXItem;
     SpTBXItem51: TSpTBXItem;
     SpTBXSeparatorItem18: TSpTBXSeparatorItem;
     SpTBXItem72: TSpTBXItem;
@@ -1171,7 +1172,7 @@ begin
 
   if assigned(GlobalSessions.ActiveSession) then
   begin
-    if GlobalSessions.ActiveSession.AutoSave then
+    if GlobalSessions.AutoSave and not GlobalSessions.ActiveSessionIsHistory then
     GlobalSessions.SaveActiveSession;
   end;
   

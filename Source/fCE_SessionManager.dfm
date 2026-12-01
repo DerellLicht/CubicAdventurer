@@ -90,18 +90,6 @@ object CESessionManager: TCESessionManager
         TabOrder = 4
         OnClick = but_deleteClick
       end
-      object check_autosave: TSpTBXCheckBox
-        Left = 202
-        Top = 66
-        Width = 185
-        Height = 31
-        Caption = 'Save changes to this session automatically.'
-        Anchors = [akTop, akRight]
-        AutoSize = False
-        TabOrder = 3
-        Wrapping = twWrap
-        OnClick = check_autosaveClick
-      end
       object edit_name: TSpTBXEdit
         Left = 202
         Top = 33
@@ -121,7 +109,7 @@ object CESessionManager: TCESessionManager
       end
       object label_name_locked: TSpTBXLabel
         Left = 202
-        Top = 100
+        Top = 66
         Width = 185
         Height = 45
         Caption = 'Name change disabled: this session is active in a window.'

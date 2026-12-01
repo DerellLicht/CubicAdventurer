@@ -6,7 +6,7 @@ once confirmed. When an item is fixed, dropped or closed, move it to `HISTORY.md
 first, with how it ended) and describe the fix in `CHANGELOG.md`.
 
 Entry format: `CA-nnn  [bug|feature|task]  short title`, then a few lines of detail.
-Numbers are never reused (highest used so far: CA-115). The exception is CA-051 to CA-059,
+Numbers are never reused (highest used so far: CA-116). The exception is CA-051 to CA-059,
 which were reused before 2026-10-30; `HISTORY.md` labels those.
 
 Last updated: 2026-11-30 (version 1.09 in progress).
@@ -44,6 +44,11 @@ Last updated: 2026-11-30 (version 1.09 in progress).
 
 ## Checks still owed
 
+- **CA-116 [task] Test: one automatic-save setting for all sessions** (Derell, 2026-11-30).
+  Sessions > Save Session Changes Automatically replaces the per-session check box in the Save
+  dialog and Session Manager. It is kept in `sessions.xml`; on first run it is on only if every
+  saved session had it on. Check that it stays set after a restart, and that with it off, tab
+  changes are not saved into the active session.
 - **CA-115 [task] Test: Sessions > Append to Current Session** (asked for by Derell, 2026-11-30,
   as a quick way to fill multiple tab rows). Check that the tabs of the chosen session are added
   after the open ones, and that the active tab and active session do not change. If the active

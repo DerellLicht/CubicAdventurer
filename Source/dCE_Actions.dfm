@@ -468,6 +468,13 @@ object CEActions: TCEActions
       Hint = 'Add the tabs of a saved session after the open tabs.'
       OnExecute = ActionExecute
     end
+    object act_sessions_autosave: TAction
+      Tag = 861
+      Category = 'Sessions'
+      Caption = 'Save Session Changes Automatically'
+      Hint = 'Save tab changes into the active session as you make them.'
+      OnExecute = ActionExecute
+    end
     object act_sessions_save: TAction
       Tag = 851
       Category = 'Sessions'
