@@ -847,6 +847,8 @@ begin
   fHiddenInTray:= Settings.StartInTray and TrayIcon.Active;
   // Claude: session groups (CA-114): is this window one of a saved group?
   GroupStartUp;
+  // Claude: the first window starts the others now, so they load alongside it
+  GroupStartOtherWindows;
   if GroupRestoring then
   GroupRestorePosition(fHiddenInTray)
   else
@@ -959,8 +961,8 @@ begin
   panel_curtain.Free;
   panel_curtain:= nil;
 
-  // Claude: this window is up; start the next one of a saved group (CA-114)
-  GroupStartNextWindow;
+  // Claude: this window is up (CA-114)
+  GroupWindowUp;
 end;
 
 {-------------------------------------------------------------------------------

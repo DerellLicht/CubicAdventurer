@@ -3,9 +3,10 @@
 // Each window is a separate process. When one of them is closed in this mode, it
 // takes the lead: it checks that no other window is busy, has every window write
 // its own record (session name, tabs, position) to a small file, joins those into
-// sessiongroup.xml, and then closes the other windows one at a time. At the next
-// start the first window restores the first record, then each restored window
-// starts the next one, so the windows never write the settings files together.
+// sessiongroup.xml, and then closes the other windows one at a time, so they
+// never write the settings files together. At the next start the first window
+// starts all the others at once (starting only reads those files), and the last
+// one to come up puts the windows back in their stacking order.
 
 unit CE_SessionGroup;
 
@@ -14,6 +15,8 @@ interface
 uses
   Windows, Messages, SysUtils, Classes, Forms;
 
+// true when this copy was started by another one, to restore a record
+function GroupMemberStart: Boolean;
 // true when the setting is on and can be used
 function GroupModeActive: Boolean;
 // Called from the main form's CloseQuery. False: this window must stay open.
@@ -29,8 +32,10 @@ function GroupRestoring: Boolean;
 procedure GroupRestorePosition(AHideForm: Boolean);
 // opens the record's tabs; false if there is nothing to open
 function GroupRestoreTabs: Boolean;
-// starts the window for the next record, if there is one
-procedure GroupStartNextWindow;
+// in the first window: starts the windows for all the other records
+procedure GroupStartOtherWindows;
+// this window has finished starting; the last one restores the stacking order
+procedure GroupWindowUp;
 
 implementation
 
@@ -46,11 +51,14 @@ const
   GroupSwitch = '/group:';
   // window property: this window is on its way out
   ClosingPropName = 'CubicAdventurer.Closing';
+  // window property: restored and up; the value is its record number plus 1
+  RestoredPropName = 'CubicAdventurer.Restored';
   // wParam of the group message
   gcCheck = 1;   // can this window be closed?
   gcRecord = 2;  // write your record file
   gcSaved = 3;   // the group has been saved (Windows is shutting down)
   gcClose = 4;   // close, without saving the group again
+  gcRaise = 5;   // bring the window in lParam to the front
   // replies to gcCheck and gcRecord
   grOk = 1;
   grBusy = 2;
@@ -118,12 +126,12 @@ end;
 
 // Sends a group message to another window and returns its reply, or 0 if it did
 // not answer in time.
-function AskWindow(AWnd: HWND; ACommand: Integer): Integer;
+function AskWindow(AWnd: HWND; ACommand: Integer; AParam: LPARAM = 0): Integer;
 var
   reply: DWORD_PTR;
 begin
   reply:= 0;
-  if SendMessageTimeout(AWnd, fGroupMessage, ACommand, 0,
+  if SendMessageTimeout(AWnd, fGroupMessage, ACommand, AParam,
       SMTO_ABORTIFHUNG or SMTO_NORMAL, ReplyTimeout, @reply) = 0 then
   begin
     Result:= 0;
@@ -478,6 +486,8 @@ begin
       end;
     end;
     gcSaved: fSavedElsewhere:= true;
+    // only the process in the foreground may move the focus to another window
+    gcRaise: SetForegroundWindow(HWND(Msg.LParam));
     gcClose: begin
       fFollowing:= true;
       PostMessage(MainForm.Handle, WM_CLOSE, 0, 0);
@@ -521,8 +531,13 @@ begin
   end;
 end;
 
+function GroupMemberStart: Boolean;
+begin
+  Result:= (ParamCount = 1) and SameText(Copy(ParamStr(1), 1, Length(GroupSwitch)), GroupSwitch);
+end;
+
 // The group is restored by a start without parameters while no other window is
-// open. "/group:<n>" is how a restored window starts the next one.
+// open. "/group:<n>" is how that first window starts the others.
 procedure GroupStartUp;
 var
   index: Integer;
@@ -535,7 +550,7 @@ begin
   begin
     LoadRecord(0);
   end
-  else if (ParamCount = 1) and SameText(Copy(ParamStr(1), 1, Length(GroupSwitch)), GroupSwitch) then
+  else if GroupMemberStart then
   begin
     index:= StrToIntDef(Copy(ParamStr(1), Length(GroupSwitch) + 1, MaxInt), -1);
     if index > 0 then
@@ -583,15 +598,75 @@ begin
   end;
 end;
 
-procedure GroupStartNextWindow;
+procedure GroupStartOtherWindows;
 var
+  i: Integer;
   args: string;
 begin
-  if (fRestoreIndex >= 0) and (fRestoreIndex + 1 < fRestoreCount) then
+  if fRestoreIndex <> 0 then
   begin
-    args:= GroupSwitch + IntToStr(fRestoreIndex + 1);
+    Exit;
+  end;
+  for i:= 1 to fRestoreCount - 1 do
+  begin
+    args:= GroupSwitch + IntToStr(i);
     ShellExecute(0, 'open', PChar(ParamStr(0)), PChar(args),
         PChar(ExtractFilePath(ParamStr(0))), SW_SHOWNORMAL);
+  end;
+end;
+
+// Puts the restored windows back in their saved stacking order, which is the
+// record order (bottom first). Does nothing until all of them are up. The focus
+// is moved to the top one only if one of the group's windows has it now.
+procedure ArrangeRestoredWindows(ACount: Integer);
+var
+  windowList, ordered: TWindowArray;
+  foreground, top: HWND;
+  i, position: Integer;
+  oursInFront: Boolean;
+begin
+  windowList:= GetGroupWindows;
+  SetLength(ordered, ACount);
+  for i:= 0 to High(windowList) do
+  begin
+    position:= Integer(GetProp(windowList[i], RestoredPropName));
+    if (position >= 1) and (position <= ACount) then
+    begin
+      ordered[position - 1]:= windowList[i];
+    end;
+  end;
+  for i:= 0 to ACount - 1 do
+  begin
+    if ordered[i] = 0 then
+    begin
+      Exit;
+    end;
+  end;
+  top:= ordered[ACount - 1];
+  foreground:= GetForegroundWindow;
+  oursInFront:= false;
+  for i:= 0 to ACount - 1 do
+  begin
+    oursInFront:= oursInFront or (ordered[i] = foreground);
+  end;
+  if oursInFront and (foreground <> top) and IsWindowVisible(top) then
+  begin
+    AskWindow(foreground, gcRaise, LPARAM(top));
+  end;
+  // each window goes directly below the one saved above it
+  for i:= ACount - 2 downto 0 do
+  begin
+    SetWindowPos(ordered[i], ordered[i + 1], 0, 0, 0, 0,
+        SWP_NOMOVE or SWP_NOSIZE or SWP_NOACTIVATE);
+  end;
+end;
+
+procedure GroupWindowUp;
+begin
+  if fRestoreIndex >= 0 then
+  begin
+    SetProp(MainForm.Handle, RestoredPropName, fRestoreIndex + 1);
+    ArrangeRestoredWindows(fRestoreCount);
   end;
   fRestoreIndex:= -1;
   fRestoreNode:= nil;

@@ -469,7 +469,8 @@ begin
   if not FileExists(Filename) then
   Exit;
   
-  S:= TFileStream.Create(Filename, fmOpenRead);
+  // Claude: let other windows read it at the same time
+  S:= TFileStream.Create(Filename, fmOpenRead or fmShareDenyWrite);
   try
     LoadFromStream(S, LoadComments);
   finally

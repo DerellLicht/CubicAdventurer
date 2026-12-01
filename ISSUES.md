@@ -59,7 +59,7 @@ CA-114, session groups. Turn Single Instance Only off, then:
 
 1. Sessions > Manage Open Sessions as a Group can be ticked, and the tick shows in every window.
 2. With three windows, move and size each differently (one maximized). Close one with its X:
-   all close. Start CA: all three come back with their sessions, tabs, positions and sizes.
+   all close. Start CA: all three come back with their sessions, tabs, positions and sizes. Overlap them too: they come back stacked in the same order.
 3. Repeat 2 using File > Exit, File > Exit All and the taskbar's "Close all windows".
 4. A window with no saved session comes back with its tabs.
 5. With automatic saving off, change a tab in a named session, close and restart: the changed
