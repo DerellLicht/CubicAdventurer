@@ -45,8 +45,6 @@ Last updated: 2026-12-01 (version 1.10 in progress).
   is kept; confirm creating skin preview pictures does not flicker the file list.
   Open: the Folders tree text color still follows the chosen font, not the theme.
 
-(none at the moment)
-
 ## Wishlist
 
 Nice-to-have ideas, taken up when there is no bug list to work on.
