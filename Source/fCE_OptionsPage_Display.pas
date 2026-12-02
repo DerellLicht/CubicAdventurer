@@ -37,7 +37,6 @@ type
     TntLabel1: TLabel;
     combo_theme: TComboBox;
     check_path_in_title: TCheckBox;
-    check_use_skin_colors: TCheckBox;
     TntButton1: TButton;
     image_preview: TImage;
     procedure combo_themeChange(Sender: TObject);
@@ -60,7 +59,7 @@ var
 implementation
 
 uses
-  Main, CE_SkinPreview, CE_SkinColors, fCE_FileView, fCE_FolderPanel;
+  Main, CE_SkinPreview, CE_SkinColors;
 
 {$R *.dfm}
 
@@ -240,21 +239,11 @@ end;
   Apply Settings
 -------------------------------------------------------------------------------}
 procedure TCEOptionsPage_Display.ApplySettings;
-var
-  colorsChanged: Boolean;
 begin
-  // Claude: CA-123: set before the theme, so the file views see the new value when the
-  // theme change reaches them; if only the check box changed, ask them directly
-  colorsChanged:= MainForm.Settings.UseSkinColors <> check_use_skin_colors.Checked;
-  MainForm.Settings.UseSkinColors:= check_use_skin_colors.Checked;
   // theme
   if MainForm.Settings.Skin <> combo_theme.Text then
   MainForm.Settings.Skin:= combo_theme.Text;
   MainForm.Settings.PathInTitle:= check_path_in_title.Checked;
-  if colorsChanged and Assigned(GlobalFileViewSettings) and Assigned(CEFolderPanel) then
-  begin
-    GlobalFileViewSettings.SendChanges;
-  end;
 end;
 
 {-------------------------------------------------------------------------------
@@ -270,7 +259,6 @@ begin
   CreateMissingPreviews;
   UpdateThemePreview;
   check_path_in_title.Checked:= MainForm.Settings.PathInTitle;
-  check_use_skin_colors.Checked:= MainForm.Settings.UseSkinColors;
 end;
 
 {##############################################################################}

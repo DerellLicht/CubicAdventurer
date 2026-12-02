@@ -36,12 +36,12 @@ Last updated: 2026-12-01 (version 1.10 in progress).
 - **CA-123 [feature] File list colors from the theme** (Derell, 2026-12-01; written, NOT yet compiled or run).
   A skin file may have a `[CubicAdventurer]` section with `WindowColor` and `WindowTextColor`
   (`tools/3dc2skn.py` writes them from the 3DCC scheme's Window and Window Text). New unit
-  `CE_SkinColors.pas`. When Options > Display > "Use colors from theme" is on (default) and the
+  `CE_SkinColors.pas`. When Options > Display > File View > Display tab > "Use colors from theme" is on (default) and the
   current skin has both, they replace the file list's background and text color (and the
   Folders tree background); the colors chosen on the File View page are never overwritten,
   so turning the check box off or choosing another skin brings them back.
   To check after the first build: switch between `desert.skn` (copy it to the skins folder
-  first) and a skin without the section; toggle the check box; restart and confirm the choice
+  first) and a skin without the section; toggle the check box (it should be greyed out for a skin without the section); restart and confirm the choice
   is kept; confirm creating skin preview pictures does not flicker the file list.
   Open: the Folders tree text color still follows the chosen font, not the theme.
 

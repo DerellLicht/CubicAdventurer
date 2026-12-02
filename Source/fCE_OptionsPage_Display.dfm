@@ -26,18 +26,6 @@ inherited CEOptionsPage_Display: TCEOptionsPage_Display
     TabOrder = 1
     OnClick = HandleChange
   end
-  object check_use_skin_colors: TCheckBox
-    Left = 16
-    Top = 94
-    Width = 153
-    Height = 17
-    Hint = 'Use the theme'#39's Window and Window Text colors for the file list, when the theme has them'
-    Caption = 'Use colors from theme'
-    ParentShowHint = False
-    ShowHint = True
-    TabOrder = 4
-    OnClick = HandleChange
-  end
   object TntButton1: TButton
     Left = 16
     Top = 288

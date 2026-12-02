@@ -1,7 +1,7 @@
 # CubicAdventurer Changelog
 
 ## [1.10] - 2026-12-01
-- Added: a theme (skin) can supply the file list colors, and Options > Display has "Use colors from theme" to turn that off
+- Added: a theme (skin) can supply the file list colors, and Options > Display > File View > Display has "Use colors from theme" to turn that off
 - Added: Sessions > Manage Open Sessions as a Group closes all windows together and brings them back at the next start
 - Added: File > Close This Window Only closes one window of a managed group
 

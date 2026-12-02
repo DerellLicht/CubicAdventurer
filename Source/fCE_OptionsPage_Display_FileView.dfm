@@ -110,6 +110,7 @@ inherited CE_OptionsPage_Display_FileView: TCE_OptionsPage_Display_FileView
     end
     object sheet_display: TTabSheet
       Caption = 'Display'
+      OnShow = sheet_displayShow
       object TntLabel1: TLabel
         Left = 192
         Top = 74
@@ -145,6 +146,17 @@ inherited CE_OptionsPage_Display_FileView: TCE_OptionsPage_Display_FileView
         ItemHeight = 16
         TabOrder = 1
         OnSelect = color_backgroundSelect
+      end
+      object check_use_skin_colors: TCheckBox
+        Left = 16
+        Top = 264
+        Width = 400
+        Height = 17
+        Caption = 'Use colors from theme'
+        ParentShowHint = False
+        ShowHint = True
+        TabOrder = 12
+        OnClick = HandleChange
       end
       object TntGroupBox1: TSpTBXGroupBox
         Left = 16
