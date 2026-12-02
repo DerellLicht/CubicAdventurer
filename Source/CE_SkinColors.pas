@@ -46,7 +46,7 @@ uses
 var
   // the last file read, so the answer is not worked out again for every file view
   gCachedFile: string = '';
-  gCachedAge: Integer = -1;
+  gCachedAge: TDateTime = 0;
   gCachedFound: Boolean = false;
   gCachedBack: TColor = clDefault;
   gCachedText: TColor = clDefault;
@@ -63,7 +63,7 @@ function CE_ReadSkinWindowColors(const ASkinFile: string; out ABackColor,
 var
   ini: TMemIniFile;
   backText, textText: string;
-  age: Integer;
+  age: TDateTime;
 begin
   Result:= false;
   ABackColor:= clDefault;
@@ -72,7 +72,11 @@ begin
   begin
     Exit;
   end;
-  age:= FileAge(ASkinFile);
+  // (the TDateTime overload; the Integer one is deprecated)
+  if not FileAge(ASkinFile, age) then
+  begin
+    Exit;
+  end;
   if (ASkinFile = gCachedFile) and (age = gCachedAge) then
   begin
     ABackColor:= gCachedBack;

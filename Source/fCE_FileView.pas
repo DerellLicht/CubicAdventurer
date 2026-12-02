@@ -417,8 +417,7 @@ implementation
 uses
   System.Types,
   dCE_Actions, CE_VistaFuncs, fCE_FolderPanel, CE_CommonObjects, CE_SpTabBar,
-  GR32_Math, Math, Main, ccClasses, ccStrings, CE_FileViewColors, CE_SkinColors,
-  SpTBXSkins;
+  GR32_Math, Math, Main, ccClasses, ccStrings, CE_FileViewColors, CE_SkinColors;
 
 {*------------------------------------------------------------------------------
   CA-123: the file list colors the current skin supplies (see CE_SkinColors.pas).
