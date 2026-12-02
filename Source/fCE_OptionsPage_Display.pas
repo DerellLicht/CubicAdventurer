@@ -60,7 +60,7 @@ var
 implementation
 
 uses
-  Main, CE_SkinPreview, CE_SkinColors, fCE_FileView;
+  Main, CE_SkinPreview, CE_SkinColors, fCE_FileView, fCE_FolderPanel;
 
 {$R *.dfm}
 
