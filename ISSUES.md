@@ -6,10 +6,10 @@ once confirmed. When an item is fixed, dropped or closed, move it to `HISTORY.md
 first, with how it ended) and describe the fix in `CHANGELOG.md`.
 
 Entry format: `CA-nnn  [bug|feature|task]  short title`, then a few lines of detail.
-Numbers are never reused (highest used so far: CA-125). The exception is CA-051 to CA-059,
+Numbers are never reused (highest used so far: CA-126). The exception is CA-051 to CA-059,
 which were reused before 2026-10-30; `HISTORY.md` labels those.
 
-Last updated: 2026-12-01 (version 1.10 in progress).
+Last updated: 2026-12-02 (version 1.10 in progress).
 
 ## Open bugs and gaps
 
@@ -67,6 +67,15 @@ Nice-to-have ideas, taken up when there is no bug list to work on.
 
 ## Deferred (not started)
 
+- **CA-126 [task] Optional skins folder** (Derell, 2026-12-02). Put the converted 3D Color Changer
+  skins (`.skn` + `.png` pairs, made with `tools/SkinPreview`) that are not shipped in `Skins` into a
+  separate repo folder (e.g. `Skins-extra`) with a README: a contact sheet of the pictures and how to
+  install one (copy both files into CA's Skins folder, pick it in Options > Display). Check first where
+  users should copy them (an installed copy's Skins folder under Program Files needs admin rights; can
+  CA also load skins from the settings folder?). Maybe later a zip attached to each release by the
+  Makefile. Licensing: some schemes are not Derell's (JaSMiN's Jote/Win3000/Tutorial sets, others
+  downloaded long ago); note their origin in `THIRD-PARTY-NOTICES.txt` or ship only schemes known to be
+  his or free.
 - **CA-125 [task] Lazarus version of the 3dc2skn converter** (Derell, 2026-12-02; after CA-124 is
   confirmed working). A small Lazarus program that makes `.skn` files from `.3dc`/`.3dl` schemes using
   `tools/SkinPreview/Skin3dcConvert.pas` unchanged (it already builds with Free Pascal). Console exe, or
@@ -112,19 +121,6 @@ Nice-to-have ideas, taken up when there is no bug list to work on.
 
 ## Misc tasks
 
-- **CA-124 [feature] SkinPreview converts .3dc/.3dl schemes too** (Derell, 2026-12-02). With no
-  parameter, `tools/SkinPreview` now works in its own folder: every `.3dc` file and `.3dl` scheme
-  there without a `.skn` is converted (new unit `tools/SkinPreview/Skin3dcConvert.pas`, a port of
-  `3dc2skn.py`; byte-identical output checked with Free Pascal on 8 test schemes), then every `.skn`
-  without a `.png` gets its picture. Notes go to `SkinPreview.log`. A folder parameter still works
-  as before. Derell's first run (2026-12-02): works, 33 of 38 schemes gave good pictures; 5 did
-  not: all five pictures showed the Delphi IDE, which had come up in front of the sample window
-  (the picture is copied from the screen). Fixed by making the sample window stay on top, as CA
-  does; confirmed fixed (full run of 70 schemes incl. the .3dl libraries, no failures).
-  Schemes in both a .3dc and a .3dl (same name and colors) are now skipped as duplicates instead of
-  being written again as `<name> (2)`; same name with other colors still gets `(2)`. Same change in
-  `3dc2skn.py`; outputs still identical. If the color roles change, change both the
-  script and the unit.
 - **CA-122 [task] Convert 3D Color Changer (.3dc) schemes into skins** (Derell, 2026-12-01).
   `tools/3dc2skn.py` is written and tested on `tools/desert.3dc` (sample input); its output
   `tools/desert.skn` has not been looked at in CA yet. The `.3dc` format (29 Windows colors, one
