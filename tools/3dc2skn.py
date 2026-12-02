@@ -3,7 +3,7 @@
 
 usage: python 3dc2skn.py [-o OUTDIR] [--name NAME] [--author NAME] [-f] [--dump] INPUT...
 
-INPUT is a .3dc file, a .3dl library, or a folder holding them (not searched recursively).  Each
+INPUT is a .3dc file, a .3dl library, a wildcard such as *.3dc (expanded here, since cmd.exe does not), or a folder holding them (not searched recursively).  Each
 scheme becomes OUTDIR/<scheme>.skn (OUTDIR defaults to the current folder); a .3dl library
 makes one skin per scheme in it, named after the scheme.  An existing .skn is left
 alone unless -f is given.  --dump only prints the scheme's colors (name, number, RGB), which is
@@ -42,6 +42,7 @@ The skin also gets a [CubicAdventurer] section holding WindowColor and WindowTex
 scheme's Window and Window Text), which CubicAdventurer can use as the file list's colors.
 """
 import argparse
+import glob
 import os
 import re
 import sys
@@ -485,12 +486,19 @@ def safe_stem(name):
 
 
 def collect_inputs(args):
-    """Expand the INPUT arguments (files and folders) into a sorted list of .3dc/.3dl paths."""
+    """Expand the INPUT arguments (files, folders and wildcards such as *.3dc) into a sorted list of .3dc/.3dl paths."""
     paths = []
     for a in args:
         if os.path.isdir(a):
             paths += sorted(os.path.join(a, f) for f in os.listdir(a)
                             if f.lower().endswith((".3dc", ".3dl")))
+        elif not os.path.exists(a) and any(c in a for c in "*?["):
+            # Windows cmd.exe does not expand wildcards, so do it here
+            found = sorted(f for f in glob.glob(a) if os.path.isfile(f)
+                           and f.lower().endswith((".3dc", ".3dl")))
+            if not found:
+                sys.exit("no .3dc or .3dl files match: " + a)
+            paths += found
         else:
             paths.append(a)
     return paths
@@ -498,7 +506,7 @@ def collect_inputs(args):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Convert 3D Color Changer (.3dc) schemes to CubicAdventurer skins.")
-    ap.add_argument("inputs", nargs="+", metavar="INPUT", help=".3dc / .3dl files or folders of them")
+    ap.add_argument("inputs", nargs="+", metavar="INPUT", help=".3dc / .3dl files, folders or wildcards (*.3dc) of them")
     ap.add_argument("-o", "--outdir", default=".", help="folder for the .skn files (default: current folder)")
     ap.add_argument("--name", help="skin name (only with a single scheme; default: from the file or scheme name)")
     ap.add_argument("--author", help="Author= line to put in the skin")
