@@ -3,7 +3,7 @@
 
 usage: python 3dc2skn.py [-o OUTDIR] [--name NAME] [--author NAME] [-f] [--dump] INPUT...
 
-INPUT is a .3dc file, a .3dl library, a wildcard such as *.3dc (expanded here, since cmd.exe does not), or a folder holding them (not searched recursively).  Each
+INPUT is a .3dc file, a .3dl library, a wildcard such as *.3dc (expanded by the script itself, so it works in any shell), or a folder holding them (not searched recursively).  Each
 scheme becomes OUTDIR/<scheme>.skn (OUTDIR defaults to the current folder); a .3dl library
 makes one skin per scheme in it, named after the scheme.  An existing .skn is left
 alone unless -f is given.  --dump only prints the scheme's colors (name, number, RGB), which is
@@ -493,7 +493,7 @@ def collect_inputs(args):
             paths += sorted(os.path.join(a, f) for f in os.listdir(a)
                             if f.lower().endswith((".3dc", ".3dl")))
         elif not os.path.exists(a) and any(c in a for c in "*?["):
-            # Windows cmd.exe does not expand wildcards, so do it here
+            # not every Windows shell expands wildcards for programs, so do it here
             found = sorted(f for f in glob.glob(a) if os.path.isfile(f)
                            and f.lower().endswith((".3dc", ".3dl")))
             if not found:
