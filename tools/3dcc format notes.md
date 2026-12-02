@@ -14,6 +14,7 @@ Ticket CA-122 in `ISSUES.md`. Derell wants his ~43 old 3DCC schemes (e.g. `deser
 
 ## Converter
 - `tools/3dc2skn.py`: `python 3dc2skn.py [-o OUTDIR] [--name N] [--author A] [-f] [--dump] INPUT...` (`.3dc` files, `.3dl` libraries, or folders; a library makes one skin per scheme, named after it). Writes one complete .skn per scheme with literal `$00BBGGRR` colors (not `cl` names, so it looks the same on any machine), CRLF, all components and states. Samples: `tools/desert.3dc` and its output `tools/desert.skn`.
+- Example, run from `tools`: `python 3dc2skn.py -f desert.3dc -o ..\Skins` converts `desert.3dc` and writes `desert.skn` into the `Skins` folder next to `tools`. `-f` is needed to replace a `.skn` that already exists; without it the converter refuses to overwrite.
 - Mapping follows Windows' own use of each color; Mouse Highlight is the hot text color for tabs, toolbar items and headers when readable; checked fills are blends of 3D Hi-Light and 3D Face; unreadable text/surface pairs in the scheme itself are reported as notes.
 - Each skin also gets a `[CubicAdventurer]` section with `WindowColor` and `WindowTextColor` (the scheme's Window and Window Text, as `$00BBGGRR`). SpTBXLib ignores the section; CA (CE_SkinColors.pas) uses the colors for the file list unless Options > Display "Use colors from theme" is off.
 - The preview .png is made by CA itself (Options > Display creates missing pictures) or by `tools/SkinPreview`.
