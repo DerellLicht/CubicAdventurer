@@ -230,6 +230,10 @@ begin
       report:= report + Format('Skin files written: %d'#13#10, [written]);  // Claude: keep the summary
     end;
     report:= report + MakePreviews(form, folder, force);
+    // Claude: put the sample window away first; it stays on top, so it would
+    // otherwise cover the summary box
+    form.Hide;
+    Application.ProcessMessages;
     MessageBox(0, PChar(report), 'SkinPreview', MB_OK or MB_ICONINFORMATION);
   finally
     form.Free;
