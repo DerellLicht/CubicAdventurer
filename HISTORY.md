@@ -24,6 +24,24 @@ git, the commit messages, `CHANGELOG.md` and the saved chats of this project. No
 
 ## 2026-12-01
 
+### CA-123 [feature] File list colors from the theme
+Opened and closed 2026-12-01 (1.10, not yet released). Done; tested by Derell. Suggested by Derell
+while looking at the converted `desert` skin. A skin file can carry a `[CubicAdventurer]` section with
+`WindowColor` and `WindowTextColor` (`tools/3dc2skn.py` writes them from the 3D Color Changer scheme's
+Window and Window Text colors). When **Options > Display > File View > Display > Use colors from
+theme** is on (the default) and the current theme has both, they replace the file list's background and
+text color, and the Folders tree background. The colors chosen on the File View page are never
+overwritten, so turning the box off, or choosing a theme without the colors, brings them back. The
+logic is in `Source/CE_SkinColors.pas`.
+
+Changed while testing:
+- The check box was first put on Options > Display, which suggested that all theme colors were
+  optional; moved to File View > Display, where the choice means something.
+- It is greyed out when the theme has no such colors, and shows no check mark then (the choice is kept
+  and returns with another theme). It follows the theme chosen on the Display page before Apply.
+
+Known limit: the Folders tree text color still follows the chosen font, not the theme.
+
 ### CA-114 [feature] Session groups: Manage Open Sessions as a Group
 Opened and closed 2026-12-01 (1.10, not yet released). Done; tested by Derell, all checks passed. A
 different way of using CA, for a fixed family of sessions, each in its own window. At first for
