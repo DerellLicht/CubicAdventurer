@@ -332,3 +332,7 @@ Normal.TextColor=clNone
 Pushed.Body=0, $0093AEBD, clNone, clNone, clNone
 Pushed.Borders=0, $00808000, $00808000, clNone, clNone
 Pushed.TextColor=clNone
+
+[CubicAdventurer]
+WindowColor=$0080A7B3
+WindowTextColor=$00000000

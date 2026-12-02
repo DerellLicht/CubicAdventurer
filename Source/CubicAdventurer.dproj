@@ -281,6 +281,7 @@
         </DCCReference>
         <DCCReference Include="Components\SpSkins\SpTBXChromeSkin.pas"/>
         <DCCReference Include="CE_SkinPreview.pas"/>
+        <DCCReference Include="CE_SkinColors.pas"/>
         <DCCReference Include="fCE_OptionsPage_Hotkeys.pas">
             <Form>TCEOptionsPage_Hotkeys</Form>
             <DesignClass>TFrame</DesignClass>

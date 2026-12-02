@@ -29,7 +29,7 @@ uses
   ccStrings,
   // CE Frames   
   fCE_ExtAppPage, fCE_FiltersPanel, fCE_BookmarkPropDlg,
-  fCE_DockHostForm, fCE_DockableForm, fCE_TabPage, fCE_FileView,
+  fCE_DockHostForm, fCE_DockableForm, fCE_TabPage, fCE_FileView, CE_SkinColors,
   fCE_FolderPanel, fCE_QuickViewPanel, fCE_BookmarkPanel, fCE_Customizer,
   fCE_PoEditor,
   // CE Data Modules
@@ -282,6 +282,7 @@ type
     procedure WMDeviceChange(var Message: TMessage); message WM_DEVICECHANGE;
     procedure WMPowerBroadcast(var Message: TMessage); message WM_POWERBROADCAST;
     procedure WMShellNotify(var Msg: TMessage); message WM_SHELLNOTIFY;
+    procedure WMSpSkinChange(var Message: TMessage); message WM_SPSKINCHANGE;
     procedure WMSyscommand(var Message: TWmSysCommand); message WM_SYSCOMMAND;
     procedure WMExitSizeMove(var Message: TMessage); message WM_EXITSIZEMOVE;
     procedure PosSaveTimerTick(Sender: TObject);
@@ -359,6 +360,7 @@ type
     function GetPathInTitle: Boolean;
     function GetShowHint: Boolean;
     function GetSkin: string;
+    function GetUseSkinColors: Boolean;
     function GetAutoLoadSession: WideString;
     function GetChangeCurrentDirVar: Boolean;
     function GetLockToolbars: Boolean;
@@ -374,6 +376,7 @@ type
     procedure SetPathInTitle(const Value: Boolean);
     procedure SetShowHint(const Value: Boolean);
     procedure SetSkin(const Value: string);
+    procedure SetUseSkinColors(const Value: Boolean);
     procedure SetAutoLoadSession(const Value: WideString);
     procedure SetChangeCurrentDirVar(const Value: Boolean);
     procedure SetLockToolbars(const Value: Boolean);
@@ -409,6 +412,7 @@ type
     property ShowCmd: Integer read fShowCmd write fShowCmd;
     property ShowHint: Boolean read GetShowHint write SetShowHint;
     property Skin: string read GetSkin write SetSkin;
+    property UseSkinColors: Boolean read GetUseSkinColors write SetUseSkinColors;
     property AutoLoadSession: WideString read GetAutoLoadSession write
         SetAutoLoadSession;
     property ChangeCurrentDirVar: Boolean read GetChangeCurrentDirVar write
@@ -519,6 +523,9 @@ begin
   Settings:= TMainFormSettings.Create;
   Settings.Form:= Self;
   GlobalAppSettings.AddItem('MainForm', Settings, true, true);
+  // Claude: CA-123: told whenever the skin changes (any way it is chosen), so the file
+  // views can take the new skin's colors
+  SkinManager.AddSkinNotification(Self);
 
   fPanels:= TComponentList.Create(false);
 
@@ -579,6 +586,7 @@ end;
 -------------------------------------------------------------------------------}
 procedure TMainForm.FormDestroy(Sender: TObject);
 begin
+  SkinManager.RemoveSkinNotification(Self);
   ChangeNotifier.UnRegisterShellChangeNotify(Self);
   fAssocTimer.Enabled:= false;
 
@@ -1880,6 +1888,24 @@ begin
   end;
 end;
 
+{*------------------------------------------------------------------------------
+  The skin changed (CA-123). The file views get their colors from the skin when
+  "Use colors from theme" is on, so have them apply their settings again. Nothing
+  happens while the program is only trying skins for preview pictures, or before
+  the views exist (they take the colors when they are made).
+-------------------------------------------------------------------------------}
+procedure TMainForm.WMSpSkinChange(var Message: TMessage);
+begin
+  if CE_SkinColorsPaused then
+  begin
+    Exit;
+  end;
+  if Assigned(GlobalFileViewSettings) and Assigned(CEFolderPanel) then
+  begin
+    GlobalFileViewSettings.SendChanges;
+  end;
+end;
+
 {-------------------------------------------------------------------------------
   Handle WM_SysCommand (fix Vista issues)
 -------------------------------------------------------------------------------}
@@ -2462,6 +2488,20 @@ end;
 procedure TMainFormSettings.SetSkin(const Value: string);
 begin
   SkinManager.SetSkin(Value);
+end;
+
+{-------------------------------------------------------------------------------
+  Get/Set UseSkinColors (CA-123, Options > Display "Use colors from theme").
+  The value lives in CE_SkinColors; the file views pick it up when they apply
+  their settings (the Display page asks them to after changing it).
+-------------------------------------------------------------------------------}
+function TMainFormSettings.GetUseSkinColors: Boolean;
+begin
+  Result:= CE_UseSkinColors;
+end;
+procedure TMainFormSettings.SetUseSkinColors(const Value: Boolean);
+begin
+  CE_UseSkinColors:= Value;
 end;
 
 {-------------------------------------------------------------------------------

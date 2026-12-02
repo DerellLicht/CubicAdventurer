@@ -283,6 +283,8 @@ type
     fUpdateCount: Integer;
     fViewStyle: TEasyListStyle;
     procedure SetBackgroundColor(const Value: TColor);
+    function EffectiveBackgroundColor: TColor;
+    function EffectiveFontColor: TColor;
     procedure SetExtensionColors(const Value: WideString);
     procedure SetExtensionColorsEnabled(const Value: Boolean);
     procedure SetCombinedBgColor(const Value: TColor);
@@ -415,7 +417,25 @@ implementation
 uses
   System.Types,
   dCE_Actions, CE_VistaFuncs, fCE_FolderPanel, CE_CommonObjects, CE_SpTabBar,
-  GR32_Math, Math, Main, ccClasses, ccStrings, CE_FileViewColors;
+  GR32_Math, Math, Main, ccClasses, ccStrings, CE_FileViewColors, CE_SkinColors,
+  SpTBXSkins;
+
+{*------------------------------------------------------------------------------
+  CA-123: the file list colors the current skin supplies (see CE_SkinColors.pas).
+  Returns true, with both colors, only if "Use colors from theme" is on and the
+  current skin file has them.
+-------------------------------------------------------------------------------}
+function SkinWindowColors(out ABackColor, ATextColor: TColor): Boolean;
+begin
+  Result:= false;
+  ABackColor:= clDefault;
+  ATextColor:= clDefault;
+  if CE_UseSkinColors and Assigned(MainForm) then
+  begin
+    Result:= CE_ReadSkinWindowColors(
+        MainForm.GetSkinFileName(SkinManager.CurrentSkinName), ABackColor, ATextColor);
+  end;
+end;
 
 {*------------------------------------------------------------------------------
   Get's called when TCEFileViewPage is created.
@@ -1407,7 +1427,7 @@ procedure TCEFileViewSettings.AssignSettingsTo(ATo: TComponent;
         begin
           color:= StrToIntDef(WideGetNextItem(ws, ','), AFileView.Font.Color);
           if color = clDefault then
-          color:= fFont.Color;
+          color:= EffectiveFontColor;
           
           // revival: ExtensionColorCodeList.Add(mask, ...) runs the mask through
           // WideValidateDelimitedExtList of the installed Mustangpeak library, which
@@ -1533,19 +1553,19 @@ begin
       // display
       fileView.FileSizeFormat:= fFileSizeFormat;
 
-      if fBackgroundColor = clDefault then
-      fileView.Color:= clWindow
-      else
-      fileView.Color:= fBackgroundColor;
+      // Claude: CA-123: the skin's color when "Use colors from theme" is on
+      fileView.Color:= EffectiveBackgroundColor;
       // CA-053: also covers startup, when the first view applies the settings
       if assigned(CEFolderPanel) and assigned(CEFolderPanel.FolderTree) then
       begin
-        CEFolderPanel.FolderTree.ApplyViewBackground(fBackgroundColor);
+        CEFolderPanel.FolderTree.ApplyViewBackground(EffectiveBackgroundColor);
         // CA-059, CA-065: same for the font (face, character set and size; the size unless
         // FolderPanel FontSize in settings.xml overrides it)
         CEFolderPanel.FolderTree.ApplyViewFont(fFont);
       end;
       fileView.Font.Assign(fFont);
+      // Claude: CA-123: the skin's text color when "Use colors from theme" is on
+      fileView.Font.Color:= EffectiveFontColor;
       // colors
       fileView.ExtensionColorCode:= fExtensionColorsEnabled;
       if fExtensionColorsEnabled then
@@ -1850,7 +1870,7 @@ begin
   end;
   CEFolderPanel.FolderTree.HiddenFiles:= fHiddenFiles;
   // CA-053, CA-059, CA-065: the Folders tree follows the file view background color and font
-  CEFolderPanel.FolderTree.ApplyViewBackground(fBackgroundColor);
+  CEFolderPanel.FolderTree.ApplyViewBackground(EffectiveBackgroundColor);
   CEFolderPanel.FolderTree.ApplyViewFont(fFont);
 end;
 
@@ -2074,6 +2094,43 @@ procedure TCEFileViewSettings.SetAutosizeListViewStyle(const Value: Boolean);
 begin
   fAutosizeListViewStyle:= Value;
   SendChanges;
+end;
+
+{*------------------------------------------------------------------------------
+  CA-123: the background color the file list really gets: the current skin's
+  WindowColor if "Use colors from theme" is on and the skin has one, else the
+  color chosen in Options (clWindow if that is clDefault). BackgroundColor itself
+  is never changed, so it is what gets saved.
+-------------------------------------------------------------------------------}
+function TCEFileViewSettings.EffectiveBackgroundColor: TColor;
+var
+  back, text: TColor;
+begin
+  Result:= fBackgroundColor;
+  if SkinWindowColors(back, text) then
+  begin
+    Result:= back;
+  end;
+  if Result = clDefault then
+  begin
+    Result:= clWindow;
+  end;
+end;
+
+{*------------------------------------------------------------------------------
+  CA-123: the text color the file list really gets: the current skin's
+  WindowTextColor if "Use colors from theme" is on and the skin has one, else the
+  color of the font chosen in Options.
+-------------------------------------------------------------------------------}
+function TCEFileViewSettings.EffectiveFontColor: TColor;
+var
+  back, text: TColor;
+begin
+  Result:= fFont.Color;
+  if SkinWindowColors(back, text) then
+  begin
+    Result:= text;
+  end;
 end;
 
 {-------------------------------------------------------------------------------

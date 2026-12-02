@@ -6,7 +6,7 @@ once confirmed. When an item is fixed, dropped or closed, move it to `HISTORY.md
 first, with how it ended) and describe the fix in `CHANGELOG.md`.
 
 Entry format: `CA-nnn  [bug|feature|task]  short title`, then a few lines of detail.
-Numbers are never reused (highest used so far: CA-122). The exception is CA-051 to CA-059,
+Numbers are never reused (highest used so far: CA-123). The exception is CA-051 to CA-059,
 which were reused before 2026-10-30; `HISTORY.md` labels those.
 
 Last updated: 2026-12-01 (version 1.10 in progress).
@@ -32,6 +32,18 @@ Last updated: 2026-12-01 (version 1.10 in progress).
   to say, concisely, what the user needs to keep in mind to avoid confusion.
 
 ## Checks still owed
+
+- **CA-123 [feature] File list colors from the theme** (Derell, 2026-12-01; written, NOT yet compiled or run).
+  A skin file may have a `[CubicAdventurer]` section with `WindowColor` and `WindowTextColor`
+  (`tools/3dc2skn.py` writes them from the 3DCC scheme's Window and Window Text). New unit
+  `CE_SkinColors.pas`. When Options > Display > "Use colors from theme" is on (default) and the
+  current skin has both, they replace the file list's background and text color (and the
+  Folders tree background); the colors chosen on the File View page are never overwritten,
+  so turning the check box off or choosing another skin brings them back.
+  To check after the first build: switch between `desert.skn` (copy it to the skins folder
+  first) and a skin without the section; toggle the check box; restart and confirm the choice
+  is kept; confirm creating skin preview pictures does not flicker the file list.
+  Open: the Folders tree text color still follows the chosen font, not the theme.
 
 (none at the moment)
 

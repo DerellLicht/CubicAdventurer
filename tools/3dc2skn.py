@@ -37,6 +37,9 @@ Mouse Highlight, Windows' hot-tracking text color, is used for hot-tracked tab a
 text where it is readable.  Fill colors that Windows itself derives (a checked button is a
 dither of 3D Hi-Light and 3D Face) are blended from the scheme.  Pairs of text and surface that
 the scheme itself makes hard to read are reported as notes; the skin follows the scheme anyway.
+
+The skin also gets a [CubicAdventurer] section holding WindowColor and WindowTextColor (the
+scheme's Window and Window Text), which CubicAdventurer can use as the file list's colors.
 """
 import argparse
 import os
@@ -430,6 +433,12 @@ def build_skin(p, name, author):
             lines.append("%s.Body=%s" % (state, spec(body)))
             lines.append("%s.Borders=%s" % (state, spec(borders)))
             lines.append("%s.TextColor=%s" % (state, delphi(text)))
+
+    # CubicAdventurer's own section (CA-123): the scheme's Window and Window Text colors, which
+    # CA can use as the file list's background and text color (Options > Display, "Use colors
+    # from the theme").  SpTBXLib ignores sections it does not know.
+    lines += ["", "[CubicAdventurer]", "WindowColor=" + delphi(window),
+              "WindowTextColor=" + delphi(wtext)]
 
     # Pairs the scheme itself defines; reported, not changed.
     pairs = [("Button Text on 3D Face", btntext, face),
