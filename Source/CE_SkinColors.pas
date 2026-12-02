@@ -34,6 +34,9 @@ var
   // True while the program is only trying skins to make preview pictures, so the file
   // views are not restyled for each one.
   CE_SkinColorsPaused: Boolean = false;
+  // The theme chosen on Options > Display but not applied yet ('' when there is none), so
+  // the "Use colors from theme" check box can already follow it.
+  CE_PendingSkinName: string = '';
 
 function CE_ReadSkinWindowColors(const ASkinFile: string; out ABackColor,
     ATextColor: TColor): Boolean;

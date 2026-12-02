@@ -101,6 +101,8 @@ procedure TCEOptionsPage_Display.combo_themeChange(Sender: TObject);
 begin
   HandleChange(Sender);
   UpdateThemePreview;
+  // Claude: CA-123: File View > Display > "Use colors from theme" follows the choice
+  CE_PendingSkinName:= combo_theme.Text;
 end;
 
 {-------------------------------------------------------------------------------
@@ -259,6 +261,7 @@ begin
   CreateMissingPreviews;
   UpdateThemePreview;
   check_path_in_title.Checked:= MainForm.Settings.PathInTitle;
+  CE_PendingSkinName:= '';
 end;
 
 {##############################################################################}

@@ -121,7 +121,10 @@ type
     procedure but_fontClick(Sender: TObject);
     procedure color_backgroundSelect(Sender: TObject);
     procedure sheet_displayShow(Sender: TObject);
+    procedure check_use_skin_colorsClick(Sender: TObject);
   private
+    fUseSkinColors: Boolean;
+    fUpdatingSkinCtl: Boolean;
     procedure UpdateSkinColorsControl;
     procedure UpdateExtBgControls(AHasNode: Boolean);
   protected
@@ -245,7 +248,7 @@ begin
     // display
     GlobalFileViewSettings.BackgroundColor:= color_background.Selected;
     // Claude: CA-123: EndUpdate below sends it on to the file views
-    CE_UseSkinColors:= check_use_skin_colors.Checked;
+    CE_UseSkinColors:= fUseSkinColors;
     GlobalFileViewSettings.Font.Assign(panel_font.Font);
 
     // colors
@@ -358,21 +361,48 @@ end;
 {*------------------------------------------------------------------------------
   CA-123: "Use colors from theme" only means something if the current theme (skin)
   has a Window and a Window Text color, so the check box is greyed out when it has
-  not. The check mark itself is kept, so it is still there with another theme.
+  not, and then it shows no check mark. The choice itself is kept in
+  fUseSkinColors, so the check mark is back with another theme. The theme looked at is
+  the one chosen on the Display page if that is not applied yet (CE_PendingSkinName),
+  else the current one.
 -------------------------------------------------------------------------------}
 procedure TCE_OptionsPage_Display_FileView.UpdateSkinColorsControl;
 var
   back, text: TColor;
+  skinName: string;
 begin
-  check_use_skin_colors.Enabled:= CE_ReadSkinWindowColors(
-      MainForm.GetSkinFileName(SkinManager.CurrentSkinName), back, text);
+  skinName:= CE_PendingSkinName;
+  if skinName = '' then
+  begin
+    skinName:= SkinManager.CurrentSkinName;
+  end;
+  fUpdatingSkinCtl:= true;
+  try
+    check_use_skin_colors.Enabled:= CE_ReadSkinWindowColors(
+        MainForm.GetSkinFileName(skinName), back, text);
+    check_use_skin_colors.Checked:= check_use_skin_colors.Enabled and fUseSkinColors;
+  finally
+    fUpdatingSkinCtl:= false;
+  end;
   if check_use_skin_colors.Enabled then
   begin
     check_use_skin_colors.Hint:= 'Use the theme''s Window and Window Text colors for the file list';
   end
   else
   begin
-    check_use_skin_colors.Hint:= 'The current theme has no file list colors';
+    check_use_skin_colors.Hint:= 'This theme has no file list colors';
+  end;
+end;
+
+{*------------------------------------------------------------------------------
+  The user clicked the check box (not UpdateSkinColorsControl setting it).
+-------------------------------------------------------------------------------}
+procedure TCE_OptionsPage_Display_FileView.check_use_skin_colorsClick(Sender: TObject);
+begin
+  if not fUpdatingSkinCtl then
+  begin
+    fUseSkinColors:= check_use_skin_colors.Checked;
+    HandleChange(Sender);
   end;
 end;
 
@@ -574,7 +604,7 @@ begin
   color_background.Handle; // <-- hack around bug in TColorBox (http://qc.embarcadero.com/wc/qcmain.aspx?d=85895).
   color_background.Selected:= GlobalFileViewSettings.BackgroundColor;
   panel_font.Color:= GlobalFileViewSettings.BackgroundColor;
-  check_use_skin_colors.Checked:= CE_UseSkinColors;
+  fUseSkinColors:= CE_UseSkinColors;
   UpdateSkinColorsControl;
   panel_font.Font.Assign(GlobalFileViewSettings.Font);
   panel_font.Caption:= GlobalFileViewSettings.Font.Name + ' ' + IntToStr(GlobalFileViewSettings.Font.Size) + 'pt';

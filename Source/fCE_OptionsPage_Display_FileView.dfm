@@ -156,7 +156,7 @@ inherited CE_OptionsPage_Display_FileView: TCE_OptionsPage_Display_FileView
         ParentShowHint = False
         ShowHint = True
         TabOrder = 12
-        OnClick = HandleChange
+        OnClick = check_use_skin_colorsClick
       end
       object TntGroupBox1: TSpTBXGroupBox
         Left = 16

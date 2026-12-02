@@ -1896,6 +1896,8 @@ end;
 -------------------------------------------------------------------------------}
 procedure TMainForm.WMSpSkinChange(var Message: TMessage);
 begin
+  // the theme is applied now, so there is no pending choice any more
+  CE_PendingSkinName:= '';
   if CE_SkinColorsPaused then
   begin
     Exit;
