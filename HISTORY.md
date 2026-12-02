@@ -22,6 +22,27 @@ git, the commit messages, `CHANGELOG.md` and the saved chats of this project. No
   CA-060 on is unique.
 - CA-016 once held four unrelated items. It was split on 2026-10-27 (see that day).
 
+## 2026-12-02
+
+### CA-124 [feature] SkinPreview converts .3dc/.3dl schemes too
+Opened and closed 2026-12-02 (1.10, not yet released). Done; tested by Derell. Run without a parameter,
+`tools/SkinPreview` now works in its own folder: every 3D Color Changer scheme there (`.3dc` file, or each
+row of a `.3dl` library) without a `.skn` is converted, then every `.skn` without a `.png` gets its
+picture. Existing files are never replaced. The converter is the new unit
+`tools/SkinPreview/Skin3dcConvert.pas`, a Pascal port of `tools/3dc2skn.py`; its output was checked
+byte-identical to the script's with Free Pascal. Notes go to `SkinPreview.log`. A folder parameter works
+as before. Not part of the CA build, so no changelog entry.
+
+Changed while testing:
+- 5 of the first 38 pictures showed the Delphi IDE: it had come up in front of the sample window, and the
+  picture is copied from the screen. The sample window now stays on top, as CA's does.
+- A scheme present both as a `.3dc` and in a `.3dl` (same name and colors) was written twice, the second
+  as `<name> (2)`. Such duplicates are now skipped and counted (also in `3dc2skn.py`); same name with
+  other colors still gets `(2)`.
+- The last sample window stayed on screen over the summary box; it is now hidden first.
+
+Derell's full run: 64 skins and pictures made, 6 duplicates skipped, no failures.
+
 ## 2026-12-01
 
 ### CA-123 [feature] File list colors from the theme

@@ -539,10 +539,20 @@ def main(argv=None):
 
     taken = existing_names(opts.outdir) | BUILT_IN_NAMES
     used_stems = set()
-    written = skipped = 0
+    written = skipped = duplicates = 0
+    seen = []                   # (stem, palette, path) of the schemes handled so far
     for path, name, stem, palette in schemes:
         if opts.dump:
             dump(name if path.lower().endswith(".3dl") else path, palette)
+            continue
+        # The same scheme can be both a .3dc file and a row of a .3dl library: same name and same
+        # colors as an earlier one is skipped.  Same name with other colors gets " (2)" below.
+        dup = next((p for s, pal, p in seen if s.lower() == stem.lower() and pal == palette), None)
+        seen.append((stem, palette, path))
+        if dup is not None:
+            print("note: '%s' in %s is the same as in %s; skipped"
+                  % (name, os.path.basename(path), os.path.basename(dup)), file=sys.stderr)
+            duplicates += 1
             continue
         base, n = stem, 2
         while stem.lower() in used_stems:       # two schemes of a library with the same name
@@ -569,7 +579,7 @@ def main(argv=None):
         print("wrote %s" % target)
         written += 1
     if not opts.dump:
-        print("%d written, %d skipped, %d failed" % (written, skipped, failed))
+        print("%d written, %d skipped, %d duplicates, %d failed" % (written, skipped, duplicates, failed))
     return 1 if failed else 0
 
 

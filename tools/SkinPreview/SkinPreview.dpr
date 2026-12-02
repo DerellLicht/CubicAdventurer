@@ -1,6 +1,15 @@
 {*------------------------------------------------------------------------------
   SkinPreview - makes the preview pictures for the CubicAdventurer skins.
 
+  Claude: With no parameter it works in the folder SkinPreview.exe is in
+  (CA-124). First every 3D Color Changer scheme there (.3dc file, or each scheme
+  of a .3dl library) that has no .skn yet is converted into one (unit
+  Skin3dcConvert, a port of tools\3dc2skn.py); then every .skn without a .png
+  gets its picture. So: drop the .3dc/.3dl files next to SkinPreview.exe, run
+  it, and the .skn and .png files appear beside them. Existing .skn and .png
+  files are never replaced (without /force). Notes from the conversion (hard to
+  read color pairs, unreadable files) go to SkinPreview.log in that folder.
+
   For every <name>.skn in a folder it applies the skin to a small sample window
   (title bar, menu bar, toolbar, tabs, buttons, editors, list, trackbar, progress
   bar, status bar) and saves a picture of that window as <name>.png next to the
@@ -20,7 +29,8 @@
           SpTBXLib and Toolbar2000 packages that CubicAdventurer needs are all
           this project needs), then Project > Build.
   Run:    Run > Parameters: the full path of the repository's Skins folder, e.g.
-          C:\repos\CubicAdventurer\Skins   (optionally followed by  /force )
+          C:\repos\CubicAdventurer\Skins   (optionally followed by  /force ),
+          or no parameter for the folder SkinPreview.exe is in (see above)
           The picture is taken from the screen, so leave the mouse and other
           windows alone while it runs (a few seconds) and use 100% display
           scaling for pictures of the usual size.
@@ -41,7 +51,9 @@ uses
   SpTBXDefaultSkins,
   SpTBXChromeSkin in '..\..\Source\Components\SpSkins\SpTBXChromeSkin.pas',
   // the sample window and the picture code, shared with CubicAdventurer
-  CE_SkinPreview in '..\..\Source\CE_SkinPreview.pas';
+  CE_SkinPreview in '..\..\Source\CE_SkinPreview.pas',
+  // Claude: 3D Color Changer schemes (.3dc, .3dl) to .skn files
+  Skin3dcConvert in 'Skin3dcConvert.pas';
 
 {*------------------------------------------------------------------------------
   Write a .skn file into AFolder for every skin that is built into the libraries
@@ -143,31 +155,85 @@ var
   folder, report: string;
   force, doExport: Boolean;
   written: Integer;
+  // Claude: for the .3dc/.3dl conversion
+  converted: TConvertResult;
+  notes: TStringList;
 begin
   Application.Initialize;
+  // Claude: no folder parameter (switches like /force don't count) means the
+  // folder SkinPreview.exe is in
   folder:= ParamStr(1);
-  if (folder = '') or not DirectoryExists(folder) then
+  if (folder = '') or (folder[1] = '/') then
+  begin
+    folder:= ExtractFilePath(ParamStr(0));
+  end;
+  if not DirectoryExists(folder) then
   begin
     MessageBox(0, 'Give the full path of the Skins folder as the first parameter.',
         'SkinPreview', MB_OK or MB_ICONINFORMATION);
     Exit;
   end;
   folder:= IncludeTrailingPathDelimiter(folder);
+
+  // Claude: convert the schemes first, so the new skins get pictures below.
+  // No window is needed for this part.
+  notes:= TStringList.Create;
+  try
+    converted:= ConvertSchemesInFolder(folder, notes);
+    report:= '';
+    if converted.Written + converted.Skipped + converted.Duplicates + converted.Failed > 0 then
+    begin
+      report:= Format('Skins made from .3dc/.3dl schemes: %d'#13#10 +
+          'Skipped (.skn already there): %d'#13#10 +
+          'Skipped (duplicate scheme): %d'#13#10 +
+          'Scheme files that could not be read: %d'#13#10#13#10,
+          [converted.Written, converted.Skipped, converted.Duplicates, converted.Failed]);
+    end;
+    if notes.Count = 0 then
+    begin
+      // Claude: don't leave the notes of an earlier run lying around
+      DeleteFile(folder + 'SkinPreview.log');
+    end
+    else begin
+      try
+        notes.SaveToFile(folder + 'SkinPreview.log');
+        report:= report + Format('%d notes written to SkinPreview.log'#13#10#13#10,
+            [notes.Count]);
+      except
+        on E: Exception do
+        begin
+          report:= report + 'Could not write SkinPreview.log: ' + E.Message + #13#10#13#10;
+        end;
+      end;
+    end;
+  finally
+    notes.Free;
+  end;
+
   force:= FindCmdLineSwitch('force', ['/'], true);
   doExport:= FindCmdLineSwitch('export', ['/'], true);
   form:= TCESkinSampleForm.CreateNew(Application);
   try
+    // Claude: the picture is copied from the screen, so keep the sample above
+    // every other window (as CA does). Without this another window (the Delphi
+    // IDE, in Derell's first run) can come up in front of it, and the next
+    // skins all get a picture of that window instead.
+    form.FormStyle:= fsStayOnTop;
     form.Show;
     form.BringToFront;
     SetCursorPos(0, 0);
     Application.ProcessMessages;
-    report:= '';
+    // Claude: report already holds the conversion summary (if any)
     if doExport then
     begin
       written:= ExportBuiltInSkins(folder);
-      report:= Format('Skin files written: %d'#13#10, [written]);
+      report:= report + Format('Skin files written: %d'#13#10, [written]);  // Claude: keep the summary
     end;
     report:= report + MakePreviews(form, folder, force);
+    // Claude: put the sample window away first; it stays on top, so it would
+    // otherwise cover the summary box
+    form.Hide;
+    Application.ProcessMessages;
     MessageBox(0, PChar(report), 'SkinPreview', MB_OK or MB_ICONINFORMATION);
   finally
     form.Free;

@@ -6,10 +6,10 @@ once confirmed. When an item is fixed, dropped or closed, move it to `HISTORY.md
 first, with how it ended) and describe the fix in `CHANGELOG.md`.
 
 Entry format: `CA-nnn  [bug|feature|task]  short title`, then a few lines of detail.
-Numbers are never reused (highest used so far: CA-123). The exception is CA-051 to CA-059,
+Numbers are never reused (highest used so far: CA-126). The exception is CA-051 to CA-059,
 which were reused before 2026-10-30; `HISTORY.md` labels those.
 
-Last updated: 2026-12-01 (version 1.10 in progress).
+Last updated: 2026-12-02 (version 1.10 in progress).
 
 ## Open bugs and gaps
 
@@ -67,6 +67,21 @@ Nice-to-have ideas, taken up when there is no bug list to work on.
 
 ## Deferred (not started)
 
+- **CA-126 [task] Optional skins folder** (Derell, 2026-12-02). Put the converted 3D Color Changer
+  skins (`.skn` + `.png` pairs, made with `tools/SkinPreview`) that are not shipped in `Skins` into a
+  separate repo folder (e.g. `Skins-extra`) with a README: a contact sheet of the pictures and how to
+  install one (copy both files into CA's Skins folder, pick it in Options > Display). Check first where
+  users should copy them (an installed copy's Skins folder under Program Files needs admin rights; can
+  CA also load skins from the settings folder?). Maybe later a zip attached to each release by the
+  Makefile. Licensing: some schemes are not Derell's (JaSMiN's Jote/Win3000/Tutorial sets, others
+  downloaded long ago); note their origin in `THIRD-PARTY-NOTICES.txt` or ship only schemes known to be
+  his or free.
+- **CA-125 [task] Lazarus version of the 3dc2skn converter** (Derell, 2026-12-02; after CA-124 is
+  confirmed working). A small Lazarus program that makes `.skn` files from `.3dc`/`.3dl` schemes using
+  `tools/SkinPreview/Skin3dcConvert.pas` unchanged (it already builds with Free Pascal). Console exe, or
+  a small GUI that shows a scheme's colors and maybe lets him adjust them before saving. Purpose: Lazarus
+  experience for Derell. SkinPreview itself stays in Delphi: its pictures need SpTBXLib/Toolbar2000
+  (VCL only).
 - **CA-022 [feature] High-DPI support** (users report it is missing; the README says it
   is not supported). Findings of 2026-11-03, from reading the repo only (nothing was run at
   a scaled display). The chat is saved as `Documents/High-DPI support plan.md`; its remark
