@@ -181,12 +181,13 @@ begin
   try
     converted:= ConvertSchemesInFolder(folder, notes);
     report:= '';
-    if converted.Written + converted.Skipped + converted.Failed > 0 then
+    if converted.Written + converted.Skipped + converted.Duplicates + converted.Failed > 0 then
     begin
       report:= Format('Skins made from .3dc/.3dl schemes: %d'#13#10 +
           'Skipped (.skn already there): %d'#13#10 +
+          'Skipped (duplicate scheme): %d'#13#10 +
           'Scheme files that could not be read: %d'#13#10#13#10,
-          [converted.Written, converted.Skipped, converted.Failed]);
+          [converted.Written, converted.Skipped, converted.Duplicates, converted.Failed]);
     end;
     if notes.Count = 0 then
     begin

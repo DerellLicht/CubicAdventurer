@@ -120,7 +120,10 @@ Nice-to-have ideas, taken up when there is no bug list to work on.
   as before. Derell's first run (2026-12-02): works, 33 of 38 schemes gave good pictures; 5 did
   not: all five pictures showed the Delphi IDE, which had come up in front of the sample window
   (the picture is copied from the screen). Fixed by making the sample window stay on top, as CA
-  does; Derell to delete those five .png files and run it again. If the color roles change, change both the
+  does; confirmed fixed (full run of 70 schemes incl. the .3dl libraries, no failures).
+  Schemes in both a .3dc and a .3dl (same name and colors) are now skipped as duplicates instead of
+  being written again as `<name> (2)`; same name with other colors still gets `(2)`. Same change in
+  `3dc2skn.py`; outputs still identical. If the color roles change, change both the
   script and the unit.
 - **CA-122 [task] Convert 3D Color Changer (.3dc) schemes into skins** (Derell, 2026-12-01).
   `tools/3dc2skn.py` is written and tested on `tools/desert.3dc` (sample input); its output

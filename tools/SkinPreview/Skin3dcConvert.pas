@@ -28,6 +28,7 @@ type
   TConvertResult = record
     Written: Integer;   // .skn files made
     Skipped: Integer;   // schemes whose .skn already existed
+    Duplicates: Integer; // Claude: same name and colors as an earlier scheme; not written
     Failed: Integer;    // .3dc/.3dl files that could not be read
   end;
 
@@ -896,12 +897,29 @@ begin
   AFiles.Sort;
 end;
 
+{ Claude: True if two palettes have exactly the same colors (and the same
+  Menu Bar / Menu Highlight entries set). }
+function SamePalette(const A, B: TPalette): Boolean;
+var
+  i: Integer;
+begin
+  Result:= True;
+  for i:= Low(A.C) to High(A.C) do
+  begin
+    if (A.Has[i] <> B.Has[i]) or (A.Has[i] and (A.C[i] <> B.C[i])) then
+    begin
+      Result:= False;
+      Exit;
+    end;
+  end;
+end;
+
 function ConvertSchemesInFolder(const AFolder: string; ANotes: TStrings): TConvertResult;
 var
-  files, lines, schemeNames, stems, taken, usedStems: TStringList;
+  files, lines, schemeNames, stems, sources, taken, usedStems: TStringList;
   palettes: array of TPalette;
   pal: TPalette;
-  i, j, n, okBefore: Integer;
+  i, j, n, okBefore, dup: Integer;
   fileName, colors, sname, stem, base, target, name: string;
   numbers: array of Cardinal;
   parts: TStringList;
@@ -914,6 +932,7 @@ var
   begin
     schemeNames.Add(AName);
     stems.Add(AStem);
+    sources.Add(fileName);   // Claude: for the duplicate note
     SetLength(palettes, Length(palettes) + 1);
     palettes[High(palettes)]:= APal;
   end;
@@ -921,11 +940,13 @@ var
 begin
   Result.Written:= 0;
   Result.Skipped:= 0;
+  Result.Duplicates:= 0;
   Result.Failed:= 0;
   files:= TStringList.Create;
   lines:= TStringList.Create;
   schemeNames:= TStringList.Create;
   stems:= TStringList.Create;
+  sources:= TStringList.Create;
   taken:= TStringList.Create;
   usedStems:= TStringList.Create;
   parts:= TStringList.Create;
@@ -1017,6 +1038,7 @@ begin
         while stems.Count > okBefore do
         begin
           stems.Delete(stems.Count - 1);
+          sources.Delete(sources.Count - 1);
           schemeNames.Delete(schemeNames.Count - 1);
         end;
         SetLength(palettes, okBefore);
@@ -1028,6 +1050,25 @@ begin
     CollectTakenNames(AFolder, taken);
     for i:= 0 to stems.Count - 1 do
     begin
+      // Claude: the same scheme can be both a .3dc file and a row of a .3dl
+      // library. Same name and same colors as an earlier one: skip it. (Same
+      // name with other colors is a different scheme and gets ' (2)' below.)
+      dup:= -1;
+      for j:= 0 to i - 1 do
+      begin
+        if SameText(stems[j], stems[i]) and SamePalette(palettes[j], palettes[i]) then
+        begin
+          dup:= j;
+          Break;
+        end;
+      end;
+      if dup >= 0 then
+      begin
+        ANotes.Add(Format('note: ''%s'' in %s is the same as in %s; skipped',
+            [schemeNames[i], sources[i], sources[dup]]));
+        Inc(Result.Duplicates);
+        Continue;
+      end;
       stem:= stems[i];
       base:= stem;
       n:= 2;
@@ -1074,6 +1115,7 @@ begin
     parts.Free;
     usedStems.Free;
     taken.Free;
+    sources.Free;
     stems.Free;
     schemeNames.Free;
     lines.Free;
