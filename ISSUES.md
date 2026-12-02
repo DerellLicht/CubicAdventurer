@@ -118,7 +118,9 @@ Nice-to-have ideas, taken up when there is no bug list to work on.
   `3dc2skn.py`; byte-identical output checked with Free Pascal on 8 test schemes), then every `.skn`
   without a `.png` gets its picture. Notes go to `SkinPreview.log`. A folder parameter still works
   as before. Derell's first run (2026-12-02): works, 33 of 38 schemes gave good pictures; 5 did
-  not (cause not yet looked at; bring those .3dc files and SkinPreview.log). If the color roles change, change both the
+  not: all five pictures showed the Delphi IDE, which had come up in front of the sample window
+  (the picture is copied from the screen). Fixed by making the sample window stay on top, as CA
+  does; Derell to delete those five .png files and run it again. If the color roles change, change both the
   script and the unit.
 - **CA-122 [task] Convert 3D Color Changer (.3dc) schemes into skins** (Derell, 2026-12-01).
   `tools/3dc2skn.py` is written and tested on `tools/desert.3dc` (sample input); its output

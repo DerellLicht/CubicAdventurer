@@ -213,6 +213,11 @@ begin
   doExport:= FindCmdLineSwitch('export', ['/'], true);
   form:= TCESkinSampleForm.CreateNew(Application);
   try
+    // Claude: the picture is copied from the screen, so keep the sample above
+    // every other window (as CA does). Without this another window (the Delphi
+    // IDE, in Derell's first run) can come up in front of it, and the next
+    // skins all get a picture of that window instead.
+    form.FormStyle:= fsStayOnTop;
     form.Show;
     form.BringToFront;
     SetCursorPos(0, 0);
