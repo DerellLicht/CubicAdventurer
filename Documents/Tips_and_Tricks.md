@@ -28,7 +28,7 @@ It explains the features that are easy to miss.
   tick **Options > Tabs > Allow Multiple Windows**, then use **File > New Window** or start
   the program again. All windows share the same settings files, so the window you close last
   writes them last and its settings win. **Do not change Options while more than one window is
-  open.** Saved sessions and History are the exception: each window merges in what the others
+  open.** Saved sessions and Unsaved Tab History are the exception: each window merges in what the others
   saved before it writes. A window that has a saved session active shows the session's name at
   the start of its title, so you can tell the windows apart in the taskbar. **Sessions > Open in
   New Window** starts a new window with a saved session already loaded; a desktop shortcut can do
@@ -102,7 +102,7 @@ A session is the set of tabs you have open: each tab's folder and settings, and 
 selected. Sessions are stored in `sessions.xml` in the settings folder.
 
 **Start a new session**: **Sessions > New Session** closes all tabs (if they were not part of a
-saved session they are first copied to History) and opens a single tab at **This PC**. Open the
+saved session they are first copied to Unsaved Tab History) and opens a single tab at **This PC**. Open the
 folders you want, then use **Sessions > Save...** to give the session a name.
 
 **Update a session once**: **Sessions > Update Current Session** saves the open tabs into the active
@@ -120,8 +120,8 @@ session (the one shown with a check mark in the Sessions menu).
 
 **Load a session**: pick it from the **Sessions** menu (saved sessions are listed there) or from
 the Sessions toolbar. **Loading closes all current tabs first**, then opens the saved ones.
-If the tabs you had open were not part of a saved session, a copy of them is put in **History**
-first, so you can get them back from there.
+If the tabs you had open were not part of a saved session, a copy of them is put in **Unsaved Tab
+History** first, so you can get them back from there.
 
 **Sessions > Manage...** lets you delete and rename sessions and change their order by dragging.
 
@@ -130,16 +130,23 @@ follow your tabs. It is one setting for all sessions and windows. While it is on
 your tabs (a folder, a tab added, closed or moved, the selected tab) is saved into the active
 session within a few seconds, and again when you switch to another session or exit.
 
-**History** (a submenu of **Sessions**) keeps automatic snapshots:
-- **Add History Item** takes a snapshot now.
-- **Auto Save History** takes one when you exit, unless your tabs are exactly as they were when
-  loaded. The last 30 are kept.
-- **Clear History** deletes them all.
+**Unsaved Tab History** (a submenu of **Sessions**) is a safety net for tabs that are *not* part
+of a saved session. If you never save sessions, that means all your tabs. It keeps copies of them,
+each listed as **Tabs saved at** with the date and time. Picking one closes the open tabs and opens
+the copied ones, still as unsaved tabs, not as a session. The last 30 copies are kept.
 
-Each item is listed as **Tabs saved at** with the date and time.
+A copy is added:
+- when you load a saved session or start a new one, so the tabs you had are not lost;
+- when you exit, if **Auto Save History** is ticked and your tabs changed since they were loaded;
+- when you exit with **On Startup** set to **Continue from last time** (only the latest of these is
+  kept, for the next start);
+- when you use **Add History Item** (this works at any time, also while a saved session is open).
 
-History is for tabs that are *not* part of a saved session. While a saved session is active,
-exiting adds nothing to History; the program remembers the session's name instead.
+**Clear History** deletes them all.
+
+While a saved session is open, nothing is added automatically: the session itself holds your tabs,
+and the program remembers its name. The history is stored in `sessions.xml` alongside the saved
+sessions, which is why it sits in the Sessions menu.
 
 **Start with your tabs back**: Tools > Options > Tabs > **On Startup** (not used while
 [open sessions are managed as a group](#managing-open-sessions-as-a-group)):
@@ -409,7 +416,7 @@ Explorer window to open it).
 |---|---|
 | `settings.xml` | Options pages, window and panel settings |
 | `layout.xml` | Where the toolbars and panels are |
-| `sessions.xml` | Saved sessions and History |
+| `sessions.xml` | Saved sessions and Unsaved Tab History |
 | `bookmarks.xml` | The Bookmarks tree |
 | `perfolder.dat` | The per-folder view memory |
 

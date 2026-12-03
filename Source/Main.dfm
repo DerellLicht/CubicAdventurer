@@ -400,7 +400,8 @@ object MainForm: TMainForm
         object SpTBXSeparatorItem26: TSpTBXSeparatorItem
         end
         object sessionHistoryMenuItem: TSpTBXSubmenuItem
-          Caption = 'History'
+          Caption = 'Unsaved Tab History'
+          Hint = 'Copies of tabs that were not in a saved session, kept so you can get them back.'
           object SpTBXItem85: TSpTBXItem
             Action = CEActions.act_sessions_addhistoryitem
           end

@@ -583,14 +583,14 @@ object CEActions: TCEActions
       Tag = 853
       Category = 'Sessions'
       Caption = 'Add History Item'
-      Hint = 'Show Session Manager'
+      Hint = 'Add a copy of the open tabs to Unsaved Tab History now.'
       OnExecute = ActionExecute
     end
     object act_sessions_clearhistory: TAction
       Tag = 854
       Category = 'Sessions'
       Caption = 'Clear History'
-      Hint = 'Show Session Manager'
+      Hint = 'Delete every entry in Unsaved Tab History.'
       OnExecute = ActionExecute
     end
     object act_bookmarks_menu: TCEToolbarAction
@@ -626,7 +626,7 @@ object CEActions: TCEActions
       Tag = 855
       Category = 'Sessions'
       Caption = 'Auto Save History'
-      Hint = 'Show Session Manager'
+      Hint = 'Each time you exit with no saved session open, add a copy of the tabs.'
       OnExecute = ActionExecute
     end
     object act_gen_showhide: TAction

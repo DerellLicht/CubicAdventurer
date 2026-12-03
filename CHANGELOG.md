@@ -5,6 +5,7 @@
 - Added: Sessions > Manage Open Sessions as a Group closes all windows together and brings them back at the next start
 - Added: File > Close This Window Only closes one window of a managed group
 - Changed: On Startup and Single Instance Only moved to Options > Tabs; Single Instance Only is now Allow Multiple Windows (your setting is carried over)
+- Changed: Sessions > History is now Unsaved Tab History, and the Sessions menu entries show tooltips
 
 ## [1.09] - 2026-12-01
 - Added: Options > Tabs can show tabs on multiple rows

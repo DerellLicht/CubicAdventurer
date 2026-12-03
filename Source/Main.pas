@@ -453,6 +453,19 @@ uses
 
 {$R *.dfm}
 
+// Claude: turn on tooltips (tboShowHint) for AItem and every entry below it.
+// Entries without a hint show nothing.
+procedure ShowMenuHints(AItem: TTBCustomItem);
+var
+  i: Integer;
+begin
+  AItem.Options:= AItem.Options + [tboShowHint];
+  for i:= 0 to AItem.Count - 1 do
+  begin
+    ShowMenuHints(AItem.Items[i]);
+  end;
+end;
+
 {*------------------------------------------------------------------------------
   BeginUIUpdate
 -------------------------------------------------------------------------------}
@@ -722,6 +735,8 @@ begin
   sessionNewWindowMenuItem.Add(TCESessionsMenuItem.CreateForNewWindow(self));
   sessionAppendMenuItem.Add(TCESessionsMenuItem.CreateForAppend(self));
   sessionHistoryMenuItem.Add(TCESessionHistoryMenuItem.Create(self));
+  // Claude: a menu entry shows its hint as a tooltip only with tboShowHint
+  ShowMenuHints(sessionsMenuItem);
 
   // Add custom menu items
   MainToolbar.BeginUpdate;

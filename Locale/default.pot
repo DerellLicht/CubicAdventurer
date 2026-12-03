@@ -2940,3 +2940,31 @@ msgstr ""
 #: fCE_OptionsPage_Tabs.dfm
 msgid "Switch to an existing tab instead of opening a duplicate"
 msgstr ""
+
+#: Main.dfm
+msgid "Unsaved Tab History"
+msgstr ""
+
+#: Main.dfm
+msgid "Copies of tabs that were not in a saved session, kept so you can get them back."
+msgstr ""
+
+#: dCE_Actions.dfm
+msgid "Add a copy of the open tabs to Unsaved Tab History now."
+msgstr ""
+
+#: dCE_Actions.dfm
+msgid "Delete every entry in Unsaved Tab History."
+msgstr ""
+
+#: dCE_Actions.dfm
+msgid "Each time you exit with no saved session open, add a copy of the tabs."
+msgstr ""
+
+#: CE_Sessions.pas
+msgid "Clear Unsaved Tab History?"
+msgstr ""
+
+#: CE_Sessions.pas
+msgid "Are you sure you want to delete every entry in Unsaved Tab History?"
+msgstr ""

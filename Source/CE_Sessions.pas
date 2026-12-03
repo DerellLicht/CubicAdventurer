@@ -458,8 +458,8 @@ procedure TCESessions.ClearHistory;
 begin
   if (TaskDialog(Application.MainFormHandle,
                  _('Confirm'),
-                 _('Clear session history?'),
-                 _('Are you sure you want to clear session history?'),
+                 _('Clear Unsaved Tab History?'),
+                 _('Are you sure you want to delete every entry in Unsaved Tab History?'),
                  TD_ICON_QUESTION,
                  TD_BUTTON_YES + TD_BUTTON_NO) = TD_RESULT_YES) then
   begin
