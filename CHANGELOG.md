@@ -1,10 +1,9 @@
 # CubicAdventurer Changelog
 
-## [1.10] - 2026-12-01
+## [1.10] - 2026-12-03
 - Added: a theme (skin) can supply the file list colors, and Options > Display > File View > Display has "Use colors from theme" to turn that off
-- Added: Sessions > Manage Open Sessions as a Group closes all windows together and brings them back at the next start
-- Added: File > Close This Window Only closes one window of a managed group
-- Changed: On Startup and Single Instance Only moved to Options > Tabs; Single Instance Only is now Allow Multiple Windows (your setting is carried over)
+- Added: Sessions Groups which manage multiple sessions as one set, closing and opening together
+- Re-factored Tab controls and options to be in one window, and function consistently
 - Changed: Sessions > History is now Unsaved Tab History, and the Sessions menu entries show tooltips
 - Added: Documents/Keyboard.md lists the default keyboard shortcuts, with a Keyboard Shortcuts link in the Start Menu; Tips and Tricks has a short Keys worth knowing section
 - Added: about 65 extra themes converted from 3D Color Changer schemes, as a separate download (Skins_3dc.zip on the release page)
