@@ -287,7 +287,8 @@ to misread:
 
 - **Use per folder settings**: when ticked, the program remembers how each folder was shown (things
   like its view style, sorting and columns) and restores that the next time you open the folder.
-  Cleared, one setting applies everywhere. The memory is kept in `perfolder.dat` in the settings
+  Cleared, one setting applies everywhere: changing the view style (List, Details, Thumbnails and
+  so on) in one tab changes it in every tab. The memory is kept in `perfolder.dat` in the settings
   folder (see below).
 - **Zip files**: double-clicking a `.zip` file in the file list opens it with the program registered
   for zip files, as in Windows Explorer. To look inside zip files, tick **Options > Display >

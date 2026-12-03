@@ -6,14 +6,19 @@ once confirmed. When an item is fixed, dropped or closed, move it to `HISTORY.md
 first, with how it ended) and describe the fix in `CHANGELOG.md`.
 
 Entry format: `CA-nnn  [bug|feature|task]  short title`, then a few lines of detail.
-Numbers are never reused (highest used so far: CA-128). The exception is CA-051 to CA-059,
+Numbers are never reused (highest used so far: CA-129). The exception is CA-051 to CA-059,
 which were reused before 2026-10-30; `HISTORY.md` labels those.
 
 Last updated: 2026-12-03 (version 1.10 in progress).
 
 ## Open bugs and gaps
 
-(none at the moment)
+CA-129  [bug]  View style with per-folder settings off
+  With Options > Display > Fileview > Use per folder settings cleared, changing the view in one
+  tab changed only that tab (plus any tab not yet shown), and after a restart every tab had the
+  last view used. Decision: with the option cleared there is one view style for all tabs, so a
+  change now applies to every tab at once. Fixed in fCE_FileView.pas
+  (TCEFileViewPage.HandleViewStyleChange); waiting for Derell's test.
 
 ## Checks still owed
 

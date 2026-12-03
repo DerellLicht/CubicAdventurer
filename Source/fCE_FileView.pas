@@ -950,10 +950,23 @@ begin
   end;
 end;
 
+var
+  // True while one page's view style is being copied to every other page,
+  // so the pages that receive it don't start copying it again.
+  ViewStyleSpreading: Boolean = false;
+
 {-------------------------------------------------------------------------------
   Handle ViewChange
+  Runs when this page's view style changes (menu, toolbar or code).
+  Shows or hides the quick view for Filmstrip, swaps the shared column
+  settings, and records the style as the default for new pages.
+  CA-129: with per-folder settings off there is one view style for all
+  folders, so the change is also copied to every other file view page.
 -------------------------------------------------------------------------------}
 procedure TCEFileViewPage.HandleViewStyleChange(Sender: TObject);
+var
+  i: Integer;
+  page: TCEFileViewPage;
 begin
   if fViewStyle = FileView.View then
   Exit;
@@ -1024,6 +1037,27 @@ begin
   end;
 
   GlobalFileViewSettings.ViewStyle:= fViewStyle;
+
+  // CA-129: one view style for all folders when per-folder settings are off
+  if not GlobalFileViewSettings.PerFolderSettings and not ViewStyleSpreading then
+  begin
+    ViewStyleSpreading:= true;
+    try
+      for i:= 0 to GlobalFileViewSettings.NotifyList.Count - 1 do
+      begin
+        if GlobalFileViewSettings.NotifyList.Items[i] is TCEFileViewPage then
+        begin
+          page:= TCEFileViewPage(GlobalFileViewSettings.NotifyList.Items[i]);
+          if (page <> Self) and (page.ViewStyle <> fViewStyle) then
+          begin
+            page.ViewStyle:= fViewStyle;
+          end;
+        end;
+      end;
+    finally
+      ViewStyleSpreading:= false;
+    end;
+  end;
 end;
 
 {*------------------------------------------------------------------------------
