@@ -1,0 +1,338 @@
+[Skin]
+Name=Gray
+ColorBtnFace=$00B09880
+FloatingWindowBorderSize=4
+OfficeIcons=0
+OfficeMenu=0
+OfficeStatusBar=0
+
+[Dock]
+Normal.Body=0, $00B09880, clNone, clNone, clNone
+Normal.Borders=0, clNone, clNone, clNone, clNone
+Normal.TextColor=clNone
+
+[DockablePanel]
+Normal.Body=0, $00B09880, clNone, clNone, clNone
+Normal.Borders=0, clNone, clNone, clNone, clNone
+Normal.TextColor=clNone
+
+[DockablePanelTitleBar]
+Normal.Body=2, $00B09880, $007C654E, clNone, clNone
+Normal.Borders=0, clNone, clNone, clNone, clNone
+Normal.TextColor=$00FFFFFF
+
+[Gutter]
+Normal.Body=0, $00B09880, clNone, clNone, clNone
+Normal.Borders=0, clNone, clNone, clNone, clNone
+Normal.TextColor=clNone
+
+[MenuBar]
+Normal.Body=0, $00B09880, clNone, clNone, clNone
+Normal.Borders=0, clNone, clNone, clNone, clNone
+Normal.TextColor=$00000000
+
+[OpenToolbarItem]
+Normal.Body=0, $00B09880, clNone, clNone, clNone
+Normal.Borders=0, $007C654E, $00D8CCC0, clNone, clNone
+Normal.TextColor=clNone
+
+[Panel]
+Normal.Body=0, $00B09880, clNone, clNone, clNone
+Normal.Borders=0, $007C654E, $00D8CCC0, $00D8CCC0, $007C654E
+Normal.TextColor=clNone
+
+[Popup]
+Normal.Body=0, $00B09880, clNone, clNone, clNone
+Normal.Borders=0, $00B09880, $00B09880, $00D8CCC0, $007C654E
+Normal.TextColor=clNone
+
+[Separator]
+Normal.Body=0, $007C654E, clNone, clNone, clNone
+Normal.Borders=0, clNone, clNone, clNone, clNone
+Normal.TextColor=clNone
+
+[Splitter]
+Normal.Body=0, $00B09880, clNone, clNone, clNone
+Normal.Borders=0, clNone, clNone, clNone, clNone
+Normal.TextColor=clNone
+
+[StatusBar]
+Normal.Body=0, $00B09880, clNone, clNone, clNone
+Normal.Borders=0, $007C654E, $00D8CCC0, clNone, clNone
+Normal.TextColor=$00000000
+
+[StatusBarGrip]
+Normal.Body=0, $007C654E, $00D8CCC0, clNone, clNone
+Normal.Borders=0, clNone, clNone, clNone, clNone
+Normal.TextColor=clNone
+
+[TabBackground]
+Normal.Body=0, $00B09880, clNone, clNone, clNone
+Normal.Borders=0, $00D8CCC0, $00B09880, clNone, clNone
+Normal.TextColor=clNone
+
+[TabToolbar]
+Normal.Body=0, $00B09880, clNone, clNone, clNone
+Normal.Borders=0, clNone, clNone, clNone, clNone
+Normal.TextColor=clNone
+
+[Toolbar]
+Normal.Body=0, $00B09880, clNone, clNone, clNone
+Normal.Borders=0, $00D8CCC0, $007C654E, clNone, clNone
+Normal.TextColor=clNone
+
+[ToolbarGrip]
+Normal.Body=0, $007C654E, $00D8CCC0, clNone, clNone
+Normal.Borders=0, clNone, clNone, clNone, clNone
+Normal.TextColor=clNone
+
+[Window]
+Normal.Body=0, $00B09880, clNone, clNone, clNone
+Normal.Borders=0, $00000000, $00000000, $00B09880, $00B09880
+Normal.TextColor=$00000000
+
+[WindowTitleBar]
+Normal.Body=2, $00B09880, $007C654E, clNone, clNone
+Normal.Borders=0, clNone, clNone, clNone, clNone
+Normal.TextColor=$00FFFFFF
+
+[MenuBarItem]
+Normal.Body=0, clNone, clNone, clNone, clNone
+Normal.Borders=0, clNone, clNone, clNone, clNone
+Normal.TextColor=$00000000
+Disabled.Body=0, clNone, clNone, clNone, clNone
+Disabled.Borders=0, clNone, clNone, clNone, clNone
+Disabled.TextColor=$007C654E
+HotTrack.Body=0, $00786450, clNone, clNone, clNone
+HotTrack.Borders=0, $00786450, $00786450, clNone, clNone
+HotTrack.TextColor=$00FFFFFF
+Pushed.Body=0, $00786450, clNone, clNone, clNone
+Pushed.Borders=0, $00786450, $00786450, clNone, clNone
+Pushed.TextColor=$00FFFFFF
+Checked.Body=0, $00C4B2A0, clNone, clNone, clNone
+Checked.Borders=0, $007C654E, $00D8CCC0, clNone, clNone
+Checked.TextColor=$00000000
+CheckedAndHotTrack.Body=0, $00786450, clNone, clNone, clNone
+CheckedAndHotTrack.Borders=0, $00786450, $00786450, clNone, clNone
+CheckedAndHotTrack.TextColor=$00FFFFFF
+
+[MenuItem]
+Normal.Body=0, clNone, clNone, clNone, clNone
+Normal.Borders=0, clNone, clNone, clNone, clNone
+Normal.TextColor=$00000000
+Disabled.Body=0, clNone, clNone, clNone, clNone
+Disabled.Borders=0, clNone, clNone, clNone, clNone
+Disabled.TextColor=$007C654E
+HotTrack.Body=0, $00786450, clNone, clNone, clNone
+HotTrack.Borders=0, $00786450, $00786450, clNone, clNone
+HotTrack.TextColor=$00FFFFFF
+Pushed.Body=0, $00786450, clNone, clNone, clNone
+Pushed.Borders=0, $00786450, $00786450, clNone, clNone
+Pushed.TextColor=$00FFFFFF
+Checked.Body=0, $00C4B2A0, clNone, clNone, clNone
+Checked.Borders=0, $007C654E, $00D8CCC0, clNone, clNone
+Checked.TextColor=$00000000
+CheckedAndHotTrack.Body=0, $00786450, clNone, clNone, clNone
+CheckedAndHotTrack.Borders=0, $00786450, $00786450, clNone, clNone
+CheckedAndHotTrack.TextColor=$00FFFFFF
+
+[ToolbarItem]
+Normal.Body=0, clNone, clNone, clNone, clNone
+Normal.Borders=0, clNone, clNone, clNone, clNone
+Normal.TextColor=$00000000
+Disabled.Body=0, clNone, clNone, clNone, clNone
+Disabled.Borders=0, clNone, clNone, clNone, clNone
+Disabled.TextColor=$007C654E
+HotTrack.Body=0, clNone, clNone, clNone, clNone
+HotTrack.Borders=0, $00D8CCC0, $007C654E, clNone, clNone
+HotTrack.TextColor=$00483A2D
+Pushed.Body=0, clNone, clNone, clNone, clNone
+Pushed.Borders=0, $007C654E, $00D8CCC0, clNone, clNone
+Pushed.TextColor=$00000000
+Checked.Body=0, $00C4B2A0, clNone, clNone, clNone
+Checked.Borders=0, $007C654E, $00D8CCC0, clNone, clNone
+Checked.TextColor=$00000000
+CheckedAndHotTrack.Body=0, $00C4B2A0, clNone, clNone, clNone
+CheckedAndHotTrack.Borders=0, $00D8CCC0, $007C654E, clNone, clNone
+CheckedAndHotTrack.TextColor=$00483A2D
+
+[Button]
+Normal.Body=0, $00B09880, clNone, clNone, clNone
+Normal.Borders=0, $00B09880, $00B09880, $00D8CCC0, $007C654E
+Normal.TextColor=$00000000
+Disabled.Body=0, $00B09880, clNone, clNone, clNone
+Disabled.Borders=0, $00B09880, $00B09880, $00D8CCC0, $007C654E
+Disabled.TextColor=$007C654E
+HotTrack.Body=0, $00B09880, clNone, clNone, clNone
+HotTrack.Borders=0, $00B09880, $00B09880, $00D8CCC0, $007C654E
+HotTrack.TextColor=$00000000
+Pushed.Body=0, $00B09880, clNone, clNone, clNone
+Pushed.Borders=0, $007C654E, $00D8CCC0, $00B09880, $00B09880
+Pushed.TextColor=$00000000
+Checked.Body=0, $00C4B2A0, clNone, clNone, clNone
+Checked.Borders=0, $007C654E, $00D8CCC0, $00B09880, $00B09880
+Checked.TextColor=$00000000
+CheckedAndHotTrack.Body=0, $00C4B2A0, clNone, clNone, clNone
+CheckedAndHotTrack.Borders=0, $007C654E, $00D8CCC0, $00B09880, $00B09880
+CheckedAndHotTrack.TextColor=$00000000
+
+[CheckBox]
+Normal.Body=0, $00FFFFFF, clNone, clNone, clNone
+Normal.Borders=0, $007C654E, $00D8CCC0, $00B09880, $00B09880
+Normal.TextColor=$00000000
+Disabled.Body=0, $00B09880, clNone, clNone, clNone
+Disabled.Borders=0, $007C654E, $00D8CCC0, $00B09880, $00B09880
+Disabled.TextColor=$007C654E
+HotTrack.Body=0, $00FFFFFF, clNone, clNone, clNone
+HotTrack.Borders=0, $007C654E, $00D8CCC0, $00B09880, $00B09880
+HotTrack.TextColor=$00000000
+Pushed.Body=0, $00B09880, clNone, clNone, clNone
+Pushed.Borders=0, $007C654E, $00D8CCC0, $00B09880, $00B09880
+Pushed.TextColor=$00000000
+Checked.Body=0, $00FFFFFF, clNone, clNone, clNone
+Checked.Borders=0, $007C654E, $00D8CCC0, $00B09880, $00B09880
+Checked.TextColor=$00000000
+CheckedAndHotTrack.Body=0, $00FFFFFF, clNone, clNone, clNone
+CheckedAndHotTrack.Borders=0, $007C654E, $00D8CCC0, $00B09880, $00B09880
+CheckedAndHotTrack.TextColor=$00000000
+
+[EditButton]
+Normal.Body=0, $00B09880, clNone, clNone, clNone
+Normal.Borders=0, $00B09880, $00B09880, $00D8CCC0, $007C654E
+Normal.TextColor=$00000000
+Disabled.Body=0, $00B09880, clNone, clNone, clNone
+Disabled.Borders=0, $00B09880, $00B09880, $00D8CCC0, $007C654E
+Disabled.TextColor=$007C654E
+HotTrack.Body=0, $00B09880, clNone, clNone, clNone
+HotTrack.Borders=0, $00B09880, $00B09880, $00D8CCC0, $007C654E
+HotTrack.TextColor=$00000000
+Pushed.Body=0, $00B09880, clNone, clNone, clNone
+Pushed.Borders=0, $007C654E, $00D8CCC0, $00B09880, $00B09880
+Pushed.TextColor=$00000000
+Checked.Body=0, $00B09880, clNone, clNone, clNone
+Checked.Borders=0, $007C654E, $00D8CCC0, $00B09880, $00B09880
+Checked.TextColor=$00000000
+CheckedAndHotTrack.Body=0, $00B09880, clNone, clNone, clNone
+CheckedAndHotTrack.Borders=0, $007C654E, $00D8CCC0, $00B09880, $00B09880
+CheckedAndHotTrack.TextColor=$00000000
+
+[EditFrame]
+Normal.Body=0, $00FFFFFF, clNone, clNone, clNone
+Normal.Borders=0, $007C654E, $00D8CCC0, $00B09880, $00B09880
+Normal.TextColor=$00000000
+Disabled.Body=0, $00B09880, clNone, clNone, clNone
+Disabled.Borders=0, $007C654E, $00D8CCC0, $00B09880, $00B09880
+Disabled.TextColor=$007C654E
+HotTrack.Body=0, $00FFFFFF, clNone, clNone, clNone
+HotTrack.Borders=0, $007C654E, $00D8CCC0, $00B09880, $00B09880
+HotTrack.TextColor=$00000000
+
+[Header]
+Normal.Body=0, $00B09880, clNone, clNone, clNone
+Normal.Borders=0, $00D8CCC0, $007C654E, clNone, clNone
+Normal.TextColor=$00000000
+Disabled.Body=0, $00B09880, clNone, clNone, clNone
+Disabled.Borders=0, $00D8CCC0, $007C654E, clNone, clNone
+Disabled.TextColor=$007C654E
+HotTrack.Body=0, $00C4B2A0, clNone, clNone, clNone
+HotTrack.Borders=0, $00D8CCC0, $007C654E, clNone, clNone
+HotTrack.TextColor=$00483A2D
+Pushed.Body=0, $00B09880, clNone, clNone, clNone
+Pushed.Borders=0, $007C654E, $00D8CCC0, clNone, clNone
+Pushed.TextColor=$00000000
+
+[Label]
+Normal.Body=0, clNone, clNone, clNone, clNone
+Normal.Borders=0, clNone, clNone, clNone, clNone
+Normal.TextColor=$00000000
+Disabled.Body=0, clNone, clNone, clNone, clNone
+Disabled.Borders=0, clNone, clNone, clNone, clNone
+Disabled.TextColor=$007C654E
+
+[ListItem]
+Normal.Body=0, clNone, clNone, clNone, clNone
+Normal.Borders=0, clNone, clNone, clNone, clNone
+Normal.TextColor=$00000000
+Disabled.Body=0, clNone, clNone, clNone, clNone
+Disabled.Borders=0, clNone, clNone, clNone, clNone
+Disabled.TextColor=$007C654E
+HotTrack.Body=0, $00DDD8D3, clNone, clNone, clNone
+HotTrack.Borders=0, $00786450, $00786450, clNone, clNone
+HotTrack.TextColor=$00000000
+Pushed.Body=0, $00B09880, clNone, clNone, clNone
+Pushed.Borders=0, $007C654E, $007C654E, clNone, clNone
+Pushed.TextColor=$00000000
+Checked.Body=0, $00786450, clNone, clNone, clNone
+Checked.Borders=0, $00786450, $00786450, clNone, clNone
+Checked.TextColor=$00FFFFFF
+CheckedAndHotTrack.Body=0, $00786450, clNone, clNone, clNone
+CheckedAndHotTrack.Borders=0, $00786450, $00786450, clNone, clNone
+CheckedAndHotTrack.TextColor=$00FFFFFF
+
+[ProgressBar]
+Normal.Body=0, $00FFFFFF, clNone, clNone, clNone
+Normal.Borders=0, $007C654E, $00D8CCC0, $00B09880, $00B09880
+Normal.TextColor=clNone
+HotTrack.Body=0, $00786450, clNone, clNone, clNone
+HotTrack.Borders=0, $007C654E, $00D8CCC0, $00B09880, $00B09880
+HotTrack.TextColor=clNone
+
+[RadioButton]
+Normal.Body=0, $00FFFFFF, clNone, clNone, clNone
+Normal.Borders=0, $007C654E, $00D8CCC0, clNone, clNone
+Normal.TextColor=$00000000
+Disabled.Body=0, $00B09880, clNone, clNone, clNone
+Disabled.Borders=0, $007C654E, $00D8CCC0, clNone, clNone
+Disabled.TextColor=$007C654E
+HotTrack.Body=0, $00FFFFFF, clNone, clNone, clNone
+HotTrack.Borders=0, $00786450, $00786450, clNone, clNone
+HotTrack.TextColor=$00000000
+Pushed.Body=0, $00B09880, clNone, clNone, clNone
+Pushed.Borders=0, $007C654E, $00D8CCC0, clNone, clNone
+Pushed.TextColor=$00000000
+Checked.Body=0, $00FFFFFF, clNone, clNone, clNone
+Checked.Borders=0, $00786450, $00786450, clNone, clNone
+Checked.TextColor=$00000000
+CheckedAndHotTrack.Body=0, $00FFFFFF, clNone, clNone, clNone
+CheckedAndHotTrack.Borders=0, $00786450, $00786450, clNone, clNone
+CheckedAndHotTrack.TextColor=$00000000
+
+[Tab]
+Normal.Body=0, clNone, clNone, clNone, clNone
+Normal.Borders=0, clNone, clNone, clNone, clNone
+Normal.TextColor=$00000000
+Disabled.Body=0, clNone, clNone, clNone, clNone
+Disabled.Borders=0, $007C654E, $007C654E, clNone, clNone
+Disabled.TextColor=$007C654E
+HotTrack.Body=0, clNone, clNone, clNone, clNone
+HotTrack.Borders=0, $00D8CCC0, $007C654E, clNone, clNone
+HotTrack.TextColor=$00483A2D
+Pushed.Body=0, clNone, clNone, clNone, clNone
+Pushed.Borders=0, clNone, clNone, clNone, clNone
+Pushed.TextColor=$00000000
+Checked.Body=0, $00C0AD9A, clNone, clNone, clNone
+Checked.Borders=0, $00D8CCC0, $007C654E, clNone, clNone
+Checked.TextColor=$00000000
+CheckedAndHotTrack.Body=0, $00C0AD9A, clNone, clNone, clNone
+CheckedAndHotTrack.Borders=0, $00D8CCC0, $007C654E, clNone, clNone
+CheckedAndHotTrack.TextColor=$00483A2D
+
+[TrackBar]
+Normal.Body=0, $00FFFFFF, clNone, clNone, clNone
+Normal.Borders=0, $007C654E, $00D8CCC0, clNone, clNone
+Normal.TextColor=clNone
+HotTrack.Body=0, $00FFFFFF, clNone, clNone, clNone
+HotTrack.Borders=0, $007C654E, $00D8CCC0, clNone, clNone
+HotTrack.TextColor=clNone
+
+[TrackBarButton]
+Normal.Body=0, $00B09880, clNone, clNone, clNone
+Normal.Borders=0, $00B09880, $00B09880, $00D8CCC0, $007C654E
+Normal.TextColor=clNone
+Pushed.Body=0, $00B09880, clNone, clNone, clNone
+Pushed.Borders=0, $00786450, $00786450, clNone, clNone
+Pushed.TextColor=clNone
+
+[CubicAdventurer]
+WindowColor=$00FFFFFF
+WindowTextColor=$00000000
