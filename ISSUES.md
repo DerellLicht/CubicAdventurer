@@ -38,6 +38,9 @@ Nice-to-have ideas, taken up when there is no bug list to work on.
   - Under `Source/Components`: `CubicCore/ccConsts`, `ccLog`, `ccPlugins`, `ccTimers`, and
     `fcl-xml/XMLConf`.
   - Keep `CE_ActionsReg` and `CE_ToolbarReg`: CA does not use them, but `CE_Design.dpk` does.
+
+## Deferred (not started)
+
 - **CA-106 [feature] Language files changed by the user miss our later fixes.** To be considered
   later (Derell, 2026-11-28). For now the installer keeps a changed file as it is, so it gets none
   of our later corrections to that language, and new program text appears in English.
@@ -48,9 +51,6 @@ Nice-to-have ideas, taken up when there is no bug list to work on.
     That needs a merge, including strings that both sides translated differently.
   **On hold until someone actually produces a translation file** (in his experience many ask for
   them, but few type in all the strings).
-
-## Deferred (not started)
-
 - **CA-127 [feature] 64-bit (Win64) build** (user request, 2026-12-03; reopens CA-021, dropped
   2026-11-11). CA is a 32-bit program; it runs on 64-bit Windows, and Derell considers 32-bit enough
   for his own use. Not scheduled. Notes for anyone who wants to take it on:
