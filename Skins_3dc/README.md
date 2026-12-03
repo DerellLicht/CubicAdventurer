@@ -13,3 +13,5 @@ to CubicAdventurer themes, and am presenting them here.
 - download all the themes in one zip file: [Skins_3dc.zip](https://github.com/DerellLicht/CubicAdventurer/releases/latest/download/Skins_3dc.zip) (about 2 MB; the contact sheet is in it too)
 - unzip it, then copy or move the `.skn` and `.png` files for each theme that you want, to the `Skins` folder under your installation folder
 - close/reopen `CubicAdventurer`, and the skins will be present in the `themes` menu and in Options -> Display dialog
+
+If you made one of these schemes and would like it credited or removed, please open an [issue](https://github.com/DerellLicht/CubicAdventurer/issues).
