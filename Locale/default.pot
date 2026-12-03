@@ -2938,7 +2938,7 @@ msgid "Opening a folder or file in a new tab: switch to it"
 msgstr ""
 
 #: fCE_OptionsPage_Tabs.dfm
-msgid "Switch to an existing tab instead of opening a duplicate"
+msgid "Opening a folder in a new tab: use an existing tab if one already shows it"
 msgstr ""
 
 #: Main.dfm

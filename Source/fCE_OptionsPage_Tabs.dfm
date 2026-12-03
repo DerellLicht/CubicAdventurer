@@ -146,7 +146,7 @@ inherited CEOptionsPage_Tabs: TCEOptionsPage_Tabs
     Top = 206
     Width = 409
     Height = 17
-    Caption = 'Switch to an existing tab instead of opening a duplicate'
+    Caption = 'Opening a folder in a new tab: use an existing tab if one already shows it'
     TabOrder = 5
     OnClick = HandleChange
   end

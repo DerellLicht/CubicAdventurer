@@ -258,9 +258,10 @@ In **typing** mode it is an ordinary text box.
 
 - **Open new tab as**: what a new tab shows (a copy of the active tab, the Desktop, or a folder you
   choose with **Custom...**).
-- **Switch to an existing tab instead of opening a duplicate**: when you open a folder in a new
-  tab (middle-click, the Folders panel, a bookmark, or a folder sent from outside the program) and
-  a tab already shows that folder, that tab is selected instead. **New Tab** is not affected.
+- **Opening a folder in a new tab: use an existing tab if one already shows it**: when you open a folder in a new tab (middle-click,
+  right-click > **Open in New Tab**, a bookmark, or a folder sent from outside the program) and a
+  tab already shows that folder, that tab is selected instead. A normal click still shows the
+  folder in the current tab, and **New Tab** is not affected.
 - **Exit program when last tab is closed**: with this off, closing the last tab simply opens a new
   one, so the window is never empty. With it on, closing the last tab exits the program.
 - **Fit tabs to labels**: ticked, each tab is only as wide as its name. Cleared, the tabs stretch
