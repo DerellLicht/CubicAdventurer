@@ -72,6 +72,8 @@ Source: "{#RepoRoot}\Documents\License.txt"; DestDir: "{app}\Documents"; Flags: 
 Source: "{#RepoRoot}\README.md"; DestDir: "{app}"; Flags: ignoreversion skipifsourcedoesntexist
 Source: "{#RepoRoot}\Documents\CA.display.example.jpg"; DestDir: "{app}\Documents"; Flags: ignoreversion skipifsourcedoesntexist
 Source: "{#RepoRoot}\CHANGELOG.md"; DestDir: "{app}"; Flags: ignoreversion
+; CA-130: the list of default keys, for reading offline (the Start Menu link opens it on GitHub)
+Source: "{#RepoRoot}\Documents\Keyboard.md"; DestDir: "{app}\Documents"; Flags: ignoreversion
 
 [Icons]
 Name: "{group}\{#MyAppDisplayName}"; Filename: "{app}\{#MyAppExeName}"
@@ -98,7 +100,7 @@ Type: files; Name: "{app}\layout.xml"
 Type: files; Name: "{app}\bookmarks.xml"
 Type: files; Name: "{app}\sessions.xml"
 
-; Windows has no viewer for .md files (they open in Notepad), so the Readme, Changelog and
+; Windows has no viewer for .md files (they open in Notepad), so the Readme, Changelog, Keyboard and
 ; Tips and Tricks shortcuts are web links that open the pages on GitHub, where Markdown is rendered.
 ; Shortcuts to web addresses are .url files, written with [INI] entries.  README.md and
 ; CHANGELOG.md are still installed above, for reading offline.
@@ -106,6 +108,7 @@ Type: files; Name: "{app}\sessions.xml"
 Filename: "{group}\Readme.url"; Section: "InternetShortcut"; Key: "URL"; String: "{#MyAppURL}/blob/master/README.md"
 Filename: "{group}\Tips and Tricks.url"; Section: "InternetShortcut"; Key: "URL"; String: "{#MyAppURL}/blob/master/Documents/Tips_and_Tricks.md"
 Filename: "{group}\Changelog.url"; Section: "InternetShortcut"; Key: "URL"; String: "{#MyAppURL}/blob/master/CHANGELOG.md"
+Filename: "{group}\Keyboard Shortcuts.url"; Section: "InternetShortcut"; Key: "URL"; String: "{#MyAppURL}/blob/master/Documents/Keyboard.md"
 
 [UninstallDelete]
 Type: files; Name: "{group}\*.url"

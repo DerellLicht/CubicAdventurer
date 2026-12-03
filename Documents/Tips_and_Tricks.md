@@ -14,6 +14,7 @@ It explains the features that are easy to miss.
 - [File list options and colors](#file-list-options-and-colors)
 - [File Search](#file-search)
 - [Toolbars and the Customize dialog](#toolbars-and-the-customize-dialog)
+- [Keys worth knowing](#keys-worth-knowing) (the full list is in [Keyboard.md](Keyboard.md))
 - [Hotkeys](#hotkeys)
 - [Language files: copy, rename or delete](#language-files-copy-rename-or-delete)
 - [Commands with no menu item](#commands-with-no-menu-item)
@@ -337,6 +338,21 @@ use. While this tab is open, the toolbars are in edit mode:
 Switch to another tab, or close the window, to leave edit mode.
 
 **Theme.** Pick the look of the program. The same choice is available under **View > Themes**.
+
+## Keys worth knowing
+
+A few keys that are easy to miss. **[Keyboard.md](Keyboard.md)** lists them all (also in the Start
+Menu as **Keyboard Shortcuts**).
+
+- **Ctrl+Tab** / **Ctrl+Shift+Tab** (or **Ctrl+PgDn** / **Ctrl+PgUp**): next / previous tab. Rolling
+  the mouse wheel over the tab bar, or **Ctrl**+wheel anywhere, does the same.
+- **Ctrl+T** new tab, **Ctrl+W** close tab, **Ctrl+Shift+T** reopen the tab you closed last.
+- **Backspace**: up to the parent folder. **Alt+Left** / **Alt+Right** (or **Shift**+wheel): back
+  and forward through the folders this tab has shown.
+- **Alt+D** or **F4**: jump to the address bar to type a path; **Esc** puts the path back.
+- **Ctrl+1** to **Ctrl+6**: show or hide the panels; **F11**: full screen.
+- **Ctrl+R**: copy the path of the selected items; **Ctrl+E**: show the current folder in the
+  Workspace panel.
 
 ## Hotkeys
 

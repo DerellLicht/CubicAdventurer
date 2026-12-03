@@ -24,6 +24,17 @@ git, the commit messages, `CHANGELOG.md` and the saved chats of this project. No
 
 ## 2026-12-03
 
+### CA-130 [feature] Keyboard shortcut document
+Opened and closed 2026-12-03 (1.10, not yet released). Done.
+`tools/keyboard_doc.py` writes `Documents/Keyboard.md` from the actions in `dCE_Actions.dfm`,
+`fCE_TextEditor.dfm` and `fCV_SumatraPDF.dfm` (default keys only; TAction and TCEToolbarAction),
+then appends the hand-kept `tools/keyboard_fixed.md` (keys and mouse actions that are not commands).
+`make keyboard` regenerates it and the portable copy; `make installer` runs `--check` and stops if
+the committed file is stale. The installer copies it to `{app}\Documents` and adds a
+"Keyboard Shortcuts" Start Menu link to the GitHub page (like the other .md links). Tips and Tricks
+has a short "Keys worth knowing" section linking to it. The old CubicExplorer
+`Documents/Default Shortcuts.rtf` is superseded.
+
 ### CA-117 [task] Remove unused source files
 Opened 2026-11-30, closed 2026-12-03 (1.10, not yet released). Done.
 Twelve files no unit, project file or package used, except each other: `CE_AppStorage`, `CE_PaneHost`,

@@ -6,6 +6,7 @@
 - Added: File > Close This Window Only closes one window of a managed group
 - Changed: On Startup and Single Instance Only moved to Options > Tabs; Single Instance Only is now Allow Multiple Windows (your setting is carried over)
 - Changed: Sessions > History is now Unsaved Tab History, and the Sessions menu entries show tooltips
+- Added: Documents/Keyboard.md lists the default keyboard shortcuts, with a Keyboard Shortcuts link in the Start Menu; Tips and Tricks has a short Keys worth knowing section
 - Fixed: with Use per folder settings cleared, changing the view style in one tab now changes it in every tab
 - Changed: one zip option, Options > Display > Folders > Show zip files as folders; clicking a zip in the Folders panel shows its contents, and double-clicking one in the file list opens its program
 

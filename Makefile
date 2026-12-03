@@ -13,6 +13,7 @@
 #   make portable       portable edition (no installer), zipped for upload; see Build_instructions.md
 #   make sync-locale    make portable/Locale match Locale (make portable does it)
 #   make check-portable check that the committed portable/ folder matches Skins, Locale and Documents
+#   make keyboard       rewrite Documents/Keyboard.md (and its portable copy) from the source files
 #   make release        first release of this version: tag, push, create the GitHub release
 #   make update         refresh the release notes and uploaded zip of an existing release
 #   make retag          move the tag to HEAD (solo repo only);  make re-release = retag + update
@@ -39,7 +40,7 @@ SETUP_ZIP = installer/output/$(APP)V$(VERSION).setup.zip
 PORTABLE_DIR = portable
 PORTABLE_ZIP = $(PORTABLE_DIR)/$(APP)V$(VERSION).portable.zip
 
-.PHONY: all version sync-version check check-exe installer install install_raw do_inst dist portable sync-locale check-portable stop release update retag re-release check-clean sha256 clean help
+.PHONY: keyboard check-keyboard all version sync-version check check-exe installer install install_raw do_inst dist portable sync-locale check-portable stop release update retag re-release check-clean sha256 clean help
 
 all: help
 
@@ -57,6 +58,7 @@ help:
 	@echo "make release        first release of $(TAG): tag, push, GitHub release"
 	@echo "make update         refresh the notes and zip of an existing release"
 	@echo "make retag          move $(TAG) to HEAD;  make re-release = retag + update"
+	@echo "make keyboard       rewrite Documents/Keyboard.md from the source files"
 	@echo "make clean          remove installer output"
 
 version:
@@ -81,8 +83,20 @@ check-exe:
 # "clean" runs last among the prerequisites: if "check" fails (exe has the wrong version) make
 # stops before anything is deleted.  This empties installer/output so files of an earlier
 # version never pile up; dist, release and update all go through this rule.
-installer: check stop clean
+installer: check check-keyboard stop clean
 	"$(ISCC)" /Qp /DMyAppVersion=$(VERSION) installer/$(APP).iss
+
+# Claude (CA-130): Documents/Keyboard.md lists the default keys, read from the actions in the
+# .dfm files by tools/keyboard_doc.py (the keys that are not actions come from
+# tools/keyboard_fixed.md).  "keyboard" rewrites it and the copy in portable/Documents; both
+# still have to be committed.  "check-keyboard" changes nothing: it fails if the committed file
+# no longer matches the source, so an installer never ships an out-of-date list.
+keyboard:
+	@$(PYTHON) tools/keyboard_doc.py
+	cp Documents/Keyboard.md $(PORTABLE_DIR)/Documents/
+
+check-keyboard:
+	@$(PYTHON) tools/keyboard_doc.py --check
 
 # Only runs the setup program that "make installer" already built; it does not build anything.
 # Silent: no wizard and no questions (Setup closes a running CubicAdventurer itself).
