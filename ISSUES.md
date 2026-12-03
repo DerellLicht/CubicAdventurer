@@ -152,6 +152,28 @@ Nice-to-have ideas, taken up when there is no bug list to work on.
     Code check the same day: the main window, file lists, several panels and a few other places
     take the desktop icon font (`SetDesktopIconFonts`). Not all do: for example, the Options dialog
     and the new hotkey chart specify Tahoma in their form files and do not call it.
+  - **Additional thoughts** (2026-12-03).
+    - Testing so far: at 125% on the laptop (2026-11-28, for GitHub #4) the only finding was a
+      slightly large font, solved by choosing a smaller size. At 150% (2026-11-29) CA-108 (file list
+      font, List view names cut off) and CA-110 (clipped Bookmarks menu entries) were found and
+      fixed in 1.08; the Workspace panel's file list was checked afterwards and looked fine. Nothing
+      else was noticed.
+    - Likeliest spots for remaining trouble: the 16/24 pixel icons, which do not grow and may look
+      small next to the text; the Options dialog and hotkey chart (Tahoma set in their layouts, so
+      check that text and controls fit); and changing the scale while CA is running, rather than
+      starting it at 150%.
+    - What "DPI scaling" means: almost always the Windows Scale setting (125%, 150%, ...). DPI is
+      "dots per inch"; Windows treats 100% as 96 DPI, so 150% is 144 DPI. Related things that get
+      lumped in with it:
+      - Two monitors at different scales (e.g. a laptop at 150% with an external monitor at 100%).
+        A window dragged between them should redraw at the new size; many programs get this wrong.
+        Not yet tested with CA.
+      - Blurry versus sharp: programs that do not handle scaling are stretched by Windows and look
+        fuzzy. CA handles it itself, so its problems show as wrong sizes or cut-off text instead.
+      - Settings > Accessibility > Text size: a separate slider that enlarges text only. Less
+        common, but can cause the same kind of clipped text.
+    - When a user reports a DPI issue, ask for the scale percentage, whether more than one monitor
+      is used, and a screenshot.
 
 - **CA-086 [bug] Turning the tray icon on disables the taskbar button's window previews.** Found by
   Derell on 2026-11-12 while testing CA-081. With the tray icon off and several windows open,
