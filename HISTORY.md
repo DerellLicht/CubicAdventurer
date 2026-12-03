@@ -24,6 +24,15 @@ git, the commit messages, `CHANGELOG.md` and the saved chats of this project. No
 
 ## 2026-12-03
 
+### CA-128 [task] Test the single zip option
+Opened 2026-12-03, closed 2026-12-03 (1.10, not yet released). Done; Derell tested it ("working properly").
+Two unlinked options (Folders "Show Zip files", Fileview "Browse Zip Files") became one, Options >
+Display > Folders > Show zip files as folders. A click on a zip in the Folders panel seemed to do
+nothing: with the file list's zip option off, the library shows the zip's parent folder. Fixed by
+turning `eloBrowseExecuteZipFolder` on for the one call in `TCEFileViewPage.GlobalPIDLChanged`; the
+file list always opens a zip with its program on double-click, as in Explorer (88881c2). The same
+day the Sessions menu tooltips, written long ago but never shown (no `tboShowHint`), were turned on.
+
 ### CA-120 [feature] Reorganize how tabs and sessions are managed
 Opened 2026-12-01, closed 2026-12-03 (1.10, not yet released). Done (tab part); Derell closed it.
 Tab and session controls were spread over Options > General, Options > Tabs and the Sessions menu.
