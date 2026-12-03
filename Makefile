@@ -161,14 +161,13 @@ sync-locale:
 check-portable:
 	@test -d $(PORTABLE_DIR) || { echo "$(PORTABLE_DIR)/ not found -- see 'Building the portable edition' in Build_instructions.md."; exit 1; }
 	@ok=1; \
-	for d in Skins Locale; do \
-		diff -rq $$d $(PORTABLE_DIR)/$$d || ok=0; \
-	done; \
+	diff -rq Skins $(PORTABLE_DIR)/Skins || { ok=0; echo "  fix: copy the changed files from Skins to $(PORTABLE_DIR)/Skins (delete any that are only in $(PORTABLE_DIR)/Skins)"; }; \
+	diff -rq Locale $(PORTABLE_DIR)/Locale || { ok=0; echo "  fix: run 'make sync-locale'"; }; \
 	for f in $(PORTABLE_DIR)/Documents/*; do \
-		cmp -s "$$f" "Documents/$$(basename "$$f")" || { echo "$$f differs from Documents/$$(basename "$$f")"; ok=0; }; \
+		cmp -s "$$f" "Documents/$$(basename "$$f")" || { echo "$$f differs from Documents/$$(basename "$$f")"; echo "  fix: copy Documents/$$(basename "$$f") to $(PORTABLE_DIR)/Documents"; ok=0; }; \
 	done; \
-	test -f $(PORTABLE_DIR)/Documents/CA.display.example.jpg || { echo "$(PORTABLE_DIR)/Documents/CA.display.example.jpg is missing (README.md shows it)"; ok=0; }; \
-	test $$ok = 1 || { echo "$(PORTABLE_DIR)/ is out of step with the repo: see 'Keeping portable in step' in Build_instructions.md."; exit 1; }
+	test -f $(PORTABLE_DIR)/Documents/CA.display.example.jpg || { echo "$(PORTABLE_DIR)/Documents/CA.display.example.jpg is missing (README.md shows it)"; echo "  fix: copy it from Documents"; ok=0; }; \
+	test $$ok = 1 || { echo "$(PORTABLE_DIR)/ is out of step with the repo.  Do each 'fix' above, commit the changes, then run this again."; exit 1; }
 
 sha256:
 	certutil -hashfile $(subst /,\,$(SETUP_ZIP)) SHA256
