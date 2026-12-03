@@ -9,4 +9,7 @@ to CubicAdventurer themes, and am presenting them here.
 
 ## Getting themes
 
-- open the 
+- open the [contact sheet](contact_sheet.jpg), and find the theme(s) that you are interested in.
+- download both the `.skn` and `.png` files for each theme that you want
+- copy or move these files to the `Skins` folder under your installation folder
+- close/reopen `CubicAdventurer`, and the skins will be present in the `themes` menu and in Options -> Display dialog
