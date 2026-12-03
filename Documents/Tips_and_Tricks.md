@@ -252,6 +252,14 @@ In **typing** mode it is an ordinary text box.
   a **drop-down button** that opens a small folder tree, so you can jump to another folder
   without typing.
 
+**Moving between folders with keys** (in the file list; the current tab changes folder):
+- **Backspace** goes up to the parent folder.
+- **Alt+Left** and **Alt+Right** go back and forward through the folders this tab has shown.
+
+After going up, back or forward, the folder you just left is highlighted, so you can see where you
+came from. This is **Select previous folder** in Options > Display > Fileview > Options (on by
+default). The **Back**, **Forward** and **Folder Up** buttons of the Navigation toolbar do the same.
+
 ## Tabs: options and Undo Tab Close
 
 **Tools > Options > Tabs** controls how tabs behave. The ones people ask about:
