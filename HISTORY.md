@@ -33,7 +33,7 @@ then appends the hand-kept `tools/keyboard_fixed.md` (keys and mouse actions tha
 the committed file is stale. The installer copies it to `{app}\Documents` and adds a
 "Keyboard Shortcuts" Start Menu link to the GitHub page (like the other .md links). Tips and Tricks
 has a short "Keys worth knowing" section linking to it. The old CubicExplorer
-`Documents/Default Shortcuts.rtf` is superseded.
+`Documents/Default Shortcuts.rtf` is superseded and was deleted.
 
 ### CA-117 [task] Remove unused source files
 Opened 2026-11-30, closed 2026-12-03 (1.10, not yet released). Done.
