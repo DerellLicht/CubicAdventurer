@@ -13,12 +13,7 @@ Last updated: 2026-12-03 (version 1.10 in progress).
 
 ## Open bugs and gaps
 
-CA-129  [bug]  View style with per-folder settings off
-  With Options > Display > Fileview > Use per folder settings cleared, changing the view in one
-  tab changed only that tab (plus any tab not yet shown), and after a restart every tab had the
-  last view used. Decision: with the option cleared there is one view style for all tabs, so a
-  change now applies to every tab at once. Fixed in fCE_FileView.pas
-  (TCEFileViewPage.HandleViewStyleChange); waiting for Derell's test.
+(none at the moment)
 
 ## Checks still owed
 
@@ -28,12 +23,15 @@ CA-129  [bug]  View style with per-folder settings off
 
 Nice-to-have ideas, taken up when there is no bug list to work on.
 
-- **CA-121 [feature] Give stretched tabs a readable minimum width** (Derell, 2026-12-01). With
-  one row and "Fit tabs to labels" unticked, the bar's width is divided among all the tabs (there
-  is a maximum width but in practice no minimum), so with many tabs the names are cut to
-  uselessness. Idea: a reasonable minimum width, with the scroll arrows once the tabs no longer
-  fit. This means changing the scroll-arrow code in `CE_SpTabBar.pas`. Low priority: ticking "Fit
-  tabs to labels" or using multiple rows avoids it.
+- **CA-126 [task] Optional skins folder** (Derell, 2026-12-02). Put the converted 3D Color Changer
+  skins (`.skn` + `.png` pairs, made with `tools/SkinPreview`) that are not shipped in `Skins` into a
+  separate repo folder (e.g. `Skins-extra`) with a README: a contact sheet of the pictures and how to
+  install one (copy both files into CA's Skins folder, pick it in Options > Display). Check first where
+  users should copy them (an installed copy's Skins folder under Program Files needs admin rights; can
+  CA also load skins from the settings folder?). Maybe later a zip attached to each release by the
+  Makefile. Licensing: some schemes are not Derell's (JaSMiN's Jote/Win3000/Tutorial sets, others
+  downloaded long ago); note their origin in `THIRD-PARTY-NOTICES.txt` or ship only schemes known to be
+  his or free. Moved up to Wishlist on 2026-12-03: Derell is working on it now.
 
 ## Deferred (not started)
 
@@ -92,15 +90,6 @@ Nice-to-have ideas, taken up when there is no bug list to work on.
   - CA-021 was dropped "due to library conflicts", with no more detail recorded. Since the libraries
     appear to support Win64, the real cost looks like the library rebuild, the packaging and the
     doubled testing above.
-- **CA-126 [task] Optional skins folder** (Derell, 2026-12-02). Put the converted 3D Color Changer
-  skins (`.skn` + `.png` pairs, made with `tools/SkinPreview`) that are not shipped in `Skins` into a
-  separate repo folder (e.g. `Skins-extra`) with a README: a contact sheet of the pictures and how to
-  install one (copy both files into CA's Skins folder, pick it in Options > Display). Check first where
-  users should copy them (an installed copy's Skins folder under Program Files needs admin rights; can
-  CA also load skins from the settings folder?). Maybe later a zip attached to each release by the
-  Makefile. Licensing: some schemes are not Derell's (JaSMiN's Jote/Win3000/Tutorial sets, others
-  downloaded long ago); note their origin in `THIRD-PARTY-NOTICES.txt` or ship only schemes known to be
-  his or free.
 - **CA-125 [task] Lazarus version of the 3dc2skn converter** (Derell, 2026-12-02; after CA-124 is
   confirmed working). A small Lazarus program that makes `.skn` files from `.3dc`/`.3dl` schemes using
   `tools/SkinPreview/Skin3dcConvert.pas` unchanged (it already builds with Free Pascal). Console exe, or
@@ -165,6 +154,14 @@ Nice-to-have ideas, taken up when there is no bug list to work on.
   2026-11-12 to give up on the tray icon, which he finds of little use; if a user who relies on
   the tray reports this or feels strongly about it, take it up then. The tray icon itself still
   works for each window (tip, left click, menu).
+
+- **CA-121 [feature] Give stretched tabs a readable minimum width** (Derell, 2026-12-01). With
+  one row and "Fit tabs to labels" unticked, the bar's width is divided among all the tabs (there
+  is a maximum width but in practice no minimum), so with many tabs the names are cut to
+  uselessness. Idea: a reasonable minimum width, with the scroll arrows once the tabs no longer
+  fit. This means changing the scroll-arrow code in `CE_SpTabBar.pas`. Low priority: ticking "Fit
+  tabs to labels" or using multiple rows avoids it. Moved from Wishlist to
+  Deferred on 2026-12-03: Derell sees no need for it now that multiple rows are supported.
 
 ## Misc tasks
 

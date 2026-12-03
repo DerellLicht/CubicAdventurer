@@ -24,6 +24,14 @@ git, the commit messages, `CHANGELOG.md` and the saved chats of this project. No
 
 ## 2026-12-03
 
+### CA-129 [bug] View style with per-folder settings off
+Opened and closed 2026-12-03 (1.10, not yet released). Fixed, tested by Derell.
+With "Use per folder settings" cleared, a view change affected only the current tab (and any tab
+whose file list was built later), and after a restart every tab took the last view used, because
+a tab's own view style is never written to sessions. Decision: with the option cleared there is
+one view style for all tabs. `TCEFileViewPage.HandleViewStyleChange` now copies the new style to
+every other file view page (fd9e917). With the option ticked the view stays per folder.
+
 ### CA-130 [feature] Keyboard shortcut document
 Opened and closed 2026-12-03 (1.10, not yet released). Done.
 `tools/keyboard_doc.py` writes `Documents/Keyboard.md` from the actions in `dCE_Actions.dfm`,
