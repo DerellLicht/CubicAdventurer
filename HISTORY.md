@@ -24,6 +24,16 @@ git, the commit messages, `CHANGELOG.md` and the saved chats of this project. No
 
 ## 2026-12-03
 
+### CA-120 [feature] Reorganize how tabs and sessions are managed
+Opened 2026-12-01, closed 2026-12-03 (1.10, not yet released). Done (tab part); Derell closed it.
+Tab and session controls were spread over Options > General, Options > Tabs and the Sessions menu.
+First plan: a separate "Tabs / Sessions Options" dialog. Dropped on 2026-12-03 in favor of keeping
+Options in one place: On Startup and Single Instance Only moved to Options > Tabs, Single Instance Only
+became Allow Multiple Windows (old `SingleInstance` value converted once at startup; `FindNode` in the
+fcl-xml copy always returns nil, so the lookup walks the child nodes), clearer captions for Reuse tabs
+and the two "switch to" boxes (626fa7d). Derell found this solved most of his tab issues; the Sessions
+menu review (tooltips, "Session" in menu captions) was left until he meets a real problem.
+
 ### CA-122 [task] Convert 3D Color Changer (.3dc) schemes into skins
 Opened 2026-12-01, closed 2026-12-03 (1.10, not yet released). Done; Derell marked it complete.
 `tools/3dc2skn.py` (db76fa0) converts the 29-color `.3dc` schemes into `.skn` skins; later the same day

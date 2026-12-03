@@ -13,27 +13,7 @@ Last updated: 2026-12-03 (version 1.10 in progress).
 
 ## Open bugs and gaps
 
-- **CA-120 [feature] Reorganize how tabs and sessions are managed** (Derell, 2026-12-01).
-  To be released together with CA-114 (Derell, 2026-12-01: no release before then).
-  Tabs are the center of the program and sessions are a core tool for managing them, so an ordinary user (including an elderly one) must be able to understand the
-  whole group of functions. Now the controls are spread over Options > General (On Startup),
-  Options > Tabs and the Sessions menu, which is utterly confusing.
-  - Changed plan (Derell, 2026-12-03): no separate "Tabs / Sessions Options" dialog; Options stays
-    in one place, with the tab settings organized more coherently.
-  - Step 1, done 2026-12-03, to be tried in daily use: On Startup and Single Instance Only moved
-    from Options > General to Options > Tabs; Single Instance Only became Allow Multiple Windows
-    (setting `AllowMultipleWindows`; an old `SingleInstance` value is converted once at startup);
-    clearer captions for Reuse tabs and the two "switch to" boxes. Options > General keeps Tray Icon
-    and Default File Manager.
-  - Next, once step 1 has been used for a while: review the Sessions settings. Ideas still open
-    from the first plan: add "Session" to the "Save..." and "Open in New Window" menu items (it
-    sounds redundant, but the menu is long and confusing); tooltips on every Sessions menu entry;
-    anything else that would make this area more natural.
-  - Also to clarify (Derell, 2026-12-01): "Continue from last time" only chooses which session
-    opens. With Save Session Changes Automatically off, tab changes made since the last save do
-    not come back, which looks like a fault.
-  When the design is agreed to be right, update the Sessions part of `Documents/Tips_and_Tricks.md`
-  to say, concisely, what the user needs to keep in mind to avoid confusion.
+(none at the moment)
 
 ## Checks still owed
 
