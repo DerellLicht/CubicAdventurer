@@ -13,6 +13,7 @@
 #   make portable       portable edition (no installer), zipped for upload; see Build_instructions.md
 #   make sync-locale    make portable/Locale match Locale (make portable does it)
 #   make check-portable check that the committed portable/ folder matches Skins, Locale and Documents
+#   make skins-zip      zip the optional themes in Skins_3dc (release and update upload it)
 #   make keyboard       rewrite Documents/Keyboard.md (and its portable copy) from the source files
 #   make release        first release of this version: tag, push, create the GitHub release
 #   make update         refresh the release notes and uploaded zip of an existing release
@@ -39,8 +40,11 @@ SETUP_ZIP = installer/output/$(APP)V$(VERSION).setup.zip
 # The portable edition is zipped from the portable/ folder, see "portable" below.
 PORTABLE_DIR = portable
 PORTABLE_ZIP = $(PORTABLE_DIR)/$(APP)V$(VERSION).portable.zip
+# The optional themes (CA-126).  No version in the name, so the link in Skins_3dc/README.md,
+# .../releases/latest/download/Skins_3dc.zip, always finds the newest release's copy.
+SKINS_ZIP = installer/output/Skins_3dc.zip
 
-.PHONY: keyboard check-keyboard all version sync-version check check-exe installer install install_raw do_inst dist portable sync-locale check-portable stop release update retag re-release check-clean sha256 clean help
+.PHONY: skins-zip keyboard check-keyboard all version sync-version check check-exe installer install install_raw do_inst dist portable sync-locale check-portable stop release update retag re-release check-clean sha256 clean help
 
 all: help
 
@@ -58,6 +62,7 @@ help:
 	@echo "make release        first release of $(TAG): tag, push, GitHub release"
 	@echo "make update         refresh the notes and zip of an existing release"
 	@echo "make retag          move $(TAG) to HEAD;  make re-release = retag + update"
+	@echo "make skins-zip      zip the optional themes in Skins_3dc ($(SKINS_ZIP))"
 	@echo "make keyboard       rewrite Documents/Keyboard.md from the source files"
 	@echo "make clean          remove installer output"
 
@@ -120,6 +125,15 @@ do_inst: installer install
 dist: installer
 	zip -j $(SETUP_ZIP) $(SETUP)
 
+# Claude (CA-126): the optional themes in Skins_3dc (each .skn with its .png, plus the contact
+# sheet) zipped as one file, uploaded by "release" and "update" as its own download next to the
+# installer; it is not part of the installer.  The old zip is deleted first, so a theme removed
+# from the folder is not left behind in it.
+skins-zip:
+	@mkdir -p $(dir $(SKINS_ZIP))
+	rm -f $(SKINS_ZIP)
+	cd Skins_3dc && zip -q ../$(SKINS_ZIP) *.skn *.png contact_sheet.jpg
+
 # The portable edition: the contents of the portable/ folder, zipped.  portable/ is in git: a
 # clean installed program folder without the files that change with every version (and
 # without 7z.dll, which is large), and with a settings.path that holds just ".\".  The exe,
@@ -172,18 +186,18 @@ check-clean:
 # First release of a version: tag HEAD, push the tag, create the GitHub release with the notes
 # from CHANGELOG.md and the zipped installer.  Fails at "git tag" if the tag already exists;
 # use "make update" for that.  Needs the gh CLI, signed in.
-release: check-portable check-clean dist portable stop
+release: check-portable check-clean dist portable skins-zip stop
 	@echo Preparing GitHub release $(TAG)...
 	$(PYTHON) tools/release_notes.py $(VERSION) > temp_notes.md
 	git tag $(TAG)
 	git push origin $(TAG)
-	gh release create $(TAG) $(SETUP_ZIP) $(PORTABLE_ZIP) --title "$(TAG)" --notes-file temp_notes.md -R $(GH_REPO)
+	gh release create $(TAG) $(SETUP_ZIP) $(PORTABLE_ZIP) $(SKINS_ZIP) --title "$(TAG)" --notes-file temp_notes.md -R $(GH_REPO)
 	rm temp_notes.md
 	@echo Release $(TAG) uploaded to GitHub!
 
 # Refreshes an existing release: replaces the notes and (with --clobber) the uploaded zip; creates
 # the release if it does not exist yet.  Does not move the tag; see "retag".
-update: check-portable check-clean dist portable stop
+update: check-portable check-clean dist portable skins-zip stop
 	@echo Updating release $(TAG)...
 	$(PYTHON) tools/release_notes.py $(VERSION) > temp_notes.md
 	@if gh release view $(TAG) -R $(GH_REPO) >/dev/null 2>&1; then \
@@ -194,7 +208,7 @@ update: check-portable check-clean dist portable stop
 		gh release create $(TAG) --title "$(TAG)" --notes-file temp_notes.md -R $(GH_REPO); \
 	fi
 	rm temp_notes.md
-	gh release upload $(TAG) $(SETUP_ZIP) $(PORTABLE_ZIP) --clobber -R $(GH_REPO)
+	gh release upload $(TAG) $(SETUP_ZIP) $(PORTABLE_ZIP) $(SKINS_ZIP) --clobber -R $(GH_REPO)
 	@echo Release $(TAG) assets and notes updated on GitHub!
 
 # Recovery for "released, then committed more": force-moves the tag to HEAD and re-pushes.

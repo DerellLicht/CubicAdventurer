@@ -217,7 +217,9 @@ The program itself is built in the IDE. A `Makefile` handles the rest (GNU make 
 2. `make sync-version` writes that version into the project file.
 3. Rebuild in the IDE (Shift+F9). `make check` verifies the exe carries the version.
 4. `make dist` builds the Inno Setup installer and zips it (output in `installer\output\`).
-5. `make release` tags the release, pushes the tag and creates the GitHub release.
+5. `make release` tags the release, pushes the tag and creates the GitHub release. It uploads the
+   installer zip, the portable zip and `Skins_3dc.zip` (the optional themes, built by
+   `make skins-zip`; a separate download, not part of the installer).
 
 `make installer` (and so `make dist`) stops if `Documents\Keyboard.md` no longer matches the keys in
 the source: after changing a default hotkey in a `.dfm` file, or `tools\keyboard_fixed.md` (the keys

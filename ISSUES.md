@@ -32,6 +32,10 @@ Nice-to-have ideas, taken up when there is no bug list to work on.
   Makefile. Licensing: some schemes are not Derell's (JaSMiN's Jote/Win3000/Tutorial sets, others
   downloaded long ago); note their origin in `THIRD-PARTY-NOTICES.txt` or ship only schemes known to be
   his or free. Moved up to Wishlist on 2026-12-03: Derell is working on it now.
+  Done so far: the themes are in `Skins_3dc` with a README and contact sheet. Downloading single
+  files from GitHub's folder view saves its web page instead, so `make release`/`update` now also
+  upload `Skins_3dc.zip` (all themes, `make skins-zip`) as a separate release download, and the
+  README links to `releases/latest/download/Skins_3dc.zip` (works from the 1.10 release on).
 
 ## Deferred (not started)
 
