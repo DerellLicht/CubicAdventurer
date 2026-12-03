@@ -40,6 +40,13 @@ then copy your old `settings.xml`, `layout.xml` and `sessions.xml` into the sett
 The release page also offers a portable edition, `CubicAdventurerV<version>.portable.zip`. It needs no installation: unzip it into any folder, including one on a USB stick, and run `CubicAdventurer.exe`.  It keeps its settings (`settings.xml`, `layout.xml`, `sessions.xml` and so on) in the program's own folder and writes nothing to `%APPDATA%`, so the whole folder can be copied or moved as one.  To bring the settings of an installed copy along, close both programs and copy the files from
 `%APPDATA%\CubicAdventurer\` into the portable folder.
 
+## Extra themes
+
+Besides the themes that come with the program, about 65 more are available as a separate
+download: color schemes from the old *3D Color Changer* program, converted for CubicAdventurer.
+The [extra themes page](https://github.com/DerellLicht/CubicAdventurer/tree/master/Skins_3dc) has a
+contact sheet showing them all, and a link to download them in one zip file.
+
 ## License
 
 CubicAdventurer is licensed under the Mozilla Public License 1.1 (MPL 1.1); the original author is Marko Savolainen.  
@@ -50,6 +57,7 @@ The libraries built into the program, and their authors and licenses, are listed
 ## Documentation
 
 - [Tips and Tricks](https://github.com/DerellLicht/CubicAdventurer/blob/master/Documents/Tips_and_Tricks.md): bookmarks, sessions, the Workspace panel, toolbar buttons and hotkeys
+- [Keyboard shortcuts](https://github.com/DerellLicht/CubicAdventurer/blob/master/Documents/Keyboard.md): every default key, in one list
 - [Build instructions](https://github.com/DerellLicht/CubicAdventurer/blob/master/Build_instructions.md), if you want to build it yourself or fork it
 
 ## NOTE regarding project status
