@@ -51,11 +51,20 @@ type
     check_dblclick_switch: TCheckBox;
     check_exit: TCheckBox;
     check_multirow: TCheckBox;
+    group_startup: TSpTBXGroupBox;
+    radio_default: TRadioButton;
+    radio_lasttime: TRadioButton;
+    radio_session: TRadioButton;
+    combo_sessions: TComboBox;
+    check_multiwin: TCheckBox;
     procedure radio_newtab_1Click(Sender: TObject);
     procedure but_newtabClick(Sender: TObject);
     procedure check_multirowClick(Sender: TObject);
+    procedure radioClick(Sender: TObject);
+    procedure check_multiwinClick(Sender: TObject);
   private
     fNewTabNamespace: TNamespace;
+    procedure UpdateStartupControls;
     { Private declarations }
   public
     constructor Create(AOwner: TComponent); override;
@@ -70,7 +79,7 @@ type
 implementation
 
 uses
-  Main;
+  Main, CE_Sessions;
 
 {$R *.dfm}
 
@@ -115,6 +124,25 @@ var
   new_path: WideString;
   pidl: PItemIDList;
 begin
+  // Claude: On Startup and Allow Multiple Windows came from Options > General (CA-120)
+  if radio_lasttime.Checked then
+  begin
+    MainForm.Settings.StartupType:= stLastSession;
+  end
+  else if radio_session.Checked then
+  begin
+    MainForm.Settings.StartupType:= stSession;
+  end
+  else
+  begin
+    MainForm.Settings.StartupType:= stNormal;
+  end;
+  if combo_sessions.ItemIndex > -1 then
+  begin
+    MainForm.Settings.AutoLoadSession:= combo_sessions.Items.Strings[combo_sessions.ItemIndex];
+  end;
+  MainForm.Settings.AllowMultipleWindows:= check_multiwin.Checked;
+
   if radio_newtab_2.Checked then
   MainForm.TabSet.Settings.NewTabType:= 2
   else if radio_newtab_3.Checked then
@@ -163,6 +191,33 @@ begin
   HandleChange(Sender);
 end;
 
+// Claude: On Startup radio buttons (moved here from Options > General, CA-120)
+procedure TCEOptionsPage_Tabs.radioClick(Sender: TObject);
+begin
+  HandleChange(Sender);
+  UpdateStartupControls;
+end;
+
+// Claude: Allow Multiple Windows also decides whether On Startup is used
+procedure TCEOptionsPage_Tabs.check_multiwinClick(Sender: TObject);
+begin
+  HandleChange(Sender);
+  UpdateStartupControls;
+end;
+
+// Claude: On Startup is greyed out while windows are managed as a group (CA-114),
+// which needs Allow Multiple Windows.  The box counts as shown, before Apply.
+procedure TCEOptionsPage_Tabs.UpdateStartupControls;
+var
+  usable: Boolean;
+begin
+  usable:= not GlobalSessions.GroupMode or not check_multiwin.Checked;
+  radio_default.Enabled:= usable;
+  radio_lasttime.Enabled:= usable;
+  radio_session.Enabled:= usable;
+  combo_sessions.Enabled:= usable and radio_session.Checked;
+end;
+
 // Claude: with tabs on multiple rows, tabs are always sized to their labels
 procedure TCEOptionsPage_Tabs.check_multirowClick(Sender: TObject);
 begin
@@ -196,6 +251,25 @@ var
   pidl: PItemIDList;
   i: Integer;
 begin
+  // Claude: On Startup (moved here from Options > General, CA-120)
+  combo_sessions.Clear;
+  for i:= 0 to GlobalSessions.Sessions.Count - 1 do
+  begin
+    combo_sessions.Items.Add(GlobalSessions.Sessions.Items[i].Name);
+  end;
+  case MainForm.Settings.StartupType of
+    stNormal: radio_default.Checked:= true;
+    stLastSession: radio_lasttime.Checked:= true;
+    stSession: radio_session.Checked:= true;
+  end;
+  ws:= MainForm.Settings.AutoLoadSession;
+  if ws <> '' then
+  begin
+    combo_sessions.ItemIndex:= combo_sessions.Items.IndexOf(ws);
+  end;
+  check_multiwin.Checked:= MainForm.Settings.AllowMultipleWindows;
+  UpdateStartupControls;
+
   // New tab type
   i:= MainForm.TabSet.Settings.NewTabType;
   case i of

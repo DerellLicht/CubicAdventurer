@@ -349,7 +349,7 @@ type
     fLeft: Integer;
     fMinimizeToTray: Boolean;
     fShowCmd: Integer;
-    fSingleInstance: Boolean;
+    fAllowMultipleWindows: Boolean;
     fStartInTray: Boolean;
     fStartupType: TCEStartupType;
     fTop: Integer;
@@ -429,7 +429,8 @@ type
     property ProxyUsername: String read GetProxyUsername write SetProxyUsername;
     property ShowTray: Boolean read GetShowTray write SetShowTray;
     property StartInTray: Boolean read fStartInTray write fStartInTray;
-    property SingleInstance: Boolean read fSingleInstance write fSingleInstance;
+    property AllowMultipleWindows: Boolean read fAllowMultipleWindows write
+        fAllowMultipleWindows;
     property StartupType: TCEStartupType read fStartupType write fStartupType;
     property UseProxy: Boolean read GetUseProxy write SetUseProxy;
     property UseSystemProxy: Boolean read GetUseSystemProxy write SetUseSystemProxy;
@@ -850,6 +851,15 @@ begin
     GlobalAppSettings.LoadFromResource(hInstance, 'DEFAULT_SETTINGS_DATA');
   finally
     GlobalFileViewSettings.EndUpdate(true);
+  end;
+  // Claude: up to 1.09 this setting was "Single Instance Only", stored as
+  // SingleInstance with the opposite meaning (CA-120).  Convert it once; the
+  // next save writes only AllowMultipleWindows.
+  if not GlobalAppSettings.HasStoredValue('MainForm', 'AllowMultipleWindows') and
+     GlobalAppSettings.HasStoredValue('MainForm', 'SingleInstance') then
+  begin
+    Settings.AllowMultipleWindows:= not StrToBoolDef(
+        GlobalAppSettings.GetStoredValue('MainForm', 'SingleInstance', 'True'), true);
   end;
   // "Start minimized to tray" only applies while the tray icon is shown,
   // otherwise there would be no way to bring the window back.
@@ -2229,7 +2239,7 @@ begin
   fMinimizeToTray:= false;
   fCloseToTray:= false;
   fStartInTray:= false;
-  fSingleInstance:= true; // one window at a time, as in 0.98 to 1.02
+  fAllowMultipleWindows:= false; // one window at a time, as in 0.98 to 1.02
   fExitOnLastTabClose:= false;
   fAutoCheckUpdates:= false;
   fWow64Enabled:= false;

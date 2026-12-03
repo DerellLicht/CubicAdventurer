@@ -2222,7 +2222,7 @@ end;
 
   Starts another copy of the program with "/session:<name>" (quoted, the name may
   contain spaces). The new process loads the session at startup; this window is
-  not touched. Only used while Single Instance Only is off (the menu is disabled
+  not touched. Only used while Allow Multiple Windows is on (the menu is disabled
   otherwise), so the new process does not hand its arguments to this window.
 -------------------------------------------------------------------------------}
 procedure OpenSessionInNewWindow(const AName: string);

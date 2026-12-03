@@ -83,7 +83,7 @@ var
 
 function GroupModeActive: Boolean;
 begin
-  Result:= assigned(MainForm) and not ReadOnlySettings and not IsSingleInstance
+  Result:= assigned(MainForm) and not ReadOnlySettings and MultipleWindowsAllowed
       and GlobalSessions.GroupMode;
 end;
 

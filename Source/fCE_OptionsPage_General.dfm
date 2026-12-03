@@ -1,62 +1,11 @@
 inherited CEOptionsPage_General: TCEOptionsPage_General
-  object group_startup: TSpTBXGroupBox
+  object TntGroupBox1: TSpTBXGroupBox
     Left = 16
     Top = 12
     Width = 201
-    Height = 129
-    Caption = 'On Startup'
-    TabOrder = 1
-    DesignSize = (
-      201
-      129)
-    object radio_default: TRadioButton
-      Left = 11
-      Top = 24
-      Width = 187
-      Height = 17
-      Anchors = [akLeft, akTop, akRight]
-      Caption = 'Open default tab'
-      TabOrder = 0
-      OnClick = radioClick
-    end
-    object radio_lasttime: TRadioButton
-      Left = 11
-      Top = 47
-      Width = 187
-      Height = 17
-      Anchors = [akLeft, akTop, akRight]
-      Caption = 'Continue from last time'
-      TabOrder = 1
-      OnClick = radioClick
-    end
-    object radio_session: TRadioButton
-      Left = 11
-      Top = 70
-      Width = 187
-      Height = 17
-      Anchors = [akLeft, akTop, akRight]
-      Caption = 'Load session'
-      TabOrder = 2
-      OnClick = radioClick
-    end
-    object combo_sessions: TComboBox
-      Left = 27
-      Top = 93
-      Width = 162
-      Height = 21
-      Style = csDropDownList
-      ItemHeight = 13
-      TabOrder = 3
-      OnChange = HandleChange
-    end
-  end
-  object TntGroupBox1: TSpTBXGroupBox
-    Left = 16
-    Top = 152
-    Width = 201
     Height = 121
     Caption = 'Tray Icon'
-    TabOrder = 2
+    TabOrder = 0
     DesignSize = (
       201
       121)
@@ -107,7 +56,7 @@ inherited CEOptionsPage_General: TCEOptionsPage_General
     Width = 192
     Height = 129
     Caption = 'Default File Manager'
-    TabOrder = 5
+    TabOrder = 2
     Visible = False
     object but_dfm_register: TButton
       Left = 16
@@ -134,7 +83,7 @@ inherited CEOptionsPage_General: TCEOptionsPage_General
     Width = 192
     Height = 17
     Caption = 'Show Default File Manager'
-    TabOrder = 4
+    TabOrder = 1
     OnClick = check_dfmClick
   end
   object label_dfm_warning: TSpTBXLabel
@@ -143,21 +92,12 @@ inherited CEOptionsPage_General: TCEOptionsPage_General
     Width = 192
     Height = 124
     AutoSize = False
-    Caption = 
+    Caption =
       'Experimental. Register makes CubicAdventurer the program Windows ' +
       'opens folders with. Only your own Windows account is changed. ' +
       'Unregister, or uninstalling the program, restores the old setting.' +
       #13#10#13#10 +
       'See the warnings about registry changes in the Tips and Tricks guide.'
     Wrapping = twWrap
-  end
-  object check_single: TCheckBox
-    Left = 16
-    Top = 303
-    Width = 409
-    Height = 17
-    Caption = 'Single Instance Only'
-    TabOrder = 3
-    OnClick = HandleChange
   end
 end

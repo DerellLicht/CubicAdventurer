@@ -32,16 +32,10 @@ uses
 
 type
   TCEOptionsPage_General = class(TCEOptionsCustomPage)
-    radio_default: TRadioButton;
-    group_startup: TSpTBXGroupBox;
-    radio_lasttime: TRadioButton;
-    radio_session: TRadioButton;
-    combo_sessions: TComboBox;
     check_tray_enable: TCheckBox;
     check_tray_minimize: TCheckBox;
     check_tray_close: TCheckBox;
     check_tray_start: TCheckBox;
-    check_single: TCheckBox;
     group_dfm: TSpTBXGroupBox;
     but_dfm_register: TButton;
     but_dfm_unregister: TButton;
@@ -49,14 +43,12 @@ type
     label_dfm_warning: TSpTBXLabel;
     TntGroupBox1: TSpTBXGroupBox;
     procedure HandleChange(Sender: TObject);
-    procedure radioClick(Sender: TObject);
     procedure check_dfmClick(Sender: TObject);
     procedure but_dfm_registerClick(Sender: TObject);
     procedure but_dfm_unregisterClick(Sender: TObject);
   private
     { Private declarations }
     function OwnerWindow: HWND;
-    procedure UpdateStartupControls;
   public
     constructor Create(AOwner: TComponent); override;
     class procedure GetPageInfo(out AName, ATitle, APath: WideString;
@@ -71,8 +63,7 @@ implementation
 {$R *.dfm}
 
 uses
-  Main, CE_Sessions, MPCommonUtilities, CE_FileUtils, CE_WideCompat,
-  CE_SessionGroup;
+  Main, MPCommonUtilities, CE_FileUtils, CE_WideCompat;
 
 {-------------------------------------------------------------------------------
   Create an instance of TCEOptionsPage_General
@@ -102,23 +93,12 @@ end;
 -------------------------------------------------------------------------------}
 procedure TCEOptionsPage_General.ApplySettings;
 begin
-  // On Startup
-  if radio_lasttime.Checked then
-  MainForm.Settings.StartupType:= stLastSession
-  else if radio_session.Checked then
-  MainForm.Settings.StartupType:= stSession
-  else
-  MainForm.Settings.StartupType:= stNormal;
-
-  if combo_sessions.ItemIndex > -1 then
-  MainForm.Settings.AutoLoadSession:= combo_sessions.Items.Strings[combo_sessions.ItemIndex];
+  // Claude: On Startup and Allow Multiple Windows moved to Options > Tabs (CA-120)
   // Tray Icon
   MainForm.Settings.ShowTray:= check_tray_enable.Checked;
   MainForm.Settings.MinimizeToTray:= check_tray_minimize.Checked;
   MainForm.Settings.CloseToTray:= check_tray_close.Checked;
   MainForm.Settings.StartInTray:= check_tray_start.Checked;
-  // Single Instance Only
-  MainForm.Settings.SingleInstance:= check_single.Checked;
 end;
 
 {-------------------------------------------------------------------------------
@@ -130,55 +110,18 @@ begin
   check_tray_minimize.Enabled:= check_tray_enable.Checked;
   check_tray_close.Enabled:= check_tray_enable.Checked;
   check_tray_start.Enabled:= check_tray_enable.Checked;
-  UpdateStartupControls;
-end;
-
-// Claude: On Startup is greyed out while windows are managed as a group (CA-114).
-// The Single Instance Only box counts as shown, before Apply.
-procedure TCEOptionsPage_General.UpdateStartupControls;
-var
-  usable: Boolean;
-begin
-  usable:= not GlobalSessions.GroupMode or check_single.Checked;
-  radio_default.Enabled:= usable;
-  radio_lasttime.Enabled:= usable;
-  radio_session.Enabled:= usable;
-  combo_sessions.Enabled:= usable and radio_session.Checked;
 end;
 
 {-------------------------------------------------------------------------------
   Refresh Settings
 -------------------------------------------------------------------------------}
 procedure TCEOptionsPage_General.RefreshSettings;
-var
-  i: Integer;
-  ws: WideString;
 begin
-  // On Startup
-  combo_sessions.Clear;
-  for i:= 0 to GlobalSessions.Sessions.Count - 1 do
-  begin
-    combo_sessions.Items.Add(GlobalSessions.Sessions.Items[i].Name);
-  end;
-
-  case MainForm.Settings.StartupType of
-    stNormal: radio_default.Checked:= true;
-    stLastSession: radio_lasttime.Checked:= true;
-    stSession: radio_session.Checked:= true;
-  end;
-
-  ws:= MainForm.Settings.AutoLoadSession;
-  if ws <> '' then
-  combo_sessions.ItemIndex:= combo_sessions.Items.IndexOf(ws);
-
   // Tray Icon
   check_tray_enable.Checked:= MainForm.Settings.ShowTray;
   check_tray_minimize.Checked:= MainForm.Settings.MinimizeToTray;
   check_tray_close.Checked:= MainForm.Settings.CloseToTray;
   check_tray_start.Checked:= MainForm.Settings.StartInTray;
-
-  // Single Instance Only
-  check_single.Checked:= MainForm.Settings.SingleInstance;
 
   // Default File Manager: the group is hidden every time the page is shown (this check box
   // is not a setting; it only guards the Register and Unregister buttons).
@@ -188,15 +131,6 @@ begin
   check_tray_minimize.Enabled:= check_tray_enable.Checked;
   check_tray_close.Enabled:= check_tray_enable.Checked;
   check_tray_start.Enabled:= check_tray_enable.Checked;
-  UpdateStartupControls;
-end;
-
-{-------------------------------------------------------------------------------
-  On Radio Click
--------------------------------------------------------------------------------}
-procedure TCEOptionsPage_General.radioClick(Sender: TObject);
-begin
-  HandleChange(Sender);
 end;
 
 {-------------------------------------------------------------------------------

@@ -4,6 +4,7 @@
 - Added: a theme (skin) can supply the file list colors, and Options > Display > File View > Display has "Use colors from theme" to turn that off
 - Added: Sessions > Manage Open Sessions as a Group closes all windows together and brings them back at the next start
 - Added: File > Close This Window Only closes one window of a managed group
+- Changed: On Startup and Single Instance Only moved to Options > Tabs; Single Instance Only is now Allow Multiple Windows (your setting is carried over)
 
 ## [1.09] - 2026-12-01
 - Added: Options > Tabs can show tabs on multiple rows

@@ -62,6 +62,7 @@ type
     function GetItems(Index: Integer): TCEAppSettingItem;
     procedure SetSaveDefaultsAlways(const Value: Boolean);
     procedure SetSaveDefaultsNever(const Value: Boolean);                                  
+    function FindStoredNode(ASection, AKey: String): TDOMNode;
   protected
     fItems: TObjectList;
   public
@@ -75,6 +76,9 @@ type
     procedure Clear;
     procedure Delete(Index: Integer);
     function FindItem(AName: String): TCEAppSettingItem;
+    function HasStoredValue(ASection, AKey: String): Boolean;
+    function GetStoredValue(ASection, AKey: String; ADefault: WideString):
+        WideString;
     function LoadFromFile(AFilePath: WideString): Boolean; virtual;
     function LoadFromResource(AInstance: Cardinal; AResName: String): Boolean;
         virtual;
@@ -203,6 +207,57 @@ begin
       Result:= item;
       break;
     end;
+  end;
+end;
+
+// Claude: the child of AParent named AName, or nil.  (TDOMNode.FindNode in this
+// fcl-xml copy always returns nil, so the children are walked here.)
+function FindChildNode(AParent: TDOMNode; AName: String): TDOMNode;
+begin
+  Result:= nil;
+  if assigned(AParent) then
+  begin
+    Result:= AParent.FirstChild;
+    while assigned(Result) and (CompareText(Result.NodeName, AName) <> 0) do
+    begin
+      Result:= Result.NextSibling;
+    end;
+  end;
+end;
+
+// Claude: the node of key AKey in section ASection of the file loaded last,
+// or nil.  Lets the program read a key that is no longer a property (a renamed
+// setting) before the next save drops it.
+function TCEAppSettings.FindStoredNode(ASection, AKey: String): TDOMNode;
+begin
+  Result:= nil;
+  if assigned(fXML) and assigned(fXML.DocumentElement) then
+  begin
+    Result:= FindChildNode(FindChildNode(fXML.DocumentElement, ASection), AKey);
+  end;
+end;
+
+// Claude: is key AKey of section ASection in the file loaded last?
+function TCEAppSettings.HasStoredValue(ASection, AKey: String): Boolean;
+begin
+  Result:= assigned(FindStoredNode(ASection, AKey));
+end;
+
+// Claude: text of key AKey of section ASection in the file loaded last, or
+// ADefault when it is not there.
+function TCEAppSettings.GetStoredValue(ASection, AKey: String; ADefault:
+    WideString): WideString;
+var
+  node: TDOMNode;
+begin
+  node:= FindStoredNode(ASection, AKey);
+  if assigned(node) then
+  begin
+    Result:= node.TextContent;
+  end
+  else
+  begin
+    Result:= ADefault;
   end;
 end;
 

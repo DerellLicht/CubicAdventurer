@@ -25,7 +25,7 @@ It explains the features that are easy to miss.
 
 - **One window, or several.** By default only one window runs: starting CubicAdventurer again
   (from the Start Menu, for example) brings the existing window forward. To allow more than one,
-  untick **Options > General > Single Instance Only**, then use **File > New Window** or start
+  tick **Options > Tabs > Allow Multiple Windows**, then use **File > New Window** or start
   the program again. All windows share the same settings files, so the window you close last
   writes them last and its settings win. **Do not change Options while more than one window is
   open.** Saved sessions and History are the exception: each window merges in what the others
@@ -141,7 +141,7 @@ Each item is listed as **Tabs saved at** with the date and time.
 History is for tabs that are *not* part of a saved session. While a saved session is active,
 exiting adds nothing to History; the program remembers the session's name instead.
 
-**Start with your tabs back**: Tools > Options > General > **On Startup** (not used while
+**Start with your tabs back**: Tools > Options > Tabs > **On Startup** (not used while
 [open sessions are managed as a group](#managing-open-sessions-as-a-group)):
 - **Open default tab**: the normal start.
 - **Continue from last time**: if a saved session was active when you closed the program, that
@@ -158,7 +158,7 @@ Note: a session holds only your open **tabs**.
 This is for working with the same few windows every day, for example three windows, each with its
 own session (version 1.10 and later). To turn it on, tick
 **Sessions > Manage Open Sessions as a Group**. It is one setting for all windows. It is greyed out
-while **Single Instance Only** is ticked.
+while **Allow Multiple Windows** (Tools > Options > Tabs) is not ticked.
 
 **While it is on, closing one window closes them all.** That includes the window's X button,
 **File > Exit**, **File > Exit All** and the taskbar's **Close all windows**. (With **Close to
@@ -170,7 +170,7 @@ Start it normally for this, without a folder name or other switch.
 - **To close just one window**, use **File > Close This Window Only**. That window is no longer in
   the group the next time it is saved. If it is the only window, this works like **Exit**.
 - **To add a window**, just open it. Every window that is open when the group is closed is saved.
-- **On Startup** (Tools > Options > General) is not used, so it is greyed out.
+- **On Startup** (Tools > Options > Tabs) is not used, so it is greyed out.
 - **Closing the last tab** of a window always opens a new one. **Exit program when last tab is
   closed** is not used.
 - **Saved sessions are saved as before.** With **Save Session Changes Automatically** off, a window
@@ -251,8 +251,9 @@ In **typing** mode it is an ordinary text box.
 
 - **Open new tab as**: what a new tab shows (a copy of the active tab, the Desktop, or a folder you
   choose with **Custom...**).
-- **Reuse already open tabs**: when you open a folder that is already open in a tab, that tab is
-  selected instead of opening a second one.
+- **Switch to an existing tab instead of opening a duplicate**: when you open a folder in a new
+  tab (middle-click, the Folders panel, a bookmark, or a folder sent from outside the program) and
+  a tab already shows that folder, that tab is selected instead. **New Tab** is not affected.
 - **Exit program when last tab is closed**: with this off, closing the last tab simply opens a new
   one, so the window is never empty. With it on, closing the last tab exits the program.
 - **Fit tabs to labels**: ticked, each tab is only as wide as its name. Cleared, the tabs stretch

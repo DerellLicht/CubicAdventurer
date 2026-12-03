@@ -1,19 +1,69 @@
 inherited CEOptionsPage_Tabs: TCEOptionsPage_Tabs
-  object NewTabGroup: TSpTBXGroupBox
+  object group_startup: TSpTBXGroupBox
     Left = 16
-    Top = 16
-    Width = 409
-    Height = 121
-    Anchors = [akLeft, akTop, akRight]
-    Caption = 'Open new tab as'
+    Top = 8
+    Width = 201
+    Height = 122
+    Caption = 'On Startup'
     TabOrder = 0
     DesignSize = (
-      409
-      121)
+      201
+      122)
+    object radio_default: TRadioButton
+      Left = 11
+      Top = 24
+      Width = 187
+      Height = 17
+      Anchors = [akLeft, akTop, akRight]
+      Caption = 'Open default tab'
+      TabOrder = 0
+      OnClick = radioClick
+    end
+    object radio_lasttime: TRadioButton
+      Left = 11
+      Top = 47
+      Width = 187
+      Height = 17
+      Anchors = [akLeft, akTop, akRight]
+      Caption = 'Continue from last time'
+      TabOrder = 1
+      OnClick = radioClick
+    end
+    object radio_session: TRadioButton
+      Left = 11
+      Top = 70
+      Width = 187
+      Height = 17
+      Anchors = [akLeft, akTop, akRight]
+      Caption = 'Load session'
+      TabOrder = 2
+      OnClick = radioClick
+    end
+    object combo_sessions: TComboBox
+      Left = 27
+      Top = 93
+      Width = 162
+      Height = 21
+      Style = csDropDownList
+      ItemHeight = 13
+      TabOrder = 3
+      OnChange = HandleChange
+    end
+  end
+  object NewTabGroup: TSpTBXGroupBox
+    Left = 233
+    Top = 8
+    Width = 192
+    Height = 122
+    Caption = 'Open new tab as'
+    TabOrder = 1
+    DesignSize = (
+      192
+      122)
     object radio_newtab_1: TRadioButton
       Left = 8
       Top = 24
-      Width = 398
+      Width = 181
       Height = 17
       Anchors = [akLeft, akTop, akRight]
       Caption = 'Copy of active tab'
@@ -25,7 +75,7 @@ inherited CEOptionsPage_Tabs: TCEOptionsPage_Tabs
     object radio_newtab_2: TRadioButton
       Left = 8
       Top = 47
-      Width = 398
+      Width = 181
       Height = 17
       Anchors = [akLeft, akTop, akRight]
       Caption = 'Desktop'
@@ -35,7 +85,7 @@ inherited CEOptionsPage_Tabs: TCEOptionsPage_Tabs
     object radio_newtab_3: TRadioButton
       Left = 8
       Top = 70
-      Width = 398
+      Width = 181
       Height = 17
       Anchors = [akLeft, akTop, akRight]
       Caption = 'Custom...'
@@ -44,8 +94,8 @@ inherited CEOptionsPage_Tabs: TCEOptionsPage_Tabs
     end
     object edit_newtab: TEdit
       Left = 8
-      Top = 91
-      Width = 320
+      Top = 93
+      Width = 110
       Height = 21
       Anchors = [akLeft, akTop, akRight]
       Enabled = False
@@ -53,9 +103,9 @@ inherited CEOptionsPage_Tabs: TCEOptionsPage_Tabs
       OnChange = HandleChange
     end
     object but_newtab: TButton
-      Left = 334
-      Top = 91
-      Width = 66
+      Left = 122
+      Top = 93
+      Width = 62
       Height = 21
       Anchors = [akTop, akRight]
       Caption = 'Browse...'
@@ -64,76 +114,85 @@ inherited CEOptionsPage_Tabs: TCEOptionsPage_Tabs
       OnClick = but_newtabClick
     end
   end
+  object check_multiwin: TCheckBox
+    Left = 16
+    Top = 140
+    Width = 409
+    Height = 17
+    Caption = 'Allow Multiple Windows'
+    TabOrder = 2
+    OnClick = check_multiwinClick
+  end
   object check_newtab_switch: TCheckBox
     Left = 16
-    Top = 152
-    Width = 406
+    Top = 162
+    Width = 409
     Height = 17
-    Caption = 'Switch to a new tab immediately'
-    TabOrder = 1
+    Caption = 'New Tab command: switch to the new tab'
+    TabOrder = 3
     OnClick = HandleChange
   end
   object check_opentab_switch: TCheckBox
     Left = 16
-    Top = 175
-    Width = 406
+    Top = 184
+    Width = 409
     Height = 17
-    Caption = 'When I open folder/file in a new tab, switch to it immediately '
-    TabOrder = 2
+    Caption = 'Opening a folder or file in a new tab: switch to it'
+    TabOrder = 4
     OnClick = HandleChange
   end
   object check_reusetabs_switch: TCheckBox
     Left = 16
-    Top = 198
+    Top = 206
     Width = 409
     Height = 17
-    Caption = 'Reuse already open tabs'
-    TabOrder = 3
+    Caption = 'Switch to an existing tab instead of opening a duplicate'
+    TabOrder = 5
     OnClick = HandleChange
   end
   object check_nexttocur_switch: TCheckBox
     Left = 16
-    Top = 221
+    Top = 228
     Width = 409
     Height = 17
     Caption = 'Open new tab next to current'
-    TabOrder = 4
+    TabOrder = 6
     OnClick = HandleChange
   end
   object check_autofit_switch: TCheckBox
     Left = 16
-    Top = 244
+    Top = 250
     Width = 409
     Height = 17
     Caption = 'Fit tabs to labels'
-    TabOrder = 5
+    TabOrder = 7
     OnClick = HandleChange
   end
   object check_multirow: TCheckBox
     Left = 16
-    Top = 267
+    Top = 272
     Width = 409
     Height = 17
     Caption = 'Show tabs on multiple rows'
-    TabOrder = 6
+    TabOrder = 8
     OnClick = check_multirowClick
   end
   object check_dblclick_switch: TCheckBox
     Left = 16
-    Top = 290
+    Top = 294
     Width = 409
     Height = 17
     Caption = 'Close tab on double click'
-    TabOrder = 7
+    TabOrder = 9
     OnClick = HandleChange
   end
   object check_exit: TCheckBox
     Left = 16
-    Top = 313
+    Top = 316
     Width = 409
     Height = 17
     Caption = 'Exit program when last tab is closed'
-    TabOrder = 8
+    TabOrder = 10
     OnClick = HandleChange
   end
 end

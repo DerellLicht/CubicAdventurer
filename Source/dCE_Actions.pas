@@ -309,7 +309,7 @@ function OpenFolderInTab(Sender: TObject; FilePath: WideString; SelectTab:
     Boolean = true; ActivateApp: Boolean = false; ForceNewTab: Boolean = false;
     PaneNumber: Integer = 0): TCESpTabItem; overload;
 
-function IsSingleInstance: Boolean;
+function MultipleWindowsAllowed: Boolean;
 
 procedure ExecuteQuickOptionsCategory(ActionID: Integer);
 
@@ -524,7 +524,7 @@ begin
     end;
     103: begin
       // New Window: start another copy of the program.  The action is enabled only while
-      // Single Instance Only is off (see UpdateGeneralCategory), so the new process is
+      // Allow Multiple Windows is on (see UpdateGeneralCategory), so the new process is
       // not sent to this window.
       ExecShellEx(ParamStr(0), '', '', SW_SHOWNORMAL, false, false, true);
     end;
@@ -551,8 +551,8 @@ begin
   TargetAction.Enabled:= true;
   case ActionID of
     // New Window only makes sense when more than one window is allowed
-    103: TargetAction.Enabled:= not IsSingleInstance;
-    105: TargetAction.Enabled:= not IsSingleInstance;
+    103: TargetAction.Enabled:= MultipleWindowsAllowed;
+    105: TargetAction.Enabled:= MultipleWindowsAllowed;
     // without group management, Exit already closes only this window
     106: TargetAction.Enabled:= GroupModeActive;
   end;
@@ -1392,8 +1392,8 @@ begin
   // Claude: session groups need more than one window (CA-114)
   if ActionID = 862 then
   begin
-    TargetAction.Enabled:= not IsSingleInstance;
-    TargetAction.Checked:= GlobalSessions.GroupMode and not IsSingleInstance;
+    TargetAction.Enabled:= MultipleWindowsAllowed;
+    TargetAction.Checked:= GlobalSessions.GroupMode and MultipleWindowsAllowed;
   end;
   if (ActionID = 857) or (ActionID = 858) then
   begin
@@ -1403,7 +1403,7 @@ begin
   // Open in New Window only makes sense when more than one window is allowed
   if ActionID = 859 then
   begin
-    TargetAction.Enabled:= not IsSingleInstance;
+    TargetAction.Enabled:= MultipleWindowsAllowed;
   end;
 end;
 
@@ -1582,18 +1582,18 @@ begin
 end;
 
 {*------------------------------------------------------------------------------
-  Handle Is Single Instance query
+  May more than one window run?
 -------------------------------------------------------------------------------}
-function IsSingleInstance: Boolean;
+function MultipleWindowsAllowed: Boolean;
 begin
-  // Options > General > Single Instance Only (on by default): a second start brings the
-  // running window forward.  When it is off, every start opens its own window.  The windows
-  // share one set of settings files, so the last window closed writes them last.
-  // Before the main form and its settings exist the default (single) applies.
-  Result:= true;
+  // Options > Tabs > Allow Multiple Windows (off by default): when off, a second start
+  // brings the running window forward.  When on, every start opens its own window.  The
+  // windows share one set of settings files, so the last window closed writes them last.
+  // Before the main form and its settings exist the default (one window) applies.
+  Result:= false;
   if assigned(MainForm) and assigned(MainForm.Settings) then
   begin
-    Result:= MainForm.Settings.SingleInstance;
+    Result:= MainForm.Settings.AllowMultipleWindows;
   end;
 end;
 
@@ -1811,7 +1811,7 @@ begin
   case msg.Msg of
     // Single instance question
     WM_SingleInstance: begin
-      if ((GetTickCount - fDisableSingleInstanceTemporarily) > 30000) and IsSingleInstance then
+      if ((GetTickCount - fDisableSingleInstanceTemporarily) > 30000) and not MultipleWindowsAllowed then
       Msg.Result:= 0
       else
       Msg.Result:= -1;

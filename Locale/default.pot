@@ -2924,3 +2924,19 @@ msgstr ""
 #: fCE_PoEditor.pas
 msgid "A translation with this name already exists. It will be opened; nothing was overwritten."
 msgstr ""
+
+#: fCE_OptionsPage_Tabs.dfm
+msgid "Allow Multiple Windows"
+msgstr ""
+
+#: fCE_OptionsPage_Tabs.dfm
+msgid "New Tab command: switch to the new tab"
+msgstr ""
+
+#: fCE_OptionsPage_Tabs.dfm
+msgid "Opening a folder or file in a new tab: switch to it"
+msgstr ""
+
+#: fCE_OptionsPage_Tabs.dfm
+msgid "Switch to an existing tab instead of opening a duplicate"
+msgstr ""
