@@ -6,10 +6,10 @@ once confirmed. When an item is fixed, dropped or closed, move it to `HISTORY.md
 first, with how it ended) and describe the fix in `CHANGELOG.md`.
 
 Entry format: `CA-nnn  [bug|feature|task]  short title`, then a few lines of detail.
-Numbers are never reused (highest used so far: CA-126). The exception is CA-051 to CA-059,
+Numbers are never reused (highest used so far: CA-127). The exception is CA-051 to CA-059,
 which were reused before 2026-10-30; `HISTORY.md` labels those.
 
-Last updated: 2026-12-02 (version 1.10 in progress).
+Last updated: 2026-12-03 (version 1.10 in progress).
 
 ## Open bugs and gaps
 
@@ -67,6 +67,51 @@ Nice-to-have ideas, taken up when there is no bug list to work on.
 
 ## Deferred (not started)
 
+- **CA-127 [feature] 64-bit (Win64) build** (user request, 2026-12-03; reopens CA-021, dropped
+  2026-11-11). CA is a 32-bit program; it runs on 64-bit Windows, and Derell considers 32-bit enough
+  for his own use. Not scheduled. Notes for anyone who wants to take it on:
+  - **What a user would gain.** A 32-bit program can only load 32-bit shell extensions, so right-click
+    menu entries and icon overlays installed only in 64-bit form (common today) are missing from CA's
+    file lists. A 32-bit program also gets Windows' redirected view of `C:\Windows\System32` (it shows
+    `SysWOW64`); CA has a setting for this, but it is switched off in code (`Main.pas`, Wow64Enabled).
+    Memory use is not a reason: CA is far below the 32-bit limit. A 64-bit build would not fix the
+    display scaling problems; that is CA-022.
+  - **Toolchain.** The project has a Win64 platform entry, disabled (`CubicAdventurer.dproj`). Delphi 13
+    Community Edition is expected to include the Win64 compiler; confirm with Project > Target
+    Platforms > Add.
+  - **Libraries (the main work).** Every library in `Build_instructions.md` has to be built and installed
+    a second time for Win64, with its own Win64 library paths. JCL and JVCL are the big job: in the
+    Community Edition they are built by hand in the IDE (JVCL is about 3 million lines). Toolbar2000
+    needs its patch step again. All of these libraries are believed to support Win64 in their current
+    versions, but none has been tried here. The patched copies in `Source/Components` (Mustangpeak,
+    fcl-xml, DirectX headers, CubicCore, SpSkins, FindFile) must compile too; a quick search found no
+    pointer-to-integer casts in them.
+  - **Code that breaks in 64-bit** (pointers are 8 bytes, Integer/Longint/Cardinal stay 4). Found by
+    search on 2026-12-03, not a complete list; the compiler's truncation warnings will show the rest:
+    - `CE_Classes.pas` and `dCE_Input.pas` replace a window procedure with `SetWindowLong`/`GetWindowLong`
+      and `Longint(...)`; must become `SetWindowLongPtr`/`GetWindowLongPtr` with `LONG_PTR`, or the
+      program crashes.
+    - `fCV_SumatraPDF.pas` passes `Longint(Self)` and `Longint(@fBookmarksWindow)` as the `LPARAM` of
+      `EnumWindows`/`EnumChildWindows`; use `LPARAM(...)`.
+    - `WMPLib_TLB.pas` (generated Windows Media Player type library) computes an offset with
+      `Cardinal(@...) - Cardinal(Self)`; regenerate the unit or use `NativeUInt`.
+    - About 14 places store something in a control's `Tag` through an `Integer(...)` cast; check
+      each one that holds a pointer or object (`Tag` itself is already pointer-sized).
+    - No inline assembler is used in live code (`ControlResizeBugFix.pas` has some, but it is
+      commented out of the project).
+  - **7-Zip.** The shipped `7z.dll` is 32-bit; a 64-bit build needs the 64-bit `7z.dll` from the same
+    7-Zip version (the archive view loads it from the program folder).
+  - **Media preview.** The Quick View player uses Windows Media Player and DirectShow. Both exist in
+    64-bit Windows, but a user's extra codecs must also be installed in 64-bit form or some files will
+    not play in the 64-bit build.
+  - **Packaging.** A second installer (Inno Setup 64-bit mode, installs to `Program Files`, not
+    `Program Files (x86)`) and a second zip; `make dist`/`make release`, the Scoop manifest and
+    distribution site listings each need a 64-bit entry. Both builds would share the settings in
+    `%APPDATA%\CubicAdventurer`, which should be fine but must be tested.
+  - **Testing.** Every release would have to be tried in both builds.
+  - CA-021 was dropped "due to library conflicts", with no more detail recorded. Since the libraries
+    appear to support Win64, the real cost looks like the library rebuild, the packaging and the
+    doubled testing above.
 - **CA-126 [task] Optional skins folder** (Derell, 2026-12-02). Put the converted 3D Color Changer
   skins (`.skn` + `.png` pairs, made with `tools/SkinPreview`) that are not shipped in `Skins` into a
   separate repo folder (e.g. `Skins-extra`) with a README: a contact sheet of the pictures and how to
@@ -121,12 +166,7 @@ Nice-to-have ideas, taken up when there is no bug list to work on.
 
 ## Misc tasks
 
-- **CA-122 [task] Convert 3D Color Changer (.3dc) schemes into skins** (Derell, 2026-12-01).
-  `tools/3dc2skn.py` is written and tested on `tools/desert.3dc` (sample input); its output
-  `tools/desert.skn` has not been looked at in CA yet. The `.3dc` format (29 Windows colors, one
-  per line) is described in the script's header. To do: check `desert.skn` in Options > Display
-  (the picture is made automatically), tune the color roles if needed, then convert the rest of
-  Derell's schemes and move the wanted skins into `Skins`.
+(none at the moment)
 
 ## Maintenance (internal)
 

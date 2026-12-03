@@ -22,6 +22,16 @@ git, the commit messages, `CHANGELOG.md` and the saved chats of this project. No
   CA-060 on is unique.
 - CA-016 once held four unrelated items. It was split on 2026-10-27 (see that day).
 
+## 2026-12-03
+
+### CA-122 [task] Convert 3D Color Changer (.3dc) schemes into skins
+Opened 2026-12-01, closed 2026-12-03 (1.10, not yet released). Done; Derell marked it complete.
+`tools/3dc2skn.py` (db76fa0) converts the 29-color `.3dc` schemes into `.skn` skins; later the same day
+it learned `.3dl` scheme libraries and 31-color schemes. The converted `desert` skin was checked in CA and
+added to `Skins` (2245860); looking at it led to CA-123 (file list colors from the theme). The rest of
+Derell's schemes were converted with SkinPreview (CA-124: 64 skins, 6 duplicates skipped). The sample
+files `tools/desert.3dc`/`.skn` were removed in a9e5758. Publishing the unshipped skins is CA-126.
+
 ## 2026-12-02
 
 ### CA-124 [feature] SkinPreview converts .3dc/.3dl schemes too
@@ -421,7 +431,8 @@ docking have no Lazarus versions).
 ### CA-021 [feature] Win64 build
 Opened before 2026-10-23 (carried over from the old handoff list), closed 2026-11-11. Dropped.
 Derell (2026-11-11): will not be implemented, due to library conflicts. The ticket never said more than its
-title.
+title. Reopened as the deferred CA-127 on 2026-12-03 after a user asked for it; that ticket lists the
+obstacles.
 
 ### CA-016 [feature] Text editor: highlighter color settings
 Opened before 2026-10-27 (once part of a four-item "Text editor" ticket), closed 2026-11-11. Dropped.
