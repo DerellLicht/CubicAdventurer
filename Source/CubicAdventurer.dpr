@@ -27,7 +27,6 @@ program CubicAdventurer;
 
 uses
   // FastMM4,
-  // ControlResizeBugFix,
   // madExcept,
   // madLinkDisAsm,
   Forms,
