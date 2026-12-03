@@ -36,6 +36,10 @@ Nice-to-have ideas, taken up when there is no bug list to work on.
   files from GitHub's folder view saves its web page instead, so `make release`/`update` now also
   upload `Skins_3dc.zip` (all themes, `make skins-zip`) as a separate release download, and the
   README links to `releases/latest/download/Skins_3dc.zip` (works from the 1.10 release on).
+  Licensing decided 2026-12-03: 3D Color Changer was donation-ware, its help file taught users to
+  make schemes and said nothing about licensing them, so Derell treats the schemes as freeware; no
+  entry in THIRD-PARTY-NOTICES.txt. Original sites (customize.org, deskmod.com, skinnables.org,
+  deviantart, skinbase) not yet checked for terms; the Internet Archive may help later.
 
 ## Deferred (not started)
 
