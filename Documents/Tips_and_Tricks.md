@@ -280,9 +280,10 @@ to misread:
   like its view style, sorting and columns) and restores that the next time you open the folder.
   Cleared, one setting applies everywhere. The memory is kept in `perfolder.dat` in the settings
   folder (see below).
-- **Browse Zip Files**: cleared (the default), a `.zip` file is an ordinary file and opening it
-  launches whatever program is registered for zip files. Ticked, you browse inside the zip like a
-  folder, and zip files also show up as folders in the Folders panel.
+- **Zip files**: double-clicking a `.zip` file in the file list opens it with the program registered
+  for zip files, as in Windows Explorer. To look inside zip files, tick **Options > Display >
+  Folders > Show zip files as folders**: they then appear in the Folders panel, and clicking one
+  shows its contents in the current tab (right-click > **Open in New Tab** works too).
 - **Remember thumbnails**: saves thumbnails so they do not have to be redrawn every time.
   **Refresh** (F5) rebuilds them.
 

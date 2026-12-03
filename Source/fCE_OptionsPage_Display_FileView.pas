@@ -59,7 +59,6 @@ type
     TntPageControl1: TPageControl;
     sheet_options: TTabSheet;
     sheet_colors: TTabSheet;
-    check_browse_zip: TCheckBox;
     list_exts: TVirtualStringTree;
     but_add: TButton;
     but_delete: TButton;
@@ -237,7 +236,6 @@ begin
     GlobalFileViewSettings.SingleClickBrowse:= check_singleclick.Checked;
     GlobalFileViewSettings.PerFolderSettings:= check_perfolder.Checked;
     GlobalFileViewSettings.ShowGridLines:= check_gridlines.Checked;
-    GlobalFileViewSettings.BrowseZipFolders:= check_browse_zip.Checked;
     GlobalFileViewSettings.FileSizeFormat:= TVirtualFileSizeFormat(combo_sizeformat.ItemIndex);
     GlobalFileViewSettings.Thumbnails.UseStorage:= check_remember_thumbs.Checked;
     // these two used to live only on the View menu; the setters refresh
@@ -594,7 +592,6 @@ begin
   check_singleclick.Checked:= GlobalFileViewSettings.SingleClickBrowse;
   check_perfolder.Checked:= GlobalFileViewSettings.PerFolderSettings;
   check_gridlines.Checked:= GlobalFileViewSettings.ShowGridLines;
-  check_browse_zip.Checked:= GlobalFileViewSettings.BrowseZipFolders;
   combo_sizeformat.ItemIndex:= Ord(GlobalFileViewSettings.FileSizeFormat);
   check_remember_thumbs.Checked:= GlobalFileViewSettings.Thumbnails.UseStorage;
   check_hiddenfiles.Checked:= GlobalFileViewSettings.HiddenFiles;

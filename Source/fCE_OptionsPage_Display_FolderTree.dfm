@@ -31,7 +31,7 @@ inherited CE_OptionsPage_Display_FolderTree: TCE_OptionsPage_Display_FolderTree
     Top = 85
     Width = 401
     Height = 17
-    Caption = 'Show Zip files'
+    Caption = 'Show zip files as folders'
     TabOrder = 3
     OnClick = HandleChange
   end

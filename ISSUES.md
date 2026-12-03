@@ -6,7 +6,7 @@ once confirmed. When an item is fixed, dropped or closed, move it to `HISTORY.md
 first, with how it ended) and describe the fix in `CHANGELOG.md`.
 
 Entry format: `CA-nnn  [bug|feature|task]  short title`, then a few lines of detail.
-Numbers are never reused (highest used so far: CA-127). The exception is CA-051 to CA-059,
+Numbers are never reused (highest used so far: CA-128). The exception is CA-051 to CA-059,
 which were reused before 2026-10-30; `HISTORY.md` labels those.
 
 Last updated: 2026-12-03 (version 1.10 in progress).
@@ -17,7 +17,14 @@ Last updated: 2026-12-03 (version 1.10 in progress).
 
 ## Checks still owed
 
-(none at the moment)
+- **CA-128 [task] Test the single zip option** (implemented 2026-12-03). The two zip options (Folders
+  "Show Zip files", Fileview "Browse Zip Files") are now one: Options > Display > Folders > Show zip
+  files as folders. Check: with it ticked, zip files appear in the Folders panel and a single click
+  shows the zip's contents in the current tab (before, it stayed in the parent folder because the
+  file list's own zip option was off); folders inside the zip open normally; right-click > Open in
+  New Tab still works; double-clicking a zip in the file list opens the zip program, ticked or not.
+  With it cleared, no zip files in the Folders panel. A stored `BrowseZipFolders` value in the
+  FileView section of `settings.xml` is now ignored.
 
 ## Wishlist
 

@@ -2968,3 +2968,7 @@ msgstr ""
 #: CE_Sessions.pas
 msgid "Are you sure you want to delete every entry in Unsaved Tab History?"
 msgstr ""
+
+#: fCE_OptionsPage_Display_FolderTree.dfm
+msgid "Show zip files as folders"
+msgstr ""

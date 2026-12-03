@@ -205,7 +205,6 @@ type
     fSelectPreviousFolder: Boolean;
     fAutoSelectFirstItem: Boolean;
     fAutosizeListViewStyle: Boolean;
-    fBrowseZipFolders: Boolean;
     fCellSizes: TCECellSizeSettings;
     fCheckBoxSelection: Boolean;
     fColumns: TCEColumnSettings;
@@ -240,7 +239,6 @@ type
     procedure SetSelectPreviousFolder(const Value: Boolean);
     procedure SetAutoSelectFirstItem(const Value: Boolean);
     procedure SetAutosizeListViewStyle(const Value: Boolean);
-    procedure SetBrowseZipFolders(const Value: Boolean);
     procedure SetCheckBoxSelection(const Value: Boolean);
     procedure SetFileSizeFormat(const Value: TVirtualFileSizeFormat);
     procedure SetFolderUpOnDblClick(const Value: Boolean);
@@ -328,8 +326,6 @@ type
     property AutosizeListViewStyle: Boolean read fAutosizeListViewStyle write
         SetAutosizeListViewStyle;
     property BackgroundColor: TColor read fBackgroundColor write SetBackgroundColor;
-    property BrowseZipFolders: Boolean read fBrowseZipFolders write
-        SetBrowseZipFolders default false;
     property CellSizes: TCECellSizeSettings read fCellSizes write fCellSizes;
     property CheckBoxSelection: Boolean read fCheckBoxSelection write
         SetCheckBoxSelection;
@@ -614,10 +610,21 @@ end;
 -------------------------------------------------------------------------------}
 procedure TCEFileViewPage.GlobalPIDLChanged(Sender: TObject; NewPIDL:
     PItemIDList);
+var
+  opts: TVirtualEasyListviewOptions;
 begin
   fPathChanging:= true;
   FileView.Selection.ClearAll;
-  FileView.BrowseToByPIDL(NewPIDL);
+  // Claude: without eloBrowseExecuteZipFolder the library shows a zip file's
+  // parent folder instead of its contents. A zip clicked in the Folders panel
+  // must show its contents, so the option is on for this one request (CA-128).
+  opts:= FileView.Options;
+  FileView.Options:= opts + [eloBrowseExecuteZipFolder];
+  try
+    FileView.BrowseToByPIDL(NewPIDL);
+  finally
+    FileView.Options:= opts;
+  end;
   if FileView.Selection.First <> nil then
   FileView.Selection.First.MakeVisible(emvMiddle);
 end;
@@ -1314,7 +1321,6 @@ begin
   fRememberInnerToolbarLayout:= true;
   fInfoBarSize:= 3;
   fShowInfoTips:= true;
-  fBrowseZipFolders:= false;
   fSingleClickBrowse:= false;
   fFileSizeFormat:= vfsfDefault;
   fArrowBrowse:= true;
@@ -1539,7 +1545,9 @@ begin
 
     // ==== Options ====
       options:= fileView.Options;
-      if fBrowseZipFolders then Include(options, eloBrowseExecuteZipFolder) else Exclude(options, eloBrowseExecuteZipFolder);
+      // Claude: a double-click on a zip file opens it with its program, as in Explorer
+      // (CA-128). Zip contents are shown through the Folders panel, see GlobalPIDLChanged.
+      Exclude(options, eloBrowseExecuteZipFolder);
       if fThreadedImages then Include(options, eloThreadedImages) else Exclude(options, eloThreadedImages);
       if fThreadedEnumeration then Include(options, eloThreadedEnumeration) else Exclude(options, eloThreadedEnumeration);
       if fThreadedDetails then Include(options, eloThreadedDetails) else Exclude(options, eloThreadedDetails);
@@ -2138,15 +2146,6 @@ end;
 procedure TCEFileViewSettings.SetBackgroundColor(const Value: TColor);
 begin
   fBackgroundColor:= Value;
-  SendChanges;
-end;
-
-{-------------------------------------------------------------------------------
-  Set BrowseZipFolders
--------------------------------------------------------------------------------}
-procedure TCEFileViewSettings.SetBrowseZipFolders(const Value: Boolean);
-begin
-  fBrowseZipFolders:= Value;
   SendChanges;
 end;
 

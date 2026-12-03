@@ -71,18 +71,9 @@ inherited CE_OptionsPage_Display_FileView: TCE_OptionsPage_Display_FileView
         TabOrder = 6
         OnClick = HandleChange
       end
-      object check_browse_zip: TCheckBox
-        Left = 16
-        Top = 144
-        Width = 401
-        Height = 17
-        Caption = 'Browse Zip Files'
-        TabOrder = 7
-        OnClick = HandleChange
-      end
       object check_remember_thumbs: TCheckBox
         Left = 16
-        Top = 163
+        Top = 144
         Width = 401
         Height = 17
         Caption = 'Remember thumbnails'
@@ -91,7 +82,7 @@ inherited CE_OptionsPage_Display_FileView: TCE_OptionsPage_Display_FileView
       end
       object check_hiddenfiles: TCheckBox
         Left = 16
-        Top = 182
+        Top = 163
         Width = 401
         Height = 17
         Caption = 'Show hidden files'
@@ -100,7 +91,7 @@ inherited CE_OptionsPage_Display_FileView: TCE_OptionsPage_Display_FileView
       end
       object check_showext: TCheckBox
         Left = 16
-        Top = 201
+        Top = 182
         Width = 401
         Height = 17
         Caption = 'Show file extensions'
