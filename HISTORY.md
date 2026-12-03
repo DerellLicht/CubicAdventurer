@@ -24,6 +24,14 @@ git, the commit messages, `CHANGELOG.md` and the saved chats of this project. No
 
 ## 2026-12-03
 
+### CA-117 [task] Remove unused source files
+Opened 2026-11-30, closed 2026-12-03 (1.10, not yet released). Done.
+Twelve files no unit, project file or package used, except each other: `CE_AppStorage`, `CE_PaneHost`,
+`CE_SettingsIntf`, `CE_SettingsStorage`, `ControlResizeBugFix` (plus its commented-out `.dpr` line),
+`dCE_Settings` (`.pas` and `.dfm`), CubicCore `ccConsts`, `ccLog`, `ccPlugins`, `ccTimers`, fcl-xml
+`XMLConf`. Removed on branch `ca117-remove-unused` (3bd9cc8); Derell's build was clean, then it was
+merged into master and the branch deleted. Restore from 3bd9cc8's parent if ever needed.
+
 ### CA-128 [task] Test the single zip option
 Opened 2026-12-03, closed 2026-12-03 (1.10, not yet released). Done; Derell tested it ("working properly").
 Two unlinked options (Folders "Show Zip files", Fileview "Browse Zip Files") became one, Options >

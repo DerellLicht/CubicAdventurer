@@ -29,15 +29,6 @@ Nice-to-have ideas, taken up when there is no bug list to work on.
   uselessness. Idea: a reasonable minimum width, with the scroll arrows once the tabs no longer
   fit. This means changing the scroll-arrow code in `CE_SpTabBar.pas`. Low priority: ticking "Fit
   tabs to labels" or using multiple rows avoids it.
-- **CA-117 [task] Remove unused source files** (Derell, 2026-11-30: for later, when no live code
-  changes are in progress). Found by following `uses` clauses from `CubicAdventurer.dpr`; not yet
-  checked by building without them. Do the removal on a separate branch, then rebuild both CA and
-  `CE_Design.dpk`.
-  - In `Source`: `CE_AppStorage`, `CE_PaneHost`, `CE_SettingsIntf`, `CE_SettingsStorage`,
-    `ControlResizeBugFix`, `dCE_Settings` (`.pas`, plus any `.dfm`).
-  - Under `Source/Components`: `CubicCore/ccConsts`, `ccLog`, `ccPlugins`, `ccTimers`, and
-    `fcl-xml/XMLConf`.
-  - Keep `CE_ActionsReg` and `CE_ToolbarReg`: CA does not use them, but `CE_Design.dpk` does.
 
 ## Deferred (not started)
 
