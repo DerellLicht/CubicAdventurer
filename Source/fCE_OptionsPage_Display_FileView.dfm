@@ -49,7 +49,7 @@ inherited CE_OptionsPage_Display_FileView: TCE_OptionsPage_Display_FileView
         Top = 87
         Width = 401
         Height = 17
-        Caption = 'Show InfoTips'
+        Caption = 'Show Tooltips'
         TabOrder = 4
         OnClick = HandleChange
       end

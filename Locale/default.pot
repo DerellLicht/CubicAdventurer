@@ -2972,3 +2972,7 @@ msgstr ""
 #: fCE_OptionsPage_Display_FolderTree.dfm
 msgid "Show zip files as folders"
 msgstr ""
+
+#: fCE_OptionsPage_Display_FileView.dfm
+msgid "Show Tooltips"
+msgstr ""
