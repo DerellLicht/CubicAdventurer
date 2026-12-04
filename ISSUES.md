@@ -6,14 +6,35 @@ once confirmed. When an item is fixed, dropped or closed, move it to `HISTORY.md
 first, with how it ended) and describe the fix in `CHANGELOG.md`.
 
 Entry format: `CA-nnn  [bug|feature|task]  short title`, then a few lines of detail.
-Numbers are never reused (highest used so far: CA-130). The exception is CA-051 to CA-059,
+Numbers are never reused (highest used so far: CA-135). The exception is CA-051 to CA-059,
 which were reused before 2026-10-30; `HISTORY.md` labels those.
 
-Last updated: 2026-12-03 (version 1.10 in progress).
+Last updated: 2026-12-04 (version 1.11 in progress).
 
 ## Open bugs and gaps
 
-(none at the moment)
+Reported by email on 2026-12-04 by Nikita Leontiev (lead developer of Just Manager), against 1.10,
+with Spy++ and API Monitor evidence. Fix and test one at a time.
+
+- **CA-131 [bug] Drop target never calls `IAsyncOperation::EndOperation`.** Dropping on a file
+  panel from a source that supports asynchronous transfer: the drop runs asynchronously, but
+  `EndOperation` is never called, which the API contract requires
+  (learn.microsoft.com/en-us/windows/win32/shell/datascenarios). The source then never learns the
+  transfer finished (no cleanup, no delete after a move).
+- **CA-132 [bug] Delete key sometimes ignored after a drop.** Drop a file on a panel, select it,
+  press Delete: sometimes nothing is deleted. His logs show two `WM_KEYDOWN VK_DELETE` but only one
+  `IFileOperation::DeleteItems`, so one key press never reached the shell. Lead (unverified): the
+  focus and selection checks in `UpdateEditCategory` / `ExecuteEditCategory` (`dCE_Actions.pas`,
+  action 204). May be linked to CA-131.
+- **CA-133 [bug] Dragging out of a zip offers Link.** `dwOKEffects` is Copy|Move|Link (7) for items
+  inside a zip; Link is not supported there. Standard fix: take the allowed effects from
+  `IShellFolder::GetAttributesOf` (`SFGAO_CANCOPY`/`CANMOVE`/`CANLINK` equal the `DROPEFFECT` bits).
+- **CA-134 [bug] Move by drag out of a zip leaves the file in the archive.** Target returned Move
+  (2), but CA does not delete the original. For an unoptimized move the source must delete when
+  both the returned effect and `CFSTR_PERFORMEDDROPEFFECT` are `DROPEFFECT_MOVE`.
+- **CA-135 [bug] Cut and paste out of a zip leaves the file in the archive.** The source must
+  delete when the target sets `CFSTR_PASTESUCCEEDED` (with `CFSTR_PERFORMEDDROPEFFECT` = Move) on
+  the clipboard data object. Same mechanism as CA-134.
 
 ## Checks still owed
 
