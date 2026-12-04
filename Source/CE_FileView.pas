@@ -1371,21 +1371,34 @@ end;
 
 {-------------------------------------------------------------------------------
   SelectedFilesDelete
+  Claude (CA-132): the library refuses silently when its remembered answer for
+  an item is "cannot delete". A file still being written by a background copy
+  can be remembered that way; such items are asked again before deleting.
 -------------------------------------------------------------------------------}
 procedure TCEFileView.SelectedFilesDelete(ShiftKeyState: TExecuteVerbShift =
     evsCurrent);
 var
   Item: TExplorerItem;
   old_hints: Boolean;
+  NSA: TNamespaceArray;
+  i: Integer;
 begin
   Cursor := crHourglass;
   try
     Item := TExplorerItem(Selection.First);
     if Assigned(Item) then
     begin
+      NSA:= SelectedToNamespaceArray;
+      for i:= 0 to Length(NSA) - 1 do
+      begin
+        if not NSA[i].CanDelete then
+        begin
+          NSA[i].InvalidateCache;
+        end;
+      end;
       old_hints:= MainForm.ShowHint;
       MainForm.ShowHint:= false; // Cheap workaround for a bug. In XP, hint will bring CE on top of the delete confirmation window
-      Item.Namespace.Delete(MainForm, SelectedToNamespaceArray, ShiftKeyState);
+      Item.Namespace.Delete(MainForm, NSA, ShiftKeyState);
       MainForm.ShowHint:= old_hints;
     end;
   finally

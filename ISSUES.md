@@ -31,6 +31,10 @@ which stays open until the last one is fixed.
   `IFileOperation::DeleteItems`, so one key press never reached the shell. Lead (unverified): the
   focus and selection checks in `UpdateEditCategory` / `ExecuteEditCategory` (`dCE_Actions.pas`,
   action 204). May be linked to CA-131.
+  2026-12-04: not reproducible with Explorer as the source (10 tries; Explorer finishes the copy
+  during the drop). Nikita's source copies in the background, so a new file can be listed while still
+  being written. Candidate fix in 1.11: `TCEFileView.SelectedFilesDelete` asks Windows again for
+  items whose remembered answer is "cannot delete". Waiting for Nikita's retest with 1.11.
 - **CA-135 [bug] Cut and paste out of a zip leaves the file in the archive.** The source must
   delete when the target sets `CFSTR_PASTESUCCEEDED` (with `CFSTR_PERFORMEDDROPEFFECT` = Move) on
   the clipboard data object. Same mechanism as CA-134.
