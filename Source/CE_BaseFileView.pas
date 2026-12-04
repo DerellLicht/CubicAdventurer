@@ -248,7 +248,7 @@ begin
     for i:= 0 to Length(PIDLs) - 1 do
     begin
       // Claude: TEMPORARY: log the full path to the IDE's Event Log
-      if Succeeded(SHGetNameFromIDList(PIDLs[i], SIGDN_DESKTOPABSOLUTEPARSING, name)) then
+      if Succeeded(SHGetNameFromIDList(PIDLs[i], DWORD(SIGDN_DESKTOPABSOLUTEPARSING), name)) then
       begin
         OutputDebugString(PChar('CA delete: ' + string(name)));
         CoTaskMemFree(name);
