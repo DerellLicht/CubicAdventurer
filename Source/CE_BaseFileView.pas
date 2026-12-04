@@ -136,6 +136,8 @@ type
         AlphaBlender: TEasyAlphaBlender; var DoDefault: Boolean); override;
     procedure DoKeyAction(var CharCode: Word; var Shift: TShiftState; var
         DoDefault: Boolean); override;
+    procedure DoOLEDragStart(ADataObject: IDataObject; var AvailableEffects:
+        TCommonDropEffects; var AllowDrag: Boolean); override;
     procedure DoLetterSearch(ALetter: WideChar); virtual;
     function DoMouseWheel(Shift: TShiftState; WheelDelta: Integer; MousePos:
         TPoint): Boolean; override;
@@ -1128,6 +1130,41 @@ begin
   end
   else
     ThumbsManager.UseSubsampling:= OldSubSampling;
+end;
+
+{*------------------------------------------------------------------------------
+  Claude: offer only the drag effects every selected item supports (CA-133).
+  The library offers Copy, Move and Link for everything; items inside a zip
+  do not support Link. The shell's SFGAO_CANCOPY/CANMOVE/CANLINK attributes
+  are what Explorer uses for the same decision.
+-------------------------------------------------------------------------------}
+procedure TCECustomFileView.DoOLEDragStart(ADataObject: IDataObject; var
+    AvailableEffects: TCommonDropEffects; var AllowDrag: Boolean);
+var
+  NSA: TNamespaceArray;
+  i: Integer;
+begin
+  inherited;
+  if AllowDrag and (Selection.Count > 0) then
+  begin
+    NSA:= SelectedToNamespaceArray;
+    for i:= 0 to Length(NSA) - 1 do
+    begin
+      if not NSA[i].CanCopy then
+      begin
+        Exclude(AvailableEffects, cdeCopy);
+      end;
+      if not NSA[i].CanMove then
+      begin
+        Exclude(AvailableEffects, cdeMove);
+      end;
+      if not NSA[i].CanLink then
+      begin
+        Exclude(AvailableEffects, cdeLink);
+      end;
+    end;
+    AllowDrag:= AvailableEffects <> [];
+  end;
 end;
 
 {*------------------------------------------------------------------------------
