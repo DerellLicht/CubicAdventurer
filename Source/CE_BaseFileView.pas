@@ -137,6 +137,7 @@ type
         AlphaBlender: TEasyAlphaBlender; var DoDefault: Boolean); override;
     procedure DoKeyAction(var CharCode: Word; var Shift: TShiftState; var
         DoDefault: Boolean); override;
+    procedure DoClipboardCut(var MarkAsCut, Handled: Boolean); override;
     procedure DoOLEDragEnd(ADataObject: IDataObject; DragResult:
         TCommonOLEDragResult; ResultEffect: TCommonDropEffects; KeyStates:
         TCommonKeyStates); override;
@@ -221,6 +222,146 @@ implementation
 uses
   Main, CE_LanguageEngine, fCE_ColumnFormSpTBX, dCE_Actions, CE_FontFallback,
   CE_FileViewColors;
+
+{*------------------------------------------------------------------------------
+  Claude: delete shell items by absolute PIDL with IFileOperation, without a
+  confirmation (used to finish a move: CA-134 drag, CA-135 cut and paste).
+  Works for items that have no file path, such as zip contents.
+-------------------------------------------------------------------------------}
+procedure DeleteShellPIDLs(Owner: HWND; const PIDLs: array of PItemIDList);
+var
+  op: IFileOperation;
+  item: IShellItem;
+  i: Integer;
+begin
+  if (Length(PIDLs) > 0) and Succeeded(CoCreateInstance(CLSID_FileOperation, nil,
+     CLSCTX_ALL, IFileOperation, op)) then
+  begin
+    if Owner <> 0 then
+    begin
+      op.SetOwnerWindow(Owner);
+    end;
+    op.SetOperationFlags(FOF_NOCONFIRMATION or FOF_SILENT);
+    for i:= 0 to Length(PIDLs) - 1 do
+    begin
+      if Succeeded(SHCreateItemFromIDList(PIDLs[i], IShellItem, item)) then
+      begin
+        op.DeleteItem(item, nil);
+      end;
+    end;
+    op.PerformOperations;
+  end;
+end;
+
+{*------------------------------------------------------------------------------
+  Claude: read the DWORD held in an HGLOBAL medium (drop effect formats).
+-------------------------------------------------------------------------------}
+function MediumDWord(const Medium: TStgMedium; out Value: DWORD): Boolean;
+var
+  p: PDWORD;
+begin
+  Result:= False;
+  if (Medium.tymed = TYMED_HGLOBAL) and (Medium.hGlobal <> 0) then
+  begin
+    p:= GlobalLock(Medium.hGlobal);
+    if Assigned(p) then
+    begin
+      Value:= p^;
+      GlobalUnlock(Medium.hGlobal);
+      Result:= True;
+    end;
+  end;
+end;
+
+type
+  // Claude: clipboard object for a cut, so CA hears about "delete on paste" (CA-135).
+  // It wraps the shell's own data object and adds CFSTR_PREFERREDDROPEFFECT = Move.
+  TCECutDataObject = class(TVirtualEasyListviewDataObject)
+  private
+    fPIDLs: array of PItemIDList;
+    fPerformed: DWORD;
+  protected
+    function SetData(const formatetc: TFormatEtc; var medium: TStgMedium;
+        fRelease: BOOL): HResult; override;
+  public
+    constructor CreateCut(const NSA: TNamespaceArray);
+    destructor Destroy; override;
+  end;
+
+{*------------------------------------------------------------------------------
+  Claude: wrap the shell data object for NSA and remember the items' PIDLs.
+-------------------------------------------------------------------------------}
+constructor TCECutDataObject.CreateCut(const NSA: TNamespaceArray);
+var
+  i: Integer;
+begin
+  inherited Create;
+  fPerformed:= DROPEFFECT_NONE;
+  ShellDataObject:= NSA[0].DataObjectMulti(NSA);
+  SetLength(fPIDLs, Length(NSA));
+  for i:= 0 to Length(NSA) - 1 do
+  begin
+    fPIDLs[i]:= PIDLMgr.CopyPIDL(NSA[i].AbsolutePIDL);
+  end;
+end;
+
+{*------------------------------------------------------------------------------
+  Claude: free the remembered PIDLs.
+-------------------------------------------------------------------------------}
+destructor TCECutDataObject.Destroy;
+var
+  i: Integer;
+begin
+  for i:= 0 to Length(fPIDLs) - 1 do
+  begin
+    PIDLMgr.FreePIDL(fPIDLs[i]);
+  end;
+  inherited;
+end;
+
+{*------------------------------------------------------------------------------
+  Claude: delete on paste (CA-135). The target sets CFSTR_PERFORMEDDROPEFFECT
+  to Move when it only copied, then CFSTR_PASTESUCCEEDED when done; with both,
+  the source must delete the originals ("Handling Shell Data Transfer
+  Scenarios"). The delete is queued so the target's call returns first.
+-------------------------------------------------------------------------------}
+function TCECutDataObject.SetData(const formatetc: TFormatEtc; var medium:
+    TStgMedium; fRelease: BOOL): HResult;
+var
+  v: DWORD;
+  pidls: TArray<PItemIDList>;
+  i: Integer;
+begin
+  if MediumDWord(medium, v) then
+  begin
+    if formatetc.cfFormat = RegisterClipboardFormat(CFSTR_PERFORMEDDROPEFFECT) then
+    begin
+      fPerformed:= v;
+    end
+    else if (formatetc.cfFormat = RegisterClipboardFormat(CFSTR_PASTESUCCEEDED)) and
+            (v = DROPEFFECT_MOVE) and (fPerformed = DROPEFFECT_MOVE) and
+            (Length(fPIDLs) > 0) then
+    begin
+      fPerformed:= DROPEFFECT_NONE; // only once
+      SetLength(pidls, Length(fPIDLs));
+      for i:= 0 to Length(fPIDLs) - 1 do
+      begin
+        pidls[i]:= PIDLMgr.CopyPIDL(fPIDLs[i]);
+      end;
+      TThread.ForceQueue(nil, procedure
+        var
+          j: Integer;
+        begin
+          DeleteShellPIDLs(0, pidls);
+          for j:= 0 to Length(pidls) - 1 do
+          begin
+            PIDLMgr.FreePIDL(pidls[j]);
+          end;
+        end);
+    end;
+  end;
+  Result:= inherited SetData(formatetc, medium, fRelease);
+end;
 
 {*------------------------------------------------------------------------------
   Get's called on set focus
@@ -1138,6 +1279,69 @@ begin
 end;
 
 {*------------------------------------------------------------------------------
+  Claude: cut items that have no file path (zip contents) through our own
+  clipboard object, so the paste can tell CA to delete them (CA-135). Ordinary
+  files keep Windows' own Cut, where the target moves them itself.
+-------------------------------------------------------------------------------}
+procedure TCECustomFileView.DoClipboardCut(var MarkAsCut, Handled: Boolean);
+var
+  NSA: TNamespaceArray;
+  i: Integer;
+  needOwn: Boolean;
+  obj: TCECutDataObject;
+  inf: IDataObject;
+  fmt: TFormatEtc;
+  med: TStgMedium;
+  p: PDWORD;
+begin
+  inherited;
+  if Handled or (Selection.Count = 0) then
+  begin
+    Exit;
+  end;
+  NSA:= SelectedToNamespaceArray;
+  needOwn:= False;
+  for i:= 0 to Length(NSA) - 1 do
+  begin
+    if not NSA[i].CanMove then
+    begin
+      Exit; // let the library refuse it as before
+    end;
+    if not NSA[i].FileSystem then
+    begin
+      needOwn:= True;
+    end;
+  end;
+  if not needOwn or not NSA[0].VerifyPIDLRelationship(NSA, True) then
+  begin
+    Exit;
+  end;
+  obj:= TCECutDataObject.CreateCut(NSA);
+  inf:= obj;
+  if not Assigned(obj.ShellDataObject) then
+  begin
+    Exit;
+  end;
+  fmt.cfFormat:= RegisterClipboardFormat(CFSTR_PREFERREDDROPEFFECT);
+  fmt.ptd:= nil;
+  fmt.dwAspect:= DVASPECT_CONTENT;
+  fmt.lindex:= -1;
+  fmt.tymed:= TYMED_HGLOBAL;
+  FillChar(med, SizeOf(med), 0);
+  med.tymed:= TYMED_HGLOBAL;
+  med.hGlobal:= GlobalAlloc(GMEM_MOVEABLE, SizeOf(DWORD));
+  p:= GlobalLock(med.hGlobal);
+  p^:= DROPEFFECT_MOVE;
+  GlobalUnlock(med.hGlobal);
+  inf.SetData(fmt, med, True);
+  if Succeeded(OleSetClipboard(inf)) then
+  begin
+    Handled:= True;
+    MarkAsCut:= True;
+  end;
+end;
+
+{*------------------------------------------------------------------------------
   Claude: free the PIDLs recorded at drag start.
 -------------------------------------------------------------------------------}
 procedure TCECustomFileView.FreeDragPIDLs;
@@ -1166,9 +1370,6 @@ var
   med: TStgMedium;
   p: PDWORD;
   performed: DWORD;
-  op: IFileOperation;
-  item: IShellItem;
-  i: Integer;
 begin
   try
     inherited;
@@ -1191,21 +1392,9 @@ begin
         ReleaseStgMedium(med);
       end;
     end;
-    if (performed = DROPEFFECT_MOVE) and (Length(fDragPIDLs) > 0) and
-       Succeeded(CoCreateInstance(CLSID_FileOperation, nil, CLSCTX_ALL,
-         IFileOperation, op)) then
+    if performed = DROPEFFECT_MOVE then
     begin
-      // Claude: no confirmation; this is the second half of a move the user asked for
-      op.SetOwnerWindow(Handle);
-      op.SetOperationFlags(FOF_NOCONFIRMATION or FOF_SILENT);
-      for i:= 0 to Length(fDragPIDLs) - 1 do
-      begin
-        if Succeeded(SHCreateItemFromIDList(fDragPIDLs[i], IShellItem, item)) then
-        begin
-          op.DeleteItem(item, nil);
-        end;
-      end;
-      op.PerformOperations;
+      DeleteShellPIDLs(Handle, fDragPIDLs);
     end;
   finally
     FreeDragPIDLs;
