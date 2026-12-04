@@ -40,6 +40,10 @@ uses
   Windows, Messages, SysUtils, Classes, Controls, ExtCtrls, Forms,
   Graphics, Menus, ShellAPI, ShlObj, Math, ActiveX;
 
+const
+  // Claude: posted to a file view to reload a zip's listing (CA-137)
+  WM_CA_ZIPREBUILD = WM_USER + $6C3;
+
 type
   TCustomThumbsManagerAccess = class(TCustomThumbsManager);
 
@@ -86,6 +90,7 @@ type
     procedure SetAutosizeListViewStyle(const Value: Boolean);
     procedure SetUseKernelNotification(const Value: Boolean);
   protected
+    fZipRebuildPosted: Boolean; // Claude: CA-137
     fDoubleClicking: Boolean;
     fFullRowContextMenu: Boolean;
     fHistoryUpdateCount: Integer;
@@ -124,6 +129,8 @@ type
     procedure SetView(Value: TEasyListStyle); override;
     procedure UpdateBackgroundText;
     procedure WMKillFocus(var Message: TWMKillFocus); message WM_KillFocus;
+    procedure WMZipRebuild(var Msg: TMessage); message WM_CA_ZIPREBUILD;
+    function RootIsInZip: Boolean;
     procedure WMSetFocus(var Msg: TWMSetFocus); message WM_SETFOCUS;
     property ColumnIndex: Integer read fColumnIndex write fColumnIndex;
   public
@@ -668,11 +675,53 @@ begin
 end;
 
 {-------------------------------------------------------------------------------
+  Claude: is the shown folder a zip, or a folder inside one? (CA-137)
+  Same test the library uses for zips: the extension .zip.
+-------------------------------------------------------------------------------}
+function TCEFileView.RootIsInZip: Boolean;
+var
+  s: string;
+begin
+  Result:= False;
+  if Assigned(RootFolderNamespace) then
+  begin
+    s:= LowerCase(RootFolderNamespace.NameForParsing);
+    Result:= s.EndsWith('.zip') or (Pos('.zip\', s) > 0);
+  end;
+end;
+
+{-------------------------------------------------------------------------------
+  Claude: reload a zip's listing after a change (CA-137). Skipped while a
+  rename box is open (see CA-088); the rename's own notice comes later.
+-------------------------------------------------------------------------------}
+procedure TCEFileView.WMZipRebuild(var Msg: TMessage);
+begin
+  fZipRebuildPosted:= False;
+  if EditManager.Editing or not ShellNotifyManager.OkToDispatch then
+  begin
+    Exit;
+  end;
+  if RootIsInZip then
+  begin
+    Rebuild(True);
+  end;
+end;
+
+{-------------------------------------------------------------------------------
   DoAfterShellNotify
 -------------------------------------------------------------------------------}
 procedure TCEFileView.DoAfterShellNotify(ShellEvent: TVirtualShellEvent);
 begin
   inherited;
+  // Claude: Windows changes zip items in place, and the entries left in the list
+  // can then point at nothing ("not found" on copy). Reload like F5 (CA-137).
+  if (ShellEvent.ShellNotifyEvent in [vsneCreate, vsneDelete, vsneRenameItem,
+      vsneMkDir, vsneRmDir, vsneUpdateDir, vsneUpdateItem]) and
+     not fZipRebuildPosted and HandleAllocated and RootIsInZip then
+  begin
+    fZipRebuildPosted:= True;
+    PostMessage(Handle, WM_CA_ZIPREBUILD, 0, 0);
+  end;
   if (fLastPaste > 0) and (ShellEvent.ShellNotifyEvent = vsneFreeSpace) then // get's called after paste (not reliable!)
   begin
     if SortAfterPaste then
