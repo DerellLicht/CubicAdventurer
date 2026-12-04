@@ -14,7 +14,8 @@ Last updated: 2026-12-04 (version 1.11 in progress).
 ## Open bugs and gaps
 
 Reported by email on 2026-12-04 by Nikita Leontiev (lead developer of Just Manager), against 1.10,
-with Spy++ and API Monitor evidence. Fix and test one at a time.
+with Spy++ and API Monitor evidence. Fix and test one at a time; all five are also in GitHub #8,
+which stays open until the last one is fixed.
 
 - **CA-131 [bug] Drop target never calls `IAsyncOperation::EndOperation`.** Dropping on a file
   panel from a source that supports asynchronous transfer: the drop runs asynchronously, but
