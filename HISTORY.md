@@ -22,6 +22,16 @@ git, the commit messages, `CHANGELOG.md` and the saved chats of this project. No
   CA-060 on is unique.
 - CA-016 once held four unrelated items. It was split on 2026-10-27 (see that day).
 
+## 2026-12-04
+
+### CA-133 [bug] Dragging out of a zip offered Link
+Opened and closed 2026-12-04 (1.11, not yet released). Fixed, tested by Derell. Reported by Nikita
+Leontiev by email and in GitHub #8 (with CA-131, CA-132, CA-134, CA-135).
+The library offered Copy, Move and Link for every drag. `TCECustomFileView.DoOLEDragStart`
+(`CE_BaseFileView.pas`) now removes any effect that a selected item lacks in its shell attributes
+(`SFGAO_CANCOPY`/`CANMOVE`/`CANLINK`), as Explorer does (c12d942). A right-drag from a zip shows only
+Move and Copy; ordinary files still offer "Create shortcuts here".
+
 ## 2026-12-03
 
 ### CA-129 [bug] View style with per-folder settings off

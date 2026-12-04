@@ -27,9 +27,6 @@ which stays open until the last one is fixed.
   `IFileOperation::DeleteItems`, so one key press never reached the shell. Lead (unverified): the
   focus and selection checks in `UpdateEditCategory` / `ExecuteEditCategory` (`dCE_Actions.pas`,
   action 204). May be linked to CA-131.
-- **CA-133 [bug] Dragging out of a zip offers Link.** `dwOKEffects` is Copy|Move|Link (7) for items
-  inside a zip; Link is not supported there. Standard fix: take the allowed effects from
-  `IShellFolder::GetAttributesOf` (`SFGAO_CANCOPY`/`CANMOVE`/`CANLINK` equal the `DROPEFFECT` bits).
 - **CA-134 [bug] Move by drag out of a zip leaves the file in the archive.** Target returned Move
   (2), but CA does not delete the original. For an unoptimized move the source must delete when
   both the returned effect and `CFSTR_PERFORMEDDROPEFFECT` are `DROPEFFECT_MOVE`.
