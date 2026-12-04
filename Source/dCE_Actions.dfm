@@ -429,6 +429,7 @@ object CEActions: TCEActions
       Tag = 504
       Category = 'Tools'
       Caption = 'Translate CubicAdventurer'
+      Hint = 'Open the Language Editor, to create or edit a translation of the program text.'
       ImageIndex = 52
       OnExecute = ActionExecute
     end

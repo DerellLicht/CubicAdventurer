@@ -737,6 +737,7 @@ begin
   sessionHistoryMenuItem.Add(TCESessionHistoryMenuItem.Create(self));
   // Claude: a menu entry shows its hint as a tooltip only with tboShowHint
   ShowMenuHints(sessionsMenuItem);
+  ShowMenuHints(toolsMenuItem);
 
   // Add custom menu items
   MainToolbar.BeginUpdate;
