@@ -6,7 +6,7 @@ once confirmed. When an item is fixed, dropped or closed, move it to `HISTORY.md
 first, with how it ended) and describe the fix in `CHANGELOG.md`.
 
 Entry format: `CA-nnn  [bug|feature|task]  short title`, then a few lines of detail.
-Numbers are never reused (highest used so far: CA-135). The exception is CA-051 to CA-059,
+Numbers are never reused (highest used so far: CA-136). The exception is CA-051 to CA-059,
 which were reused before 2026-10-30; `HISTORY.md` labels those.
 
 Last updated: 2026-12-04 (version 1.11 in progress).
@@ -39,7 +39,11 @@ which stays open until the last one is fixed.
 
 Nice-to-have ideas, taken up when there is no bug list to work on.
 
-(none at the moment)
+- **CA-136 [feature] Decide: should a tab showing a zip reopen as the zip after a restart?** Found by
+  Derell on 2026-12-04. A tab left showing a zip's contents comes back at the folder holding the zip,
+  because since CA-128 the file list opens a zip only for a click in the Folders panel, and the tab
+  restore at startup does not get that allowance. A side effect, never decided. Which behavior is
+  better is still open (Derell). Take up after GitHub #8.
 
 ## Deferred (not started)
 
