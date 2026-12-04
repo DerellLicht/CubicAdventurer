@@ -231,6 +231,7 @@ uses
 procedure DeleteShellPIDLs(Owner: HWND; const PIDLs: array of PItemIDList);
 var
   op: IFileOperation;
+  name: PWideChar;
   item: IShellItem;
   i: Integer;
 begin
@@ -241,9 +242,17 @@ begin
     begin
       op.SetOwnerWindow(Owner);
     end;
-    op.SetOperationFlags(FOF_NOCONFIRMATION or FOF_SILENT);
+    // Claude: TEMPORARY while chasing the lost zip (CA-135 test, 2026-12-04):
+    // Windows asks before deleting, so the dialog shows what CA is about to delete.
+    op.SetOperationFlags(0);
     for i:= 0 to Length(PIDLs) - 1 do
     begin
+      // Claude: TEMPORARY: log the full path to the IDE's Event Log
+      if Succeeded(SHGetNameFromIDList(PIDLs[i], SIGDN_DESKTOPABSOLUTEPARSING, name)) then
+      begin
+        OutputDebugString(PChar('CA delete: ' + string(name)));
+        CoTaskMemFree(name);
+      end;
       if Succeeded(SHCreateItemFromIDList(PIDLs[i], IShellItem, item)) then
       begin
         op.DeleteItem(item, nil);
