@@ -22,6 +22,10 @@ which stays open until the last one is fixed.
   `EndOperation` is never called, which the API contract requires
   (learn.microsoft.com/en-us/windows/win32/shell/datascenarios). The source then never learns the
   transfer finished (no cleanup, no delete after a move).
+  2026-12-04: every CA drop goes unchanged to the folder's own shell drop handler, which calls
+  StartOperation, so it should also call EndOperation. Suspect: the library releases that handler as
+  soon as Drop returns. Candidate fix in 1.11: `TCECustomFileView.DoOLEDropTargetDragDrop` keeps it
+  until the next drop. Cannot be checked here; waiting for Nikita's retest with 1.11.
 - **CA-132 [bug] Delete key sometimes ignored after a drop.** Drop a file on a panel, select it,
   press Delete: sometimes nothing is deleted. His logs show two `WM_KEYDOWN VK_DELETE` but only one
   `IFileOperation::DeleteItems`, so one key press never reached the shell. Lead (unverified): the
