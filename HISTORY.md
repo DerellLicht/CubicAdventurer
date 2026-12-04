@@ -24,6 +24,12 @@ git, the commit messages, `CHANGELOG.md` and the saved chats of this project. No
 
 ## 2026-12-04
 
+### CA-135 [bug] Cut and paste out of a zip left the file in the archive
+Opened 2026-12-04, closed 2026-12-04 after the 1.11 release. Confirmed fixed in 1.11 by Nikita
+(GitHub #8). The file was in fact removed by Windows' zip handling; what Nikita saw was CA's listing
+not updating. CA-137 (reload a zip tab's listing when the zip changes) fixed that. A CA-side
+delete-on-paste object was written and removed unused. Nikita also confirmed CA-133 and CA-134.
+
 ### CA-137 [bug] Copy from a zip failed ("not found") after other files were moved out of it
 Opened and closed 2026-12-04 (1.11, not yet released). Fixed, tested by Derell. Found while testing
 CA-135. After Windows rewrote the zip, the entries left in CA's listing still pointed at the old

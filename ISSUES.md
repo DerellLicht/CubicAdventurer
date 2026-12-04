@@ -35,13 +35,6 @@ which stays open until the last one is fixed.
   during the drop). Nikita's source copies in the background, so a new file can be listed while still
   being written. Candidate fix in 1.11: `TCEFileView.SelectedFilesDelete` asks Windows again for
   items whose remembered answer is "cannot delete". Waiting for Nikita's retest with 1.11.
-- **CA-135 [bug] Cut and paste out of a zip leaves the file in the archive.** The source must
-  delete when the target sets `CFSTR_PASTESUCCEEDED` (with `CFSTR_PERFORMEDDROPEFFECT` = Move) on
-  the clipboard data object. Same mechanism as CA-134.
-  **Not reproduced (2026-12-04):** pasting into Explorer, the desktop or a CA tab removes the file;
-  Windows' zip handling does it. A CA-side fix (own clipboard object) was written, never engaged in
-  testing, and was removed. Waiting for Nikita: which program he pasted into, and a retest with 1.11.
-  Side finding while testing: CA-137 (closed).
 
 ## Checks still owed
 
