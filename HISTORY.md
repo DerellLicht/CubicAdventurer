@@ -24,6 +24,13 @@ git, the commit messages, `CHANGELOG.md` and the saved chats of this project. No
 
 ## 2026-12-04
 
+### CA-137 [bug] Copy from a zip failed ("not found") after other files were moved out of it
+Opened and closed 2026-12-04 (1.11, not yet released). Fixed, tested by Derell. Found while testing
+CA-135. After Windows rewrote the zip, the entries left in CA's listing still pointed at the old
+zip; F5 or a restart cured it. `TCEFileView.DoAfterShellNotify` (`CE_FileView.pas`) now posts
+`WM_CA_ZIPREBUILD` when a zip shown in the tab changes, and the handler reloads the listing like F5
+(skipped while a rename box is open, CA-088) (1f9fd1e). Tested: copy works right after the moves.
+
 ### CA-134 [bug] Move by drag out of a zip left the file in the archive
 Opened and closed 2026-12-04 (1.11, not yet released). Fixed, tested by Derell. GitHub #8.
 A target that cannot move zip contents itself copies them, returns Move and sets

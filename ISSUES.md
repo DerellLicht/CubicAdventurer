@@ -17,11 +17,6 @@ Reported by email on 2026-12-04 by Nikita Leontiev (lead developer of Just Manag
 with Spy++ and API Monitor evidence. Fix and test one at a time; all five are also in GitHub #8,
 which stays open until the last one is fixed.
 
-- **CA-137 [bug] Copy from a zip fails ("not found") after other files were moved out of it.**
-  Found by Derell on 2026-12-04 while testing CA-135. The remaining entries in a zip's listing still
-  point at the zip as it was before Windows rewrote it; F5 or a restart cures it. Fix: reload the
-  listing (like F5) when a zip shown in a tab changes (`TCEFileView.DoAfterShellNotify`, posts
-  `WM_CA_ZIPREBUILD`). Not while a rename box is open (CA-088). Awaiting Derell's test.
 - **CA-131 [bug] Drop target never calls `IAsyncOperation::EndOperation`.** Dropping on a file
   panel from a source that supports asynchronous transfer: the drop runs asynchronously, but
   `EndOperation` is never called, which the API contract requires
