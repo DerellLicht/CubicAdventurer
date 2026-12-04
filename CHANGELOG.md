@@ -1,5 +1,8 @@
 # CubicAdventurer Changelog
 
+## [1.12] - 2026-12-04
+- Changed: removed two 1.11 changes for GitHub #8 that did not help
+
 ## [1.11] - 2026-12-04
 - Fixed (GitHub #8): dragging files out of a zip no longer offers to make a shortcut, which zip contents do not support
 - Fixed (GitHub #8): moving files out of a zip by drag and drop now removes them from the zip

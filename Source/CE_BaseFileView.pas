@@ -79,7 +79,6 @@ type
     fUsePNGAlpha: Boolean;
     fHintLinkPath: string;    // shortcut under the mouse (tooltip cache)
     fHintLinkTarget: string;  // its target path
-    fKeptDropTarget: IDropTarget; // Claude: Windows' drop handler of the last drop (CA-131)
     fDragPIDLs: array of PItemIDList; // Claude: items being dragged (CA-134)
     procedure SetFullSizeColumn(const Value: Integer);
     procedure SpSkinChange(var Message: TMessage); message WM_SPSKINCHANGE;
@@ -138,9 +137,6 @@ type
         AlphaBlender: TEasyAlphaBlender; var DoDefault: Boolean); override;
     procedure DoKeyAction(var CharCode: Word; var Shift: TShiftState; var
         DoDefault: Boolean); override;
-    procedure DoOLEDropTargetDragDrop(DataObject: IDataObject; KeyState:
-        TCommonKeyStates; WindowPt: TPoint; AvailableEffects: TCommonDropEffects;
-        var DesiredEffect: TCommonDropEffect; var Handled: Boolean); override;
     procedure DoOLEDragEnd(ADataObject: IDataObject; DragResult:
         TCommonOLEDragResult; ResultEffect: TCommonDropEffects; KeyStates:
         TCommonKeyStates); override;
@@ -1169,26 +1165,6 @@ begin
   end
   else
     ThumbsManager.UseSubsampling:= OldSubSampling;
-end;
-
-{*------------------------------------------------------------------------------
-  Claude: keep Windows' drop handler alive after the drop (CA-131).
-  Every drop is passed to the folder's own shell drop handler, which the
-  library releases as soon as Drop returns. For an asynchronous drop the copy
-  is still running then, and IAsyncOperation::EndOperation was reported as
-  never called. Explorer keeps its handler; here it is kept until the next
-  drop or until the view is destroyed. Unverified: needs the reporter's tools.
--------------------------------------------------------------------------------}
-procedure TCECustomFileView.DoOLEDropTargetDragDrop(DataObject: IDataObject;
-    KeyState: TCommonKeyStates; WindowPt: TPoint; AvailableEffects:
-    TCommonDropEffects; var DesiredEffect: TCommonDropEffect; var Handled:
-    Boolean);
-begin
-  if Assigned(LastDropTargetNS) then
-  begin
-    fKeptDropTarget:= LastDropTargetNS.DropTargetInterface;
-  end;
-  inherited;
 end;
 
 {*------------------------------------------------------------------------------

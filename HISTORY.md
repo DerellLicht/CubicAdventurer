@@ -24,6 +24,13 @@ git, the commit messages, `CHANGELOG.md` and the saved chats of this project. No
 
 ## 2026-12-04
 
+### CA-131 [bug] Drop target never called `IAsyncOperation::EndOperation` (Windows bug, not fixed)
+Opened 2026-12-04, closed 2026-12-04 after the 1.11 release. Dropped as a Windows bug. CA passes every
+drop unchanged to the folder's own shell drop target, which calls StartOperation itself; Nikita
+(GitHub #8) agreed the standard shell implementation is what fails to call EndOperation. CA cannot
+safely call it for Windows. A 1.11 candidate (keep the shell drop target alive after the drop) did
+not help and was removed in 1.12.
+
 ### CA-135 [bug] Cut and paste out of a zip left the file in the archive
 Opened 2026-12-04, closed 2026-12-04 after the 1.11 release. Confirmed fixed in 1.11 by Nikita
 (GitHub #8). The file was in fact removed by Windows' zip handling; what Nikita saw was CA's listing

@@ -17,24 +17,15 @@ Reported by email on 2026-12-04 by Nikita Leontiev (lead developer of Just Manag
 with Spy++ and API Monitor evidence. Fix and test one at a time; all five are also in GitHub #8,
 which stays open until the last one is fixed.
 
-- **CA-131 [bug] Drop target never calls `IAsyncOperation::EndOperation`.** Dropping on a file
-  panel from a source that supports asynchronous transfer: the drop runs asynchronously, but
-  `EndOperation` is never called, which the API contract requires
-  (learn.microsoft.com/en-us/windows/win32/shell/datascenarios). The source then never learns the
-  transfer finished (no cleanup, no delete after a move).
-  2026-12-04: every CA drop goes unchanged to the folder's own shell drop handler, which calls
-  StartOperation, so it should also call EndOperation. Suspect: the library releases that handler as
-  soon as Drop returns. Candidate fix in 1.11: `TCECustomFileView.DoOLEDropTargetDragDrop` keeps it
-  until the next drop. Cannot be checked here; waiting for Nikita's retest with 1.11.
 - **CA-132 [bug] Delete key sometimes ignored after a drop.** Drop a file on a panel, select it,
   press Delete: sometimes nothing is deleted. His logs show two `WM_KEYDOWN VK_DELETE` but only one
   `IFileOperation::DeleteItems`, so one key press never reached the shell. Lead (unverified): the
   focus and selection checks in `UpdateEditCategory` / `ExecuteEditCategory` (`dCE_Actions.pas`,
   action 204). May be linked to CA-131.
   2026-12-04: not reproducible with Explorer as the source (10 tries; Explorer finishes the copy
-  during the drop). Nikita's source copies in the background, so a new file can be listed while still
-  being written. Candidate fix in 1.11: `TCEFileView.SelectedFilesDelete` asks Windows again for
-  items whose remembered answer is "cannot delete". Waiting for Nikita's retest with 1.11.
+  during the drop). A 1.11 candidate (re-check cached "cannot delete" attributes) did not fix it for
+  Nikita and was removed in 1.12. Asked Nikita on #8 for exact steps (source app, file size, delay
+  before Delete, whether Explorer as source also shows it).
 
 ## Checks still owed
 
