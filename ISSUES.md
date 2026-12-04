@@ -23,23 +23,7 @@ Last updated: 2026-12-03 (version 1.10 in progress).
 
 Nice-to-have ideas, taken up when there is no bug list to work on.
 
-- **CA-126 [task] Optional skins folder** (Derell, 2026-12-02). Put the converted 3D Color Changer
-  skins (`.skn` + `.png` pairs, made with `tools/SkinPreview`) that are not shipped in `Skins` into a
-  separate repo folder (e.g. `Skins-extra`) with a README: a contact sheet of the pictures and how to
-  install one (copy both files into CA's Skins folder, pick it in Options > Display). Check first where
-  users should copy them (an installed copy's Skins folder under Program Files needs admin rights; can
-  CA also load skins from the settings folder?). Maybe later a zip attached to each release by the
-  Makefile. Licensing: some schemes are not Derell's (JaSMiN's Jote/Win3000/Tutorial sets, others
-  downloaded long ago); note their origin in `THIRD-PARTY-NOTICES.txt` or ship only schemes known to be
-  his or free. Moved up to Wishlist on 2026-12-03: Derell is working on it now.
-  Done so far: the themes are in `Skins_3dc` with a README and contact sheet. Downloading single
-  files from GitHub's folder view saves its web page instead, so `make release`/`update` now also
-  upload `Skins_3dc.zip` (all themes, `make skins-zip`) as a separate release download, and the
-  README links to `releases/latest/download/Skins_3dc.zip` (works from the 1.10 release on).
-  Licensing decided 2026-12-03: 3D Color Changer was donation-ware, its help file taught users to
-  make schemes and said nothing about licensing them, so Derell treats the schemes as freeware; no
-  entry in THIRD-PARTY-NOTICES.txt. Original sites (customize.org, deskmod.com, skinnables.org,
-  deviantart, skinbase) not yet checked for terms; the Internet Archive may help later.
+(none at the moment)
 
 ## Deferred (not started)
 
@@ -98,12 +82,6 @@ Nice-to-have ideas, taken up when there is no bug list to work on.
   - CA-021 was dropped "due to library conflicts", with no more detail recorded. Since the libraries
     appear to support Win64, the real cost looks like the library rebuild, the packaging and the
     doubled testing above.
-- **CA-125 [task] Lazarus version of the 3dc2skn converter** (Derell, 2026-12-02; after CA-124 is
-  confirmed working). A small Lazarus program that makes `.skn` files from `.3dc`/`.3dl` schemes using
-  `tools/SkinPreview/Skin3dcConvert.pas` unchanged (it already builds with Free Pascal). Console exe, or
-  a small GUI that shows a scheme's colors and maybe lets him adjust them before saving. Purpose: Lazarus
-  experience for Derell. SkinPreview itself stays in Delphi: its pictures need SpTBXLib/Toolbar2000
-  (VCL only).
 - **CA-022 [feature] High-DPI support** (users report it is missing; the README says it
   is not supported). Findings of 2026-11-03, from reading the repo only (nothing was run at
   a scaled display). The chat is saved as `Documents/High-DPI support plan.md`; its remark
