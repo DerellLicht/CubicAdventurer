@@ -38,6 +38,9 @@ A target that cannot move zip contents itself copies them, returns Move and sets
 `TCECustomFileView.DoOLEDragEnd` (`CE_BaseFileView.pas`) now deletes the dragged items with
 `IFileOperation` (no confirmation) when both say Move; the items are recorded at drag start (f7b6b42).
 Tested: Move removes the file from the zip, Copy leaves it, ordinary moves unchanged.
+Later the same day: with Explorer or the desktop as the target, Windows' zip handling removes the
+file itself and the new code does not run. It is for targets that copy and ask the source to delete
+(as Nikita's program appears to do); not yet confirmed with such a target.
 
 ### CA-133 [bug] Dragging out of a zip offered Link
 Opened and closed 2026-12-04 (1.11, not yet released). Fixed, tested by Derell. Reported by Nikita

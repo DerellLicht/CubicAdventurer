@@ -3,7 +3,6 @@
 ## [1.11] - 2026-12-04
 - Fixed (GitHub #8): dragging files out of a zip no longer offers to make a shortcut, which zip contents do not support
 - Fixed (GitHub #8): moving files out of a zip by drag and drop now removes them from the zip
-- Fixed (GitHub #8): cut and paste out of a zip now removes the files from the zip
 - Fixed: copying a file out of a zip could fail with "not found" after other files had been moved out of it
 
 ## [1.10] - 2026-12-03

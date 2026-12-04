@@ -30,6 +30,10 @@ which stays open until the last one is fixed.
 - **CA-135 [bug] Cut and paste out of a zip leaves the file in the archive.** The source must
   delete when the target sets `CFSTR_PASTESUCCEEDED` (with `CFSTR_PERFORMEDDROPEFFECT` = Move) on
   the clipboard data object. Same mechanism as CA-134.
+  **Not reproduced (2026-12-04):** pasting into Explorer, the desktop or a CA tab removes the file;
+  Windows' zip handling does it. A CA-side fix (own clipboard object) was written, never engaged in
+  testing, and was removed. Waiting for Nikita: which program he pasted into, and a retest with 1.11.
+  Side finding while testing: CA-137 (closed).
 
 ## Checks still owed
 
