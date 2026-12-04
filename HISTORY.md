@@ -24,6 +24,14 @@ git, the commit messages, `CHANGELOG.md` and the saved chats of this project. No
 
 ## 2026-12-04
 
+### CA-134 [bug] Move by drag out of a zip left the file in the archive
+Opened and closed 2026-12-04 (1.11, not yet released). Fixed, tested by Derell. GitHub #8.
+A target that cannot move zip contents itself copies them, returns Move and sets
+`CFSTR_PERFORMEDDROPEFFECT` to Move; the source must then delete the originals, and CA never did.
+`TCECustomFileView.DoOLEDragEnd` (`CE_BaseFileView.pas`) now deletes the dragged items with
+`IFileOperation` (no confirmation) when both say Move; the items are recorded at drag start (f7b6b42).
+Tested: Move removes the file from the zip, Copy leaves it, ordinary moves unchanged.
+
 ### CA-133 [bug] Dragging out of a zip offered Link
 Opened and closed 2026-12-04 (1.11, not yet released). Fixed, tested by Derell. Reported by Nikita
 Leontiev by email and in GitHub #8 (with CA-131, CA-132, CA-134, CA-135).
