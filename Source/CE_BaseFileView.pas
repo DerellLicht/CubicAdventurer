@@ -79,6 +79,7 @@ type
     fUsePNGAlpha: Boolean;
     fHintLinkPath: string;    // shortcut under the mouse (tooltip cache)
     fHintLinkTarget: string;  // its target path
+    fDragPIDLs: array of PItemIDList; // Claude: items being dragged (CA-134)
     procedure SetFullSizeColumn(const Value: Integer);
     procedure SpSkinChange(var Message: TMessage); message WM_SPSKINCHANGE;
   protected
@@ -136,6 +137,10 @@ type
         AlphaBlender: TEasyAlphaBlender; var DoDefault: Boolean); override;
     procedure DoKeyAction(var CharCode: Word; var Shift: TShiftState; var
         DoDefault: Boolean); override;
+    procedure DoOLEDragEnd(ADataObject: IDataObject; DragResult:
+        TCommonOLEDragResult; ResultEffect: TCommonDropEffects; KeyStates:
+        TCommonKeyStates); override;
+    procedure FreeDragPIDLs;
     procedure DoOLEDragStart(ADataObject: IDataObject; var AvailableEffects:
         TCommonDropEffects; var AllowDrag: Boolean); override;
     procedure DoLetterSearch(ALetter: WideChar); virtual;
@@ -1133,6 +1138,81 @@ begin
 end;
 
 {*------------------------------------------------------------------------------
+  Claude: free the PIDLs recorded at drag start.
+-------------------------------------------------------------------------------}
+procedure TCECustomFileView.FreeDragPIDLs;
+var
+  i: Integer;
+begin
+  for i:= 0 to Length(fDragPIDLs) - 1 do
+  begin
+    PIDLMgr.FreePIDL(fDragPIDLs[i]);
+  end;
+  SetLength(fDragPIDLs, 0);
+end;
+
+{*------------------------------------------------------------------------------
+  Claude: finish an unoptimized move (CA-134).
+  A target that cannot move the items itself (for example out of a zip) copies
+  them, returns Move and sets CFSTR_PERFORMEDDROPEFFECT to Move; the source must
+  then delete the originals ("Handling Shell Data Transfer Scenarios"). After an
+  optimized move the performed effect is not Move, and nothing is deleted.
+-------------------------------------------------------------------------------}
+procedure TCECustomFileView.DoOLEDragEnd(ADataObject: IDataObject; DragResult:
+    TCommonOLEDragResult; ResultEffect: TCommonDropEffects; KeyStates:
+    TCommonKeyStates);
+var
+  fmt: TFormatEtc;
+  med: TStgMedium;
+  p: PDWORD;
+  performed: DWORD;
+  op: IFileOperation;
+  item: IShellItem;
+  i: Integer;
+begin
+  try
+    inherited;
+    performed:= DROPEFFECT_NONE;
+    if (DragResult = cdrDrop) and (cdeMove in ResultEffect) and Assigned(ADataObject) then
+    begin
+      fmt.cfFormat:= RegisterClipboardFormat(CFSTR_PERFORMEDDROPEFFECT);
+      fmt.ptd:= nil;
+      fmt.dwAspect:= DVASPECT_CONTENT;
+      fmt.lindex:= -1;
+      fmt.tymed:= TYMED_HGLOBAL;
+      if Succeeded(ADataObject.GetData(fmt, med)) then
+      begin
+        p:= GlobalLock(med.hGlobal);
+        if Assigned(p) then
+        begin
+          performed:= p^;
+          GlobalUnlock(med.hGlobal);
+        end;
+        ReleaseStgMedium(med);
+      end;
+    end;
+    if (performed = DROPEFFECT_MOVE) and (Length(fDragPIDLs) > 0) and
+       Succeeded(CoCreateInstance(CLSID_FileOperation, nil, CLSCTX_ALL,
+         IFileOperation, op)) then
+    begin
+      // Claude: no confirmation; this is the second half of a move the user asked for
+      op.SetOwnerWindow(Handle);
+      op.SetOperationFlags(FOF_NOCONFIRMATION or FOF_SILENT);
+      for i:= 0 to Length(fDragPIDLs) - 1 do
+      begin
+        if Succeeded(SHCreateItemFromIDList(fDragPIDLs[i], IShellItem, item)) then
+        begin
+          op.DeleteItem(item, nil);
+        end;
+      end;
+      op.PerformOperations;
+    end;
+  finally
+    FreeDragPIDLs;
+  end;
+end;
+
+{*------------------------------------------------------------------------------
   Claude: offer only the drag effects every selected item supports (CA-133).
   The library offers Copy, Move and Link for everything; items inside a zip
   do not support Link. The shell's SFGAO_CANCOPY/CANMOVE/CANLINK attributes
@@ -1164,6 +1244,13 @@ begin
       end;
     end;
     AllowDrag:= AvailableEffects <> [];
+    // Claude: remember the items, for deleting them after an unoptimized move (CA-134)
+    FreeDragPIDLs;
+    SetLength(fDragPIDLs, Length(NSA));
+    for i:= 0 to Length(NSA) - 1 do
+    begin
+      fDragPIDLs[i]:= PIDLMgr.CopyPIDL(NSA[i].AbsolutePIDL);
+    end;
   end;
 end;
 

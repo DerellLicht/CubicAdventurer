@@ -2,6 +2,7 @@
 
 ## [1.11] - 2026-12-04
 - Fixed: dragging files out of a zip no longer offers to make a shortcut, which zip contents do not support
+- Fixed: moving files out of a zip by drag and drop now removes them from the zip
 
 ## [1.10] - 2026-12-03
 - Added: a theme (skin) can supply the file list colors, and Options > Display > File View > Display has "Use colors from theme" to turn that off
