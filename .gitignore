@@ -17,8 +17,9 @@ Win64/
 !Components/runtime/jcl/windows/obj/bzip2/win64/
 *.dcu
 *.res
-# JCL's Unicode data is a shipped resource, not build output.
+# JCL's Unicode data and JVCL's resource strings are shipped resources, not build output.
 !Components/runtime/jcl/common/JclUnicode.res
+!Components/runtime/jvcl/resources/JvConsts.res
 *.drc
 *.map
 *.exe
