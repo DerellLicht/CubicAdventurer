@@ -11,8 +11,15 @@ __history/
 __recovery/
 Win32/
 Win64/
+# JCL bundles precompiled bzip2 objects in lower-case win32/win64 folders;
+# on case-insensitive filesystems the two lines above would hide them.
+!Components/runtime/jcl/windows/obj/bzip2/win32/
+!Components/runtime/jcl/windows/obj/bzip2/win64/
 *.dcu
 *.res
+# Bundled components ship .res assets; they are not build output.
+!Components/runtime/**/*.res
+!Components/design/**/*.res
 *.drc
 *.map
 *.exe
@@ -50,5 +57,6 @@ build_portable.out
 /bookmarks.xml
 installer/output/
 temp_notes.md
+internal/
 portable/Locale/English (dialect)/
 
