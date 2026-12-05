@@ -11,8 +11,14 @@ __history/
 __recovery/
 Win32/
 Win64/
+# JCL bundles precompiled bzip2 objects in lower-case win32/win64 folders;
+# on case-insensitive filesystems the two lines above would hide them.
+!Components/runtime/jcl/windows/obj/bzip2/win32/
+!Components/runtime/jcl/windows/obj/bzip2/win64/
 *.dcu
 *.res
+# JCL's Unicode data is a shipped resource, not build output.
+!Components/runtime/jcl/common/JclUnicode.res
 *.drc
 *.map
 *.exe
