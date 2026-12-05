@@ -17,11 +17,9 @@ Win64/
 !Components/runtime/jcl/windows/obj/bzip2/win64/
 *.dcu
 *.res
-# JCL, JVCL and Mustangpeak ship resources; they are not build output.
-!Components/runtime/jcl/common/JclUnicode.res
-!Components/runtime/jvcl/resources/JvConsts.res
-!Components/runtime/mustangpeak/easylistview/Source/EasyRes.res
-!Components/runtime/mustangpeak/virtualshelltools/Source/VirtualExplorerTreeExt.res
+# Bundled components ship .res assets; they are not build output.
+!Components/runtime/**/*.res
+!Components/design/**/*.res
 *.drc
 *.map
 *.exe
