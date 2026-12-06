@@ -647,6 +647,10 @@ begin
   TabSet:= TCESpTabSet.Create(nil);
   tabSet.OnOleDrop:= HandleTabSetOleDrop;
   TabSet.Parent:= MainPanel;
+  // Claude: tabs on multiple rows is the default. This needs the parent window, so it is
+  // done here and not in the TCESpTabSet constructor. A settings.xml that stores MultiRow
+  // (written by 1.09 and later) overrides it when loaded.
+  TabSet.CEMultiRow:= true;
   TabSet.Align:= alTop;
   TabSet.Name:= 'TabBar';
   TabSet.Toolbar.Caption:= _('Tabs');

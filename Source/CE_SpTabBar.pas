@@ -497,9 +497,6 @@ begin
   GlobalAppSettings.AddItem('Tabs', Settings, true);
   Toolbar.OnResize:= HandleToolbarResize;
   Toolbar.ShrinkMode:= tbsmNone;
-  // Claude: tabs on multiple rows is the default. A settings.xml that stores MultiRow
-  // (written by 1.09 and later) overrides this when it is loaded.
-  CEMultiRow:= true;
   fActiveTabHistory:= TObjectList.Create(false);
   fClosedTabHistory:= TObjectList.Create(true);
   EnableClosedTabHistory:= true;
