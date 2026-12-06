@@ -11,6 +11,7 @@ CubicAdventurer is a file manager aimed for basic and advanced users.
 - Bookmarks - Open previous folder(s) in tabs without having to navigate to them<br>
 - Sessions - collections of tabs 
 - Filtering, file previews, search and many more features 
+- Language editor for creating translation files for the program
 
 
 ![CubicAdventurer showing a file list with color settings and a floating Quickview panel](Documents/CA.main.window.multi-tab.jpg)
