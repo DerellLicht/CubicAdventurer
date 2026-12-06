@@ -61,6 +61,7 @@ const
   procedure SetVistaFonts(const AForm: TCustomForm);
   procedure SetVistaContentFonts(const AFont: TFont);
   procedure SetDesktopIconFonts(const AFont: TFont);
+  procedure SetMenuFonts(const AFont: TFont);
   function TaskDialog(const AHandle: THandle; const ATitle, ADescription,
       AContent: WideString; const Icon, Buttons: integer): Integer;
   procedure SetVistaTreeView(const AHandle: THandle);
@@ -142,6 +143,20 @@ var
 begin
   if SystemParametersInfo(SPI_GETICONTITLELOGFONT, SizeOf(LogFont), @LogFont, 0) then
     AFont.Handle:= CreateFontIndirect(LogFont)
+  else
+    SetDefaultFonts(AFont);
+end;
+
+{*------------------------------------------------------------------------------
+  SetMenuFonts
+-------------------------------------------------------------------------------}
+procedure SetMenuFonts(const AFont: TFont);
+var
+  NCM: TNonClientMetrics;
+begin
+  NCM.cbSize:= SizeOf(TNonClientMetrics);
+  if SystemParametersInfo(SPI_GETNONCLIENTMETRICS, SizeOf(TNonClientMetrics), @NCM, 0) then
+    AFont.Handle:= CreateFontIndirect(NCM.lfMenuFont)
   else
     SetDefaultFonts(AFont);
 end;

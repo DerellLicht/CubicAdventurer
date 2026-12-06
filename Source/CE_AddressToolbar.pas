@@ -802,7 +802,8 @@ end;
 constructor TCEAddressBarToolbar.Create(AOwner: TComponent);
 begin
   inherited;
-  SetDesktopIconFonts(Font);
+  ParentFont:= false;
+  SetMenuFonts(Font);
   Parent:= TWinControl(AOwner);
   Self.MinClientWidth:= 50;
   self.Stretch:= true;
