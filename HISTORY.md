@@ -22,6 +22,16 @@ git, the commit messages, `CHANGELOG.md` and the saved chats of this project. No
   CA-060 on is unique.
 - CA-016 once held four unrelated items. It was split on 2026-10-27 (see that day).
 
+## 2026-12-06
+
+### CA-138 [task] Test: tabs on multiple rows by default
+Opened 2026-12-06, closed 2026-12-06 (1.12). Done; tested by Derell.
+Derell asked for "Show tabs on multiple rows" (CA-113, 1.09) to be ON by default, so the README and web
+page pictures can show multi-row tabs. First try set it in the `TCESpTabSet` constructor and failed at
+start-up ("Control TCESpTabSet has no parent window"): changing `ShrinkMode` needs a window handle.
+Fixed by setting `TabSet.CEMultiRow:= true` in `Main.pas` right after `TabSet.Parent:= MainPanel`.
+Confirmed with all config files removed. A saved `MultiRow` value in `settings.xml` still wins.
+
 ## 2026-12-04
 
 ### CA-131 [bug] Drop target never called `IAsyncOperation::EndOperation` (Windows bug, not fixed)

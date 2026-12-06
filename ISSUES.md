@@ -29,10 +29,7 @@ which stays open until the last one is fixed.
 
 ## Checks still owed
 
-- **CA-138 [task] Test: tabs on multiple rows by default** (Derell, 2026-12-06). New default for
-  Options > Tabs > "Show tabs on multiple rows" (`CE_SpTabBar.pas`, `TCESpTabSet.Create`). Test with no
-  `settings.xml` (new install, or after moving it aside): tabs should wrap onto rows, and the Options
-  box should be ticked. A `settings.xml` that already stores `MultiRow` keeps its value.
+(none at the moment)
 
 ## Wishlist
 
