@@ -13,7 +13,7 @@ CubicAdventurer is a file manager aimed for basic and advanced users.
 - Filtering, file previews, search and many more features 
 
 
-![CubicAdventurer showing a file list with color settings and a floating Quickview panel](Documents/CA.display.example.jpg)
+![CubicAdventurer showing a file list with color settings and a floating Quickview panel](Documents/CA.main.window.multi-tab.jpg)
 
 Copyright 2026 Derell Licht  
 Copyright 2006-2012 Marko Savolainen
