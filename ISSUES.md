@@ -6,10 +6,10 @@ once confirmed. When an item is fixed, dropped or closed, move it to `HISTORY.md
 first, with how it ended) and describe the fix in `CHANGELOG.md`.
 
 Entry format: `CA-nnn  [bug|feature|task]  short title`, then a few lines of detail.
-Numbers are never reused (highest used so far: CA-137). The exception is CA-051 to CA-059,
+Numbers are never reused (highest used so far: CA-138). The exception is CA-051 to CA-059,
 which were reused before 2026-10-30; `HISTORY.md` labels those.
 
-Last updated: 2026-12-04 (version 1.11 in progress).
+Last updated: 2026-12-06 (version 1.12 in progress).
 
 ## Open bugs and gaps
 
@@ -29,7 +29,10 @@ which stays open until the last one is fixed.
 
 ## Checks still owed
 
-(none at the moment)
+- **CA-138 [task] Test: tabs on multiple rows by default** (Derell, 2026-12-06). New default for
+  Options > Tabs > "Show tabs on multiple rows" (`CE_SpTabBar.pas`, `TCESpTabSet.Create`). Test with no
+  `settings.xml` (new install, or after moving it aside): tabs should wrap onto rows, and the Options
+  box should be ticked. A `settings.xml` that already stores `MultiRow` keeps its value.
 
 ## Wishlist
 
