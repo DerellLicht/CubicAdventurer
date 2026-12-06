@@ -1,8 +1,8 @@
-# PngComponents, runtime and design units
+# PngComponents, runtime, design and package projects
 
 PNG image support from TurboPack's PngComponents. This is the source used by
-the program plus the design-time units, taken from the latest (11AndAbove)
-Delphi package set.
+the program, the design-time units, and the package projects for the latest
+(11AndAbove) Delphi Win32 set.
 
 - Upstream: https://github.com/TurboPack/PNGComponents
 - Commit: 8f9aea1 (2025-04-02, upstream master at the time of copying)
@@ -16,8 +16,7 @@ Delphi package set.
 The repository ships package projects for several Delphi versions (Berlin,
 Tokyo, Rio, Sydney, 11AndAbove) plus C++Builder. The source units are shared;
 we followed the latest Delphi package set, `Packages/11AndAbove/Delphi`. The
-older package folders, the C++Builder projects and the compiled DCUs are not
-copied.
+older package folders and the C++Builder projects are not copied.
 
 ## pngimage comes from the RTL
 
@@ -30,11 +29,25 @@ Not bundling it also means no Win32-only zlib objects; this works for Win64 too.
 
 ## Layout
 
-  Source/   6 runtime units (the 11AndAbove runtime package contains these)
-  design/   3 design-time units + PngImageListEditor.dfm + PngComponents.dcr
-            (in Components/design/pngcomponents, not on the program path)
+  Source/     6 runtime units (the 11AndAbove runtime package contains these)
+  Packages/   the 11AndAbove/Delphi runtime and design package projects, their
+              group project, package .res files and icons
+  design/     3 design-time units + PngImageListEditor.dfm + PngComponents.dcr
+              (in Components/design/pngcomponents, not on the program path)
 
-Search path (unit): Source only.
+Search path (unit) for the program: Source only. The package projects are
+separate and are not part of the program's search path.
+
+## Building and installing the design package (from the repo)
+
+1. Open `Packages\PNGComponentsDelphi.groupproj` in the IDE.
+2. **Build All**: `PngComponentsD` (runtime) then `PngComponentsDDesign`.
+   BPL/DCP go to the standard `$(BDSCOMMONDIR)\Bpl` and `$(BDSCOMMONDIR)\Dcp`
+   folders, so the design package's `requires PngComponentsD` resolves
+   automatically; DCUs go to `Packages\Win32\Release` (ignored by git).
+3. Install **`PngComponentsDDesign`** (right-click -> Install, or
+   Component -> Install Packages -> Add).
+4. Restart the IDE.
 
 ## Units
 
@@ -56,5 +69,5 @@ units / PngComponentsRegister.
 - `Design/CustomPngImageListEditor.*`, `Design/LowDPI/`, `Design/HighDPI/`:
   not used by the 11AndAbove design package.
 - `Include/Thany.inc`: not referenced by these units.
-- `Packages/`, `Docs/`, `Example Images/`, `Images/`, `Tests/`, `CBuilder/`,
-  and the older Delphi package folders.
+- The older Delphi package folders (Berlin/Tokyo/Rio/Sydney), `CBuilder/`,
+  `Docs/`, `Example Images/`, `Images/`, `Tests/`.
