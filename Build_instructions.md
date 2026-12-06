@@ -1,18 +1,21 @@
 # Building CubicAdventurer (2026)
 
 How to assemble the tools and libraries and build CubicAdventurer from source with
-**Embarcadero Delphi 13 Florence, Community Edition**. Win32 only for now.
+**Embarcadero Delphi 13 Florence**. Win32 only for now.
 
-> **DRAFT.** Written from notes and the project files. Items marked **[CONFIRM]** have not been
-> checked on a machine that has actually built the project. Library versions are those used for
-> the first release.
+> **DRAFT.** Written from notes and checked on a clean Windows VM for the program build.
+> Library versions are those used for the first release; a full review is pending.
 
 ## What you need
 
-- Windows 10 or 11 and **Delphi 13 Florence Community Edition** (IDE version 37.0). It must be
-  installed and registered.
+- Windows 10 or 11 and **Delphi 13 Florence** (IDE version 37.0), installed and registered. The
+  Community Edition is enough; a trial or paid edition also works and can additionally build from
+  the command line (see "Build the program").
 - Git.
-- The third-party libraries below.
+- **Toolbar2000 and SpTBXLib**, installed as described below. They are the only third-party
+  libraries the exe needs from outside the repository.
+- For opening forms in the IDE: the full JCL/JVCL sources and the design-time packages listed
+  under "Design-time packages". The exe does not need them.
 - Only for packaging a release: GNU make (Cygwin; *not* Delphi's own `make.exe`), Python 3,
   Inno Setup 7 and the `gh` command-line tool. See "Packaging" at the end.
 
@@ -27,145 +30,198 @@ Work on the `master` branch. The project file is `Source\CubicAdventurer.dproj`
 
 ## Libraries
 
-| Library | Source | How it was installed |
+Most libraries are in the repository. The project's `DCC_UnitSearchPath` points at them, so the
+exe builds without any Library-path entries for them.
+
+| Library | Where it is | What you do |
 |---|---|---|
-| Virtual Treeview 8.3 | GetIt | GetIt, built-in installer |
-| Mustangpeak Common Library and Mustangpeak ListView (GetIt folders `MustangpeakCommonLibrary-13` and `MustangpeakListView-13`, version 2026.10) | GetIt | GetIt, built-in installer |
-| Mustangpeak VirtualShellTools (the shell components) | Git clone | **Manual**: cloned from `https://github.com/TurboPack/MustangpeakVirtualShellTools.git` into its own folder, with its `Source` folder added to the Library path |
-| SynEdit | GetIt | GetIt, built-in installer |
-| JCL | GetIt (source only) | **Manual build**, see below |
-| JVCL | GetIt (source only) | **Manual build**, see below |
-| Toolbar2000 (TB2K) and SpTBXLib | GitHub (SilverpointDev/sptbxlib for SpTBX) | **Manual**, see below |
-| Graphics32 | GitHub (graphics32/graphics32) | **Manual**; source folder added to the Library path; packages in `Source\Packages\D11 and later` |
-| PngComponents | GitHub (UweRaabe/PngComponents) | **Manual**; source folder added to the Library path; packages in `Packages` |
+| SynEdit | `Components\runtime\synedit` (+ design units in `Components\design\synedit`) | Nothing for the exe. The designer needs its design package (see below). |
+| Graphics32 | `Components\runtime\graphics32` (+ `Components\design\graphics32`) | Nothing for the exe. The designer needs its design package. |
+| Virtual Treeview | `Components\runtime\virtualtreeview` (+ `Components\design\virtualtreeview`) | Nothing for the exe. The designer needs its design package. |
+| JCL | `Components\runtime\jcl` | Nothing for the exe. Full JCL source is needed only to build JVCL's design packages. |
+| JVCL | `Components\runtime\jvcl` | Nothing for the exe. Full JVCL source is needed only for its design packages. |
+| Mustangpeak | `Components\runtime\mustangpeak`; patched units in `Source\Components\Mustangpeak` | Nothing for the exe. The designer needs the upstream design packages. |
+| PngComponents | `Components\runtime\pngcomponents`; package projects in `Components\runtime\pngcomponents\Packages` | Build and install its design package from the repo (see below). |
+| Toolbar2000 (TB2K) and SpTBXLib | outside the repository | Install manually (see below). This is the only external pair the exe needs. |
 
-Components that ship inside the repo (CEAction, fcl-xml, DirectX headers, CubicCore, and the
-patched Mustangpeak copies under `Source\Components`) need no installation.
+The six MPL libraries (SynEdit, Graphics32, Virtual Treeview, JCL, JVCL, Mustangpeak) and
+PngComponents are bundled under `Components\runtime` and `Components\design`. Do not add them
+to the IDE Library path: the project's search path supplies them, and an extra copy can shadow
+the bundled version.
 
-Everything is installed for the **Win32** platform only.
+CEAction, fcl-xml, the DirectX headers, CubicCore and the patched Mustangpeak copies under
+`Source\Components` are also in the repository and need no installation.
+
+Everything is built for the **Win32** platform only.
 
 ### The Community Edition caveat (JCL and JVCL)
 
-The Community Edition cannot run Delphi's command-line compiler. GetIt's installers for JCL and
-JVCL therefore fail with "does not support command line compiling" **and still report
-success**, so the "installed" label in GetIt is not reliable for them. GetIt only downloads the
-source into its `CatalogRepository` folder. Build the packages by hand in the IDE from the group
-projects as below.
+The Community Edition cannot run Delphi's command-line compiler. GetIt's JCL and JVCL installers
+therefore only download the source and still report success. This matters only for the
+design-time packages; the exe uses the bundled JCL/JVCL sources. Build the packages in the IDE
+from the group projects as described below.
 
-### JCL
+### JCL (design-time only)
 
-1. In GetIt, install JCL (this only downloads the source).
-2. In the JCL source folder, copy `source\include\jcl.template.inc` to `jcld37win32.inc`.
-3. Open `packages\JclPackagesD370.groupproj` in the IDE and choose Build All.
-4. Add these to the Win32 Library path (Tools > Options > Language > Delphi > Library),
-   each under the JCL folder: `lib\d37\win32`, `source\include`, `source\common`,
-   `source\windows`, `source\vcl`. Use full paths.
+The exe does not use these packages; they are needed only to build JVCL's design packages.
 
-### JVCL
+1. Get the full JCL source: install JCL from GetIt. It downloads only the source. Note where it
+   installs: GetIt uses a versioned folder under
+   `Documents\Embarcadero\Studio\37.0\CatalogRepository` (for example
+   `JEDICodeLibraryJCL-13\2026.08`). The paths in the next steps are relative to that folder.
+2. In `source\include`, create `jcld37win32.inc` from `jcl.template.inc`:
+   `copy jcl.template.inc jcld37win32.inc`. Upstream does not track this file; `jcl.inc`
+   selects one by compiler.
+3. Open `packages\JclPackagesD370.groupproj`. In the Project Manager, right-click
+   `JclPackagesD370` and choose Build All. If `JclVcl.dcp` is not produced, build
+   `JclVcl.dproj` explicitly: JVCL's packages require it.
+4. Add these to the Win32 Library path (Tools > Options > Language > Delphi > Library >
+   Win32): `lib\d37\win32`, `source\include`, `source\common`, `source\windows`,
+   `source\vcl`.
 
-1. In GetIt, install JVCL (source only).
-2. Open `packages\D37 Packages.groupproj` and choose Build All (large: about 3 million lines;
-   it takes a while).
-3. Install the JVCL design-time packages (they show up in the IDE as *JVCL Core Components*,
-   *JVCL Custom Controls* and *JVCL Runtime Design Components*).
-4. Add these to the Win32 Library path (each under the JVCL folder): `lib\d37\win32`, `common`,
-   `run` and `resources`. Without `resources` the build fails on `JvConsts.res`.
+### JVCL (design-time only)
+
+The exe does not use these packages.
+
+1. Get the full JVCL source: install JVCL from GetIt. It downloads only the source. Note where it
+   installs (a versioned folder under `CatalogRepository`, for example
+   `JEDIVisualComponentLibraryJVCL-13\2026.08`); the next step is relative to it.
+2. Open `packages\D37 Packages.groupproj`. In the Project Manager, right-click `D37 Packages`
+   and choose Build All (large; it takes a while).
+3. Install the design packages: `JvCoreDesign` (*JVCL Core Components*), `JvCustomDesign`
+   (*JVCL Custom Controls*) and `JvRuntimeDesignDesign` (*JVCL Runtime Design Components*).
+   Install further `*Design.dpk` packages only if a form needs their components. Building is
+   not installing.
+4. Add these to the Win32 Library path: `lib\d37\win32`, `common`, `run`, `resources`.
+   `resources` is needed for `JvConsts.res`. `lib\d37\win32` holds the compiled packages, so
+   the design packages can resolve their runtime packages.
 
 ### Toolbar2000 and SpTBXLib
 
+This is the only external pair the exe needs.
+
 1. Get Toolbar2000 and apply its "TB2K Patch" step (SpTBXLib requires it).
 2. Build and install the packages `tb2k_d12` and `tb2kdsgn_d12`.
-3. Get SpTBXLib (it needs Delphi XE2 or newer; it works with Delphi 13) and build and install
-   `SpTBXLib` and `SpTBXLibDsgn`.
+3. Get SpTBXLib (it needs Delphi XE2 or newer) and build and install `SpTBXLib` and
+   `SpTBXLibDsgn`.
 4. Add the `Source` folder of each to the Win32 Library path.
 
-### Graphics32 and PngComponents
+### PngComponents (bundled)
 
-Both were installed by hand from their GitHub sources. Add the `Source` folder of each to the
-Win32 Library path (see the list below). Build and install their design packages (*Graphics32
-Design Time Package* and *Png Components Designtime* in the IDE's list).
+The runtime units, design units and package projects are in the repository.
 
-Where the packages are (from the two repositories as of 2026-11-04; the exact files used for
-the first release were not recorded):
+1. Open `Components\runtime\pngcomponents\Packages\PNGComponentsDelphi.groupproj`.
+2. Build All: `PngComponentsD` (runtime) then `PngComponentsDDesign` (design). BPL/DCP go to
+   `$(BDSCOMMONDIR)\Bpl` and `\Dcp`; DCUs go to `Packages\Win32\Release` (git-ignored).
+3. Install `PngComponentsDDesign` (right-click > Install, or Component > Install Packages).
+4. Restart the IDE.
 
-- Graphics32: `Source\Packages\D11 and later` holds the runtime package (`GR32_R`) and the
-  design-time package (`GR32_D`). Build the runtime package first.
-- PngComponents: `Packages\PngComponents.groupproj` builds `PngComponents` (runtime) and
-  `PngComponentsDesign` (design-time). This is the fork by Uwe Raabe, not the original
-  library.
+The exe uses `Components\runtime\pngcomponents\Source` automatically. `pngimage` resolves to
+Delphi's own `Vcl.Imaging.PngImage`, not the legacy `PngObject`.
 
-### VirtualShellTools
+### Graphics32, SynEdit and Virtual Treeview (design-time only)
 
-```
-git clone https://github.com/TurboPack/MustangpeakVirtualShellTools.git
-```
+Their runtime sources are in the repository; the exe needs nothing extra. For the form
+designer, build and install the design package from the same upstream version:
 
-Clone it anywhere convenient and add its `Source` folder to the Win32 Library path.
+- Graphics32: `Source\Packages\D11 and later\GR32_R.dpk` then `GR32_D.dpk`.
+- SynEdit: `Packages\11AndAbove\Delphi\SynEditDR.dpk` then `SynEditDD.dpk`.
+- Virtual Treeview: `Packages\RAD Studio 10.4+\VirtualTreesR.dpk` then `VirtualTreesD.dpk`.
+
+Each runtime (R) package must be built before its design (D) package. Add the upstream
+`Source` folder to the Library path only while building these packages.
+
+### Mustangpeak (design-time only)
+
+The runtime sources are in the repository. For the form designer, use the upstream
+Mustangpeak design packages (Common, EasyListView and VirtualShellTools), built from their
+full sources, as with JVCL. The exe needs nothing extra.
 
 ## Design-time packages
 
-After the libraries are built, these design packages should be installed in the IDE
-(Component > Install Packages), with their boxes checked. Delphi's own packages are not listed.
+The exe does not need any of these; they are for opening forms in the IDE. Install them in this
+order, then the project's own package last.
 
-- Virtual Treeview: *VirtualTreeView Controls*
-- Mustangpeak: *Mustangpeak Common Library Delphi DesignTime Package*, *Mustangpeak EasyListview
-  Designtime Package* and *Virtual Shell Tools Delphi Designtime Package*
-- SynEdit: *TurboPack SynEdit Delphi designtime package*
-- JVCL: *JVCL Core Components*, *JVCL Custom Controls*, *JVCL Runtime Design Components*
-- Toolbar2000: *Toolbar2000 Design Package (Jordan Russell)* and *Toolbar2000 -- SpTBXLib Design
-  Package*
-- Graphics32: *Graphics32 Design Time Package*
-- PngComponents: *Png Components Designtime*
+- Toolbar2000: *Toolbar2000 Design Package (Jordan Russell)* and *Toolbar2000 -- SpTBXLib
+  Design Package* — required by the project's package.
+- JVCL: *JVCL Core Components*, *JVCL Custom Controls* and *JVCL Runtime Design Components*
+  (see the JVCL steps above).
+- PngComponents: *Png Components Designtime*, built from the repository.
+- Graphics32, SynEdit, Virtual Treeview, Mustangpeak: their upstream design packages, only if
+  you need those components in the designer. The exe compiles their runtime units from the repo.
 - **This project's own package:** *CubicAdventurer design-time components (TCEToolbar,
-  TCEToolbarAction, ...)*. Open `Source\CE_Design.dproj`, build it and install it **last**, after
-  the libraries above. Without it the forms that use these components cannot be opened in the
-  form designer. The package is design-time only: `CubicAdventurer.dproj` does not refer to
-  it, and the exe compiles the toolbar units (`CE_Toolbar`, `CE_SpTBXItems`, `CE_TBActions`)
-  from source, so building the exe should not need it. **[CONFIRM: not yet tried on a machine
-  without the package]**
+  TCEToolbarAction, ...)*. Open `Source\CE_Design.dproj`, build it and install it **last**,
+  after the libraries above. It requires `tb2k_d12`, `tb2kdsgn_d12` and `SpTBXLib`;
+  `TPngImageList` comes from the installed PngComponents design package. The package is
+  design-time only: `CubicAdventurer.dproj` does not refer to it, and the exe compiles the
+  toolbar units (`CE_Toolbar`, `CE_SpTBXItems`, `CE_TBActions`) from source.
+
+If a form reports a component class as missing, the corresponding design package is not
+installed. Do not save the form; install the package and reopen the project.
 
 ## The Library path
 
-This is the Win32 Library path the project was built with (Tools > Options > Language >
-Delphi > Library > Win32), after the Delphi defaults. `$(BDSCatalogRepository)` is the GetIt
-download folder (`Documents\Embarcadero\Studio\37.0\CatalogRepository`). Entries under it come
-from GetIt; the others are wherever you cloned or unpacked the library.
+The Win32 Library path (Tools > Options > Language > Delphi > Library > Win32) lists only the
+libraries that are **not** in the repository. The bundled libraries are supplied by the project's
+own search path (`DCC_UnitSearchPath` in `Source\CubicAdventurer.dproj`), so they must not be on
+the Library path.
+
+For the exe, add the `Source` folder of each of the two external libraries, after the Delphi
+defaults:
 
 ```
-$(BDSCatalogRepository)\VirtualTreeview_by_JamSoftware-13\8.3\source\
-$(BDSCatalogRepository)\MustangpeakCommonLibrary-13\2026.10\source\
-$(BDSCatalogRepository)\MustangpeakListView-13\2026.10\source\
-<VirtualShellTools clone>\Source
-$(BDSCatalogRepository)\SynEdit-13\2026.10\source\
-$(BDSCatalogRepository)\SynEdit-13\2026.10\source\Highlighters\
 <Toolbar2000>\Source
 <SpTBXLib>\Source
-$(BDSCatalogRepository)\JEDICodeLibraryJCL-13\2026.08\lib\d37\win32
-$(BDSCatalogRepository)\JEDICodeLibraryJCL-13\2026.08\source\include
-$(BDSCatalogRepository)\JEDICodeLibraryJCL-13\2026.08\source\common
-$(BDSCatalogRepository)\JEDICodeLibraryJCL-13\2026.08\source\windows
-$(BDSCatalogRepository)\JEDICodeLibraryJCL-13\2026.08\source\vcl
-$(BDSCatalogRepository)\JEDIVisualComponentLibraryJVCL-13\2026.08\lib\d37\win32
-$(BDSCatalogRepository)\JEDIVisualComponentLibraryJVCL-13\2026.08\common
-$(BDSCatalogRepository)\JEDIVisualComponentLibraryJVCL-13\2026.08\run
-<graphics32>\Source
-<PngComponents>\Source
-$(BDSCatalogRepository)\JEDIVisualComponentLibraryJVCL-13\2026.08\resources
 ```
 
-The GetIt folder names carry version numbers (`8.3`, `2026.10`, `2026.08`); if you install
-different versions, adjust them. Greyed entries in the IDE's list are paths that do not exist.
+Do not add the bundled libraries (SynEdit, Graphics32, Virtual Treeview, JCL, JVCL, Mustangpeak,
+PngComponents) to the Library path. A second copy shadows the bundled one and produces either
+"unit not found" or a version mismatch.
+
+The JCL and JVCL source folders are also on the Library path only while you build their design
+packages (see JCL and JVCL above). They are not needed to build the exe. The relevant folders are:
+
+- JCL: `lib\d37\win32`, `source\include`, `source\common`, `source\windows`, `source\vcl`.
+- JVCL: `lib\d37\win32`, `common`, `run`, `resources`.
+
+`$(BDSCatalogRepository)` is the GetIt download folder
+(`Documents\Embarcadero\Studio\37.0\CatalogRepository`); GetIt paths under it carry version
+numbers, so adjust them if you installed different versions. Greyed entries in the IDE's list are
+paths that do not exist.
 
 ## Build the program
 
-1. Open `Source\CubicAdventurer.dproj` in the IDE.
-2. Make sure the target is **Win32**. Choose the **Debug** or **Release** configuration.
-   Debug defines `DEBUG` and turns range checking on. Release defines `RELEASE` and leaves
-   range checking off.
-3. Build (Shift+F9). If the compiler shows errors that look stale after pulling changes, use
-   Project > Build (not Compile) and close all files first (File > Close All).
-4. The exe lands in the **repository root** (`CubicAdventurer.exe`) and the compiled units in
-   `dcu\` next to it. `7z.dll` must sit beside the exe; it is in the repo root already.
+All builds target **Win32**. Choose the **Debug** or **Release** configuration: Debug defines
+`DEBUG` and turns range checking on; Release defines `RELEASE` and leaves it off.
+
+### Community Edition: build in the IDE
+
+The Community Edition licence does **not** include command-line compilation, so the exe must be
+built in the IDE. (The same restriction is why the JCL/JVCL GetIt installers do nothing.)
+
+1. Open `Source\CubicAdventurer.dproj`.
+2. Close every form (File > Close All). Building does not load forms, and the "TCEToolbar /
+   TPngImageList not found" warnings appear only when a form is opened in the designer. With
+   all forms closed, the build needs no design-time packages.
+3. Set the target to **Win32**, choose Debug or Release, and Build (Shift+F9). If errors look
+   stale after pulling changes, use Project > Build, not Compile.
+
+The exe lands in the **repository root** (`CubicAdventurer.exe`) and the compiled units in
+`dcu\` next to it. `7z.dll` must sit beside the exe; it is in the repo root already.
+
+### Professional and above (optional): build from the command line
+
+A licensed edition can build the same project with MSBuild, without opening the IDE or any
+forms:
+
+```
+call "C:\Program Files (x86)\Embarcadero\Studio\37.0\bin\rsvars.bat"
+msbuild Source\CubicAdventurer.dproj /t:Build /p:Config=Release /p:Platform=Win32
+```
+
+`rsvars.bat` sets the environment for the current shell; run it once, then `msbuild`. Package
+groups build the same way (for example `msbuild <group>.groupproj`). The exe lands in the same
+place as an IDE build.
 
 Notes:
 
@@ -202,8 +258,10 @@ the project's license.
 
 ## Troubleshooting
 
-- **A library unit is "not found" (F1026 or F2613):** its source folder is missing from the
-  Library path, or only the package was built and the paths were never added.
+- **A library unit is "not found" (F1026 or F2613):** for Toolbar2000 or SpTBXLib, its `Source`
+  folder is missing from the Library path. For a bundled library, the `Components` folders were
+  probably moved, or the project's search path was altered; restore the path rather than adding the
+  library to the Library path.
 - **`JvConsts.res` not found:** add the JVCL `resources` folder to the Library path.
 - **JCL or JVCL "installed" in GetIt but nothing works:** see the Community Edition caveat above.
 - **Unexpected errors right after `git pull`:** File > Close All (answer No to save prompts),
