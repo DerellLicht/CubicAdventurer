@@ -872,6 +872,8 @@ begin
   finally
     GlobalFileViewSettings.EndUpdate(true);
   end;
+  if Settings.FirstRun then
+    SetDesktopIconFonts(GlobalFileViewSettings.Font);
   // Claude: up to 1.09 this setting was "Single Instance Only", stored as
   // SingleInstance with the opposite meaning (CA-120).  Convert it once; the
   // next save writes only AllowMultipleWindows.
