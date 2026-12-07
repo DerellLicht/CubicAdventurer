@@ -55,6 +55,7 @@ type
     fViewFontCharset: TFontCharset;
     fViewFontName: string;
     fViewFontSize: Integer;
+    fViewFontHeight: Integer;
     procedure SetBrowseZipFolders(const Value: Boolean);
     procedure SetHiddenFiles(const Value: Boolean);
     procedure WMKeyDown(var Message: TWMKeyDown); message WM_KEYDOWN;
@@ -266,6 +267,10 @@ begin
   begin
     fViewFontSize:= AFont.Size;
   end;
+  if AFont.Height <> 0 then
+  begin
+    fViewFontHeight:= AFont.Height;
+  end;
   ReapplyViewFont;
 end;
 
@@ -289,9 +294,15 @@ begin
       Self.Font.Charset:= fViewFontCharset;
     end;
   end;
-  if (fViewFontSize > 0) and (not fFixedFontSize) then
+  if not fFixedFontSize then
   begin
-    if Self.Font.Size <> fViewFontSize then
+    // Use the file view's pixel height, not its point size, so both panels render
+    // at exactly the same size (point -> pixel rounding can differ by a pixel).
+    if (fViewFontHeight <> 0) and (Self.Font.Height <> fViewFontHeight) then
+    begin
+      Self.Font.Height:= fViewFontHeight;
+    end
+    else if (fViewFontSize > 0) and (Self.Font.Size <> fViewFontSize) then
     begin
       Self.Font.Size:= fViewFontSize;
     end;
