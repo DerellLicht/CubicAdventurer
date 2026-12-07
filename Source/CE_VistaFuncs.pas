@@ -62,6 +62,7 @@ const
   procedure SetVistaContentFonts(const AFont: TFont);
   procedure SetDesktopIconFonts(const AFont: TFont);
   procedure SetMenuFonts(const AFont: TFont);
+  function ResolveFontName(const AName, AFallback: string): string;
   function TaskDialog(const AHandle: THandle; const ATitle, ADescription,
       AContent: WideString; const Icon, Buttons: integer): Integer;
   procedure SetVistaTreeView(const AHandle: THandle);
@@ -159,6 +160,17 @@ begin
     AFont.Handle:= CreateFontIndirect(NCM.lfMenuFont)
   else
     SetDefaultFonts(AFont);
+end;
+
+{*------------------------------------------------------------------------------
+  ResolveFontName: use AName when it is installed, otherwise AFallback
+-------------------------------------------------------------------------------}
+function ResolveFontName(const AName, AFallback: string): string;
+begin
+  if (AName <> '') and (Screen.Fonts.IndexOf(AName) >= 0) then
+    Result:= AName
+  else
+    Result:= AFallback;
 end;
 
 {*------------------------------------------------------------------------------
