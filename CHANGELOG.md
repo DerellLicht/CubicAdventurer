@@ -2,6 +2,7 @@
 
 ## [1.12] - 2026-12-04
 - Changed: removed two 1.11 changes for GitHub #8 that did not help
+- Fixed (GitHub #8): a keyboard shortcut pressed right after the selection changed (for example Delete on a file that had just been dropped) could be ignored
 - Changed: tabs now show on multiple rows by default (Options > Tabs); a saved setting is kept
 
 ## [1.11] - 2026-12-04

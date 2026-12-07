@@ -26,6 +26,11 @@ which stays open until the last one is fixed.
   during the drop). A 1.11 candidate (re-check cached "cannot delete" attributes) did not fix it for
   Nikita and was removed in 1.12. Asked Nikita on #8 for exact steps (source app, file size, delay
   before Delete, whether Explorer as source also shows it).
+  2026-12-07: Nikita's DbgView logs (trace branch `ca-132-trace`) found the cause: a race. The action's
+  Enabled state is refreshed only by `UpdateTimer` (500 ms); Delete pressed within 500 ms of the
+  selection changing found `act_edit_delete` still disabled, `Execute` returned False, and the key was
+  dropped. Fix: `ExecuteShortcut` (`dCE_Actions.pas`) refreshes a disabled action before executing it.
+  Waiting for Nikita to confirm with a build; then move to HISTORY.md.
 
 ## Checks still owed
 

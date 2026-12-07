@@ -1837,13 +1837,30 @@ end;
 
 {-------------------------------------------------------------------------------
   Execute Shortcuts
+
+  Claude: GitHub #8 item 2 (CA-132). The Enabled state of the actions is only
+  refreshed by UpdateTimer (every 500 ms). A key pressed shortly after the
+  selection or focus changed (for example Delete right after a dropped file
+  appears) found the action still disabled and was silently dropped. If the
+  action is disabled, refresh its state first, so the key press is judged by
+  the current state, not by one up to 500 ms old. Only the actions of the main
+  action list are refreshed, since their Tag is the action ID.
 -------------------------------------------------------------------------------}
 function ExecuteShortcut(Action: TAction): Boolean;
 begin
   if assigned(Action) then
-  Result:= Action.Execute
+  begin
+    if (not Action.Enabled) and (Action.Tag > 0) and
+       (Action.ActionList = CEActions.ActionList) then
+    begin
+      UpdateCEAction(Action.Tag, Action);
+    end;
+    Result:= Action.Execute;
+  end
   else
-  Result:= false;
+  begin
+    Result:= false;
+  end;
 end;
 
 {-------------------------------------------------------------------------------
