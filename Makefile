@@ -16,6 +16,7 @@
 #   make skins-zip      zip the optional themes in Skins_3dc (release and update upload it)
 #   make keyboard       rewrite Documents/Keyboard.md (and its portable copy) from the source files
 #   make release        first release of this version: tag, push, create the GitHub release
+#                       (release and update also save CubicAdventurer.map as map_files/CubicAdventurerVx.yy.map)
 #   make update         refresh the release notes and uploaded zip of an existing release
 #   make retag          move the tag to HEAD (solo repo only);  make re-release = retag + update
 #   make clean          remove installer output
@@ -43,8 +44,13 @@ PORTABLE_ZIP = $(PORTABLE_DIR)/$(APP)V$(VERSION).portable.zip
 # The optional themes (CA-126).  No version in the name, so the link in Skins_3dc/README.md,
 # .../releases/latest/download/Skins_3dc.zip, always finds the newest release's copy.
 SKINS_ZIP = installer/output/Skins_3dc.zip
+# Claude: the linker map of the released exe is kept, renamed with the version, in this local folder
+# (not in git), so a bug report that includes an error dialog can be matched to its map file.
+MAP_FILE  = $(APP).map
+MAP_DIR   = map_files
+MAP_COPY  = $(MAP_DIR)/$(APP)V$(VERSION).map
 
-.PHONY: skins-zip keyboard check-keyboard all version sync-version check check-exe installer install install_raw do_inst dist portable sync-locale check-portable stop release update retag re-release check-clean sha256 clean help
+.PHONY: skins-zip keyboard check-keyboard all version sync-version check check-exe installer install install_raw do_inst dist portable sync-locale check-portable stop save-map release update retag re-release check-clean sha256 clean help
 
 all: help
 
@@ -60,6 +66,7 @@ help:
 	@echo "make sync-locale    make portable/Locale match Locale (make portable does it)"
 	@echo "make check-portable check portable/ matches Skins, Locale and Documents (make portable does it)"
 	@echo "make release        first release of $(TAG): tag, push, GitHub release"
+	@echo "make save-map       copy $(MAP_FILE) to $(MAP_COPY) (make release and update do it)"
 	@echo "make update         refresh the notes and zip of an existing release"
 	@echo "make retag          move $(TAG) to HEAD;  make re-release = retag + update"
 	@echo "make skins-zip      zip the optional themes in Skins_3dc ($(SKINS_ZIP))"
@@ -180,12 +187,22 @@ check-clean:
 		exit 1; \
 	fi
 
+# Claude: copies $(MAP_FILE) to $(MAP_COPY).  "release" and "update" run it, so the map that matches
+# a released exe is never forgotten.  If there is no map file (a Release build makes none) it does
+# nothing, silently.  Run it by hand to redo it.
+save-map:
+	@if [ -f "$(MAP_FILE)" ]; then \
+		mkdir -p $(MAP_DIR); \
+		cp $(MAP_FILE) $(MAP_COPY); \
+		echo Saved $(MAP_COPY); \
+	fi
+
 # Claude: release and update run check-portable first, before sync-locale can change anything,
 # so they never go ahead while the committed portable/ folder is out of date.
 # First release of a version: tag HEAD, push the tag, create the GitHub release with the notes
 # from CHANGELOG.md and the zipped installer.  Fails at "git tag" if the tag already exists;
 # use "make update" for that.  Needs the gh CLI, signed in.
-release: check-portable check-clean dist portable skins-zip stop
+release: check-portable check-clean dist portable skins-zip save-map stop
 	@echo Preparing GitHub release $(TAG)...
 	$(PYTHON) tools/release_notes.py $(VERSION) > temp_notes.md
 	git tag $(TAG)
@@ -196,7 +213,7 @@ release: check-portable check-clean dist portable skins-zip stop
 
 # Refreshes an existing release: replaces the notes and (with --clobber) the uploaded zip; creates
 # the release if it does not exist yet.  Does not move the tag; see "retag".
-update: check-portable check-clean dist portable skins-zip stop
+update: check-portable check-clean dist portable skins-zip save-map stop
 	@echo Updating release $(TAG)...
 	$(PYTHON) tools/release_notes.py $(VERSION) > temp_notes.md
 	@if gh release view $(TAG) -R $(GH_REPO) >/dev/null 2>&1; then \
