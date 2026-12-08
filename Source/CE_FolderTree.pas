@@ -166,7 +166,7 @@ begin
 end;
 
 {*------------------------------------------------------------------------------
-  Sets the background of the selected folder (CA-139), both while the tree has
+  Sets the background of the selected folder, both while the tree has
   the focus and while it does not. The label text color of the selected folder
   is the folder text color, so the two are chosen together. clDefault / clNone
   put the library colors back (system colors, which a skin program such as

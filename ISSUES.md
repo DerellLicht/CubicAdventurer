@@ -6,10 +6,10 @@ once confirmed. When an item is fixed, dropped or closed, move it to `HISTORY.md
 first, with how it ended) and describe the fix in `CHANGELOG.md`.
 
 Entry format: `CA-nnn  [bug|feature|task]  short title`, then a few lines of detail.
-Numbers are never reused (highest used so far: CA-139). The exception is CA-051 to CA-059,
+Numbers are never reused (highest used so far: CA-138). The exception is CA-051 to CA-059,
 which were reused before 2026-10-30; `HISTORY.md` labels those.
 
-Last updated: 2026-12-07 (version 1.12 in progress).
+Last updated: 2026-12-06 (version 1.12 in progress).
 
 ## Open bugs and gaps
 
@@ -34,11 +34,7 @@ which stays open until the last one is fixed.
 
 ## Checks still owed
 
-- **CA-139 [task] Test: selected folder background in the Folders panel.** Asked for by Derell on
-  2026-12-07: the selected folder's box in the Folders panel took the system color (changed by
-  WindowBlinds) and clashed with the folder text color. Options > Display > Fileview > Attributes tab
-  has a new "Selected folder background" under "Folder text color". Pick a color and press OK: the
-  selected folder uses it whether or not the panel has the focus. Default puts the system color back.
+(none at the moment)
 
 ## Wishlist
 
