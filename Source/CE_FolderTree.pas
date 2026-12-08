@@ -52,9 +52,7 @@ type
     fFixedFontSize: Boolean;
     fFixedLineHeight: Boolean;
     fSelectionTimer: TTimer;
-    fViewFontCharset: TFontCharset;
-    fViewFontName: string;
-    fViewFontSize: Integer;
+    fViewFont: TFont;
     procedure SetBrowseZipFolders(const Value: Boolean);
     procedure SetHiddenFiles(const Value: Boolean);
     procedure WMKeyDown(var Message: TWMKeyDown); message WM_KEYDOWN;
@@ -86,6 +84,7 @@ type
     procedure WMKILLFOCUS(var Message: TMessage); message WM_KILLFOCUS;
   public
     constructor Create(AOwner: TComponent); override;
+    destructor Destroy; override;
     procedure ApplyViewBackground(AColor: TColor);
     procedure ApplySelectionColor(AColor: TColor);
     procedure ApplyRowHeight(AHeight: Integer);
@@ -162,7 +161,14 @@ begin
   fSelectionTimer.Enabled:= false;
   fSelectionTimer.Interval:= 500;
   fSelectionTimer.OnTimer:= SelectionTimer;
+  fViewFont:= TFont.Create;
   Self.DefaultNodeHeight:= SmallShellIconSize + 1;
+end;
+
+destructor TCEFolderTree.Destroy;
+begin
+  fViewFont.Free;
+  inherited;
 end;
 
 {*------------------------------------------------------------------------------
@@ -239,32 +245,25 @@ end;
 
 {*------------------------------------------------------------------------------
   Gives the tree the file view's font (CA-059, CA-065), so folder names in the
-  Folders panel look the same as the names in the file list. The face and the
-  character set always follow the file view; the size does too, unless
-  FixedFontSize is set (FolderPanel FontSize in settings.xml). The style and
-  the color are left alone (the color is managed by ApplyViewBackground).
+  Folders panel look exactly like the names in the file list. The whole font is
+  copied (face, size, style, charset, pitch, quality, PixelsPerInch), the same way
+  the file view assigns it to its list; copying only part of it left the two
+  panels rendering at slightly different sizes. The color is left alone (it is
+  managed by ApplyViewBackground and DoPaintText).
 
   Before CA-065 the face came from the Windows desktop icon font, so the two
-  panels only matched when that font happened to be the same as the file
-  view's.
+  panels only matched when that font happened to be the same as the file view's.
 
-  The values are remembered in fViewFontName, fViewFontCharset and
-  fViewFontSize, because setting TCEFolderPanelSettings.FontSize to -1 puts the
-  desktop icon font back on the tree and has to ask for them again
-  (ReapplyViewFont). An empty face name or a size of 0 or less is ignored.
-  Called from TCEFileViewSettings (first view at startup and every settings
-  change).
+  The font is remembered in fViewFont because setting TCEFolderPanelSettings.FontSize
+  to -1 puts the desktop icon font back on the tree and has to ask for it again
+  (ReapplyViewFont). An empty face name is ignored. Called from TCEFileViewSettings
+  (first view at startup and every settings change).
 -------------------------------------------------------------------------------}
 procedure TCEFolderTree.ApplyViewFont(AFont: TFont);
 begin
   if AFont.Name <> '' then
   begin
-    fViewFontName:= AFont.Name;
-    fViewFontCharset:= AFont.Charset;
-  end;
-  if AFont.Size > 0 then
-  begin
-    fViewFontSize:= AFont.Size;
+    fViewFont.Assign(AFont);
   end;
   ReapplyViewFont;
 end;
@@ -278,22 +277,27 @@ end;
 -------------------------------------------------------------------------------}
 procedure TCEFolderTree.ReapplyViewFont;
 begin
-  if fViewFontName <> '' then
+  if fViewFont.Name <> '' then
   begin
-    if not SameText(Self.Font.Name, fViewFontName) then
+    if fFixedFontSize then
     begin
-      Self.Font.Name:= fViewFontName;
-    end;
-    if Self.Font.Charset <> fViewFontCharset then
+      // FolderPanel FontSize overrides the size: take only the face and charset.
+      if not SameText(Self.Font.Name, fViewFont.Name) then
+      begin
+        Self.Font.Name:= fViewFont.Name;
+      end;
+      if Self.Font.Charset <> fViewFont.Charset then
+      begin
+        Self.Font.Charset:= fViewFont.Charset;
+      end;
+    end
+    else
     begin
-      Self.Font.Charset:= fViewFontCharset;
-    end;
-  end;
-  if (fViewFontSize > 0) and (not fFixedFontSize) then
-  begin
-    if Self.Font.Size <> fViewFontSize then
-    begin
-      Self.Font.Size:= fViewFontSize;
+      // Copy the whole font, exactly as the file view does (fileView.Font.Assign),
+      // so both panels share Size, Height, Charset, Pitch, Quality and PixelsPerInch.
+      // Copying only the pixel Height left Pitch/Quality at the tree's own defaults,
+      // which made the glyphs render very slightly differently from the file list.
+      Self.Font.Assign(fViewFont);
     end;
   end;
   UpdateAutoRowHeight;
