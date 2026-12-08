@@ -89,6 +89,8 @@ type
     label_attr_hint: TLabel;
     label_folder_color: TLabel;
     color_folder: TColorBox;
+    label_folder_selbg: TLabel;
+    color_folder_selbg: TColorBox;
     label_system_bg: TLabel;
     color_attr_system: TColorBox;
     label_readonly_bg: TLabel;
@@ -255,6 +257,7 @@ begin
 
     // folder text color and attribute background colors
     GlobalFileViewSettings.FolderTextColor:= color_folder.Selected;
+    GlobalFileViewSettings.FolderSelBgColor:= color_folder_selbg.Selected;
     GlobalFileViewSettings.SystemBgColor:= color_attr_system.Selected;
     GlobalFileViewSettings.ReadOnlyBgColor:= color_attr_readonly.Selected;
     GlobalFileViewSettings.HiddenBgColor:= color_attr_hidden.Selected;
@@ -621,10 +624,12 @@ begin
   check_extension_colors.Checked:= GlobalFileViewSettings.ExtensionColorsEnabled;
   ReadExtensionColors;
 
-  // folder text color and attribute background colors
+  // folder text color, selected folder background and attribute background colors
   // (the .Handle lines work around the TColorBox bug mentioned above)
   color_folder.Handle;
   color_folder.Selected:= GlobalFileViewSettings.FolderTextColor;
+  color_folder_selbg.Handle;
+  color_folder_selbg.Selected:= GlobalFileViewSettings.FolderSelBgColor;
   color_attr_system.Handle;
   color_attr_system.Selected:= GlobalFileViewSettings.SystemBgColor;
   color_attr_readonly.Handle;

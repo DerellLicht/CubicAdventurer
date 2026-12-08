@@ -45,6 +45,10 @@ type
     fCenterOnExpand: Boolean;
     fHiddenFiles: Boolean;
     fOnSelectedChange: TCEFolderTreeSelectedChangeEvent;
+    fSysFocusedSelColor: TColor;
+    fSysFocusedSelBorderColor: TColor;
+    fSysUnfocusedSelColor: TColor;
+    fSysUnfocusedSelBorderColor: TColor;
     fFixedFontSize: Boolean;
     fFixedLineHeight: Boolean;
     fSelectionTimer: TTimer;
@@ -83,6 +87,7 @@ type
   public
     constructor Create(AOwner: TComponent); override;
     procedure ApplyViewBackground(AColor: TColor);
+    procedure ApplySelectionColor(AColor: TColor);
     procedure ApplyRowHeight(AHeight: Integer);
     procedure ApplyViewFont(AFont: TFont);
     function AutoRowHeight: Integer;
@@ -130,6 +135,11 @@ uses
 constructor TCEFolderTree.Create(AOwner: TComponent);
 begin
   inherited;
+  // the library defaults, put back when the selection color is turned off
+  fSysFocusedSelColor:= Self.Colors.FocusedSelectionColor;
+  fSysFocusedSelBorderColor:= Self.Colors.FocusedSelectionBorderColor;
+  fSysUnfocusedSelColor:= Self.Colors.UnfocusedSelectionColor;
+  fSysUnfocusedSelBorderColor:= Self.Colors.UnfocusedSelectionBorderColor;
   Self.BorderStyle:= bsNone;
   Self.TreeOptions.AutoOptions:= [toAutoDropExpand,toAutoScrollOnExpand,toAutoTristateTracking,toAutoDeleteMovedNodes];
   Self.TreeOptions.MiscOptions:= [toAcceptOLEDrop,toEditable,toFullRepaintOnResize,toInitOnSave,toToggleOnDblClick];
@@ -153,6 +163,32 @@ begin
   fSelectionTimer.Interval:= 500;
   fSelectionTimer.OnTimer:= SelectionTimer;
   Self.DefaultNodeHeight:= SmallShellIconSize + 1;
+end;
+
+{*------------------------------------------------------------------------------
+  Sets the background of the selected folder (CA-139), both while the tree has
+  the focus and while it does not. The label text color of the selected folder
+  is the folder text color, so the two are chosen together. clDefault / clNone
+  put the library colors back (system colors, which a skin program such as
+  WindowBlinds may change). Called from TCEFileViewSettings.SendChanges.
+-------------------------------------------------------------------------------}
+procedure TCEFolderTree.ApplySelectionColor(AColor: TColor);
+begin
+  if CE_IsColorSet(AColor) then
+  begin
+    Self.Colors.FocusedSelectionColor:= AColor;
+    Self.Colors.FocusedSelectionBorderColor:= AColor;
+    Self.Colors.UnfocusedSelectionColor:= AColor;
+    Self.Colors.UnfocusedSelectionBorderColor:= AColor;
+  end
+  else
+  begin
+    Self.Colors.FocusedSelectionColor:= fSysFocusedSelColor;
+    Self.Colors.FocusedSelectionBorderColor:= fSysFocusedSelBorderColor;
+    Self.Colors.UnfocusedSelectionColor:= fSysUnfocusedSelColor;
+    Self.Colors.UnfocusedSelectionBorderColor:= fSysUnfocusedSelBorderColor;
+  end;
+  Self.Invalidate;
 end;
 
 {*------------------------------------------------------------------------------

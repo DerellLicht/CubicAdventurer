@@ -264,6 +264,7 @@ type
     fExtensionColorsEnabled: Boolean;
     fCombinedBgColor: TColor;
     fFolderTextColor: TColor;
+    fFolderSelBgColor: TColor;
     fHiddenBgColor: TColor;
     fReadOnlyBgColor: TColor;
     fSystemBgColor: TColor;
@@ -287,6 +288,7 @@ type
     procedure SetExtensionColorsEnabled(const Value: Boolean);
     procedure SetCombinedBgColor(const Value: TColor);
     procedure SetFolderTextColor(const Value: TColor);
+    procedure SetFolderSelBgColor(const Value: TColor);
     procedure SetHiddenBgColor(const Value: TColor);
     procedure SetReadOnlyBgColor(const Value: TColor);
     procedure SetSystemBgColor(const Value: TColor);
@@ -339,6 +341,9 @@ type
         SetCombinedBgColor;
     property FolderTextColor: TColor read fFolderTextColor write
         SetFolderTextColor;
+    // Background of the selected folder in the Folders panel (clDefault = system color).
+    property FolderSelBgColor: TColor read fFolderSelBgColor write
+        SetFolderSelBgColor;
     property HiddenBgColor: TColor read fHiddenBgColor write SetHiddenBgColor;
     property ReadOnlyBgColor: TColor read fReadOnlyBgColor write
         SetReadOnlyBgColor;
@@ -1377,6 +1382,7 @@ begin
   fTrackChangesInMappedDrives:= true;
   // all off by default; settings.xml files without these keys keep this
   fFolderTextColor:= clDefault;
+  fFolderSelBgColor:= clDefault;
   fSystemBgColor:= clDefault;
   fReadOnlyBgColor:= clDefault;
   fHiddenBgColor:= clDefault;
@@ -1603,6 +1609,8 @@ begin
         // CA-059, CA-065: same for the font (face, character set and size; the size unless
         // FolderPanel FontSize in settings.xml overrides it)
         CEFolderPanel.FolderTree.ApplyViewFont(fFont);
+        // the selected folder background (Options > Display > Fileview > Attributes)
+        CEFolderPanel.FolderTree.ApplySelectionColor(fFolderSelBgColor);
       end;
       fileView.Font.Assign(fFont);
       // Claude: CA-123: the skin's text color when "Use colors from theme" is on
@@ -2225,6 +2233,15 @@ end;
 procedure TCEFileViewSettings.SetFolderTextColor(const Value: TColor);
 begin
   fFolderTextColor:= Value;
+  SendChanges;
+end;
+
+{-------------------------------------------------------------------------------
+  Set FolderSelBgColor
+-------------------------------------------------------------------------------}
+procedure TCEFileViewSettings.SetFolderSelBgColor(const Value: TColor);
+begin
+  fFolderSelBgColor:= Value;
   SendChanges;
 end;
 

@@ -398,35 +398,35 @@ inherited CE_OptionsPage_Display_FileView: TCE_OptionsPage_Display_FileView
         TabOrder = 0
         OnSelect = HandleChange
       end
-      object label_system_bg: TLabel
+      object label_folder_selbg: TLabel
         Left = 16
-        Top = 94
+        Top = 89
         Width = 200
         Height = 13
-        Caption = 'System attribute background'
+        Caption = 'Selected folder background'
       end
-      object color_attr_system: TColorBox
+      object color_folder_selbg: TColorBox
         Left = 231
-        Top = 90
+        Top = 85
         Width = 154
         Height = 22
-        DefaultColorColor = clWindow
+        DefaultColorColor = clHighlight
         Selected = clDefault
         Style = [cbStandardColors, cbExtendedColors, cbSystemColors, cbIncludeDefault, cbCustomColor, cbPrettyNames]
         ItemHeight = 16
         TabOrder = 1
         OnSelect = HandleChange
       end
-      object label_readonly_bg: TLabel
+      object label_system_bg: TLabel
         Left = 16
-        Top = 129
+        Top = 124
         Width = 200
         Height = 13
-        Caption = 'Read-only attribute background'
+        Caption = 'System attribute background'
       end
-      object color_attr_readonly: TColorBox
+      object color_attr_system: TColorBox
         Left = 231
-        Top = 125
+        Top = 120
         Width = 154
         Height = 22
         DefaultColorColor = clWindow
@@ -436,16 +436,16 @@ inherited CE_OptionsPage_Display_FileView: TCE_OptionsPage_Display_FileView
         TabOrder = 2
         OnSelect = HandleChange
       end
-      object label_hidden_bg: TLabel
+      object label_readonly_bg: TLabel
         Left = 16
-        Top = 164
+        Top = 159
         Width = 200
         Height = 13
-        Caption = 'Hidden attribute background'
+        Caption = 'Read-only attribute background'
       end
-      object color_attr_hidden: TColorBox
+      object color_attr_readonly: TColorBox
         Left = 231
-        Top = 160
+        Top = 155
         Width = 154
         Height = 22
         DefaultColorColor = clWindow
@@ -455,16 +455,16 @@ inherited CE_OptionsPage_Display_FileView: TCE_OptionsPage_Display_FileView
         TabOrder = 3
         OnSelect = HandleChange
       end
-      object label_combined_bg: TLabel
+      object label_hidden_bg: TLabel
         Left = 16
-        Top = 199
+        Top = 194
         Width = 200
         Height = 13
-        Caption = 'Combined attribute background'
+        Caption = 'Hidden attribute background'
       end
-      object color_attr_combined: TColorBox
+      object color_attr_hidden: TColorBox
         Left = 231
-        Top = 195
+        Top = 190
         Width = 154
         Height = 22
         DefaultColorColor = clWindow
@@ -474,11 +474,30 @@ inherited CE_OptionsPage_Display_FileView: TCE_OptionsPage_Display_FileView
         TabOrder = 4
         OnSelect = HandleChange
       end
+      object label_combined_bg: TLabel
+        Left = 16
+        Top = 229
+        Width = 200
+        Height = 13
+        Caption = 'Combined attribute background'
+      end
+      object color_attr_combined: TColorBox
+        Left = 231
+        Top = 225
+        Width = 154
+        Height = 22
+        DefaultColorColor = clWindow
+        Selected = clDefault
+        Style = [cbStandardColors, cbExtendedColors, cbSystemColors, cbIncludeDefault, cbCustomColor, cbPrettyNames]
+        ItemHeight = 16
+        TabOrder = 5
+        OnSelect = HandleChange
+      end
       object label_attr_note: TLabel
         Left = 16
-        Top = 240
+        Top = 270
         Width = 408
-        Height = 30
+        Height = 28
         AutoSize = False
         Caption = 'A file with more than one of the System, Read-only and Hidden attributes uses the combined background color.'
         Enabled = False
