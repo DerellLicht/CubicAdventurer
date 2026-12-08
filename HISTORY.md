@@ -25,7 +25,7 @@ git, the commit messages, `CHANGELOG.md` and the saved chats of this project. No
 ## 2026-12-08
 
 ### CA-139 [bug] Options dialog minimized to a small title bar and could not be reopened
-Opened 2026-12-08, closed 2026-12-08 (1.12). Fixed; to be tested by Derell.
+Opened 2026-12-08, closed 2026-12-08 (1.13). Fixed; to be tested by Derell.
 Found by Derell: with Options open, a shaking mouse hand on another window (Aero Shake) minimized all the
 other windows, Options included. Options is an owned pop-up (`WndParent` = main window) with no taskbar
 button, so Windows left it as a mini title bar above the taskbar. Restoring the main window did not bring
