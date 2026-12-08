@@ -42,8 +42,7 @@ Nice-to-have ideas, taken up when there is no bug list to work on.
     
   **On hold until someone actually produces a translation file** (in his experience many ask for
   them, but few type in all the strings).
-- **CA-127 [feature] 64-bit (Win64) build** (user request, 2026-12-03; reopens CA-021, dropped
-  2026-11-11). CA is a 32-bit program; it runs on 64-bit Windows, and Derell considers 32-bit enough
+- **CA-127 [feature] 64-bit (Win64) build** (user request, 2026-12-03). CA is a 32-bit program; it runs on 64-bit Windows, and Derell considers 32-bit enough
   for his own use. Not scheduled. Notes for anyone who wants to take it on:
   - **What a user would gain.** A 32-bit program can only load 32-bit shell extensions, so right-click
     menu entries and icon overlays installed only in 64-bit form (common today) are missing from CA's
