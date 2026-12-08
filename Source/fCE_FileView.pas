@@ -2294,6 +2294,7 @@ end;
 procedure TCEFileViewSettings.SetFont(const Value: TFont);
 begin
   fFont.Assign(Value);
+  fFont.Name:= ResolveFontName(fFont.Name, 'Arial');
   SendChanges;
 end;
 
