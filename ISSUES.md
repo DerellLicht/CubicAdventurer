@@ -38,7 +38,8 @@ Nice-to-have ideas, taken up when there is no bug list to work on.
   - A user's own update may be sent to us and become the official file. Replacing their copy would
     then be fine, but the installer cannot tell that this is the case.
   - Our updated file may have only some strings translated, while the user has edited the same file.
-    That needs a merge, including strings that both sides translated differently.
+    That needs a merge, including strings that both sides translated differently.  
+    
   **On hold until someone actually produces a translation file** (in his experience many ask for
   them, but few type in all the strings).
 - **CA-127 [feature] 64-bit (Win64) build** (user request, 2026-12-03; reopens CA-021, dropped
