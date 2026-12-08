@@ -146,6 +146,11 @@ end;
 
 {-------------------------------------------------------------------------------
   Show OptionsDialog
+  Creates the dialog on first use, reloads it if it was closed (hidden), and
+  brings it to the front. (CA-139) If the dialog was minimized, restore it:
+  it is an owned pop-up with no taskbar button, so something that minimizes
+  every window (such as shaking another window) leaves it as a small title bar
+  on the desktop, and Show alone neither restores nor reveals it.
 -------------------------------------------------------------------------------}
 procedure ShowOptionsDialog;
 begin
@@ -157,6 +162,10 @@ begin
   begin
     // Closed earlier and kept: reload the values and wake the active page
     CEOptionsDialog.PrepareToShow;
+  end;
+  if IsIconic(CEOptionsDialog.Handle) then
+  begin
+    ShowWindow(CEOptionsDialog.Handle, SW_RESTORE);
   end;
   CEOptionsDialog.Show;
 end;

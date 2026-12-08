@@ -24,6 +24,18 @@ git, the commit messages, `CHANGELOG.md` and the saved chats of this project. No
 
 ## 2026-12-08
 
+### CA-139 [bug] Options dialog minimized to a small title bar and could not be reopened
+Opened 2026-12-08, closed 2026-12-08 (1.12). Fixed; to be tested by Derell.
+Found by Derell: with Options open, a shaking mouse hand on another window (Aero Shake) minimized all the
+other windows, Options included. Options is an owned pop-up (`WndParent` = main window) with no taskbar
+button, so Windows left it as a mini title bar above the taskbar. Restoring the main window did not bring
+it back, and Options > Options did nothing: the dialog is kept alive and hidden on close, so it counts as
+visible, and `Show` neither restores a minimized window nor un-hides it. The right-click Restore on the
+mini title bar worked. (The Aero Shake mechanism is inferred, not verified.)
+Fix: `ShowOptionsDialog` (`fCE_OptionsDialog.pas`) calls `ShowWindow(SW_RESTORE)` when `IsIconic`. Blocking
+the minimize itself was not attempted. Other owned dialogs (Customizer, PoEditor, CreateSymlink,
+ItemSelectSaveDlg) use the same setup; not checked, they are modal or short-lived.
+
 ### CA-132 [bug] Delete key sometimes ignored after a drop
 Opened 2026-12-04, closed 2026-12-08 (1.12). Fixed; confirmed by Nikita Leontiev. Reported by email and
 in GitHub #8 (item 2); #8 closed 2026-12-08.
