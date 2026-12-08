@@ -60,7 +60,7 @@ Normal.TextColor=clNone
 [StatusBar]
 Normal.Body=0, $001E1E1E, clNone, clNone, clNone
 Normal.Borders=0, clNone, clNone, clNone, clNone
-Normal.TextColor=clNone
+Normal.TextColor=$000099FF
 
 [StatusBarGrip]
 Normal.Body=0, $00505050, $001E1E1E, clNone, clNone
@@ -103,7 +103,7 @@ Normal.Borders=0, clNone, clNone, clNone, clNone
 Normal.TextColor=$000099FF
 Disabled.Body=0, clNone, clNone, clNone, clNone
 Disabled.Borders=0, clNone, clNone, clNone, clNone
-Disabled.TextColor=clNone
+Disabled.TextColor=$00808080
 HotTrack.Body=0, clNone, clNone, clNone, clNone
 HotTrack.Borders=2, clAqua, clAqua, clNone, clNone
 HotTrack.TextColor=$000099FF
@@ -129,7 +129,7 @@ HotTrack.Borders=2, clAqua, clAqua, clNone, clNone
 HotTrack.TextColor=$000099FF
 Pushed.Body=0, $001E1E1E, clNone, clNone, clNone
 Pushed.Borders=0, $000099FF, $000099FF, clNone, clNone
-Pushed.TextColor=clNone
+Pushed.TextColor=$00FFFF00
 Checked.Body=0, $001E1E1E, clNone, clNone, clNone
 Checked.Borders=2, $000099FF, $000099FF, clNone, clNone
 Checked.TextColor=clAqua
@@ -203,7 +203,7 @@ Normal.Borders=0, clAqua, clAqua, clNone, clNone
 Normal.TextColor=$000099FF
 Disabled.Body=0, clNone, clNone, clNone, clNone
 Disabled.Borders=0, clNone, clNone, clNone, clNone
-Disabled.TextColor=clNone
+Disabled.TextColor=$00808080
 HotTrack.Body=0, $001E1E1E, clNone, clNone, clNone
 HotTrack.Borders=2, $000099FF, clNone, clNone, clNone
 HotTrack.TextColor=clAqua
@@ -222,11 +222,11 @@ Normal.Body=0, $001E1E1E, clNone, clNone, clNone
 Normal.Borders=0, clNone, clNone, clNone, $001E1E1E
 Normal.TextColor=$00909090
 Disabled.Body=0, clNone, clNone, clNone, clNone
-Disabled.Borders=0, clNone, clNone, clBtnShadow, clBtnShadow
-Disabled.TextColor=clNone
+Disabled.Borders=0, clNone, clNone, $00808080, $00808080
+Disabled.TextColor=$00808080
 HotTrack.Body=0, clNone, clNone, clNone, clNone
 HotTrack.Borders=0, clNone, clNone, $000099FF, $000099FF
-HotTrack.TextColor=clNone
+HotTrack.TextColor=$00909090
 
 [Header]
 Normal.Body=0, $001E1E1E, clNone, clNone, clNone
@@ -248,7 +248,7 @@ Normal.Borders=0, clNone, clNone, clNone, clNone
 Normal.TextColor=clAqua
 Disabled.Body=0, clNone, clNone, clNone, clNone
 Disabled.Borders=0, clNone, clNone, clNone, clNone
-Disabled.TextColor=clNone
+Disabled.TextColor=$00808080
 
 [ListItem]
 Normal.Body=0, clNone, clNone, clNone, clNone
@@ -280,8 +280,8 @@ HotTrack.TextColor=clNone
 
 [RadioButton]
 Normal.Body=0, clNone, clNone, clNone, clNone
-Normal.Borders=0, clActiveBorder, clNone, clNone, clNone
-Normal.TextColor=clActiveBorder
+Normal.Borders=0, $00C0C0C0, clNone, clNone, clNone
+Normal.TextColor=$00C0C0C0
 Disabled.Body=0, clNone, clNone, clNone, clNone
 Disabled.Borders=0, $00505050, clNone, clNone, clNone
 Disabled.TextColor=$00505050
@@ -304,7 +304,7 @@ Normal.Borders=2, $00353535, $00353535, clNone, clNone
 Normal.TextColor=$000099FF
 Disabled.Body=0, clNone, clNone, clNone, clNone
 Disabled.Borders=2, clNone, clNone, clNone, clNone
-Disabled.TextColor=clNone
+Disabled.TextColor=$00808080
 HotTrack.Body=0, $001E1E1E, clNone, clNone, clNone
 HotTrack.Borders=2, clAqua, clAqua, clNone, clNone
 HotTrack.TextColor=$000099FF

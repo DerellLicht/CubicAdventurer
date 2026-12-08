@@ -88,145 +88,206 @@ HotTrack.Borders=0, $00DFDFDF, $00D4D4D4
 HotTrack.TextColor=$00EBEBEB
 Pushed.Body=1
 Pushed.Borders=0, $00004A6F, $0000324A
+Pushed.TextColor=$00000000
 Checked.Body=0
-Checked.Borders=0, clHighlight, clHighlight
+Checked.Borders=0, $00800000, $00800000
+Checked.TextColor=$00000000
 CheckedAndHotTrack.Body=0, $00C3AEA7
-CheckedAndHotTrack.Borders=0, clHighlight, clHighlight
+CheckedAndHotTrack.Borders=0, $00800000, $00800000
+CheckedAndHotTrack.TextColor=$00000000
+Disabled.TextColor=$00808080
 
 [MenuItem]
 Normal.Body=0, $00B2B6B7
 Normal.Borders=0
+Normal.TextColor=$00000000
 HotTrack.Body=5, $00C8C8C8, $00B0B0B0, $009E9E9E, $00C8C8C8
 HotTrack.Borders=0
+HotTrack.TextColor=$00000000
 Pushed.Body=1, $000070A6, $00005781
 Pushed.Borders=0, $00004A6F, $0000324A
+Pushed.TextColor=$00000000
 Checked.Body=1, $008D8D8D, $00D4D4D4
 Checked.Borders=0, clNone, clNone, clBlack, $00EBEBEB
+Checked.TextColor=$00000000
 CheckedAndHotTrack.Body=1, $00B0B0B0, $00DFDFDF
 CheckedAndHotTrack.Borders=0, $00EBEBEB, $00EBEBEB, $009E9E9E, $008D8D8D
+CheckedAndHotTrack.TextColor=$00000000
+Disabled.TextColor=$00808080
 
 [ToolbarItem]
 HotTrack.Body=5, $00C8C8C8, $00B0B0B0, $009E9E9E, $00C8C8C8
 HotTrack.Borders=0, $00EBEBEB, $00EBEBEB
+HotTrack.TextColor=$00000000
 Pushed.Body=1, $007B7B7B, $00DFDFDF
 Pushed.Borders=0, $00004A6F, $0000324A
+Pushed.TextColor=$00000000
 Checked.Body=3, $007B7B7B, $009E9E9E, $009E9E9E, $00BCBCBC
-Checked.Borders=0, clHighlight, clHighlight
+Checked.Borders=0, $00800000, $00800000
+Checked.TextColor=$00000000
 CheckedAndHotTrack.Body=3, $008D8D8D, $00B0B0B0, $00B0B0B0, $00C8C8C8
 CheckedAndHotTrack.Borders=0, $00EBEBEB, $00EBEBEB
+CheckedAndHotTrack.TextColor=$00000000
+Normal.TextColor=$00000000
+Disabled.TextColor=$00808080
 
 [Button]
 Normal.Body=1, $00989D9E, $00515E60
 Normal.Borders=1, $002B3234, $002B3234, $00B2B6B7, $00787F80
+Normal.TextColor=$00000000
 Disabled.Body=1
 Disabled.Borders=1, $009E9E9E, $00525252
+Disabled.TextColor=$00808080
 HotTrack.Body=1, $00B0B4B5, $006B7C7E
 HotTrack.Borders=1, clBlack, clBlack, $00DFDFDF, $00DFDFDF
+HotTrack.TextColor=$00000000
 Pushed.Body=1, $007B7B7B, $00D4D4D4
 Pushed.Borders=0, $00004A6F, $0000324A
+Pushed.TextColor=$00000000
 Checked.Body=3, $007B7B7B, $009E9E9E, $009E9E9E, $00D4D4D4
 Checked.Borders=0, clBlack, clBlack, $009E9E9E, $00D4D4D4
+Checked.TextColor=$00000000
 CheckedAndHotTrack.Body=3, $00919191, $00B4B4B4, $00B4B4B4, $00E8E8E8
 CheckedAndHotTrack.Borders=0, $00383838, $004E4E4E, $00BCBCBC, $00DFDFDF
+CheckedAndHotTrack.TextColor=$00000000
 
 [CheckBox]
 Normal.Body=0
-Normal.Borders=0, clBtnShadow, clBtnShadow
+Normal.Borders=0, $00808080, $00808080
+Normal.TextColor=$00000000
 Disabled.Body=0
-Disabled.Borders=0, clBtnShadow, clBtnShadow
+Disabled.Borders=0, $00808080, $00808080
+Disabled.TextColor=$00808080
 HotTrack.Body=1, $008D8D8D, $00B0B0B0
 HotTrack.Borders=0, $00EBEBEB, $00EBEBEB
-Pushed.Body=0, clBtnFace
-Pushed.Borders=0, clBtnShadow, clBtnShadow
+HotTrack.TextColor=$00000000
+Pushed.Body=0, $00C0C0C0
+Pushed.Borders=0, $00808080, $00808080
+Pushed.TextColor=$00000000
 Checked.Body=1, $008D8D8D, $00BCBCBC
-Checked.Borders=0, clHighlight, clHighlight
+Checked.Borders=0, $00800000, $00800000
+Checked.TextColor=$00000000
 CheckedAndHotTrack.Body=1, $00DFDFDF, $00B0B0B0
-CheckedAndHotTrack.Borders=0, clHighlight, clHighlight
+CheckedAndHotTrack.Borders=0, $00800000, $00800000
+CheckedAndHotTrack.TextColor=$00000000
 
 [EditButton]
 Normal.Body=1, $00BCBCBC, $008D8D8D
 Normal.Borders=0, $00BCBCBC, $00BCBCBC
+Normal.TextColor=$00000000
 HotTrack.Body=5, $00C8C8C8, $00B0B0B0, $009E9E9E, $00C8C8C8
 HotTrack.Borders=0, $00005781, $00003E5C
+HotTrack.TextColor=$00000000
 Pushed.Body=1, $007B7B7B, $00BCBCBC
 Pushed.Borders=0, $00004A6F, $0000324A
-Pushed.TextColor=clHighlightText
+Pushed.TextColor=$00FFFFFF
 Checked.Body=0, $00D8D4D4
-Checked.Borders=0, clHighlight, clHighlight
+Checked.Borders=0, $00800000, $00800000
+Checked.TextColor=$00000000
 CheckedAndHotTrack.Body=0, $008D8D8D, $00EBEBEB
-CheckedAndHotTrack.Borders=0, clHighlight, clHighlight
+CheckedAndHotTrack.Borders=0, $00800000, $00800000
+CheckedAndHotTrack.TextColor=$00000000
+Disabled.TextColor=$00808080
 
 [EditFrame]
 Normal.Body=0
-Normal.Borders=1, clNone, clNone, clBtnFace, clBtnFace
+Normal.Borders=1, clNone, clNone, $00C0C0C0, $00C0C0C0
+Normal.TextColor=$00000000
 Disabled.Body=0
-Disabled.Borders=1, clNone, clNone, clBtnShadow, clBtnShadow
+Disabled.Borders=1, clNone, clNone, $00808080, $00808080
+Disabled.TextColor=$00808080
 HotTrack.Body=0
 HotTrack.Borders=1, clNone, clNone, $00DFDFDF, $00DFDFDF
+HotTrack.TextColor=$00000000
 
 [Header]
 Normal.Body=3, $00B0B4B5, $00989D9E, $00989D9E, $006D7374
-Normal.Borders=0, clBtnFace, clBtnShadow
+Normal.Borders=0, $00C0C0C0, $00808080
+Normal.TextColor=$00000000
 HotTrack.Body=3, $00CBCECF, $00B8BBBC, $00B3B6B7, $008D9394
-HotTrack.Borders=0, clBtnFace, clBtnShadow
+HotTrack.Borders=0, $00C0C0C0, $00808080
+HotTrack.TextColor=$00000000
 Pushed.Body=3, $008E9293, $007B7F80, $007B7F80, $00585D5E
 Pushed.Borders=0
+Pushed.TextColor=$00000000
 Checked.Body=3, $009EA2A3, $00898D8E, $00898D8E, $00626768
 Checked.Borders=0
+Disabled.TextColor=$00808080
 
 [ListItem]
 HotTrack.Body=1, $00DFDFDF, $00B0B0B0
 HotTrack.Borders=0, $00005781, $00003E5C
+HotTrack.TextColor=$00000000
 Pushed.Body=1, $00BCBCBC, $008D8D8D
 Pushed.Borders=0, $00004A6F, $0000324A
+Pushed.TextColor=$00000000
 Checked.Body=0, $00D8D4D4
-Checked.Borders=0, clHighlight, clHighlight
+Checked.Borders=0, $00800000, $00800000
+Checked.TextColor=$00000000
 CheckedAndHotTrack.Body=0, $00BCBCBC
-CheckedAndHotTrack.Borders=0, clHighlight, clHighlight
+CheckedAndHotTrack.Borders=0, $00800000, $00800000
+CheckedAndHotTrack.TextColor=$00000000
+Normal.TextColor=$00000000
+Disabled.TextColor=$00808080
 
 [ProgressBar]
 Normal.Body=3, $007B7B7B, $008D8D8D, $009E9E9E, $00BCBCBC
-Normal.Borders=0, clHighlight, clHighlight
+Normal.Borders=0, $00800000, $00800000
 HotTrack.Body=5, $009999FF, $007373FF, $000000E5, $00BFBFFF
-HotTrack.Borders=0, clHighlight, clHighlight
+HotTrack.Borders=0, $00800000, $00800000
 
 [RadioButton]
 Normal.Body=0
-Normal.Borders=0, clBtnShadow, clBtnShadow
+Normal.Borders=0, $00808080, $00808080
+Normal.TextColor=$00000000
 Disabled.Body=0
-Disabled.Borders=0, clBtnShadow, clBtnShadow
+Disabled.Borders=0, $00808080, $00808080
+Disabled.TextColor=$00808080
 HotTrack.Body=0, $00DFDFDF
-HotTrack.Borders=0, clHighlight, clHighlight
-Pushed.Body=0, clBtnFace
-Pushed.Borders=0, clBtnShadow, clBtnShadow
+HotTrack.Borders=0, $00800000, $00800000
+HotTrack.TextColor=$00000000
+Pushed.Body=0, $00C0C0C0
+Pushed.Borders=0, $00808080, $00808080
+Pushed.TextColor=$00000000
 Checked.Body=1, $008D8D8D, $00D4D4D4
-Checked.Borders=0, clHighlight, clHighlight
+Checked.Borders=0, $00800000, $00800000
+Checked.TextColor=$00000000
 CheckedAndHotTrack.Body=0, $00D4D4D4
-CheckedAndHotTrack.Borders=0, clHighlight, clHighlight
+CheckedAndHotTrack.Borders=0, $00800000, $00800000
+CheckedAndHotTrack.TextColor=$00000000
 
 [Tab]
 Normal.Body=0
 Normal.Borders=1, $00384143, $00384143
+Normal.TextColor=$00000000
 HotTrack.Body=5, $00E6E6E6, $00B0B0B0, $009E9E9E, $00C8C8C8
 HotTrack.Borders=0, $00005781, $00003E5C
+HotTrack.TextColor=$00000000
 Pushed.Body=1, $008D8D8D, $00D4D4D4
 Pushed.Borders=0, $00004A6F, $0000324A
+Pushed.TextColor=$00000000
 Checked.Body=5, $00C8C8C8, $00B0B0B0, $009E9E9E, $00C8C8C8
 Checked.Borders=0, $00D4D4D4, $008D8D8D
+Checked.TextColor=$00000000
 CheckedAndHotTrack.Body=5, $00B8EAFA, $0080DFFF, $0062C0FF, $006CDBFF
 CheckedAndHotTrack.Borders=0, $00EBEBEB, $00D4D4D4, $007B7B7B, $007B7B7B
+CheckedAndHotTrack.TextColor=$00000000
+Disabled.TextColor=$00808080
 
 [TrackBar]
 Normal.Body=1, $008D8D8D, $00C8C8C8
 Normal.Borders=0, clBlack, clBlack
 HotTrack.Body=0, $00DFDFDF
-HotTrack.Borders=0, clHighlight, clHighlight
+HotTrack.Borders=0, $00800000, $00800000
 
 [TrackBarButton]
 Normal.Body=1, $00D8D4D4, $008D8D8D
-Normal.Borders=0, clHighlight, clHighlight
+Normal.Borders=0, $00800000, $00800000
 HotTrack.Body=1, $00DFDFDF, $009E9E9E
 HotTrack.Borders=0, $00005781, $00003E5C
 Pushed.Body=1, clWhite, $007B7B7B
 Pushed.Borders=0, $00004A6F, $0000324A
 
+[Label]
+Normal.TextColor=$00000000
+Disabled.TextColor=$00808080
