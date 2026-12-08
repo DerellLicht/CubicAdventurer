@@ -9,28 +9,11 @@ Entry format: `CA-nnn  [bug|feature|task]  short title`, then a few lines of det
 Numbers are never reused (highest used so far: CA-138). The exception is CA-051 to CA-059,
 which were reused before 2026-10-30; `HISTORY.md` labels those.
 
-Last updated: 2026-12-06 (version 1.12 in progress).
+Last updated: 2026-12-08 (version 1.12 in progress).
 
 ## Open bugs and gaps
 
-Reported by email on 2026-12-04 by Nikita Leontiev (lead developer of Just Manager), against 1.10,
-with Spy++ and API Monitor evidence. Fix and test one at a time; all five are also in GitHub #8,
-which stays open until the last one is fixed.
-
-- **CA-132 [bug] Delete key sometimes ignored after a drop.** Drop a file on a panel, select it,
-  press Delete: sometimes nothing is deleted. His logs show two `WM_KEYDOWN VK_DELETE` but only one
-  `IFileOperation::DeleteItems`, so one key press never reached the shell. Lead (unverified): the
-  focus and selection checks in `UpdateEditCategory` / `ExecuteEditCategory` (`dCE_Actions.pas`,
-  action 204). May be linked to CA-131.
-  2026-12-04: not reproducible with Explorer as the source (10 tries; Explorer finishes the copy
-  during the drop). A 1.11 candidate (re-check cached "cannot delete" attributes) did not fix it for
-  Nikita and was removed in 1.12. Asked Nikita on #8 for exact steps (source app, file size, delay
-  before Delete, whether Explorer as source also shows it).
-  2026-12-07: Nikita's DbgView logs (trace branch `ca-132-trace`) found the cause: a race. The action's
-  Enabled state is refreshed only by `UpdateTimer` (500 ms); Delete pressed within 500 ms of the
-  selection changing found `act_edit_delete` still disabled, `Execute` returned False, and the key was
-  dropped. Fix: `ExecuteShortcut` (`dCE_Actions.pas`) refreshes a disabled action before executing it.
-  Waiting for Nikita to confirm with a build; then move to HISTORY.md.
+(none at the moment)
 
 ## Checks still owed
 

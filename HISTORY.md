@@ -22,6 +22,23 @@ git, the commit messages, `CHANGELOG.md` and the saved chats of this project. No
   CA-060 on is unique.
 - CA-016 once held four unrelated items. It was split on 2026-10-27 (see that day).
 
+## 2026-12-08
+
+### CA-132 [bug] Delete key sometimes ignored after a drop
+Opened 2026-12-04, closed 2026-12-08 (1.12). Fixed; confirmed by Nikita Leontiev. Reported by email and
+in GitHub #8 (item 2); #8 closed 2026-12-08.
+Not reproducible here, and two 1.11 guesses (a keep-alive for the drop target, a re-check of cached
+"cannot delete" attributes) did nothing and were removed. Nikita asked for logging, so a trace build
+(branch `ca-132-trace`, `OutputDebugString` plus DbgView, never merged) was made. His logs showed a race:
+the Enabled state of an action is refreshed only by `UpdateTimer` every 500 ms, so Delete pressed right
+after the selection changed found `act_edit_delete` still disabled, `Action.Execute` returned False and
+the key was dropped. Not reproducible here because the keypress has to come within 500 ms.
+Fix: `ExecuteShortcut` (`dCE_Actions.pas`) refreshes a disabled main-list action with `UpdateCEAction`
+before executing it (064131f). It covers every shortcut, not only Delete. Nikita could not reproduce
+it with the fixed build.
+Lesson: a logging-only build that follows the whole dispatch chain beat guessing; the reporter's
+timing (small file, immediate Delete) was the key detail.
+
 ## 2026-12-06
 
 ### CA-138 [task] Test: tabs on multiple rows by default
