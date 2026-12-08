@@ -129,7 +129,7 @@ HotTrack.Borders=2, clAqua, clAqua, clNone, clNone
 HotTrack.TextColor=$000099FF
 Pushed.Body=0, $001E1E1E, clNone, clNone, clNone
 Pushed.Borders=0, $000099FF, $000099FF, clNone, clNone
-Pushed.TextColor=$00000000
+Pushed.TextColor=$00FFFF00
 Checked.Body=0, $001E1E1E, clNone, clNone, clNone
 Checked.Borders=2, $000099FF, $000099FF, clNone, clNone
 Checked.TextColor=clAqua
@@ -226,7 +226,7 @@ Disabled.Borders=0, clNone, clNone, $00808080, $00808080
 Disabled.TextColor=$00808080
 HotTrack.Body=0, clNone, clNone, clNone, clNone
 HotTrack.Borders=0, clNone, clNone, $000099FF, $000099FF
-HotTrack.TextColor=$00000000
+HotTrack.TextColor=$00909090
 
 [Header]
 Normal.Body=0, $001E1E1E, clNone, clNone, clNone

@@ -254,22 +254,22 @@ Pushed.TextColor=$00999999
 [ListItem]
 Normal.Body=0
 Normal.Borders=1, $00333333, $00333333
-Normal.TextColor=$00000000
+Normal.TextColor=$00FFFFFF
 Disabled.Body=0
 Disabled.Borders=1, $00333333, $00333333
 Disabled.TextColor=$00808080
 HotTrack.Body=0, $00333333
 HotTrack.Borders=1, $00333333, $00333333
-HotTrack.TextColor=$00000000
+HotTrack.TextColor=$00FFFFFF
 Pushed.Body=0
 Pushed.Borders=1, $00333333, $00333333
-Pushed.TextColor=$00000000
+Pushed.TextColor=$00FFFFFF
 Checked.Body=0
 Checked.Borders=1, $00333333, $00333333
-Checked.TextColor=$00000000
+Checked.TextColor=$00FFFFFF
 CheckedAndHotTrack.Body=0, $00333333
 CheckedAndHotTrack.Borders=1, $00333333, $00333333
-CheckedAndHotTrack.TextColor=$00000000
+CheckedAndHotTrack.TextColor=$00FFFFFF
 
 [ProgressBar]
 Normal.Body=0

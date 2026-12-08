@@ -18,6 +18,12 @@
   An existing .png is NOT overwritten (some skin authors supply their own
   preview); pass /force as a second parameter to replace them.
 
+  Claude: /stale replaces only the pictures that are older than their .skn file
+  (by more than 2 seconds), plus the missing ones. Use it after editing skins:
+  the pictures of the skins you did not touch stay as they are. It also replaces
+  a picture a skin author supplied, if the skin file is newer. /force wins if
+  both are given.
+
   /export first writes a .skn file for each skin that is built into the
   libraries (Aluminum, Athen, Dream, Eos, Human, Leopard, Xito, the Office
   skins and CubicAdventurer's Chrome) when the folder has none, so they can get
@@ -95,18 +101,41 @@ begin
 end;
 
 {*------------------------------------------------------------------------------
-  Make the pictures: one per skin file in AFolder. Returns a summary text.
+  Claude: True when the skin file was changed after its picture was made, so the
+  picture no longer shows the skin. Used by /stale. The two file times must differ
+  by more than 2 seconds, so a skin and a picture that were written together (a
+  git checkout, a copy) are not taken for stale. If either time cannot be read
+  the picture is NOT called stale.
 -------------------------------------------------------------------------------}
-function MakePreviews(AForm: TForm; const AFolder: string; AForce: Boolean): string;
+function PictureIsStale(const ASkinFile, APngFile: string): Boolean;
+var
+  skinAge, pngAge: TDateTime;
+begin
+  Result:= false;
+  if FileAge(ASkinFile, skinAge) and FileAge(APngFile, pngAge) then
+  begin
+    Result:= (skinAge - pngAge) > (2 / SecsPerDay);
+  end;
+end;
+
+{*------------------------------------------------------------------------------
+  Make the pictures: one per skin file in AFolder. Returns a summary text.
+  AForce replaces every existing picture. AStale (Claude, /stale) replaces only
+  the pictures that are older than their skin file, so after editing skins just
+  those get a new picture; pictures that are missing are made in both cases.
+-------------------------------------------------------------------------------}
+function MakePreviews(AForm: TForm; const AFolder: string; AForce, AStale: Boolean): string;
 var
   sr: TSearchRec;
   files: TStringList;
-  i, made, skipped, failed: Integer;
+  i, made, skipped, failed, replaced: Integer;
   skinFile, pngFile, skinName: string;
+  stale: Boolean;
 begin
   made:= 0;
   skipped:= 0;
   failed:= 0;
+  replaced:= 0;
   files:= TStringList.Create;
   try
     if FindFirst(AFolder + '*.skn', faAnyFile, sr) = 0 then
@@ -124,10 +153,16 @@ begin
     begin
       skinFile:= files[i];
       pngFile:= ChangeFileExt(skinFile, '.png');
+      stale:= false;
       if FileExists(pngFile) and not AForce then
       begin
-        Inc(skipped);
-        Continue;
+        // Claude: /stale: an older picture is made again, any other one is kept
+        stale:= AStale and PictureIsStale(skinFile, pngFile);
+        if not stale then
+        begin
+          Inc(skipped);
+          Continue;
+        end;
       end;
       skinName:= SkinManager.AddSkinFromFile(skinFile);
       if skinName = '' then
@@ -138,6 +173,10 @@ begin
       if MakeSkinPicture(AForm, skinName, pngFile) then
       begin
         Inc(made);
+        if stale then
+        begin
+          Inc(replaced);
+        end;
       end
       else begin
         Inc(failed);
@@ -146,14 +185,21 @@ begin
   finally
     files.Free;
   end;
-  Result:= Format('Pictures made: %d'#13#10'Skipped (already have one): %d'#13#10 +
-      'Failed: %d', [made, skipped, failed]);
+  Result:= Format('Pictures made: %d'#13#10, [made]);
+  if AStale then
+  begin
+    // Claude: made includes these; they had a picture that was older than the skin
+    Result:= Result + Format('  (of those, replaced because the skin is newer: %d)'#13#10,
+        [replaced]);
+  end;
+  Result:= Result + Format('Skipped (already have one): %d'#13#10'Failed: %d',
+      [skipped, failed]);
 end;
 
 var
   form: TCESkinSampleForm;
   folder, report: string;
-  force, doExport: Boolean;
+  force, doExport, doStale: Boolean;
   written: Integer;
   // Claude: for the .3dc/.3dl conversion
   converted: TConvertResult;
@@ -212,6 +258,8 @@ begin
 
   force:= FindCmdLineSwitch('force', ['/'], true);
   doExport:= FindCmdLineSwitch('export', ['/'], true);
+  // Claude: /stale: also make again the pictures older than their skin file
+  doStale:= FindCmdLineSwitch('stale', ['/'], true);
   form:= TCESkinSampleForm.CreateNew(Application);
   try
     // Claude: the picture is copied from the screen, so keep the sample above
@@ -229,7 +277,7 @@ begin
       written:= ExportBuiltInSkins(folder);
       report:= report + Format('Skin files written: %d'#13#10, [written]);  // Claude: keep the summary
     end;
-    report:= report + MakePreviews(form, folder, force);
+    report:= report + MakePreviews(form, folder, force, doStale);
     // Claude: put the sample window away first; it stays on top, so it would
     // otherwise cover the summary box
     form.Hide;

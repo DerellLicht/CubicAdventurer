@@ -89,9 +89,9 @@ HotTrack.Body=0
 HotTrack.Borders=0
 HotTrack.TextColor=$00EBEBEB
 Disabled.TextColor=$00808080
-Pushed.TextColor=$00000000
-Checked.TextColor=$00000000
-CheckedAndHotTrack.TextColor=$00000000
+Pushed.TextColor=$00FFFFFF
+Checked.TextColor=$00FFFFFF
+CheckedAndHotTrack.TextColor=$00FFFFFF
 
 [MenuItem]
 Normal.Body=0
@@ -218,7 +218,7 @@ HotTrack.Body=0, clWhite
 HotTrack.Borders=0, clBlack, clBlack
 HotTrack.TextColor=clBlack
 Disabled.TextColor=$00808080
-Pushed.TextColor=$00000000
+Pushed.TextColor=$00FFFFFF
 
 [Label]
 Normal.Body=0

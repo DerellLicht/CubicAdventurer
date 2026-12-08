@@ -51,7 +51,7 @@ Normal.Borders=0
 [StatusBar]
 Normal.Body=0, $007B7B7B
 Normal.Borders=0
-Normal.TextColor=$009999FF
+Normal.TextColor=$00000000
 
 [StatusBarGrip]
 Normal.Body=0, $00EBEBEB, $009E9E9E

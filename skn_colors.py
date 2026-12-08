@@ -4,15 +4,28 @@
 The input and the output are .skn files; nothing else is read or made.  The file is edited line
 by line, so order, comments, spacing and line endings stay as they were.  Nothing is written
 unless you say so: every command that changes a file only reports what it WOULD change, until
-you add -w (write the file itself) or -o OUT (write a changed copy; the original is untouched).
+you add -w (write the file itself) or -o NAME (write a changed copy called NAME.skn in the same
+folder; the original is untouched).
 
-  python skn_colors.py list FILE                      every color in the file: how often, where
+  python skn_colors.py list FILE [--where N]          every color in the file: how often, and where
   python skn_colors.py replace FILE OLD NEW [OLD NEW ...]
                                                       change a color everywhere it is used
   python skn_colors.py set FILE ITEM=COLOR [ITEM=COLOR ...]
                                                       change particular entries
+  python skn_colors.py rename FILE NEW_NAME           change the skin's name (Name= in the file)
   python skn_colors.py contrast FILE [--min 3.0] [--only COMPONENT ...]
                                                       make text readable on its fill
+
+CA ignores a skin whose Name= is already in use (the file name does not matter), so a copy made
+with -o is also named after its file: -o "Deviant Claude" makes "Deviant Claude.skn" holding the
+skin name "Deviant Claude".  NAME is a file name only (no folder), and it must differ from the
+original's; `rename` changes the name inside a file without making a copy.
+
+`list` prints one line per color: how many times the file uses it, the color (as $00BBGGRR and as
+#RRGGBB, the same color in two byte orders), then a few examples of where it is used, written as
+Component.State.Field (the same names `set` takes).  `--where N` chooses how many examples are
+printed (default 3; "..." after them means there are more); the count at the start of the line
+is always the full count.
 
 Colors are written #RRGGBB (web order) or $00BBGGRR / $BBGGRR (Delphi order, as in a .skn).
 In `replace`, OLD may also be a color name as it appears in the file (clBtnFace).
@@ -31,7 +44,7 @@ component's Normal body, else the bar or panel it sits on) and, where the ratio 
 better.  Disabled text is left alone.  Gradient fills are judged by their worse end.
 
 Examples (a copy to try, then the real thing):
-    python skn_colors.py contrast "Deviant Dark.skn" --only StatusBar --min 4.5 -o test\\"Deviant Dark.skn"
+    python skn_colors.py contrast "Deviant Dark.skn" --only StatusBar --min 4.5 -o "Deviant Test"
     python skn_colors.py replace "Deviant Dark.skn" #506256 #3C4A3F -w
 """
 import argparse
@@ -223,6 +236,34 @@ class SkinFile:
                     yield name, m.group(1), i, m.group(2)
 
 
+def expand_targets(targets):
+    """Turn what was typed into a sorted list of .skn files.
+
+    Each target may be a file, a folder (all its .skn files; '.' is the current folder) or a
+    wildcard pattern such as "Blue*.skn". cmd.exe/TCC do not expand wildcards for Python, so
+    this does it.
+    """
+    import glob
+    found = []
+    for t in targets:
+        if os.path.isdir(t):
+            hits = sorted(glob.glob(os.path.join(glob.escape(t), "*.skn")), key=str.lower)
+            if not hits:
+                raise SkinError("no .skn files in folder %s" % t)
+        elif any(ch in t for ch in "*?["):
+            hits = sorted((h for h in glob.glob(t) if h.lower().endswith(".skn")), key=str.lower)
+            if not hits:
+                raise SkinError("nothing matches %s" % t)
+        else:
+            if not t.lower().endswith(".skn"):
+                raise SkinError("%s is not a .skn file" % t)
+            hits = [t]
+        for h in hits:
+            if h not in found:
+                found.append(h)
+    return found
+
+
 def read_skin(path):
     """Load a .skn file; returns the parsed file and its original bytes."""
     try:
@@ -233,20 +274,44 @@ def read_skin(path):
     return SkinFile(data), data
 
 
+def output_path(args):
+    """Where -o puts the copy: a file name, in the same folder as the input.
+
+    A path in OUT is refused, and so is the input's own name (that is what -w is for).
+    """
+    if os.path.basename(args.output) != args.output:
+        raise SkinError("-o takes a file name, not a path: the copy goes into the same folder as %s"
+                        % os.path.basename(args.file))
+    if not args.output.lower().endswith(".skn"):
+        args.output += ".skn"
+    if args.output.lower() == os.path.basename(args.file).lower():
+        raise SkinError("-o names the same file; use -w to change the file itself")
+    return os.path.join(os.path.dirname(args.file), args.output)
+
+
 def finish(skin, original, args, changes):
-    """Report the changes and write them: to the file (-w), to a copy (-o), or not at all."""
+    """Report the changes and write them: to the file (-w), to a copy (-o), or not at all.
+
+    A copy (-o) is also named after its file: its Name= becomes the file name without .skn
+    (underscores become spaces), because CA ignores a skin whose name is already in use.
+    """
+    target = args.file if args.write else None
+    if args.output:
+        target = output_path(args)
+        new_name = os.path.splitext(args.output)[0].replace("_", " ").strip()
+        old_name = skin.get("Skin", "Name")
+        if new_name and new_name != old_name:
+            skin.put("Skin", "Name", new_name)
+            changes.append("[Skin] Name: %s -> %s" % (old_name or "(none)", new_name))
     for line in changes:
         print("  " + line)
     new = skin.to_bytes()
     if new == original:
         print("Nothing to change.")
         return 0
-    target = args.output or (args.file if args.write else None)
     if target is None:
-        print("%d change(s); nothing written (use -w, or -o OUT for a copy)." % len(changes))
+        print("%d change(s); nothing written (use -w, or -o NAME for a copy)." % len(changes))
         return 0
-    folder = os.path.dirname(os.path.abspath(target))
-    os.makedirs(folder, exist_ok=True)
     tmp = target + ".tmp"
     with open(tmp, "wb") as fh:
         fh.write(new)
@@ -258,6 +323,17 @@ def finish(skin, original, args, changes):
 # --- commands ----------------------------------------------------------------------------------
 
 def cmd_list(args):
+    """List the colors of each file given (a file, a folder, or a wildcard)."""
+    paths = expand_targets(args.files)
+    for n, path in enumerate(paths):
+        if n:
+            print()
+        args.file = path
+        list_one(args)
+    return 0
+
+
+def list_one(args):
     """Print every color in the file with how often it is used and where."""
     skin, _ = read_skin(args.file)
     uses = {}                                   # key -> list of "Section.Key"
@@ -268,9 +344,9 @@ def cmd_list(args):
             value_c = parse_color(tok)
             ident = color_text(value_c) if value_c is not None else tok
             uses.setdefault(ident, []).append("%s.%s" % (name, key))
-    use_swatch = sys.stdout.isatty() and not args.no_swatch
+    use_swatch = args.swatch                    # off unless asked: not every console reads ANSI codes
     if use_swatch and os.name == "nt":
-        os.system("")                           # switches the console to ANSI mode
+        os.system("")                           # switches a Windows console to ANSI mode
     print("%d distinct colors in %s" % (len(uses), os.path.basename(args.file)))
     for ident, where in sorted(uses.items(), key=lambda kv: (-len(kv[1]), kv[0])):
         c = parse_color(ident) if ident.startswith("$") else None
@@ -278,7 +354,6 @@ def cmd_list(args):
             "     %s  (Windows color name)" % ident if ident.lower() in SYSTEM_NAMES else ident)
         sample = ", ".join(where[:args.where]) + (" ..." if len(where) > args.where else "")
         print("%4d  %-30s %s" % (len(where), shown, sample))
-    return 0
 
 
 def cmd_replace(args):
@@ -304,6 +379,17 @@ def cmd_replace(args):
         if new_value != value:
             skin.section(name)[1][i] = "%s=%s" % (key, new_value)
     return finish(skin, original, args, changes)
+
+
+def cmd_rename(args):
+    """Change the skin's name (the Name= line in [Skin]), which is what CA lists and compares."""
+    skin, original = read_skin(args.file)
+    old = skin.get("Skin", "Name")
+    new = args.name.strip()
+    if not new:
+        raise SkinError("the name cannot be empty")
+    skin.put("Skin", "Name", new)
+    return finish(skin, original, args, ["[Skin] Name: %s -> %s" % (old or "(none)", new)])
 
 
 def cmd_set(args):
@@ -390,8 +476,38 @@ def fills_of(skin, comp, state):
 
 
 def cmd_contrast(args):
-    """Make text colors readable on their fills by switching them to black or white."""
-    skin, original = read_skin(args.file)
+    """Make text colors readable on their fills by switching them to black or white.
+
+    With several files (or a folder, or a wildcard) it only reports, for the skins that have
+    something to fix; -w and -o need exactly one file.
+    """
+    paths = expand_targets(args.files)
+    if len(paths) == 1:
+        args.file = paths[0]
+        skin, original = read_skin(args.file)
+        return finish(skin, original, args, contrast_changes(skin, args))
+    if args.write or args.output:
+        raise SkinError("-w and -o work on one file at a time (%d files given)" % len(paths))
+    bad = 0
+    for path in paths:
+        skin, _ = read_skin(path)
+        changes = contrast_changes(skin, args)
+        if changes:
+            bad += 1
+            if args.quiet:
+                items = [c.split("]")[0].lstrip("[") + "." + c.split("] ")[1].split(".")[0] for c in changes]
+                print("%s: %s" % (os.path.basename(path), ", ".join(items)))
+            else:
+                print("%s: %d text color(s) hard to read" % (os.path.basename(path), len(changes)))
+                for line in changes:
+                    print("  " + line)
+    print("%d of %d skin(s) have text that is hard to read at %.1f:1 (nothing was changed)."
+          % (bad, len(paths), args.min))
+    return 0
+
+
+def contrast_changes(skin, args):
+    """Switch the unreadable text colors in SKIN (in memory); returns the list of changes."""
     changes = []
     only = {c.lower() for c in args.only}
     for comp, _ in TEXT_ITEMS:
@@ -414,7 +530,7 @@ def cmd_contrast(args):
             skin.put(comp, state + ".TextColor", color_text(best))
             changes.append("[%s] %s.TextColor: %s on %s is %.1f:1 -> %s (%.1f:1)" % (
                 comp, state, web(text), "/".join(web(f) for f in fills), ratio, web(best), best_ratio))
-    return finish(skin, original, args, changes)
+    return changes
 
 
 def main(argv=None):
@@ -423,12 +539,17 @@ def main(argv=None):
 
     def add_write_options(p):
         p.add_argument("-w", "--write", action="store_true", help="write the changes into FILE")
-        p.add_argument("-o", "--output", metavar="OUT", help="write the changed file to OUT instead")
+        p.add_argument("-o", "--output", metavar="NAME", help="write a changed copy named NAME.skn in the "
+                       "same folder, and name the skin NAME (Name= line)")
 
     p = sub.add_parser("list", help="list the colors in a skin")
-    p.add_argument("file")
-    p.add_argument("--where", type=int, default=3, help="places to show per color (default 3)")
-    p.add_argument("--no-swatch", action="store_true", help="no color blocks")
+    p.add_argument("files", nargs="+", metavar="FILE",
+                   help="a .skn file, a folder (use . for the current one), or a wildcard like \"Blue*.skn\"")
+    p.add_argument("--where", type=int, default=3, metavar="N",
+                   help="how many example uses to print at the end of each color's line (default 3; "
+                        "'...' means there are more). The number at the start of the line is always "
+                        "the full count.")
+    p.add_argument("--swatch", action="store_true", help="show a color block per color (needs an ANSI console, e.g. Windows Terminal; not TCC)")
     p.set_defaults(run=cmd_list)
 
     p = sub.add_parser("replace", help="replace colors everywhere")
@@ -437,6 +558,12 @@ def main(argv=None):
     add_write_options(p)
     p.set_defaults(run=cmd_replace)
 
+    p = sub.add_parser("rename", help="change the skin's name (Name= inside the file)")
+    p.add_argument("file")
+    p.add_argument("name", metavar="NEW_NAME")
+    add_write_options(p)
+    p.set_defaults(run=cmd_rename)
+
     p = sub.add_parser("set", help="set particular entries")
     p.add_argument("file")
     p.add_argument("items", nargs="+", metavar="ITEM=COLOR")
@@ -444,7 +571,10 @@ def main(argv=None):
     p.set_defaults(run=cmd_set)
 
     p = sub.add_parser("contrast", help="make text readable on its fill")
-    p.add_argument("file")
+    p.add_argument("files", nargs="+", metavar="FILE",
+                   help="a .skn file, or (report only) a folder / wildcard / several files")
+    p.add_argument("-q", "--quiet", action="store_true", help="with several files: one line per skin, "
+                   "naming only the Component.State entries that are hard to read")
     p.add_argument("--min", type=float, default=3.0, help="smallest contrast ratio (default 3.0)")
     p.add_argument("--only", nargs="+", default=[], metavar="COMPONENT", help="only these components (StatusBar, Tab ...)")
     add_write_options(p)
