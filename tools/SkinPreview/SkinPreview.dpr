@@ -24,6 +24,8 @@
   a picture a skin author supplied, if the skin file is newer. /force wins if
   both are given.
 
+  -h, /h, -? or /? shows a short help in a message box.
+
   /export first writes a .skn file for each skin that is built into the
   libraries (Aluminum, Athen, Dream, Eos, Human, Leopard, Xito, the Office
   skins and CubicAdventurer's Chrome) when the folder has none, so they can get
@@ -196,6 +198,41 @@ begin
       [skipped, failed]);
 end;
 
+{*------------------------------------------------------------------------------
+  Claude: True when the first parameter asks for help: -h, /h, -?, /?, --help or
+  /help (any case).
+-------------------------------------------------------------------------------}
+function WantsHelp: Boolean;
+var
+  p: string;
+begin
+  p:= LowerCase(ParamStr(1));
+  Result:= (p = '-h') or (p = '/h') or (p = '-?') or (p = '/?') or
+      (p = '--help') or (p = '/help') or (p = '-help');
+end;
+
+{*------------------------------------------------------------------------------
+  Claude: SkinPreview has no console, so the help is shown in a message box.
+-------------------------------------------------------------------------------}
+procedure ShowHelp;
+begin
+  MessageBox(0,
+      'SkinPreview [Skins folder] [/stale] [/force] [/export]'#13#10#13#10 +
+      'Makes the preview picture (.png) of every skin (.skn) in the folder.'#13#10 +
+      'Without a folder it uses the folder SkinPreview.exe is in.'#13#10#13#10 +
+      'First, any .3dc/.3dl color schemes in the folder that have no .skn are'#13#10 +
+      'converted into skins (notes go to SkinPreview.log).'#13#10#13#10 +
+      '(no switch)  make only the missing pictures'#13#10 +
+      '/stale  also remake pictures older than their .skn (use after editing skins)'#13#10 +
+      '/force  remake every picture'#13#10 +
+      '/export  first write .skn files for the skins built into the libraries'#13#10#13#10 +
+      'The picture is taken from the screen: leave the mouse and other windows'#13#10 +
+      'alone while it runs, use 100% display scaling, and a stock Windows theme'#13#10 +
+      '(no WindowBlinds skin).'#13#10#13#10 +
+      '-h, /h, /?  show this help',
+      'SkinPreview', MB_OK or MB_ICONINFORMATION);
+end;
+
 var
   form: TCESkinSampleForm;
   folder, report: string;
@@ -206,6 +243,12 @@ var
   notes: TStringList;
 begin
   Application.Initialize;
+  // Claude: -h, /h, -?, /? ... show the help and stop
+  if WantsHelp then
+  begin
+    ShowHelp;
+    Exit;
+  end;
   // Claude: no folder parameter (switches like /force don't count) means the
   // folder SkinPreview.exe is in
   folder:= ParamStr(1);
@@ -215,7 +258,7 @@ begin
   end;
   if not DirectoryExists(folder) then
   begin
-    MessageBox(0, 'Give the full path of the Skins folder as the first parameter.',
+    MessageBox(0, 'Give the full path of the Skins folder as the first parameter (-h shows help).',
         'SkinPreview', MB_OK or MB_ICONINFORMATION);
     Exit;
   end;
