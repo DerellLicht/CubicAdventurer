@@ -1,7 +1,10 @@
 # CubicAdventurer Changelog
 
-## [1.12] - 2026-12-04
+## [1.13] - 2026-12-08
+- merged PR15 - Update default font
 - Fixed: if the Options window was minimized (for example by shaking another window to minimize all others), it became a small title bar on the desktop and the Options menu item could not bring it back; it now restores
+
+## [1.12] - 2026-12-04
 - Fixed (GitHub #8): a keyboard shortcut pressed right after the selection changed (for example Delete on a file that had just been dropped) could be ignored
 - Changed: tabs now show on multiple rows by default (Options > Tabs); a saved setting is kept
 

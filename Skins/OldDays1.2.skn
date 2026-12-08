@@ -15,7 +15,7 @@ Normal.Body=0, clWhite
 Normal.Borders=0, clBlack, clBlack, clBlack, clBlack
 
 [DockablePanelTitleBar]
-Normal.Body=0, clBackground
+Normal.Body=0, $00808000
 Normal.Borders=0, clWhite, clWhite
 Normal.TextColor=clWhite
 
@@ -31,7 +31,7 @@ Normal.TextColor=clWhite
 
 [Panel]
 Normal.Body=0, clWhite
-Normal.Borders=0, clCaptionText, clBlack, clBlack, clBlack
+Normal.Borders=0, $00FFFFFF, clBlack, clBlack, clBlack
 Normal.TextColor=clBlack
 
 [Popup]
@@ -50,6 +50,7 @@ Normal.Borders=0
 [StatusBar]
 Normal.Body=0, clBlack
 Normal.Borders=0
+Normal.TextColor=$00FFFFFF
 
 [StatusBarGrip]
 Normal.Body=0, clWhite
@@ -78,6 +79,7 @@ Normal.TextColor=clWhite
 [WindowTitleBar]
 Normal.Body=0, clBlack
 Normal.Borders=0
+Normal.TextColor=$00FFFFFF
 
 [MenuBarItem]
 Normal.Body=0
@@ -86,6 +88,10 @@ Normal.TextColor=clWhite
 HotTrack.Body=0
 HotTrack.Borders=0
 HotTrack.TextColor=$00EBEBEB
+Disabled.TextColor=$00808080
+Pushed.TextColor=$00000000
+Checked.TextColor=$00000000
+CheckedAndHotTrack.TextColor=$00000000
 
 [MenuItem]
 Normal.Body=0
@@ -130,30 +136,42 @@ CheckedAndHotTrack.TextColor=clBlack
 [Button]
 Normal.Body=0, clWhite
 Normal.Borders=0, clBlack, clBlack, clWhite, clWhite
+Normal.TextColor=$00000000
 Disabled.Body=0
 Disabled.Borders=0, $00DCE1E4, $00B9C2C8
+Disabled.TextColor=$00808080
 HotTrack.Body=0
-HotTrack.Borders=0, clCaptionText, clWindowText, clBlack, clBlack
+HotTrack.Borders=0, $00FFFFFF, $00000000, clBlack, clBlack
+HotTrack.TextColor=$00000000
 Pushed.Body=0
-Pushed.Borders=0, clCaptionText, clWindowText, clBlack, clBlack
+Pushed.Borders=0, $00FFFFFF, $00000000, clBlack, clBlack
+Pushed.TextColor=$00000000
 Checked.Body=0
-Checked.Borders=0, clCaptionText, clWindowText, clBlack, clBlack
+Checked.Borders=0, $00FFFFFF, $00000000, clBlack, clBlack
+Checked.TextColor=$00000000
 CheckedAndHotTrack.Body=0
-CheckedAndHotTrack.Borders=0, clCaptionText, clWindowText, clBlack, clBlack
+CheckedAndHotTrack.Borders=0, $00FFFFFF, $00000000, clBlack, clBlack
+CheckedAndHotTrack.TextColor=$00000000
 
 [CheckBox]
 Normal.Body=0
-Normal.Borders=0, clBlack, clCaptionText
+Normal.Borders=0, clBlack, $00FFFFFF
+Normal.TextColor=$00000000
 Disabled.Body=0, $00DFDFDF
 Disabled.Borders=0, $00BCBCBC, $00E2E2E2
+Disabled.TextColor=$00808080
 HotTrack.Body=0
-HotTrack.Borders=0, clBlack, clCaptionText
+HotTrack.Borders=0, clBlack, $00FFFFFF
+HotTrack.TextColor=$00000000
 Pushed.Body=0
-Pushed.Borders=0, clBlack, clCaptionText
+Pushed.Borders=0, clBlack, $00FFFFFF
+Pushed.TextColor=$00000000
 Checked.Body=0
-Checked.Borders=0, clBlack, clCaptionText
+Checked.Borders=0, clBlack, $00FFFFFF
+Checked.TextColor=$00000000
 CheckedAndHotTrack.Body=0
-CheckedAndHotTrack.Borders=0, clBlack, clCaptionText
+CheckedAndHotTrack.Borders=0, clBlack, $00FFFFFF
+CheckedAndHotTrack.TextColor=$00000000
 
 [EditButton]
 Normal.Body=0
@@ -177,17 +195,20 @@ CheckedAndHotTrack.TextColor=clBlack
 
 [EditFrame]
 Normal.Body=0
-Normal.Borders=0, clBlack, clCaptionText
+Normal.Borders=0, clBlack, $00FFFFFF
+Normal.TextColor=$00000000
 Disabled.Body=0
 Disabled.Borders=0, $009E9E9E, $009E9E9E
+Disabled.TextColor=$00808080
 HotTrack.Body=0
-HotTrack.Borders=0, clBlack, clCaptionText
+HotTrack.Borders=0, clBlack, $00FFFFFF
+HotTrack.TextColor=$00000000
 Pushed.Body=0
 Pushed.Borders=0, clBlack, clBlack
 Checked.Body=0
 Checked.Borders=0, clBlack, clBlack
 CheckedAndHotTrack.Body=0
-CheckedAndHotTrack.Borders=0, clBlack, clCaptionText
+CheckedAndHotTrack.Borders=0, clBlack, $00FFFFFF
 
 [Header]
 Normal.Body=0, clBlack
@@ -196,50 +217,63 @@ Normal.TextColor=clWhite
 HotTrack.Body=0, clWhite
 HotTrack.Borders=0, clBlack, clBlack
 HotTrack.TextColor=clBlack
+Disabled.TextColor=$00808080
+Pushed.TextColor=$00000000
 
 [Label]
 Normal.Body=0
 Normal.Borders=0, clBlack
+Normal.TextColor=$00000000
+Disabled.TextColor=$00808080
 
 [ListItem]
 HotTrack.Body=0, clBlack
 HotTrack.Borders=0, clBlack, clBlack
 HotTrack.TextColor=clWhite
-Pushed.Body=0, clBtnFace
-Pushed.Borders=0, clBtnShadow, clBtnShadow
+Pushed.Body=0, $00C0C0C0
+Pushed.Borders=0, $00808080, $00808080
+Pushed.TextColor=$00000000
 Checked.Body=0, clWhite
 Checked.Borders=0, clBlack, clBlack
 Checked.TextColor=clBlack
 CheckedAndHotTrack.Body=0, clWhite
 CheckedAndHotTrack.Borders=0, clBlack, clBlack
 CheckedAndHotTrack.TextColor=clBlack
+Normal.TextColor=$00000000
+Disabled.TextColor=$00808080
 
 [ProgressBar]
 Normal.Body=0, clWhite
-Normal.Borders=0, clBlack, clCaptionText
+Normal.Borders=0, clBlack, $00FFFFFF
 HotTrack.Body=0, clBlack
-HotTrack.Borders=0, clBlack, clCaptionText
+HotTrack.Borders=0, clBlack, $00FFFFFF
 
 [RadioButton]
 Normal.Body=0, clWhite
 Normal.Borders=0, clBlack
+Normal.TextColor=$00000000
 Disabled.Body=0, $009E9E9E
-Disabled.Borders=0, clBtnShadow
+Disabled.Borders=0, $00808080
+Disabled.TextColor=$00808080
 HotTrack.Body=0, clWhite
 HotTrack.Borders=0, clBlack
+HotTrack.TextColor=$00000000
 Pushed.Body=0, clWhite
 Pushed.Borders=0, clBlack
+Pushed.TextColor=$00000000
 Checked.Body=0, clWhite
 Checked.Borders=0, clBlack
+Checked.TextColor=$00000000
 CheckedAndHotTrack.Body=0, clWhite
 CheckedAndHotTrack.Borders=0, clBlack
+CheckedAndHotTrack.TextColor=$00000000
 
 [Tab]
 Normal.Body=0, clBlack
 Normal.Borders=0, clWhite, clBlack, clBlack, clWhite
 Normal.TextColor=clWhite
 Disabled.Body=0
-Disabled.Borders=0, clBtnShadow
+Disabled.Borders=0, $00808080
 Disabled.TextColor=clWhite
 HotTrack.Body=0, clWhite
 HotTrack.Borders=0, clWhite, clWhite, clWhite, clWhite
@@ -248,21 +282,21 @@ Pushed.Body=0
 Pushed.Borders=0
 Pushed.TextColor=clBlack
 Checked.Body=0, clWhite
-Checked.Borders=0, clCaptionText, clBlack
+Checked.Borders=0, $00FFFFFF, clBlack
 Checked.TextColor=clBlack
 CheckedAndHotTrack.Body=0, clWhite
-CheckedAndHotTrack.Borders=0, clCaptionText, clBlack
+CheckedAndHotTrack.Borders=0, $00FFFFFF, clBlack
 CheckedAndHotTrack.TextColor=clBlack
 
 [TrackBar]
-Normal.Body=0, clCaptionText
-Normal.Borders=0, clBlack, clCaptionText
-HotTrack.Body=0, clCaptionText
-HotTrack.Borders=0, clBlack, clCaptionText
+Normal.Body=0, $00FFFFFF
+Normal.Borders=0, clBlack, $00FFFFFF
+HotTrack.Body=0, $00FFFFFF
+HotTrack.Borders=0, clBlack, $00FFFFFF
 
 [TrackBarButton]
 Normal.Body=0, clWhite
-Normal.Borders=0, clCaptionText, clWindowText
+Normal.Borders=0, $00FFFFFF, $00000000
 HotTrack.Body=0
 HotTrack.Borders=0, clWhite
 Pushed.Body=0, clBlack, clWhite
