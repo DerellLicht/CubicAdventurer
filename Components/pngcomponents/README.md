@@ -29,32 +29,35 @@ Not bundling it also means no Win32-only zlib objects; this works for Win64 too.
 
 ## Layout
 
-  Source/     6 runtime units (the 11AndAbove runtime package contains these)
-  Packages/   the 11AndAbove/Delphi runtime and design package projects, their
-              group project, package .res files and icons
-  design/     3 design-time units + PngImageListEditor.dfm + PngComponents.dcr
-              (in Components/design/pngcomponents, not on the program path)
+  source/     all units: the 6 runtime units, the 3 design-time units,
+              PngImageListEditor.dfm and PngComponents.dcr
+  package/    runtime/ and design/ package projects, their group project,
+              .res files and icons
+  LICENSE.txt, README.md
 
-Search path (unit) for the program: Source only. The package projects are
-separate and are not part of the program's search path.
+Search path (unit) for the program: `source`. The program compiles only the
+runtime units it uses; the design-time units are compiled only by the design
+package.
 
 ## Building and installing the design package (from the repo)
 
-1. Open `Packages\PNGComponentsDelphi.groupproj` in the IDE.
+1. Open `package\PNGComponentsDelphi.groupproj` in the IDE.
 2. **Build All**: `PngComponentsD` (runtime) then `PngComponentsDDesign`.
    BPL/DCP go to the standard `$(BDSCOMMONDIR)\Bpl` and `$(BDSCOMMONDIR)\Dcp`
    folders, so the design package's `requires PngComponentsD` resolves
-   automatically; DCUs go to `Packages\Win32\Release` (ignored by git).
+   automatically; DCUs go to `package\runtime\Win32\Release` (ignored by git).
 3. Install **`PngComponentsDDesign`** (right-click -> Install, or
    Component -> Install Packages -> Add).
 4. Restart the IDE.
 
 ## Units
 
-Runtime (Components/runtime/pngcomponents/Source):
+All units are in `Components/pngcomponents/source`.
+
+Runtime:
   PngBitBtn, PngButtonFunctions, PngCheckListBox, PngFunctions, PngImageList,
   PngSpeedButton
-Design (Components/design/pngcomponents):
+Design:
   PngComponentsRegister, PngComponentEditors, PngImageListEditor
 
 The program uses PngImageList (which pulls in PngFunctions and the RTL PngImage);

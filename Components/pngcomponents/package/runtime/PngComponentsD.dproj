@@ -134,12 +134,12 @@
         <DCCReference Include="vcl.dcp"/>
         <DCCReference Include="rtl.dcp"/>
         <DCCReference Include="vclimg.dcp"/>
-        <DCCReference Include="..\Source\PngSpeedButton.pas"/>
-        <DCCReference Include="..\Source\PngFunctions.pas"/>
-        <DCCReference Include="..\Source\PngImageList.pas"/>
-        <DCCReference Include="..\Source\PngBitBtn.pas"/>
-        <DCCReference Include="..\Source\PngButtonFunctions.pas"/>
-        <DCCReference Include="..\Source\PngCheckListBox.pas"/>
+        <DCCReference Include="..\..\source\PngSpeedButton.pas"/>
+        <DCCReference Include="..\..\source\PngFunctions.pas"/>
+        <DCCReference Include="..\..\source\PngImageList.pas"/>
+        <DCCReference Include="..\..\source\PngBitBtn.pas"/>
+        <DCCReference Include="..\..\source\PngButtonFunctions.pas"/>
+        <DCCReference Include="..\..\source\PngCheckListBox.pas"/>
         <BuildConfiguration Include="Base">
             <Key>Base</Key>
         </BuildConfiguration>

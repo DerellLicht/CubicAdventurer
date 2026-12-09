@@ -111,12 +111,12 @@
         <DelphiCompile Include="$(MainSource)">
             <MainSource>MainSource</MainSource>
         </DelphiCompile>
-        <DCCReference Include="..\..\..\design\pngcomponents\PngComponents.dcr"/>
+        <DCCReference Include="..\..\source\PngComponents.dcr"/>
         <DCCReference Include="designide.dcp"/>
         <DCCReference Include="PngComponentsD.dcp"/>
-        <DCCReference Include="..\..\..\design\pngcomponents\PngComponentsRegister.pas"/>
-        <DCCReference Include="..\..\..\design\pngcomponents\PngComponentEditors.pas"/>
-        <DCCReference Include="..\..\..\design\pngcomponents\PngImageListEditor.pas">
+        <DCCReference Include="..\..\source\PngComponentsRegister.pas"/>
+        <DCCReference Include="..\..\source\PngComponentEditors.pas"/>
+        <DCCReference Include="..\..\source\PngImageListEditor.pas">
             <Form>PngImageListEditorDlg</Form>
         </DCCReference>
         <BuildConfiguration Include="Base">

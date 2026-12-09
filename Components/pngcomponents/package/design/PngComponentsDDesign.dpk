@@ -1,7 +1,7 @@
 package PngComponentsDDesign;
 
 {$R *.res}
-{$R '..\..\..\design\pngcomponents\PngComponents.dcr'}
+{$R '..\..\source\PngComponents.dcr'}
 {$IFDEF IMPLICITBUILDING This IFDEF should not be used by users}
 {$ALIGN 8}
 {$ASSERTIONS ON}
@@ -36,8 +36,8 @@ requires
   PngComponentsD;
 
 contains
-  PngComponentsRegister in '..\..\..\design\pngcomponents\PngComponentsRegister.pas',
-  PngComponentEditors in '..\..\..\design\pngcomponents\PngComponentEditors.pas',
-  PngImageListEditor in '..\..\..\design\pngcomponents\PngImageListEditor.pas' {PngImageListEditorDlg};
+  PngComponentsRegister in '..\..\source\PngComponentsRegister.pas',
+  PngComponentEditors in '..\..\source\PngComponentEditors.pas',
+  PngImageListEditor in '..\..\source\PngImageListEditor.pas' {PngImageListEditorDlg};
 
 end.

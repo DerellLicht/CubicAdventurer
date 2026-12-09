@@ -41,11 +41,11 @@ exe builds without any Library-path entries for them.
 | JCL | `Components\runtime\jcl` | Nothing for the exe. Full JCL source is needed only to build JVCL's design packages. |
 | JVCL | `Components\runtime\jvcl` | Nothing for the exe. Full JVCL source is needed only for its design packages. |
 | Mustangpeak | `Components\runtime\mustangpeak`; patched units in `Source\Components\Mustangpeak` | Nothing for the exe. The designer needs the upstream design packages. |
-| PngComponents | `Components\runtime\pngcomponents`; package projects in `Components\runtime\pngcomponents\Packages` | Build and install its design package from the repo (see below). |
+| PngComponents | `Components\pngcomponents`; package projects in `Components\pngcomponents\package` | Build and install its design package from the repo (see below). |
 | Toolbar2000 (TB2K) and SpTBXLib | outside the repository | Install manually (see below). This is the only external pair the exe needs. |
 
-The six MPL libraries (SynEdit, Graphics32, Virtual Treeview, JCL, JVCL, Mustangpeak) and
-PngComponents are bundled under `Components\runtime` and `Components\design`. Do not add them
+The six MPL libraries (SynEdit, Graphics32, Virtual Treeview, JCL, JVCL, Mustangpeak) are
+bundled under `Components\runtime` and `Components\design`; PngComponents is under `Components\pngcomponents`. Do not add them
 to the IDE Library path: the project's search path supplies them, and an extra copy can shadow
 the bundled version.
 
@@ -110,13 +110,13 @@ This is the only external pair the exe needs.
 
 The runtime units, design units and package projects are in the repository.
 
-1. Open `Components\runtime\pngcomponents\Packages\PNGComponentsDelphi.groupproj`.
+1. Open `Components\pngcomponents\package\PNGComponentsDelphi.groupproj`.
 2. Build All: `PngComponentsD` (runtime) then `PngComponentsDDesign` (design). BPL/DCP go to
-   `$(BDSCOMMONDIR)\Bpl` and `\Dcp`; DCUs go to `Packages\Win32\Release` (git-ignored).
+   `$(BDSCOMMONDIR)\Bpl` and `\Dcp`; DCUs go to `package\runtime\Win32\Release` (git-ignored).
 3. Install `PngComponentsDDesign` (right-click > Install, or Component > Install Packages).
 4. Restart the IDE.
 
-The exe uses `Components\runtime\pngcomponents\Source` automatically. `pngimage` resolves to
+The exe uses `Components\pngcomponents\source` automatically. `pngimage` resolves to
 Delphi's own `Vcl.Imaging.PngImage`, not the legacy `PngObject`.
 
 ### Graphics32, SynEdit and Virtual Treeview (design-time only)
