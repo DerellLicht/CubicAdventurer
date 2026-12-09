@@ -296,6 +296,12 @@ object CEActions: TCEActions
       Caption = 'Download Latest Version'
       OnExecute = ActionExecute
     end
+    object act_help_projectpage: TAction
+      Tag = 510
+      Category = 'Help'
+      Caption = 'Project page'
+      OnExecute = ActionExecute
+    end
     object act_help_about: TAction
       Tag = 503
       Category = 'Help'

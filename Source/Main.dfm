@@ -443,6 +443,9 @@ object MainForm: TMainForm
       end
       object helpMenuItem: TSpTBXSubmenuItem
         Caption = 'Help'
+        object SpTBXItemProjectPage: TSpTBXItem
+          Action = CEActions.act_help_projectpage
+        end
         object SpTBXItemDownload: TSpTBXItem
           Action = CEActions.act_help_download
         end
