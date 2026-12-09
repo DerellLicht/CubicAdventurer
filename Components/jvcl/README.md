@@ -6,7 +6,7 @@ not the whole library: 41 units from `run/`, which is what the program pulls in
 
 - Upstream: https://github.com/project-jedi/jvcl
 - Commit: b045b99e (2026-05-29, upstream master at the time of copying)
-- Folder layout preserved from upstream: jvcl/run, jvcl/common, jvcl/resources.
+- Folder layout preserved from upstream under `source/`: run, common, resources.
   The `jvcl/` prefix from upstream is dropped, as the GetIt copy drops it too.
 - License: MPL 1.1 (LICENSE.md).
 - Version check: the GetIt copy installed here (2026.08) is byte-identical
@@ -15,11 +15,11 @@ not the whole library: 41 units from `run/`, which is what the program pulls in
 
 ## What is where
 
-  run/      41 units + the three .dfm files JvDockControlForm.pas links
-  common/   the include files the units need:
+  source/run/        41 units + the three .dfm files JvDockControlForm.pas links
+  source/common/     the include files the units need:
               jvcl.inc, jvcld37.inc, jvcld37_x64.inc,
               windowsonly.inc, crossplatform.inc
-  resources/ JvConsts.res, linked by JvJVCLUtils.pas ({$R JvConsts.res})
+  source/resources/  JvConsts.res, linked by JvJVCLUtils.pas ({$R JvConsts.res})
 
 `jvcl.inc` includes `jedi\jedi.inc`; that file is NOT copied here. It comes
 from the bundled JCL (`Components/runtime/jcl/include/jedi/jedi.inc`), which is
@@ -29,7 +29,7 @@ two libraries from colliding.
 `jvcld37*.inc` is the JVCL configuration include for Delphi 13 (Win32 and
 Win64); `jvcl.inc` selects it by compiler define.
 
-Search path (unit and include): run, common, resources.
+Search path (unit and include): source/run, source/common, source/resources.
 
 ## Units (41)
 
