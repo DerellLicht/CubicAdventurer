@@ -14,16 +14,16 @@ VirtualShellTools clone is exactly `6712997`. No version question.
 
 ## Layout
 
-  common/Source/            8 units
-  easylistview/Source/      4 units + EasyRes.res
-  virtualshelltools/Source/ 8 units + ColumnForm.dfm + VirtualExplorerTreeExt.res
-  virtualshelltools/Include/Addins.inc
+  source/common/Source/            8 units
+  source/easylistview/Source/      4 units + EasyRes.res
+  source/virtualshelltools/Source/ 8 units + ColumnForm.dfm + VirtualExplorerTreeExt.res
+  source/virtualshelltools/Include/Addins.inc
 
 Every VirtualShellTools unit includes `..\Include\Addins.inc` by relative path,
 so `Source/` and `Include/` must stay siblings. That include is NOT put on the
 search path; the relative directive finds it.
 
-Search path (unit): the three `Source` folders. The compiler derives the include
+Search path (unit): the three `Source` folders under `source/`. The compiler derives the include
 path from them, and the `.res` files sit next to their units.
 
 ## Two units deliberately NOT copied
