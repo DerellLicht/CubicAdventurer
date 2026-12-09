@@ -58,7 +58,7 @@ contains
   CE_SpTBXItems in 'CE_SpTBXItems.pas',
   CE_ToolbarEditorItems in 'CE_ToolbarEditorItems.pas',
   CE_ToolbarReg in 'CE_ToolbarReg.pas',
-  CE_TBActions in '..\Components\CEAction\CE_TBActions.pas',
+  CE_TBActions in 'CE_TBActions.pas',
   CE_ActionsReg in 'CE_ActionsReg.pas';
 
 end.

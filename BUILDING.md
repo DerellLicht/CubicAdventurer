@@ -49,7 +49,7 @@ bundled under `Components`: PngComponents, Virtual Treeview, SynEdit, Graphics32
 to the IDE Library path: the project's search path supplies them, and an extra copy can shadow
 the bundled version.
 
-CEAction, fcl-xml, the DirectX headers, CubicCore and the patched Mustangpeak copies under
+fcl-xml, the DirectX headers, CubicCore and the patched Mustangpeak copies under
 `Source\Components` are also in the repository and need no installation.
 
 Everything is built for the **Win32** platform only.
