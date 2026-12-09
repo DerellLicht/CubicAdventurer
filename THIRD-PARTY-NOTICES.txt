@@ -117,8 +117,12 @@ Savolainen, under the MPL.
 
 7z.dll (7-Zip, used to open archives)
   Author:   Igor Pavlov.
-  Source:   https://www.7-zip.org
-  License:  GNU LGPL (see License.txt).
+  Version:  26.6 (x86).
+  Source:   7-Zip 26.6 "extra" package, x86/7z.dll, from https://www.7-zip.org
+            (SHA-256 af55cda37bb7c02b9dbc91786e33d2a86095ce83878fe79a820ea9e22ab1e5b1).
+  License:  GNU LGPL + unRAR restriction (see License.txt), plus BSD 3-clause
+            (LZFSE, ZSTD) and BSD 2-clause (XXH64) components, also noticed in
+            License.txt.
 
 Skins (the .skn files in the Skins folder)
   These skins came with CubicExplorer. The files name these authors where they give
@@ -139,7 +143,8 @@ Translations (the Locale folder)
 3. License texts
 ----------------
 
-The MPL 1.1 and the LGPL notice for 7z.dll are printed in full in License.txt, in this
+The MPL 1.1 and the 7-Zip notices for 7z.dll (LGPL + unRAR restriction, plus the
+BSD 3-clause and BSD 2-clause notices) are printed in full in License.txt, in this
 same folder. The licenses that are not reproduced there follow.
 
 
