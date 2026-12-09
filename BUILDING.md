@@ -38,14 +38,14 @@ exe builds without any Library-path entries for them.
 | SynEdit | `Components\synedit` | Nothing for the exe. The designer needs its design package (see below). |
 | Graphics32 | `Components\graphics32` | Nothing for the exe. The designer needs its design package. |
 | Virtual Treeview | `Components\virtualtreeview` | Nothing for the exe. The designer needs its design package. |
-| JCL | `Components\runtime\jcl` | Nothing for the exe. Full JCL source is needed only to build JVCL's design packages. |
+| JCL | `Components\jcl` | Nothing for the exe. Full JCL source is needed only to build JVCL's design packages. |
 | JVCL | `Components\jvcl` | Nothing for the exe. Full JVCL source is needed only for its design packages. |
 | Mustangpeak | `Components\runtime\mustangpeak`; patched units in `Source\Components\Mustangpeak` | Nothing for the exe. The designer needs the upstream design packages. |
 | PngComponents | `Components\pngcomponents`; package projects in `Components\pngcomponents\package` | Build and install its design package from the repo (see below). |
 | Toolbar2000 (TB2K) and SpTBXLib | outside the repository | Install manually (see below). This is the only external pair the exe needs. |
 
 The six MPL libraries (SynEdit, Graphics32, Virtual Treeview, JCL, JVCL, Mustangpeak) are
-bundled under `Components`: PngComponents, Virtual Treeview, SynEdit, Graphics32 and JVCL are already in their own `Components\<name>` folders, the rest still under `Components\runtime` and `Components\design`. Do not add them
+bundled under `Components`: PngComponents, Virtual Treeview, SynEdit, Graphics32, JVCL and JCL are already in their own `Components\<name>` folders, the rest still under `Components\runtime` and `Components\design`. Do not add them
 to the IDE Library path: the project's search path supplies them, and an extra copy can shadow
 the bundled version.
 

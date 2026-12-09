@@ -22,7 +22,7 @@ not the whole library: 41 units from `run/`, which is what the program pulls in
   source/resources/  JvConsts.res, linked by JvJVCLUtils.pas ({$R JvConsts.res})
 
 `jvcl.inc` includes `jedi\jedi.inc`; that file is NOT copied here. It comes
-from the bundled JCL (`Components/runtime/jcl/include/jedi/jedi.inc`), which is
+from the bundled JCL (`Components/jcl/source/include/jedi/jedi.inc`), which is
 on the same search path. The sub-path spelling `jedi\jedi.inc` is what keeps the
 two libraries from colliding.
 

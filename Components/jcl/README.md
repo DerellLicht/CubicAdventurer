@@ -24,7 +24,7 @@ Recompute it if the program starts using another JCL unit.
   own zlib (System.ZLib) instead of linking JCL's 11 zlib .obj files. JCL documents this
   switch as "DXE2 and newer only". Apart from that one line, both files are the template.
   bzip2 has no RTL equivalent and still needs JCL's .obj files; those 14 (7 per platform)
-  are bundled under `windows/obj/bzip2/<win32|win64>/`, at the relative path the
+  are bundled under `source/windows/obj/bzip2/<win32|win64>/`, at the relative path the
   `{$LINK}` directives in `common/bzip2.pas` expect.
 - jcl.template.inc is kept only as the origin of those two files; no unit includes it.
 - Not copied: everything else in JCL (experts, install, packages, docs, examples,
@@ -32,7 +32,7 @@ Recompute it if the program starts using another JCL unit.
 - Units reached only under Free Pascal (JwaWinNT, JwaPsApi, JwaTlHelp32) are NOT
   included. They would be needed for a Lazarus port.
 
-Search path (unit): common, windows. Include path: include.
+Search path (unit): source/common, source/windows. Include path: source/include.
 
 ## Units (32)
 
@@ -46,7 +46,7 @@ windows:
 
 ## Resource files
 
-  common/JclUnicode.res  the Unicode database compiled into JclUnicode.pas
+  source/common/JclUnicode.res  the Unicode database compiled into JclUnicode.pas
                         (`{$R JclUnicode.res}`). Requires no edit: jcl.inc defaults
                         to UNICODE_RAW_DATA, so this resource is the one loaded.
 
