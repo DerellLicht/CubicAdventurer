@@ -392,6 +392,80 @@ def cmd_rename(args):
     return finish(skin, original, args, ["[Skin] Name: %s -> %s" % (old or "(none)", new)])
 
 
+PICK_WORDS = ("pick", "?")          # in `set`, instead of a color: ask with the Windows color dialog
+
+
+def pick_color(label, initial, palette):
+    """Show the standard Windows color dialog (comdlg32 ChooseColorW); returns a COLORREF.
+
+    LABEL is printed first, because the dialog itself cannot say what it is for. INITIAL is the
+    color the dialog starts on (a COLORREF, or None for black). PALETTE (COLORREFs, most used
+    first) fills the dialog's 16 "custom colors" boxes, so the skin's own colors are one click
+    away. A COLORREF is 0x00BBGGRR, the same byte order the .skn file uses, so the result needs
+    no conversion. Cancelling the dialog is a SkinError.
+    """
+    if os.name != "nt":
+        raise SkinError("the color dialog needs Windows; type the color instead (#RRGGBB)")
+    import ctypes
+    from ctypes import wintypes
+
+    class CHOOSECOLORW(ctypes.Structure):
+        _fields_ = [
+            ("lStructSize", wintypes.DWORD),
+            ("hwndOwner", wintypes.HWND),
+            ("hInstance", wintypes.HWND),
+            ("rgbResult", wintypes.DWORD),
+            ("lpCustColors", ctypes.POINTER(wintypes.DWORD)),
+            ("Flags", wintypes.DWORD),
+            ("lCustData", wintypes.LPARAM),
+            ("lpfnHook", ctypes.c_void_p),
+            ("lpTemplateName", wintypes.LPCWSTR),
+        ]
+
+    CC_RGBINIT, CC_FULLOPEN = 0x1, 0x2
+    custom = (wintypes.DWORD * 16)(*([0xFFFFFF] * 16))
+    for n, c in enumerate(palette[:16]):
+        custom[n] = c
+    cc = CHOOSECOLORW()
+    cc.lStructSize = ctypes.sizeof(CHOOSECOLORW)
+    cc.hwndOwner = None                 # no owner: the console window can be a hidden one (Windows Terminal)
+    cc.rgbResult = initial or 0
+    cc.lpCustColors = ctypes.cast(custom, ctypes.POINTER(wintypes.DWORD))
+    cc.Flags = CC_RGBINIT | CC_FULLOPEN
+    print("Pick the color for %s%s ..." % (label, " (now %s)" % web(initial) if initial is not None else ""))
+    choose = ctypes.windll.comdlg32.ChooseColorW
+    choose.argtypes = [ctypes.POINTER(CHOOSECOLORW)]
+    choose.restype = wintypes.BOOL
+    if not choose(ctypes.byref(cc)):
+        raise SkinError("color dialog cancelled; nothing was changed")
+    return cc.rgbResult & 0xFFFFFF
+
+
+def current_color(skin, comp, state, field):
+    """The color an item has now (a COLORREF), or None if it has none or a non-literal one."""
+    fl = field.lower()
+    if fl == "textcolor":
+        return parse_color(skin.get(comp, state + ".TextColor") or "")
+    m = re.fullmatch(r"(body|borders)\.([1-4])", fl)
+    if not m:
+        return None
+    old = skin.get(comp, state + "." + ("Body" if m.group(1) == "body" else "Borders"))
+    toks = [t.strip() for t in (old or "").split(",")]
+    n = int(m.group(2))
+    return parse_color(toks[n]) if n < len(toks) else None
+
+
+def palette_of(skin):
+    """The skin's literal colors, most used first (for the color dialog's custom boxes)."""
+    count = {}
+    for _name, _key, _i, value in skin.color_lines():
+        for tok in COLOR_TOKEN_RE.findall(value):
+            c = parse_color(tok)
+            if c is not None:
+                count[c] = count.get(c, 0) + 1
+    return [c for c, _n in sorted(count.items(), key=lambda kv: (-kv[1], kv[0]))]
+
+
 def cmd_set(args):
     """Set particular entries: COMPONENT.STATE.FIELD=COLOR."""
     skin, original = read_skin(args.file)
@@ -411,8 +485,21 @@ def cmd_set(args):
                              if KEY_RE.match(l) and "." in KEY_RE.match(l).group(1)})
             if not states:
                 raise SkinError("%s: no states in the file for '*'" % comp)
+        if color.strip().lower() in PICK_WORDS:
+            # one dialog per item, even with '*' for the state: the pick is used for every state
+            if field.lower() in ("body.type",):
+                raise SkinError("'%s': Body.Type is a number, not a color" % target)
+            now = current_color(skin, comp, states[0], field)
+            picked = pick_color("%s.%s.%s" % (comp, state, field), now, palette_of(skin))
+            color = web(picked)
+            print("  picked %s  (type that instead of '%s' to repeat this without the dialog)" % (color, item.split("=", 1)[1]))
         for st in states:
             changes.append(apply_set(skin, comp, st, field, color))
+    notes = [c for c in changes if c and c.startswith("[Tab] Normal.TextColor")]
+    if notes:
+        print("  note: the text of an ordinary (unselected) tab on a tab bar comes from "
+              "TabToolbar.Normal.TextColor,\n        not from Tab.Normal.TextColor; set that one to change "
+              "how those tabs look.")
     return finish(skin, original, args, [c for c in changes if c])
 
 
@@ -528,8 +615,11 @@ def contrast_changes(skin, args):
             if best_ratio <= ratio:
                 continue
             skin.put(comp, state + ".TextColor", color_text(best))
-            changes.append("[%s] %s.TextColor: %s on %s is %.1f:1 -> %s (%.1f:1)" % (
-                comp, state, web(text), "/".join(web(f) for f in fills), ratio, web(best), best_ratio))
+            line = "[%s] %s.TextColor: %s on %s is %.1f:1 -> %s (%.1f:1)" % (
+                comp, state, web(text), "/".join(web(f) for f in fills), ratio, web(best), best_ratio)
+            if comp == "Tab" and state == "Normal":
+                line += "  (tabs on a tab bar use TabToolbar.Normal.TextColor instead)"
+            changes.append(line)
     return changes
 
 
@@ -566,7 +656,9 @@ def main(argv=None):
 
     p = sub.add_parser("set", help="set particular entries")
     p.add_argument("file")
-    p.add_argument("items", nargs="+", metavar="ITEM=COLOR")
+    p.add_argument("items", nargs="+", metavar="ITEM=COLOR",
+                   help="COMPONENT.STATE.FIELD=#RRGGBB; use =pick instead of a color to choose it "
+                        "in the Windows color dialog (Windows only)")
     add_write_options(p)
     p.set_defaults(run=cmd_set)
 

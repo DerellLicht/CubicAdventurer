@@ -79,7 +79,14 @@ every state of that component that has the line (it includes Disabled). A missin
 python ..\skn_colors.py set "Deviant Dark.skn" "StatusBar.Normal.TextColor=#FFFFFF"
 python ..\skn_colors.py set "Deviant Dark.skn" "Tab.Checked.Body.1=#497F91" "Button.Normal.Borders.2=#808080" -o "Deviant Claude"
 python ..\skn_colors.py set "Deviant Dark.skn" "Header.Normal.Body.Type=0" -w
+python ..\skn_colors.py set "Deviant Dark.skn" "StatusBar.Normal.TextColor=pick"
+python ..\skn_colors.py set "Deviant Dark.skn" "Tab.*.TextColor=pick" -o "Deviant Claude"
 ```
+Instead of a color, `pick` (or `?`) opens the standard Windows color dialog; the dialog starts on the item's
+current color, and its 16 "custom colors" boxes hold the skin's own most-used colors. With `*` the dialog opens
+once and the chosen color goes to every state. The script prints the chosen `#RRGGBB`, so you can repeat the
+command with that value (a dry run opens the dialog too). Cancelling changes nothing. Windows only; works for
+TextColor, Body.1-4 and Borders.1-4, not Body.Type.
 
 **contrast** - for each text color with a known fill behind it (its own body, else the component's Normal body,
 else the bar or panel it sits on), where the WCAG contrast ratio is below `--min` (default 3.0; 4.5 is comfortable;
@@ -101,6 +108,16 @@ Button.HotTrack, ...`). A wildcard or folder only ever picks up `.skn` files. Th
 Run it AFTER `fix_skin_colors.py`: before that the text colors do not exist in the file, so there is nothing for it
 to check. (Deviant Dark's status bar after the fix is black on `#506256`, 3.2:1; `--only StatusBar --min 4.5`
 makes it white, 6.5:1.)
+
+**Tab text quirk (SpTBXLib, `SpTBXTabs.pas` `TSpTBXTabItemViewer.GetTextColor`).** Tabs on a tab bar ask the
+`TabToolbar` for their text color first, and use `Tab` only if it has none. `TabToolbar` has only the Normal
+state, so an ordinary (unselected) tab takes `TabToolbar.Normal.TextColor` (when that line is missing, the
+`ToolbarItem.Normal` color), and `Tab.Normal.TextColor` is never read. Every other state (`Tab.HotTrack`,
+`Tab.Checked`, `Tab.Pushed`, `Tab.Disabled`...) works as written. To change unselected tab text:
+```
+python ..\skn_colors.py set "Deviant Claude.skn" "TabToolbar.Normal.TextColor=pick" -w
+```
+`set` and `contrast` print a note when they touch `Tab.Normal.TextColor`.
 
 **rename** - change the name inside a file (`Name=`) without making a copy; `-o` is not needed because a copy
 made with `-o` is named automatically:

@@ -63,6 +63,7 @@ Normal.Borders=1, $008BA68B, $008BA68B
 [TabToolbar]
 Normal.Body=1, $00C6D5C9, $008BA68B
 Normal.Borders=0, $00918049
+Normal.TextColor=$00008000
 
 [Toolbar]
 Normal.Body=1, $00C6D5C9, $008BA68B
@@ -272,7 +273,7 @@ Checked.TextColor=$00EBEBEB
 CheckedAndHotTrack.Body=0, $007D7D68
 CheckedAndHotTrack.Borders=0, $007D7D68, $007D7D68
 CheckedAndHotTrack.TextColor=clWhite
-Normal.TextColor=$00000000
+Normal.TextColor=$00008000
 Disabled.TextColor=$00808080
 Pushed.TextColor=$00000000
 
