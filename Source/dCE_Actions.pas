@@ -130,6 +130,7 @@ type
     act_edit_rename: TAction;
     act_help_about: TAction;
     act_help_download: TAction;
+    act_help_projectpage: TAction;
     act_view_quickview: TAction;
     act_edit_duplicate: TAction;
     act_navi_texteditor: TAction;
@@ -871,6 +872,12 @@ begin
       // Download Latest Version: open the releases page (installer and portable zip) in the
       // default browser.
       ShellExecuteW(0, 'open', 'https://github.com/DerellLicht/CubicAdventurer/releases/latest',
+                    nil, nil, SW_SHOWNORMAL);
+    end;
+    510: begin
+      // Project page: open the project's GitHub home page in the default browser
+      // (the same address that the About dialog shows).
+      ShellExecuteW(0, 'open', 'https://github.com/DerellLicht/CubicAdventurer',
                     nil, nil, SW_SHOWNORMAL);
     end;
     503: ShowAboutBox;
