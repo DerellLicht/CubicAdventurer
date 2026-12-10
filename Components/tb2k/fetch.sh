@@ -29,11 +29,16 @@ die()  { printf 'ERROR: %s\n' "$*" >&2; exit 1; }
 
 extract_zip() {
   local zip="$1" dest="$2"
-  if command -v unzip >/dev/null 2>&1; then unzip -q "$zip" -d "$dest"; return; fi
-  if command -v py    >/dev/null 2>&1; then py -3 -m zipfile -e "$zip" "$dest"; return; fi
+  # Windows 10+ ships bsdtar, which reads .zip; Git Bash's GNU tar cannot.
+  # Prefer it so a clean machine needs no Python or unzip.
+  local wtar="/c/Windows/System32/tar.exe"
+  if [ -x "$wtar" ]; then "$wtar" -xf "$zip" -C "$dest"; return; fi
+  if command -v unzip   >/dev/null 2>&1; then unzip -q "$zip" -d "$dest"; return; fi
+  if command -v bsdtar  >/dev/null 2>&1; then bsdtar -xf "$zip" -C "$dest"; return; fi
+  if command -v py      >/dev/null 2>&1; then py -3 -m zipfile -e "$zip" "$dest"; return; fi
   if command -v python3 >/dev/null 2>&1; then python3 -m zipfile -e "$zip" "$dest"; return; fi
   if command -v python  >/dev/null 2>&1; then python  -m zipfile -e "$zip" "$dest"; return; fi
-  die "need 'unzip' or Python to extract the archive"
+  die "need Windows tar.exe, unzip, or Python to extract the archive"
 }
 
 command -v curl      >/dev/null 2>&1 || die "curl not found (Git Bash provides it)"
