@@ -1,0 +1,132 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{B5E2A4C1-3F7D-4A8E-9C6B-1D2E3F4A5B6C}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="..\Components\pngcomponents\package\runtime\PngComponentsD.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\Components\pngcomponents\package\design\PngComponentsDDesign.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\Components\tb2k\packages\tb2k_d12.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\Components\tb2k\packages\tb2kdsgn_d12.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\Components\sptbxlib\packages\SpTBXLib.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\Components\sptbxlib\packages\SpTBXLibDsgn.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\Source\CE_JvDesign.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\Source\CE_Design.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\Source\CubicAdventurer.dproj">
+            <Dependencies/>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="PngComponentsD">
+        <MSBuild Projects="..\Components\pngcomponents\package\runtime\PngComponentsD.dproj"/>
+    </Target>
+    <Target Name="PngComponentsD:Clean">
+        <MSBuild Projects="..\Components\pngcomponents\package\runtime\PngComponentsD.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="PngComponentsD:Make">
+        <MSBuild Projects="..\Components\pngcomponents\package\runtime\PngComponentsD.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="PngComponentsDDesign">
+        <MSBuild Projects="..\Components\pngcomponents\package\design\PngComponentsDDesign.dproj"/>
+    </Target>
+    <Target Name="PngComponentsDDesign:Clean">
+        <MSBuild Projects="..\Components\pngcomponents\package\design\PngComponentsDDesign.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="PngComponentsDDesign:Make">
+        <MSBuild Projects="..\Components\pngcomponents\package\design\PngComponentsDDesign.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="tb2k_d12">
+        <MSBuild Projects="..\Components\tb2k\packages\tb2k_d12.dproj"/>
+    </Target>
+    <Target Name="tb2k_d12:Clean">
+        <MSBuild Projects="..\Components\tb2k\packages\tb2k_d12.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="tb2k_d12:Make">
+        <MSBuild Projects="..\Components\tb2k\packages\tb2k_d12.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="tb2kdsgn_d12">
+        <MSBuild Projects="..\Components\tb2k\packages\tb2kdsgn_d12.dproj"/>
+    </Target>
+    <Target Name="tb2kdsgn_d12:Clean">
+        <MSBuild Projects="..\Components\tb2k\packages\tb2kdsgn_d12.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="tb2kdsgn_d12:Make">
+        <MSBuild Projects="..\Components\tb2k\packages\tb2kdsgn_d12.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="SpTBXLib">
+        <MSBuild Projects="..\Components\sptbxlib\packages\SpTBXLib.dproj"/>
+    </Target>
+    <Target Name="SpTBXLib:Clean">
+        <MSBuild Projects="..\Components\sptbxlib\packages\SpTBXLib.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="SpTBXLib:Make">
+        <MSBuild Projects="..\Components\sptbxlib\packages\SpTBXLib.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="SpTBXLibDsgn">
+        <MSBuild Projects="..\Components\sptbxlib\packages\SpTBXLibDsgn.dproj"/>
+    </Target>
+    <Target Name="SpTBXLibDsgn:Clean">
+        <MSBuild Projects="..\Components\sptbxlib\packages\SpTBXLibDsgn.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="SpTBXLibDsgn:Make">
+        <MSBuild Projects="..\Components\sptbxlib\packages\SpTBXLibDsgn.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="CE_JvDesign">
+        <MSBuild Projects="..\Source\CE_JvDesign.dproj"/>
+    </Target>
+    <Target Name="CE_JvDesign:Clean">
+        <MSBuild Projects="..\Source\CE_JvDesign.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="CE_JvDesign:Make">
+        <MSBuild Projects="..\Source\CE_JvDesign.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="CE_Design">
+        <MSBuild Projects="..\Source\CE_Design.dproj"/>
+    </Target>
+    <Target Name="CE_Design:Clean">
+        <MSBuild Projects="..\Source\CE_Design.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="CE_Design:Make">
+        <MSBuild Projects="..\Source\CE_Design.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="CubicAdventurer">
+        <MSBuild Projects="..\Source\CubicAdventurer.dproj"/>
+    </Target>
+    <Target Name="CubicAdventurer:Clean">
+        <MSBuild Projects="..\Source\CubicAdventurer.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="CubicAdventurer:Make">
+        <MSBuild Projects="..\Source\CubicAdventurer.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="PngComponentsD;PngComponentsDDesign;tb2k_d12;tb2kdsgn_d12;SpTBXLib;SpTBXLibDsgn;CE_JvDesign;CE_Design;CubicAdventurer"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="PngComponentsD:Clean;PngComponentsDDesign:Clean;tb2k_d12:Clean;tb2kdsgn_d12:Clean;SpTBXLib:Clean;SpTBXLibDsgn:Clean;CE_JvDesign:Clean;CE_Design:Clean;CubicAdventurer:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="PngComponentsD:Make;PngComponentsDDesign:Make;tb2k_d12:Make;tb2kdsgn_d12:Make;SpTBXLib:Make;SpTBXLibDsgn:Make;CE_JvDesign:Make;CE_Design:Make;CubicAdventurer:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>

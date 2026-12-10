@@ -1,0 +1,7 @@
+# Shell scripts must keep LF; Windows checkouts with autocrlf would otherwise
+# turn fetch.sh into CRLF and bash would fail on it.
+*.sh text eol=lf
+
+# The SpTBXLib TB2K patch is applied verbatim (CRLF on disk, matching the CRLF
+# source tree it patches). Do not let Git re-normalise it.
+Components/sptbxlib/patch/tb2kdiff.txt -text

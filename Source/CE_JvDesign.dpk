@@ -1,0 +1,44 @@
+package CE_JvDesign;
+
+{$IFDEF IMPLICITBUILDING This IFDEF should not be used by users}
+{$ALIGN 8}
+{$ASSERTIONS ON}
+{$BOOLEVAL OFF}
+{$DEBUGINFO OFF}
+{$EXTENDEDSYNTAX ON}
+{$IMPORTEDDATA ON}
+{$IOCHECKS ON}
+{$LOCALSYMBOLS ON}
+{$LONGSTRINGS ON}
+{$OPENSTRINGS ON}
+{$OPTIMIZATION OFF}
+{$OVERFLOWCHECKS OFF}
+{$RANGECHECKS OFF}
+{$REFERENCEINFO ON}
+{$SAFEDIVIDE OFF}
+{$STACKFRAMES ON}
+{$TYPEDADDRESS OFF}
+{$VARSTRINGCHECKS ON}
+{$WRITABLECONST OFF}
+{$MINENUMSIZE 1}
+{$IMAGEBASE $400000}
+{$DEFINE DEBUG}
+{$ENDIF IMPLICITBUILDING}
+{$DESCRIPTION 'CubicAdventurer JVCL design registration (TJvTrayIcon, TJvInspector)'}
+{$DESIGNONLY}
+{$IMPLICITBUILD ON}
+
+// Registers the only two JVCL components the forms use, built from the
+// vendored JVCL/JCL runtime subset. Replaces the upstream JVCL and JCL
+// design packages (and their GetIt download and manual library paths).
+// See BUILDING.md for the trade-off (no JVCL-specific IDE editors).
+
+requires
+  rtl,
+  vcl,
+  designide;
+
+contains
+  CE_JvDesignReg in 'CE_JvDesignReg.pas';
+
+end.

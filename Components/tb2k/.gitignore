@@ -1,0 +1,8 @@
+# Toolbar2000 is fetched and patched locally, never committed (see README.md).
+source/
+packages/
+*.zip
+LICENSE.txt
+TB2k-LICENSE.txt
+GPL-LICENSE.txt
+README.txt
