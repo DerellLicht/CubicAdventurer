@@ -177,6 +177,7 @@ CubicAdventurer builds with Delphi only. It cannot be built with Lazarus (the fr
 
 - **A library unit is "not found" (F1026 or F2613):** a bundled library's `Components` folder was probably moved, or the project's search path was altered; restore the path rather than adding the library to the Library path.
 - **Opening a form reports a missing class (a toolbar, a tree, the editor, ...):** the matching design package is not installed. Install it (see "Design-time packages"), restart the IDE and reopen the form - do not save it.
+- **Opening the project group on a clean machine shows "Error Reading Form: 'TBItemEditForm'" ("Class TTBItem not found"):** this is Toolbar2000's own design-time item editor, which uses classes from the `tb2k_d12` runtime package; until that package is installed the IDE cannot preview the form. It is harmless - click **Ignore All**. Nothing is written, and Build All and Install work as normal. It stops once the design-time packages are installed.
 - **Unexpected errors right after `git pull`:** File > Close All (answer No to save prompts), then Build.
 
 ## Packaging a release
