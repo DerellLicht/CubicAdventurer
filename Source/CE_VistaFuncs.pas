@@ -61,7 +61,7 @@ const
   procedure SetVistaFonts(const AForm: TCustomForm);
   procedure SetVistaContentFonts(const AFont: TFont);
   procedure SetDesktopIconFonts(const AFont: TFont);
-  procedure SetMenuFonts(const AFont: TFont);
+  procedure SetMenuFonts(const AFont: TFont; APPI: Integer = 0);
   function ResolveFontName(const AName, AFallback: string): string;
   function TaskDialog(const AHandle: THandle; const ATitle, ADescription,
       AContent: WideString; const Icon, Buttons: integer): Integer;
@@ -149,14 +149,40 @@ begin
 end;
 
 {*------------------------------------------------------------------------------
-  SetMenuFonts
+  SetMenuFonts: give AFont the Windows menu font.
+
+  APPI is the scaling (dots per inch) the control holding the font is at now,
+  normally its CurrentPPI. Plain SystemParametersInfo returns the font already
+  sized for the system's scaling; Delphi can then scale it a second time, which
+  made the address bar text 1.5 times too big at 150% (GitHub #19). With APPI
+  the font is asked for at the control's own scaling. APPI = 0, or a Windows
+  older than Windows 10 1607, keeps the old system-scaled font.
 -------------------------------------------------------------------------------}
-procedure SetMenuFonts(const AFont: TFont);
+procedure SetMenuFonts(const AFont: TFont; APPI: Integer);
+type
+  TParamsInfoForDpi = function(uiAction, uiParam: UINT; pvParam: Pointer;
+    fWinIni, dpi: UINT): BOOL; stdcall;
 var
   NCM: TNonClientMetrics;
+  InfoForDpi: TParamsInfoForDpi;
+  Got: Boolean;
 begin
   NCM.cbSize:= SizeOf(TNonClientMetrics);
-  if SystemParametersInfo(SPI_GETNONCLIENTMETRICS, SizeOf(TNonClientMetrics), @NCM, 0) then
+  Got:= False;
+  if APPI > 0 then
+  begin
+    // looked up at run time: the function does not exist on older Windows
+    @InfoForDpi:= GetProcAddress(GetModuleHandle('user32.dll'), 'SystemParametersInfoForDpi');
+    if Assigned(InfoForDpi) then
+    begin
+      Got:= InfoForDpi(SPI_GETNONCLIENTMETRICS, SizeOf(TNonClientMetrics), @NCM, 0, APPI);
+    end;
+  end;
+  if not Got then
+  begin
+    Got:= SystemParametersInfo(SPI_GETNONCLIENTMETRICS, SizeOf(TNonClientMetrics), @NCM, 0);
+  end;
+  if Got then
     AFont.Handle:= CreateFontIndirect(NCM.lfMenuFont)
   else
     SetDefaultFonts(AFont);

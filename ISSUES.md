@@ -6,10 +6,10 @@ once confirmed. When an item is fixed, dropped or closed, move it to `HISTORY.md
 first, with how it ended) and describe the fix in `CHANGELOG.md`.
 
 Entry format: `CA-nnn  [bug|feature|task]  short title`, then a few lines of detail.
-Numbers are never reused (highest used so far: CA-139). The exception is CA-051 to CA-059,
+Numbers are never reused (highest used so far: CA-140). The exception is CA-051 to CA-059,
 which were reused before 2026-10-30; `HISTORY.md` labels those.
 
-Last updated: 2026-12-08 (version 1.12 in progress).
+Last updated: 2026-12-10 (version 1.13 in progress).
 
 ## Open bugs and gaps
 
@@ -17,7 +17,12 @@ Last updated: 2026-12-08 (version 1.12 in progress).
 
 ## Checks still owed
 
-(none at the moment)
+- **CA-140 [bug] Address bar text too large at 150% display scaling** (GitHub #19, marjuanm,
+  Windows 11, 150%). With breadcrumbs off the path was drawn about 1.5 times the size of the other
+  text. Fix applied 2026-12-10: the menu font is requested for the control's own scaling. To check:
+  at 150% with breadcrumbs off, after a restart and after toggling breadcrumbs, the address text
+  matches the tab and menu text; at 100% it is unchanged. The likely cause (font scaled twice) was
+  inferred from the screenshots.
 
 ## Wishlist
 

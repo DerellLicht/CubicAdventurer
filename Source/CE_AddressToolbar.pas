@@ -776,7 +776,7 @@ begin
   else
   begin
     TextEditor.ParentFont:= false;
-    SetMenuFonts(TextEditor.Font);
+    SetMenuFonts(TextEditor.Font, TextEditor.CurrentPPI);
     TextEditor.Visible:= true;
     Icon.Visible:= true;
     Breadcrumbs.Visible:= false;
