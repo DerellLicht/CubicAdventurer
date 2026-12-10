@@ -261,12 +261,22 @@ begin
   // 4 = the address bar's 1 pixel border plus its frame, top and bottom
   if Visible and (Parent <> nil) and (Parent.Parent is TSpTBXToolWindow) then
   begin
-    if TSpTBXToolWindow(Parent.Parent).MinClientHeight < h + 4 then
+    // set the height itself: MinClientHeight does not enlarge a docked toolbar
+    if TSpTBXToolWindow(Parent.Parent).ClientHeight < h + 4 then
     begin
-      TSpTBXToolWindow(Parent.Parent).MinClientHeight:= h + 4;
+      TSpTBXToolWindow(Parent.Parent).ClientHeight:= h + 4;
     end;
   end;
-  avail:= Height + Margins.Top + Margins.Bottom;
+  // take the room from the address bar (less its 1 pixel border): the edit's own height
+  // can be out of date while the bar is being resized
+  if Parent <> nil then
+  begin
+    avail:= Parent.ClientHeight - 2;
+  end
+  else
+  begin
+    avail:= Height + Margins.Top + Margins.Bottom;
+  end;
   m:= (avail - h) div 2;
   if m < 0 then
   begin
