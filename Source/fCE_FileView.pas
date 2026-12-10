@@ -1442,6 +1442,14 @@ begin
   end;
 end;
 
+// Claude: CA-142. Automatic row height for Details, List and Small Icons: the same
+// rule as the Folders tree (TCEFolderTree.AutoRowHeight), 2 pixels more than the
+// text and never less than the small shell icon plus 1, so icons do not touch.
+function IconRowHeight(ATextHeight: Integer): Integer;
+begin
+  Result:= Max(ATextHeight + 2, SmallShellIconSize + 1);
+end;
+
 {*------------------------------------------------------------------------------
   Assign options to FileView.
 -------------------------------------------------------------------------------}
@@ -1687,7 +1695,7 @@ begin
         if CellSizes.SmallIcons_Height > 0 then
         fileView.CellSizes.SmallIcon.Height:= CellSizes.SmallIcons_Height
         else
-        fileView.CellSizes.SmallIcon.Height:= Max(textHeight, 18);
+        fileView.CellSizes.SmallIcon.Height:= IconRowHeight(textHeight);
       end
       else
       fileView.CellSizes.SmallIcon.SetSize(CellSizes.SmallIcons_Width, CellSizes.SmallIcons_Height);
@@ -1702,7 +1710,7 @@ begin
         if CellSizes.List_Height > 0 then
         fileView.CellSizes.List.Height:= CellSizes.List_Height
         else
-        fileView.CellSizes.List.Height:= Max(textHeight, 18);
+        fileView.CellSizes.List.Height:= IconRowHeight(textHeight);
       end
       else
       fileView.CellSizes.List.SetSize(CellSizes.List_Width, CellSizes.List_Height);
@@ -1717,7 +1725,7 @@ begin
         if CellSizes.Details_Height > 0 then
         fileView.CellSizes.Report.Height:= CellSizes.Details_Height
         else
-        fileView.CellSizes.Report.Height:= Max(textHeight, 18);
+        fileView.CellSizes.Report.Height:= IconRowHeight(textHeight);
       end
       else
       fileView.CellSizes.Report.SetSize(CellSizes.Details_Width, CellSizes.Details_Height);

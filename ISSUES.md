@@ -6,7 +6,7 @@ once confirmed. When an item is fixed, dropped or closed, move it to `HISTORY.md
 first, with how it ended) and describe the fix in `CHANGELOG.md`.
 
 Entry format: `CA-nnn  [bug|feature|task]  short title`, then a few lines of detail.
-Numbers are never reused (highest used so far: CA-141). The exception is CA-051 to CA-059,
+Numbers are never reused (highest used so far: CA-142). The exception is CA-051 to CA-059,
 which were reused before 2026-10-30; `HISTORY.md` labels those.
 
 Last updated: 2026-12-10 (version 1.13 in progress).
@@ -30,6 +30,14 @@ Last updated: 2026-12-10 (version 1.13 in progress).
   Size confirmed right on the laptop at 150%, but the box was too short and clipped the text;
   the toolbar now grows to fit one line; Derell confirmed that on 2026-12-10. Still to check: the
   small gap added between the folder icon and the path.
+  Also (2026-12-10): the bar was taller than in CubicExplorer at 150% (empty space above the
+  path); the breadcrumbs' minimum height was being scaled twice. To check: the bar looks like
+  CubicExplorer's, with breadcrumbs both off and on.
+
+- **CA-142 [bug] File list icons touch each other vertically** (Derell, 2026-12-10). Details
+  and List views, plain at 150%, slight at 100%. Rows were as tall as the text only; they now
+  use the Folders panel's rule. To check: a small gap between icons at both scalings. A row
+  height set by hand in the options is kept as it is.
 
 ## Wishlist
 

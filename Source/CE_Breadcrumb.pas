@@ -221,13 +221,23 @@ end;
 constructor TCEBreadcrumb.Create(AOwner: TComponent);
 var
   ncm: TNonClientMetrics;
+  measure: Graphics.TBitmap;
 begin
   inherited;
 
   ncm.cbSize := SizeOf(TNonClientMetrics);
   SystemParametersInfo(SPI_GETNONCLIENTMETRICS, SizeOf(TNonClientMetrics), @ncm, 0);
   Bitmap.Font.Handle :=  CreateFontIndirect(ncm.lfMenuFont);
-  Self.Constraints.MinHeight:= Bitmap.TextHeight('jJ') + 2;
+  // Claude: CA-140. Delphi scales a constraint with the display scaling, so measure
+  // it with the 100% (96 DPI) menu font. Measured with Bitmap.Font, which Windows has
+  // already scaled, it was scaled twice and made the address bar too tall at 150%.
+  measure:= Graphics.TBitmap.Create;
+  try
+    SetMenuFonts(measure.Canvas.Font, 96);
+    Self.Constraints.MinHeight:= measure.Canvas.TextHeight('jJ') + 2;
+  finally
+    measure.Free;
+  end;
 
   fShowBorder:= true;
   PopupFormSize.cx:= 200;
