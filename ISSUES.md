@@ -21,23 +21,7 @@ Last updated: 2026-12-10 (version 1.13 in progress).
 
 ## Checks still owed
 
-- **CA-140 [bug] Address bar text too large at 150% display scaling** (GitHub #19, marjuanm,
-  Windows 11, 150%). With breadcrumbs off the path was drawn about 1.5 times the size of the other
-  text. Fix applied 2026-12-10: the menu font is requested for the control's own scaling. To check:
-  at 150% with breadcrumbs off, after a restart and after toggling breadcrumbs, the address text
-  matches the tab and menu text; at 100% it is unchanged. The likely cause (font scaled twice) was
-  inferred from the screenshots.
-  Size confirmed right on the laptop at 150%, but the box was too short and clipped the text;
-  the toolbar now grows to fit one line; Derell confirmed that on 2026-12-10. Still to check: the
-  small gap added between the folder icon and the path.
-  Also (2026-12-10): the bar was taller than in CubicExplorer at 150% (empty space above the
-  path); the breadcrumbs' minimum height was being scaled twice. To check: the bar looks like
-  CubicExplorer's, with breadcrumbs both off and on.
-
-- **CA-142 [bug] File list icons touch each other vertically** (Derell, 2026-12-10). Details
-  and List views, plain at 150%, slight at 100%. Rows were as tall as the text only; they now
-  use the Folders panel's rule. To check: a small gap between icons at both scalings. A row
-  height set by hand in the options is kept as it is.
+(none at the moment)
 
 ## Wishlist
 

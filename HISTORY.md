@@ -22,6 +22,20 @@ git, the commit messages, `CHANGELOG.md` and the saved chats of this project. No
   CA-060 on is unique.
 - CA-016 once held four unrelated items. It was split on 2026-10-27 (see that day).
 
+## 2026-12-10
+
+### CA-142 [bug] File list icons touched each other vertically
+Opened 2026-12-10, closed 2026-12-10 (1.13). Fixed; Derell checked it at 150%.
+Rows were only as tall as the text. Details, List and Small Icons now use the Folders tree's rule:
+text height plus 2, and never less than the small icon plus 1.
+
+### CA-140 [bug] Address bar wrong at 150% display scaling (GitHub #19)
+Opened 2026-12-10, closed 2026-12-10 (1.13). Fixed; Derell checked it on his laptop at 150%.
+The path was 1.5 times too large (menu font scaled twice). Fixing that left it cut off, then in a box
+too tall, then glued to the bottom. Wrong turns: relying on MinClientHeight, which does not size a
+docked toolbar, and a height that could only grow, so it kept the value taken while the font was
+briefly oversized. Temporary traces found both. The icon code also assumed a 16 pixel icon.
+
 ## 2026-12-08
 
 ### CA-139 [bug] Options dialog minimized to a small title bar and could not be reopened
