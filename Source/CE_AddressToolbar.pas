@@ -214,49 +214,6 @@ end;
 -------------------------------------------------------------------------------}
 procedure TCE_AEdit.AdjustSize;
 
-  // CA trace (temporary, CA-140): one line to DbgView
-  procedure Say(const AText: string);
-  begin
-    OutputDebugString(PChar('CA trace ' + AText));
-  end;
-
-  // CA trace (temporary, CA-140): list a control's children and their heights
-  procedure TraceChildren(const ALabel: string; AControl: TWinControl);
-  var
-    i: Integer;
-    c: TControl;
-  begin
-    Say(Format('  %s %s height=%d client=%d min=%d',
-        [ALabel, AControl.ClassName, AControl.Height, AControl.ClientHeight,
-         AControl.Constraints.MinHeight]));
-    for i:= 0 to AControl.ControlCount - 1 do
-    begin
-      c:= AControl.Controls[i];
-      Say(Format('    %s name=%s vis=%d left=%d top=%d width=%d height=%d min=%d',
-          [c.ClassName, c.Name, Ord(c.Visible), c.Left, c.Top, c.Width, c.Height,
-           c.Constraints.MinHeight]));
-    end;
-  end;
-
-  // CA trace (temporary, CA-140): the address bar, its toolbar and the dock row
-  procedure Trace(ATextHeight: Integer);
-  var
-    tw: TSpTBXToolWindow;
-  begin
-    Say(Format('text=%d ppi=%d vis=%d', [ATextHeight, CurrentPPI, Ord(Visible)]));
-    if (Parent <> nil) and (Parent.Parent is TSpTBXToolWindow) then
-    begin
-      tw:= TSpTBXToolWindow(Parent.Parent);
-      TraceChildren('bar', Parent);
-      Say(Format('  toolbar min=%d', [tw.MinClientHeight]));
-      TraceChildren('toolbar', tw);
-      if tw.Parent <> nil then
-      begin
-        TraceChildren('dock', tw.Parent);
-      end;
-    end;
-  end;
-
 var
   h, avail, m, gap, wanted: Integer;
   b: TBitmap;
@@ -270,11 +227,12 @@ begin
   finally
     b.Free;
   end;
-  // 4 = the address bar's 1 pixel border plus its frame, top and bottom
+  // The address bar takes 2 pixels at the top and 2 at the bottom (bevel and border).
+  // Add 5 pixels (at 100%) to the text height, so the text is not tight against them.
   if (not fSizingToolbar) and (Parent <> nil) and (Parent.Parent is TSpTBXToolWindow) then
   begin
     // set the height itself: MinClientHeight does not size a docked toolbar
-    wanted:= Max(h + 4, 22);
+    wanted:= Max(h + MulDiv(5, CurrentPPI, 96), 22);
     if TSpTBXToolWindow(Parent.Parent).ClientHeight <> wanted then
     begin
       // the resize calls AdjustSize again; do not answer that by resizing again
@@ -286,11 +244,11 @@ begin
       end;
     end;
   end;
-  // take the room from the address bar (less its 1 pixel border): the edit's own height
+  // take the room from the address bar (less those 2 + 2 pixels): the edit's own height
   // can be out of date while the bar is being resized
   if Parent <> nil then
   begin
-    avail:= Parent.ClientHeight - 2;
+    avail:= Parent.ClientHeight - 4;
   end
   else
   begin
@@ -312,7 +270,6 @@ begin
     Margins.Top:= m;
     Margins.Bottom:= m;
   end;
-  Trace(h);
 end;
 
 {*------------------------------------------------------------------------------
@@ -415,7 +372,7 @@ var
 begin
   r:= BoundsRect;
   x:= 2;
-  y:= Round((r.Bottom - r.Top - 16) / 2);
+  y:= Round((r.Bottom - r.Top - SmallShellIconSize) / 2);
   Canvas.Brush.Color:= Color;
   Canvas.FillRect(Canvas.ClipRect);
   if fIconIndex < 0 then
@@ -595,7 +552,8 @@ begin
 
   Icon.Parent:= self;
   Icon.Align:= alLeft;
-  Icon.Width:= 20;
+  // wide enough for the small icon, which grows with display scaling
+  Icon.Width:= Max(20, SmallShellIconSize + 2);
   Icon.Color:= TextEditor.Color;
 
   BreadToggleButton.Parent:= self;
