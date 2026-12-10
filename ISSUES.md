@@ -13,15 +13,14 @@ Last updated: 2026-12-10 (version 1.13 in progress).
 
 ## Open bugs and gaps
 
-- **CA-141 [bug] Installer forgets that "Launch CubicAdventurer" was unchecked** (Derell,
-  2026-12-10). The other choices are remembered on the next run, but this box always comes up
-  checked. It is a `postinstall` entry in the `[Run]` section of `installer/CubicAdventurer.iss`,
-  and Setup does not remember those. Either add the `unchecked` flag (off for everyone) or save
-  the choice with a little `[Code]`. Not urgent.
+(none at the moment)
 
 ## Checks still owed
 
-(none at the moment)
+- **CA-141 [bug] Installer forgets that "Launch CubicAdventurer" was unchecked** (Derell,
+  2026-12-10). The box is now saved in `SetupChoices.ini` in the program folder when Finish is
+  clicked. To check: run Setup, untick the box, Finish; run Setup again and it starts unticked.
+  Tick it, Finish, and the next run starts ticked.
 
 ## Wishlist
 

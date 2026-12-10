@@ -13,6 +13,8 @@
 #define MyAppExeName "CubicAdventurer.exe"
 ; Claude: where Setup records the language files it has installed (see [Code])
 #define LangRecord "{app}\LanguageFiles.ini"
+; Claude: choices Setup does not remember by itself (see [Code])
+#define SetupChoices "{app}\SetupChoices.ini"
 #define DoubleAmp(Value) StringChange(Value, "&", "&&")
 ; the folder that holds the repo (this script lives in <RepoRoot>\installer)
 #define RepoRoot AddBackslash(SourcePath) + ".."
@@ -114,6 +116,7 @@ Filename: "{group}\Keyboard Shortcuts.url"; Section: "InternetShortcut"; Key: "U
 Type: files; Name: "{group}\*.url"
 ; Claude: without the record, reinstalling restores all the language files
 Type: files; Name: "{#LangRecord}"
+Type: files; Name: "{#SetupChoices}"
 
 [UninstallRun]
 ; Remove the Default File Manager entry (Options > General) in case the user registered it.
@@ -187,6 +190,25 @@ var
 begin
   FileName := ExpandConstant(CurrentFileName);
   SetIniString('Files', LangKey(FileName), GetSHA256OfFile(FileName), LangRecordName);
+end;
+
+// Claude: CA-141. Setup remembers the folder and the [Tasks] boxes, but not the "Launch"
+// box on the last page, so that one is saved in SetupChoices.  The list is empty in a
+// silent install or when a restart is needed; then nothing is read or written.
+procedure CurPageChanged(CurPageID: Integer);
+begin
+  if (CurPageID = wpFinished) and (WizardForm.RunList.Items.Count > 0) then
+    WizardForm.RunList.Checked[0] :=
+      GetIniBool('Finish', 'Launch', True, ExpandConstant('{#SetupChoices}'));
+end;
+
+// Save the box as the user leaves it, when Finish is clicked.
+function NextButtonClick(CurPageID: Integer): Boolean;
+begin
+  if (CurPageID = wpFinished) and (WizardForm.RunList.Items.Count > 0) then
+    SetIniBool('Finish', 'Launch', WizardForm.RunList.Checked[0],
+      ExpandConstant('{#SetupChoices}'));
+  Result := True;
 end;
 
 [Run]
