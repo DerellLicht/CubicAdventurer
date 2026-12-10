@@ -13,8 +13,9 @@ bash Components/tb2k/fetch.sh
 ```
 
 Git Bash is enough (`curl`, `sha256sum`, `patch` are built in; the zip is
-extracted with `unzip` if present, otherwise Python's `zipfile`). Run it after a
-fresh clone and before building the `tb2k_d12` / `tb2kdsgn_d12` packages.
+extracted with Windows' own `tar.exe`, falling back to `unzip`, `bsdtar` or
+Python's `zipfile` only if needed). Run it after a fresh clone and before
+building the `tb2k_d12` / `tb2kdsgn_d12` packages.
 
 ## What it does
 
