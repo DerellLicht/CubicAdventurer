@@ -44,6 +44,7 @@ type
   TCE_AEdit = class(TEdit)
   private
     fOnValueChange: TNotifyEvent;
+    fSizingToolbar: Boolean;
     procedure CNCommand(var Message: TWMCommand); message CN_COMMAND;
     procedure WMGetDlgCode(var Message: TWMGetDlgCode); message WM_GETDLGCODE;
     procedure WMSetFocus(var Message: TWMSetFocus); message WM_SETFOCUS;
@@ -206,9 +207,10 @@ end;
   calls give the same result; margins are assigned only when they change, which keeps
   the re-alignment this triggers from looping.
 
-  Side effect: while the edit is shown, the toolbar holding the address bar is made tall
-  enough for one text line. Its starting height is a fixed pixel count, which cut off the
-  text at 150% display scaling (GitHub #19).
+  Side effect: the toolbar holding the address bar is given the height of one text line
+  (never less than 22), with breadcrumbs on or off. It must be able to shrink as well as
+  grow: at startup the font is briefly scaled twice, and a height taken then has to be
+  corrected on the next call (GitHub #19).
 -------------------------------------------------------------------------------}
 procedure TCE_AEdit.AdjustSize;
 
@@ -256,7 +258,7 @@ procedure TCE_AEdit.AdjustSize;
   end;
 
 var
-  h, avail, m, gap: Integer;
+  h, avail, m, gap, wanted: Integer;
   b: TBitmap;
 begin
   if not Self.HasParent then
@@ -269,12 +271,19 @@ begin
     b.Free;
   end;
   // 4 = the address bar's 1 pixel border plus its frame, top and bottom
-  if Visible and (Parent <> nil) and (Parent.Parent is TSpTBXToolWindow) then
+  if (not fSizingToolbar) and (Parent <> nil) and (Parent.Parent is TSpTBXToolWindow) then
   begin
-    // set the height itself: MinClientHeight does not enlarge a docked toolbar
-    if TSpTBXToolWindow(Parent.Parent).ClientHeight < h + 4 then
+    // set the height itself: MinClientHeight does not size a docked toolbar
+    wanted:= Max(h + 4, 22);
+    if TSpTBXToolWindow(Parent.Parent).ClientHeight <> wanted then
     begin
-      TSpTBXToolWindow(Parent.Parent).ClientHeight:= h + 4;
+      // the resize calls AdjustSize again; do not answer that by resizing again
+      fSizingToolbar:= True;
+      try
+        TSpTBXToolWindow(Parent.Parent).ClientHeight:= wanted;
+      finally
+        fSizingToolbar:= False;
+      end;
     end;
   end;
   // take the room from the address bar (less its 1 pixel border): the edit's own height
@@ -839,6 +848,10 @@ end;
 procedure TCEAddressBar.SetBreadcrumb(const Value: Boolean);
 begin
   fBreadcrumb:= Value;
+  // the edit's font sets the toolbar height, so set it in both modes
+  TextEditor.ParentFont:= false;
+  SetMenuFonts(TextEditor.Font, TextEditor.CurrentPPI);
+  TextEditor.AdjustSize;
   if fBreadcrumb then
   begin
     Breadcrumbs.Visible:= true;
@@ -848,8 +861,6 @@ begin
   end
   else
   begin
-    TextEditor.ParentFont:= false;
-    SetMenuFonts(TextEditor.Font, TextEditor.CurrentPPI);
     TextEditor.Visible:= true;
     TextEditor.AdjustSize;
     Icon.Visible:= true;
