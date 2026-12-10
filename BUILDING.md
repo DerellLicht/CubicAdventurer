@@ -37,22 +37,25 @@ exe builds without any Library-path entries for them.
 
 | Library | Where it is | What you do |
 |---|---|---|
-| SynEdit | `Components\synedit` | Nothing for the exe. The designer needs its design package (see below). |
-| Graphics32 | `Components\graphics32` | Nothing for the exe. The designer needs its design package. |
-| Virtual Treeview | `Components\virtualtreeview` | Nothing for the exe. The designer needs its design package. |
-| JCL | `Components\jcl` | Nothing for the exe. Full JCL source is needed only to build JVCL's design packages. |
-| JVCL | `Components\jvcl` | Nothing for the exe. Full JVCL source is needed only for its design packages. |
-| Mustangpeak | `Components\mustangpeak`; patched units in `Source\Components\Mustangpeak` | Nothing for the exe. The designer needs the upstream design packages. |
+| SynEdit | `Components\synedit` | Nothing for the exe. Editing the text forms needs its design package (see below). |
+| Graphics32 | `Components\graphics32` | Nothing for the exe. No Graphics32 control is on a form, so the designer does not need its design package. |
+| Virtual Treeview | `Components\virtualtreeview` | Nothing for the exe. Editing the bookmark and folder forms needs its design package (see below). |
+| JCL | `Components\jcl` | Nothing for the exe; its units come from the project search path. See the JVCL note below. |
+| JVCL | `Components\jvcl` | Nothing for the exe. The two JVCL components the forms use are registered by `CE_JvDesign` (see below). |
+| Mustangpeak | `Components\mustangpeak`; patched units in `Source\Components\Mustangpeak` | Nothing for the exe. Editing forms that use its controls needs the upstream design packages (see below). |
 | PngComponents | `Components\pngcomponents`; package projects in `Components\pngcomponents\package` | Build and install its design package from the repo (see below). |
 | Toolbar2000 (TB2K) and SpTBXLib | `Components\tb2k` (fetched, not bundled) and `Components\sptbxlib` | Run `Components\tb2k\fetch.sh` once. The designer needs the design packages (see below). |
 
-All bundled libraries are under `Components`, each in its own `Components\<name>` folder
-(SynEdit, Graphics32, Virtual Treeview, JCL, JVCL, Mustangpeak, PngComponents, Toolbar2000,
-SpTBXLib). Do not add them to the IDE Library path: the project's search path supplies them,
-and an extra copy can shadow the bundled version.
+All bundled libraries live under `Components`, each in its own `Components\<name>` folder
+(SynEdit, Graphics32, Virtual Treeview, JCL, JVCL, Mustangpeak, PngComponents, SpTBXLib).
+Toolbar2000 is fetched into its own folder (see below). Do not add any of these to the IDE
+Library path: the project's search path supplies them, and a second copy can shadow the
+bundled one.
 
-fcl-xml, the DirectX headers, CubicCore and the patched Mustangpeak copies under
-`Source\Components` are also in the repository and need no installation.
+`Components\fcl-xml`, `Components\directx` and `Components\findfile` are
+further third-party code the program uses; like the rest, they need no installation. The
+project's own code (`CubicCore`, the patched Mustangpeak units and `SpSkins`) stays under
+`Source\Components`.
 
 Everything is built for the **Win32** platform only.
 
@@ -123,45 +126,57 @@ The runtime units, design units and package projects are in the repository.
 The exe uses `Components\pngcomponents\source` automatically. `pngimage` resolves to
 Delphi's own `Vcl.Imaging.PngImage`, not the legacy `PngObject`.
 
-### Graphics32, SynEdit and Virtual Treeview (design-time only)
+### SynEdit and Virtual Treeview (to edit forms)
 
-Their runtime sources are in the repository; the exe needs nothing extra. For the form
-designer, build and install the design package from the same upstream version:
+Their runtime sources are in the repository, so the exe needs nothing extra. Their controls do
+appear on some forms (the editor and viewer use SynEdit; the bookmark and folder panels use
+Virtual Treeview), so to open and edit those forms in the designer you need their design
+packages too. Those are not in the repository (only the runtime units are), so build them from
+the same upstream version you use:
 
-- Graphics32: `Source\Packages\D11 and later\GR32_R.dpk` then `GR32_D.dpk`.
-- SynEdit: `Packages\11AndAbove\Delphi\SynEditDR.dpk` then `SynEditDD.dpk`.
-- Virtual Treeview: `Packages\RAD Studio 10.4+\VirtualTreesR.dpk` then `VirtualTreesD.dpk`.
+- SynEdit: build `SynEditDR.dpk`, then `SynEditDD.dpk` (from the upstream `Packages`).
+- Virtual Treeview: build `VirtualTreesR.dpk`, then `VirtualTreesD.dpk` (from the upstream
+  `Packages`).
 
-Each runtime (R) package must be built before its design (D) package. Add the upstream
-`Source` folder to the Library path only while building these packages.
+Build the runtime (R) package before the design (D) package. While building them, add the
+library's own `Source` folder to the Library path; remove it afterwards.
 
-### Mustangpeak (design-time only)
+Graphics32 is different: the program uses it for the image viewer, but no Graphics32 control is
+placed on a form, so its design package is never needed to edit the forms.
 
-The runtime sources are in the repository. For the form designer, use the upstream
-Mustangpeak design packages (Common, EasyListView and VirtualShellTools), built from their
-full sources, if you need those components. The exe needs nothing extra.
+### Mustangpeak (to edit forms)
+
+The runtime sources are in the repository; the exe needs nothing extra. Some forms host
+Mustangpeak controls (the folder tree and the file list), so to edit them in the designer you
+need the upstream Mustangpeak design packages (Common, EasyListView and VirtualShellTools),
+built from their full sources. They are not in the repository.
 
 ## Design-time packages
 
-The exe does not need any of these; they are for opening forms in the IDE. Install them in this
-order, then the project's own package last.
+These are only for opening and editing forms in the IDE. Building the exe needs none of them:
+open the project with all forms closed and it builds from source (see "Build the program").
 
-- Toolbar2000 and SpTBXLib: build `tb2k_d12`, `tb2kdsgn_d12`, `SpTBXLib` and `SpTBXLibDsgn`
-  from the bundled source (see the Toolbar2000 steps above).
-- JVCL components: `CE_JvDesign` (registers `TJvTrayIcon` and `TJvInspector`; see the JVCL
-  note above).
-- PngComponents: *Png Components Designtime*, built from the repository.
-- Graphics32, SynEdit, Virtual Treeview, Mustangpeak: their upstream design packages, only if
-  you need those components in the designer. The exe compiles their runtime units from the repo.
-- **This project's own package:** *CubicAdventurer design-time components (TCEToolbar,
-  TCEToolbarAction, ...)*. Open `Source\CE_Design.dproj`, build it and install it **last**,
-  after the libraries above. It requires `tb2k_d12`, `tb2kdsgn_d12` and `SpTBXLib`;
-  `TPngImageList` comes from the installed PngComponents design package. The package is
-  design-time only: `CubicAdventurer.dproj` does not refer to it, and the exe compiles the
-  toolbar units (`CE_Toolbar`, `CE_SpTBXItems`, `CE_TBActions`) from source.
+To edit the forms, the designer needs a design package for each library whose controls appear on
+them. Build each from the repository unless noted:
 
-If a form reports a component class as missing, the corresponding design package is not
-installed. Do not save the form; install the package and reopen the project.
+- Toolbar2000 and SpTBXLib: `tb2k_d12` then `tb2kdsgn_d12` (Install), and `SpTBXLib` then
+  `SpTBXLibDsgn` (Install). See "Toolbar2000 and SpTBXLib" above.
+- PngComponents: `PngComponentsD` then `PngComponentsDDesign` (Install).
+- JVCL: `CE_JvDesign` (Install) - registers the two JVCL components the forms use.
+- SynEdit and Virtual Treeview: `SynEditDD` and `VirtualTreesD`, built from their upstream
+  sources (see above).
+- Mustangpeak: its design packages, built from the upstream sources (see above).
+- **The project's own package:** `CE_Design` - the toolbar components (`TCEToolbar`,
+  `TCEToolbarAction`, ...). Build `Source\CE_Design.dproj` and Install it **last**. It
+  needs `tb2k_d12`, `tb2kdsgn_d12` and `SpTBXLib`; `TPngImageList` comes from the PngComponents
+  design package. This package is for the designer only: the exe compiles those units from
+  source.
+
+Graphics32 is not in this list: no Graphics32 control is placed on a form, so its design package
+is not needed.
+
+If a form reports a component class as missing, the matching design package is not installed.
+Do not save the form; install the package, restart the IDE and reopen the project.
 
 ## The Library path
 
@@ -170,13 +185,14 @@ libraries that are **not** in the repository. The bundled libraries are supplied
 own search path (`DCC_UnitSearchPath` in `Source\CubicAdventurer.dproj`), so they must not be on
 the Library path.
 
-Do not add the bundled libraries (SynEdit, Graphics32, Virtual Treeview, JCL, JVCL, Mustangpeak,
+Do not add these libraries (SynEdit, Graphics32, Virtual Treeview, JCL, JVCL, Mustangpeak,
 PngComponents, Toolbar2000, SpTBXLib) to the Library path. The project's search path supplies
 them all; a second copy shadows the bundled one and produces either "unit not found" or a
 version mismatch.
 
-The JCL and JVCL source folders are also on the Library path only while you build their design
-packages (see JCL and JVCL above). They are not needed to build the exe. The relevant folders are:
+The standard build needs no JCL or JVCL Library-path entries: `CE_JvDesign` carries the paths
+it needs. The folders below are only relevant if you take the optional upstream JVCL
+design-package route (see the JVCL note above):
 
 - JCL: `lib\d37\win32`, `source\include`, `source\common`, `source\windows`, `source\vcl`.
 - JVCL: `lib\d37\win32`, `common`, `run`, `resources`.
@@ -258,8 +274,9 @@ the project's license.
 - **A library unit is "not found" (F1026 or F2613):** a bundled library's `Components` folder was
   probably moved, or the project's search path was altered; restore the path rather than adding the
   library to the Library path.
-- **`JvConsts.res` not found:** add the JVCL `resources` folder to the Library path.
-- **JCL or JVCL "installed" in GetIt but nothing works:** see the Community Edition caveat above.
+- **Opening a form reports a missing class (a toolbar, a tree, the editor, ...):** the matching
+  design package is not installed. Install it (see "Design-time packages"), restart the IDE and
+  reopen the form - do not save it.
 - **Unexpected errors right after `git pull`:** File > Close All (answer No to save prompts),
   then Build.
 
