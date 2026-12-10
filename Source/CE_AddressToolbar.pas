@@ -212,54 +212,47 @@ end;
 -------------------------------------------------------------------------------}
 procedure TCE_AEdit.AdjustSize;
 
+  // CA trace (temporary, CA-140): one line to DbgView
+  procedure Say(const AText: string);
+  begin
+    OutputDebugString(PChar('CA trace ' + AText));
+  end;
+
   // CA trace (temporary, CA-140): list a control's children and their heights
-  procedure TraceChildren(var AFile: TextFile; const ALabel: string; AControl: TWinControl);
+  procedure TraceChildren(const ALabel: string; AControl: TWinControl);
   var
     i: Integer;
     c: TControl;
   begin
-    Writeln(AFile, Format('  %s %s height=%d client=%d min=%d',
+    Say(Format('  %s %s height=%d client=%d min=%d',
         [ALabel, AControl.ClassName, AControl.Height, AControl.ClientHeight,
          AControl.Constraints.MinHeight]));
     for i:= 0 to AControl.ControlCount - 1 do
     begin
       c:= AControl.Controls[i];
-      Writeln(AFile, Format('    %s name=%s vis=%d left=%d top=%d width=%d height=%d min=%d',
+      Say(Format('    %s name=%s vis=%d left=%d top=%d width=%d height=%d min=%d',
           [c.ClassName, c.Name, Ord(c.Visible), c.Left, c.Top, c.Width, c.Height,
            c.Constraints.MinHeight]));
     end;
   end;
 
-  // CA trace (temporary, CA-140): append the sizes to %TEMP%\ca_trace.txt
+  // CA trace (temporary, CA-140): the address bar, its toolbar and the dock row
   procedure Trace(ATextHeight: Integer);
   var
-    f: TextFile;
-    fn: string;
     tw: TSpTBXToolWindow;
   begin
-    fn:= SysUtils.GetEnvironmentVariable('TEMP') + '\ca_trace.txt';
-    AssignFile(f, fn);
-    if FileExists(fn) then
-    begin
-      Append(f);
-    end
-    else
-    begin
-      Rewrite(f);
-    end;
-    Writeln(f, Format('text=%d ppi=%d vis=%d', [ATextHeight, CurrentPPI, Ord(Visible)]));
+    Say(Format('text=%d ppi=%d vis=%d', [ATextHeight, CurrentPPI, Ord(Visible)]));
     if (Parent <> nil) and (Parent.Parent is TSpTBXToolWindow) then
     begin
       tw:= TSpTBXToolWindow(Parent.Parent);
-      TraceChildren(f, 'bar', Parent);
-      Writeln(f, Format('  toolbar min=%d', [tw.MinClientHeight]));
-      TraceChildren(f, 'toolbar', tw);
+      TraceChildren('bar', Parent);
+      Say(Format('  toolbar min=%d', [tw.MinClientHeight]));
+      TraceChildren('toolbar', tw);
       if tw.Parent <> nil then
       begin
-        TraceChildren(f, 'dock', tw.Parent);
+        TraceChildren('dock', tw.Parent);
       end;
     end;
-    CloseFile(f);
   end;
 
 var
