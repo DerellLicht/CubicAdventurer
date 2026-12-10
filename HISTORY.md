@@ -24,6 +24,16 @@ git, the commit messages, `CHANGELOG.md` and the saved chats of this project. No
 
 ## 2026-12-10
 
+### CA-141 [bug] Installer forgot that "Launch CubicAdventurer" was unchecked
+Opened 2026-12-10, closed 2026-12-10 (1.13). Fixed; Derell checked it.
+Setup does not remember the last page's boxes. It is now saved in `SetupChoices.ini` in the program
+folder when Finish is clicked.
+
+### CA-136 [feature] Should a tab showing a zip reopen as the zip after a restart?
+Opened 2026-12-04, closed 2026-12-10 (1.13). Dropped by Derell: not important to him, and doing it
+would raise the same question for any file type opened in a tab. In his view a file manager should
+open files in their own programs. The tab still comes back at the folder holding the zip.
+
 ### CA-142 [bug] File list icons touched each other vertically
 Opened 2026-12-10, closed 2026-12-10 (1.13). Fixed; Derell checked it at 150%.
 Rows were only as tall as the text. Details, List and Small Icons now use the Folders tree's rule:

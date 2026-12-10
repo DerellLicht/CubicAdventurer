@@ -17,20 +17,13 @@ Last updated: 2026-12-10 (version 1.13 in progress).
 
 ## Checks still owed
 
-- **CA-141 [bug] Installer forgets that "Launch CubicAdventurer" was unchecked** (Derell,
-  2026-12-10). The box is now saved in `SetupChoices.ini` in the program folder when Finish is
-  clicked. To check: run Setup, untick the box, Finish; run Setup again and it starts unticked.
-  Tick it, Finish, and the next run starts ticked.
+(none at the moment)
 
 ## Wishlist
 
 Nice-to-have ideas, taken up when there is no bug list to work on.
 
-- **CA-136 [feature] Decide: should a tab showing a zip reopen as the zip after a restart?** Found by
-  Derell on 2026-12-04. A tab left showing a zip's contents comes back at the folder holding the zip,
-  because since CA-128 the file list opens a zip only for a click in the Folders panel, and the tab
-  restore at startup does not get that allowance. A side effect, never decided. Which behavior is
-  better is still open (Derell). Take up after GitHub #8.
+(none at the moment)
 
 ## Deferred (not started)
 
