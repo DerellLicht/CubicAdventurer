@@ -23,6 +23,8 @@ Last updated: 2026-12-10 (version 1.13 in progress).
   at 150% with breadcrumbs off, after a restart and after toggling breadcrumbs, the address text
   matches the tab and menu text; at 100% it is unchanged. The likely cause (font scaled twice) was
   inferred from the screenshots.
+  Size confirmed right on the laptop at 150%, but the box was too short and clipped the text;
+  the toolbar now grows to fit one line (2026-12-10). To check: nothing is cut off.
 
 ## Wishlist
 

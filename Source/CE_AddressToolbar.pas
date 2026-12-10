@@ -205,6 +205,10 @@ end;
   Height + Margins.Top + Margins.Bottom while the edit is aligned alClient, so repeated
   calls give the same result; margins are assigned only when they change, which keeps
   the re-alignment this triggers from looping.
+
+  Side effect: while the edit is shown, the toolbar holding the address bar is made tall
+  enough for one text line. Its starting height is a fixed pixel count, which cut off the
+  text at 150% display scaling (GitHub #19).
 -------------------------------------------------------------------------------}
 procedure TCE_AEdit.AdjustSize;
 var
@@ -219,6 +223,14 @@ begin
     h:= b.Canvas.TextHeight('Jj');
   finally
     b.Free;
+  end;
+  // 4 = the address bar's 1 pixel border plus its frame, top and bottom
+  if Visible and (Parent <> nil) and (Parent.Parent is TSpTBXToolWindow) then
+  begin
+    if TSpTBXToolWindow(Parent.Parent).MinClientHeight < h + 4 then
+    begin
+      TSpTBXToolWindow(Parent.Parent).MinClientHeight:= h + 4;
+    end;
   end;
   avail:= Height + Margins.Top + Margins.Bottom;
   m:= (avail - h) div 2;
@@ -778,6 +790,7 @@ begin
     TextEditor.ParentFont:= false;
     SetMenuFonts(TextEditor.Font, TextEditor.CurrentPPI);
     TextEditor.Visible:= true;
+    TextEditor.AdjustSize;
     Icon.Visible:= true;
     Breadcrumbs.Visible:= false;
     BreadToggleButton.Checked:= false;
