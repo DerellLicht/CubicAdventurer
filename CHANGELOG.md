@@ -4,7 +4,7 @@
 - merged PR15 - Update default font
 - Added: Help > Project page opens the project's GitHub page (the About dialog still shows the link)
 - Fixed: Options menu restores a minimized dialog; the dialog does not follow the main window's restore after a shake, left alone
-- Fixed (GitHub #19): with display scaling above 100%, the address bar path (breadcrumbs off) was too large
+- Fixed (GitHub #19): with display scaling above 100%, the address bar path (breadcrumbs off) was too large or cut off
 
 ## [1.12] - 2026-12-04
 - Fixed (GitHub #8): a keyboard shortcut pressed right after the selection changed (for example Delete on a file that had just been dropped) could be ignored

@@ -211,42 +211,8 @@ end;
   text at 150% display scaling (GitHub #19).
 -------------------------------------------------------------------------------}
 procedure TCE_AEdit.AdjustSize;
-
-  // CA trace (temporary, CA-140): append the sizes to %TEMP%\ca_trace.txt
-  procedure Trace(ATextHeight: Integer);
-  var
-    f: TextFile;
-    fn, s: string;
-    tw: TSpTBXToolWindow;
-  begin
-    s:= Format('text=%d font=%d ppi=%d vis=%d edit=%d margins=%d/%d',
-        [ATextHeight, Font.Height, CurrentPPI, Ord(Visible), Height, Margins.Top, Margins.Bottom]);
-    if (Parent <> nil) and (Parent.Parent is TSpTBXToolWindow) then
-    begin
-      tw:= TSpTBXToolWindow(Parent.Parent);
-      s:= s + Format(' bar=%d tw.min=%d tw.client=%d tw.height=%d',
-          [Parent.Height, tw.MinClientHeight, tw.ClientHeight, tw.Height]);
-      if tw.Parent <> nil then
-      begin
-        s:= s + ' dock=' + IntToStr(tw.Parent.Height) + ' ' + tw.Parent.ClassName;
-      end;
-    end;
-    fn:= SysUtils.GetEnvironmentVariable('TEMP') + '\ca_trace.txt';
-    AssignFile(f, fn);
-    if FileExists(fn) then
-    begin
-      Append(f);
-    end
-    else
-    begin
-      Rewrite(f);
-    end;
-    Writeln(f, s);
-    CloseFile(f);
-  end;
-
 var
-  h, avail, m: Integer;
+  h, avail, m, gap: Integer;
   b: TBitmap;
 begin
   if not Self.HasParent then
@@ -282,12 +248,17 @@ begin
   begin
     m:= 0;
   end;
+  // keep the text clear of the folder icon: 3 pixels at 100%, more when scaled
+  gap:= MulDiv(3, CurrentPPI, 96);
+  if Margins.Left <> gap then
+  begin
+    Margins.Left:= gap;
+  end;
   if (Margins.Top <> m) or (Margins.Bottom <> m) then
   begin
     Margins.Top:= m;
     Margins.Bottom:= m;
   end;
-  Trace(h);
 end;
 
 {*------------------------------------------------------------------------------
