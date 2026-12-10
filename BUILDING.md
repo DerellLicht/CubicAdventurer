@@ -69,9 +69,12 @@ The exe does not use these packages; they are needed only to build JVCL's design
    installs: GetIt uses a versioned folder under
    `Documents\Embarcadero\Studio\37.0\CatalogRepository` (for example
    `JEDICodeLibraryJCL-13\2026.08`). The paths in the next steps are relative to that folder.
-2. In `source\include`, create `jcld37win32.inc` from `jcl.template.inc`:
-   `copy jcl.template.inc jcld37win32.inc`. Upstream does not track this file; `jcl.inc`
-   selects one by compiler.
+2. Copy the ready-made compiler includes from this repo into the GetIt JCL's `source\include`
+   folder: `Components\jcl\source\include\jcld37win32.inc` and `jcld37win64.inc`.
+   They are upstream's `jcl.template.inc` with `ZLIB_RTL` enabled (Delphi 13 uses the RTL
+   zlib), so nothing has to be created by hand. Upstream does not track these; `jcl.inc`
+   selects one by compiler. (If the GetIt JCL version's own template differs, regenerate from
+   that template instead.)
 3. Open `packages\JclPackagesD370.groupproj`. In the Project Manager, right-click
    `JclPackagesD370` and choose Build All. If `JclVcl.dcp` is not produced, build
    `JclVcl.dproj` explicitly: JVCL's packages require it.
