@@ -40,7 +40,7 @@ Normal.Body=0, $00CAD0C0
 Normal.Borders=0, $00495342, $00495342
 
 [Separator]
-Normal.Body=0, $003A3F31
+Normal.Body=0, $003A3F31, $008BA68B, clNone, clNone
 Normal.Borders=0
 
 [Splitter]
