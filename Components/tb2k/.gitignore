@@ -6,3 +6,6 @@ LICENSE.txt
 TB2k-LICENSE.txt
 GPL-LICENSE.txt
 README.txt
+
+# Compiled outputs from building the tb2k_d12 package (regenerated on build).
+Lib/
