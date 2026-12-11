@@ -20,7 +20,8 @@ building the `tb2k_d12` / `tb2kdsgn_d12` packages.
 ## What it does
 
 1. Downloads <https://jrsoftware.org/download/tb2k.zip> (pinned to the 2.2.2
-   bytes below) into this folder, unless the archive is already here.
+   bytes below) into this folder, unless the archive is already here. The
+   archive is temporary: it is removed again after a successful patch.
 2. Verifies SHA-256:
    `0f3a55d1c22a0498e02673de8ed9a5469935f09aea5b86f6fe08e49bc83c5ca3`
 3. Extracts it, lays out `source/` and the two D12 packages in `packages/`, and

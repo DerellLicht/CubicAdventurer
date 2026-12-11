@@ -87,4 +87,8 @@ say "Applying SpTBXLib TB2K patch"
 grep -q 'Robert XE4' "$DEST/source/TB2Acc.pas" \
   || die "patch did not apply (marker 'Robert XE4' missing in TB2Acc.pas)"
 
+# The archive is only an intermediate artifact; free it on success. Re-fetching
+# later (for example after deleting source/ and packages/) downloads it again.
+rm -f "$ZIP_PATH"
+
 say "Done. Patched Toolbar2000 is in $DEST/source and $DEST/packages"
