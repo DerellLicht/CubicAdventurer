@@ -29,7 +29,7 @@ uses
   // VirtualTree
   VirtualTrees, VirtualTrees.Types, VirtualTrees.BaseTree, VirtualTrees.DrawTree,
   // SpTBXLib
-  SpTBXSkins,
+  SpTBXSkins, SpTBXControls, // Claude: SpTBXControls for the skinned buttons
   // System Units
   Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
   Dialogs, ExtCtrls, StdCtrls, Contnrs, ImgList, PngImageList;
@@ -49,9 +49,9 @@ type
     MainPanel: TPanel;
     BottomPanel: TPanel;
     PagePanel: TPanel;
-    but_ok: TButton;
-    but_cancel: TButton;
-    but_apply: TButton;
+    but_ok: TSpTBXButton;
+    but_cancel: TSpTBXButton;
+    but_apply: TSpTBXButton;
     PageContainer: TPanel;
     PageTitlePanel: TPanel;
     SmallImageList: TPngImageList;

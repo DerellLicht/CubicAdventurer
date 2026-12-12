@@ -148,7 +148,7 @@ object CEOptionsDialog: TCEOptionsDialog
     DesignSize = (
       670
       41)
-    object but_ok: TButton
+    object but_ok: TSpTBXButton
       Left = 425
       Top = 6
       Width = 75
@@ -159,7 +159,7 @@ object CEOptionsDialog: TCEOptionsDialog
       TabOrder = 0
       OnClick = but_okClick
     end
-    object but_cancel: TButton
+    object but_cancel: TSpTBXButton
       Left = 506
       Top = 6
       Width = 75
@@ -169,7 +169,7 @@ object CEOptionsDialog: TCEOptionsDialog
       TabOrder = 1
       OnClick = but_cancelClick
     end
-    object but_apply: TButton
+    object but_apply: TSpTBXButton
       Left = 587
       Top = 6
       Width = 75
