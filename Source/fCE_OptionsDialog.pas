@@ -80,6 +80,8 @@ type
     function GetNodeLevel(ANode: PVirtualNode): Cardinal;
     procedure SetActivePage(const Value: TCEOptionsCustomPage);
     procedure SetModified(const Value: Boolean);
+    procedure ApplyTheme;
+    procedure WMSpSkinChange(var Message: TMessage); message WM_SPSKINCHANGE;
     { Private declarations }
   protected
     function CreatePageNode(PagePath: String): PVirtualNode;
@@ -184,6 +186,8 @@ begin
   PageTree.NodeDataSize:= SizeOf(APageData);
   PageList := TObjectList.Create(true);
   CreatePages;
+  SkinManager.AddSkinNotification(Self); // Claude: repaint on a theme change
+  ApplyTheme;
   // Pages are built and refreshed when first selected (see EnsurePage)
   Modified:= false;
   node:= FindPageNode('General');
@@ -202,8 +206,52 @@ end;
 -------------------------------------------------------------------------------}
 destructor TCEOptionsDialog.Destroy;
 begin
+  SkinManager.RemoveSkinNotification(Self);
   FreeAndNil(PageList);
   inherited Destroy;
+end;
+
+{-------------------------------------------------------------------------------
+  Claude: give the dialog's own panels and the themed pages the skin's colors.
+  PageContainer stays button face, so pages that are not themed (Hotkeys,
+  Advanced) look as before.
+-------------------------------------------------------------------------------}
+procedure TCEOptionsDialog.ApplyTheme;
+
+  procedure ColorPanel(APanel: TPanel; AColor: TColor);
+  begin
+    APanel.ParentBackground:= False;
+    APanel.Color:= AColor;
+  end;
+
+var
+  i: Integer;
+  backColor: TColor;
+begin
+  backColor:= SkinBackColor(Self);
+  ColorPanel(MainPanel, backColor);
+  ColorPanel(PagePanel, backColor);
+  ColorPanel(PageTitlePanel, backColor);
+  ColorPanel(BottomPanel, backColor);
+  ColorPanel(PageContainer, clBtnFace);
+  PageTitlePanel.Font.Color:= SkinLabelColor(Self);
+  for i:= 0 to PageList.Count - 1 do
+  begin
+    TCEOptionsCustomPage(PageList.Items[i]).ApplyTheme;
+  end;
+  // Claude: the skinned controls must repaint over their new backgrounds
+  if HandleAllocated then
+  begin
+    RedrawWindow(Handle, nil, 0, RDW_ERASE or RDW_INVALIDATE or RDW_ALLCHILDREN);
+  end;
+end;
+
+{-------------------------------------------------------------------------------
+  Claude: the theme was changed
+-------------------------------------------------------------------------------}
+procedure TCEOptionsDialog.WMSpSkinChange(var Message: TMessage);
+begin
+  ApplyTheme;
 end;
 
 {-------------------------------------------------------------------------------
@@ -312,6 +360,7 @@ begin
       page.Align:= alClient;
       data.Page:= page;
       PageList.Add(page);
+      page.ApplyTheme; // Claude: after Parent is set
       page.RefreshSettings;
     finally
       Screen.Cursor:= oldCursor;

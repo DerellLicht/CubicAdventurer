@@ -27,7 +27,7 @@ uses
   // CE Units
   fCE_OptionsDialog, fCE_OptionsCustomPage, CE_LanguageEngine, dCE_Actions,
   // SpTBX
-  SpTBXSkins,
+  SpTBXSkins, SpTBXControls,
   // System Units
   Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
   Dialogs, StdCtrls, ExtCtrls, pngimage;
@@ -36,8 +36,8 @@ type
   TCEOptionsPage_Display = class(TCEOptionsCustomPage)
     TntLabel1: TLabel;
     combo_theme: TComboBox;
-    check_path_in_title: TCheckBox;
-    TntButton1: TButton;
+    check_path_in_title: TSpTBXCheckBox;
+    TntButton1: TSpTBXButton;
     image_preview: TImage;
     procedure combo_themeChange(Sender: TObject);
   private
@@ -78,6 +78,7 @@ var
 begin
   inherited;
   LoadPageInfo;
+  fUseTheme:= True; // Claude: follow the skin's colors
   // Fill themes combo
   skins:= TStringList.Create;
   try

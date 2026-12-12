@@ -9,7 +9,8 @@ inherited CEOptionsPage_Tabs: TCEOptionsPage_Tabs
     DesignSize = (
       201
       122)
-    object radio_default: TRadioButton
+    object radio_default: TSpTBXRadioButton
+      AutoSize = False
       Left = 11
       Top = 24
       Width = 187
@@ -19,7 +20,8 @@ inherited CEOptionsPage_Tabs: TCEOptionsPage_Tabs
       TabOrder = 0
       OnClick = radioClick
     end
-    object radio_lasttime: TRadioButton
+    object radio_lasttime: TSpTBXRadioButton
+      AutoSize = False
       Left = 11
       Top = 47
       Width = 187
@@ -29,7 +31,8 @@ inherited CEOptionsPage_Tabs: TCEOptionsPage_Tabs
       TabOrder = 1
       OnClick = radioClick
     end
-    object radio_session: TRadioButton
+    object radio_session: TSpTBXRadioButton
+      AutoSize = False
       Left = 11
       Top = 70
       Width = 187
@@ -60,7 +63,8 @@ inherited CEOptionsPage_Tabs: TCEOptionsPage_Tabs
     DesignSize = (
       192
       122)
-    object radio_newtab_1: TRadioButton
+    object radio_newtab_1: TSpTBXRadioButton
+      AutoSize = False
       Left = 8
       Top = 24
       Width = 181
@@ -72,7 +76,8 @@ inherited CEOptionsPage_Tabs: TCEOptionsPage_Tabs
       TabStop = True
       OnClick = radio_newtab_1Click
     end
-    object radio_newtab_2: TRadioButton
+    object radio_newtab_2: TSpTBXRadioButton
+      AutoSize = False
       Left = 8
       Top = 47
       Width = 181
@@ -82,7 +87,8 @@ inherited CEOptionsPage_Tabs: TCEOptionsPage_Tabs
       TabOrder = 1
       OnClick = radio_newtab_1Click
     end
-    object radio_newtab_3: TRadioButton
+    object radio_newtab_3: TSpTBXRadioButton
+      AutoSize = False
       Left = 8
       Top = 70
       Width = 181
@@ -102,7 +108,7 @@ inherited CEOptionsPage_Tabs: TCEOptionsPage_Tabs
       TabOrder = 3
       OnChange = HandleChange
     end
-    object but_newtab: TButton
+    object but_newtab: TSpTBXButton
       Left = 122
       Top = 93
       Width = 62
@@ -114,7 +120,8 @@ inherited CEOptionsPage_Tabs: TCEOptionsPage_Tabs
       OnClick = but_newtabClick
     end
   end
-  object check_multiwin: TCheckBox
+  object check_multiwin: TSpTBXCheckBox
+    AutoSize = False
     Left = 16
     Top = 140
     Width = 409
@@ -123,7 +130,8 @@ inherited CEOptionsPage_Tabs: TCEOptionsPage_Tabs
     TabOrder = 2
     OnClick = check_multiwinClick
   end
-  object check_newtab_switch: TCheckBox
+  object check_newtab_switch: TSpTBXCheckBox
+    AutoSize = False
     Left = 16
     Top = 162
     Width = 409
@@ -132,7 +140,8 @@ inherited CEOptionsPage_Tabs: TCEOptionsPage_Tabs
     TabOrder = 3
     OnClick = HandleChange
   end
-  object check_opentab_switch: TCheckBox
+  object check_opentab_switch: TSpTBXCheckBox
+    AutoSize = False
     Left = 16
     Top = 184
     Width = 409
@@ -141,7 +150,8 @@ inherited CEOptionsPage_Tabs: TCEOptionsPage_Tabs
     TabOrder = 4
     OnClick = HandleChange
   end
-  object check_reusetabs_switch: TCheckBox
+  object check_reusetabs_switch: TSpTBXCheckBox
+    AutoSize = False
     Left = 16
     Top = 206
     Width = 409
@@ -150,7 +160,8 @@ inherited CEOptionsPage_Tabs: TCEOptionsPage_Tabs
     TabOrder = 5
     OnClick = HandleChange
   end
-  object check_nexttocur_switch: TCheckBox
+  object check_nexttocur_switch: TSpTBXCheckBox
+    AutoSize = False
     Left = 16
     Top = 228
     Width = 409
@@ -159,7 +170,8 @@ inherited CEOptionsPage_Tabs: TCEOptionsPage_Tabs
     TabOrder = 6
     OnClick = HandleChange
   end
-  object check_autofit_switch: TCheckBox
+  object check_autofit_switch: TSpTBXCheckBox
+    AutoSize = False
     Left = 16
     Top = 250
     Width = 409
@@ -168,7 +180,8 @@ inherited CEOptionsPage_Tabs: TCEOptionsPage_Tabs
     TabOrder = 7
     OnClick = HandleChange
   end
-  object check_multirow: TCheckBox
+  object check_multirow: TSpTBXCheckBox
+    AutoSize = False
     Left = 16
     Top = 272
     Width = 409
@@ -177,7 +190,8 @@ inherited CEOptionsPage_Tabs: TCEOptionsPage_Tabs
     TabOrder = 8
     OnClick = check_multirowClick
   end
-  object check_dblclick_switch: TCheckBox
+  object check_dblclick_switch: TSpTBXCheckBox
+    AutoSize = False
     Left = 16
     Top = 294
     Width = 409
@@ -186,7 +200,8 @@ inherited CEOptionsPage_Tabs: TCEOptionsPage_Tabs
     TabOrder = 9
     OnClick = HandleChange
   end
-  object check_exit: TCheckBox
+  object check_exit: TSpTBXCheckBox
+    AutoSize = False
     Left = 16
     Top = 316
     Width = 409

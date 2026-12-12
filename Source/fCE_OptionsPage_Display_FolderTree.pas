@@ -27,16 +27,18 @@ uses
   // CE Units
   fCE_OptionsDialog, fCE_OptionsCustomPage, fCE_FolderPanel,
   CE_LanguageEngine,
+  // SpTBX
+  SpTBXControls,
   // System Units
   Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
   Dialogs, StdCtrls;
 
 type
   TCE_OptionsPage_Display_FolderTree = class(TCEOptionsCustomPage)
-    check_autocollapse: TCheckBox;
-    check_autoexpand: TCheckBox;
-    check_newtabdefault: TCheckBox;
-    check_browse_zip: TCheckBox;
+    check_autocollapse: TSpTBXCheckBox;
+    check_autoexpand: TSpTBXCheckBox;
+    check_newtabdefault: TSpTBXCheckBox;
+    check_browse_zip: TSpTBXCheckBox;
   private
     { Private declarations }
   public
@@ -62,6 +64,7 @@ constructor TCE_OptionsPage_Display_FolderTree.Create(AOwner: TComponent);
 begin
   inherited;
   LoadPageInfo;
+  fUseTheme:= True; // Claude: follow the skin's colors
 end;
 
 {-------------------------------------------------------------------------------

@@ -38,6 +38,7 @@ type
     fOptionsDialog: TForm;
     fPageListPosition: Integer;
   protected
+    fUseTheme: Boolean; // Claude: set by pages that follow the skin's colors
     fImageIndex: Integer;
     fPageName: WideString;
     fPagePath: WideString;
@@ -46,6 +47,7 @@ type
     class procedure GetPageInfo(out AName, ATitle, APath: WideString;
         out AImageIndex, APosition: Integer); virtual;
     procedure ApplySettings; virtual;
+    procedure ApplyTheme;
     procedure HandleHide; virtual;
     procedure HandleShow; virtual;
     procedure LoadPageInfo;
@@ -61,12 +63,91 @@ type
         fPageListPosition;
   end;
 
+// Claude: the skin's colors for dialog backgrounds and plain labels
+function SkinBackColor(AControl: TControl): TColor;
+function SkinLabelColor(AControl: TControl): TColor;
+
 implementation
 
 {$R *.dfm}
 
 uses
-  fCE_OptionsDialog;
+  fCE_OptionsDialog, SpTBXSkins, SpTBXControls, StdCtrls;
+
+{-------------------------------------------------------------------------------
+  Claude: the background for a themed dialog area: the skin's Panel fill, or the
+  TabBackground fill for skins that have no Panel fill. Windows button face when
+  no skin file is in use. A gradient gives its first color.
+-------------------------------------------------------------------------------}
+function SkinBackColor(AControl: TControl): TColor;
+begin
+  Result:= clNone;
+  if SkinManager.GetSkinType(AControl) = sknSkin then
+  begin
+    Result:= CurrentSkin.Options(skncPanel, sknsNormal).Body.Color1;
+    if Result = clNone then
+    begin
+      Result:= CurrentSkin.Options(skncTabBackground, sknsNormal).Body.Color1;
+    end;
+  end;
+  if Result = clNone then
+  begin
+    Result:= clBtnFace;
+  end;
+end;
+
+{-------------------------------------------------------------------------------
+  Claude: text color for a plain label on that background.
+-------------------------------------------------------------------------------}
+function SkinLabelColor(AControl: TControl): TColor;
+begin
+  Result:= clBtnText;
+  if SkinManager.GetSkinType(AControl) = sknSkin then
+  begin
+    Result:= CurrentSkin.GetTextColor(AControl, skncLabel, sknsNormal);
+  end;
+end;
+
+{-------------------------------------------------------------------------------
+  Claude: paint the page and its group boxes in the skin's background color.
+  Skinned check boxes, radio buttons and labels take their background from
+  the control under them. Pages that did not set fUseTheme are left alone.
+-------------------------------------------------------------------------------}
+procedure TCEOptionsCustomPage.ApplyTheme;
+
+  procedure ColorChildren(AParent: TWinControl);
+  var
+    i: Integer;
+    child: TControl;
+  begin
+    for i:= 0 to AParent.ControlCount - 1 do
+    begin
+      child:= AParent.Controls[i];
+      if child is TSpTBXGroupBox then
+      begin
+        TSpTBXGroupBox(child).Color:= Self.Color;
+      end
+      else if child is TLabel then
+      begin
+        TLabel(child).Font.Color:= SkinLabelColor(Self);
+      end;
+      if child is TWinControl then
+      begin
+        ColorChildren(TWinControl(child));
+      end;
+    end;
+  end;
+
+begin
+  if not fUseTheme then
+  begin
+    Exit;
+  end;
+  ParentColor:= False;
+  ParentBackground:= False;
+  Color:= SkinBackColor(Self);
+  ColorChildren(Self);
+end;
 
 {-------------------------------------------------------------------------------
   Apply Settings

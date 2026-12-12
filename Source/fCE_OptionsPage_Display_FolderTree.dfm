@@ -1,5 +1,6 @@
 inherited CE_OptionsPage_Display_FolderTree: TCE_OptionsPage_Display_FolderTree
-  object check_autocollapse: TCheckBox
+  object check_autocollapse: TSpTBXCheckBox
+    AutoSize = False
     Left = 16
     Top = 39
     Width = 401
@@ -8,7 +9,8 @@ inherited CE_OptionsPage_Display_FolderTree: TCE_OptionsPage_Display_FolderTree
     TabOrder = 0
     OnClick = HandleChange
   end
-  object check_autoexpand: TCheckBox
+  object check_autoexpand: TSpTBXCheckBox
+    AutoSize = False
     Left = 16
     Top = 16
     Width = 401
@@ -17,7 +19,8 @@ inherited CE_OptionsPage_Display_FolderTree: TCE_OptionsPage_Display_FolderTree
     TabOrder = 1
     OnClick = HandleChange
   end
-  object check_newtabdefault: TCheckBox
+  object check_newtabdefault: TSpTBXCheckBox
+    AutoSize = False
     Left = 16
     Top = 62
     Width = 401
@@ -26,7 +29,8 @@ inherited CE_OptionsPage_Display_FolderTree: TCE_OptionsPage_Display_FolderTree
     TabOrder = 2
     OnClick = HandleChange
   end
-  object check_browse_zip: TCheckBox
+  object check_browse_zip: TSpTBXCheckBox
+    AutoSize = False
     Left = 16
     Top = 85
     Width = 401

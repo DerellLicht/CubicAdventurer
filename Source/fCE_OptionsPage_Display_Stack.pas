@@ -35,13 +35,13 @@ uses
 
 type
   TCE_OptionsPage_Display_Stack = class(TCEOptionsCustomPage)
-    check_autoexpand: TCheckBox;
-    check_autocollapse: TCheckBox;
-    check_fullexpand: TCheckBox;
+    check_autoexpand: TSpTBXCheckBox;
+    check_autocollapse: TSpTBXCheckBox;
+    check_fullexpand: TSpTBXCheckBox;
     group_startup: TSpTBXGroupBox;
-    radio_empty: TRadioButton;
-    radio_lastused: TRadioButton;
-    radio_selected: TRadioButton;
+    radio_empty: TSpTBXRadioButton;
+    radio_lastused: TSpTBXRadioButton;
+    radio_selected: TSpTBXRadioButton;
     combo_stacks: TComboBox;
     procedure radioClick(Sender: TObject);
   private
@@ -72,6 +72,7 @@ constructor TCE_OptionsPage_Display_Stack.Create(AOwner: TComponent);
 begin
   inherited;
   LoadPageInfo;
+  fUseTheme:= True; // Claude: follow the skin's colors
 end;
 
 {-------------------------------------------------------------------------------

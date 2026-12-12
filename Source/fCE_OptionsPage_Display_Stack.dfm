@@ -1,5 +1,6 @@
 inherited CE_OptionsPage_Display_Stack: TCE_OptionsPage_Display_Stack
-  object check_autoexpand: TCheckBox
+  object check_autoexpand: TSpTBXCheckBox
+    AutoSize = False
     Left = 16
     Top = 152
     Width = 401
@@ -8,7 +9,8 @@ inherited CE_OptionsPage_Display_Stack: TCE_OptionsPage_Display_Stack
     TabOrder = 0
     OnClick = HandleChange
   end
-  object check_autocollapse: TCheckBox
+  object check_autocollapse: TSpTBXCheckBox
+    AutoSize = False
     Left = 16
     Top = 175
     Width = 401
@@ -17,7 +19,8 @@ inherited CE_OptionsPage_Display_Stack: TCE_OptionsPage_Display_Stack
     TabOrder = 1
     OnClick = HandleChange
   end
-  object check_fullexpand: TCheckBox
+  object check_fullexpand: TSpTBXCheckBox
+    AutoSize = False
     Left = 16
     Top = 198
     Width = 401
@@ -33,7 +36,8 @@ inherited CE_OptionsPage_Display_Stack: TCE_OptionsPage_Display_Stack
     Height = 129
     Caption = 'On Startup'
     TabOrder = 3
-    object radio_empty: TRadioButton
+    object radio_empty: TSpTBXRadioButton
+      AutoSize = False
       Left = 11
       Top = 24
       Width = 386
@@ -42,7 +46,8 @@ inherited CE_OptionsPage_Display_Stack: TCE_OptionsPage_Display_Stack
       TabOrder = 0
       OnClick = radioClick
     end
-    object radio_lastused: TRadioButton
+    object radio_lastused: TSpTBXRadioButton
+      AutoSize = False
       Tag = 1
       Left = 11
       Top = 47
@@ -52,7 +57,8 @@ inherited CE_OptionsPage_Display_Stack: TCE_OptionsPage_Display_Stack
       TabOrder = 1
       OnClick = radioClick
     end
-    object radio_selected: TRadioButton
+    object radio_selected: TSpTBXRadioButton
+      AutoSize = False
       Tag = 2
       Left = 11
       Top = 70

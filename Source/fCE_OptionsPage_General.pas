@@ -32,14 +32,14 @@ uses
 
 type
   TCEOptionsPage_General = class(TCEOptionsCustomPage)
-    check_tray_enable: TCheckBox;
-    check_tray_minimize: TCheckBox;
-    check_tray_close: TCheckBox;
-    check_tray_start: TCheckBox;
+    check_tray_enable: TSpTBXCheckBox;
+    check_tray_minimize: TSpTBXCheckBox;
+    check_tray_close: TSpTBXCheckBox;
+    check_tray_start: TSpTBXCheckBox;
     group_dfm: TSpTBXGroupBox;
-    but_dfm_register: TButton;
-    but_dfm_unregister: TButton;
-    check_dfm: TCheckBox;
+    but_dfm_register: TSpTBXButton;
+    but_dfm_unregister: TSpTBXButton;
+    check_dfm: TSpTBXCheckBox;
     label_dfm_warning: TSpTBXLabel;
     TntGroupBox1: TSpTBXGroupBox;
     procedure HandleChange(Sender: TObject);
@@ -72,6 +72,7 @@ constructor TCEOptionsPage_General.Create(AOwner: TComponent);
 begin
   inherited;
   LoadPageInfo;
+  fUseTheme:= True; // Claude: follow the skin's colors
 end;
 
 {-------------------------------------------------------------------------------

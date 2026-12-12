@@ -27,14 +27,16 @@ uses
   // CE Units
   fCE_OptionsDialog, fCE_OptionsCustomPage, fCE_BookmarkPanel,
   CE_LanguageEngine, CE_StdBookmarkComps,
+  // SpTBX
+  SpTBXControls,
   // System Units
   Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
   Dialogs, StdCtrls;
 
 type
   TCE_OptionsPage_Display_Bookmarks = class(TCEOptionsCustomPage)
-    check_autoexpand: TCheckBox;
-    check_autocollapse: TCheckBox;
+    check_autoexpand: TSpTBXCheckBox;
+    check_autocollapse: TSpTBXCheckBox;
   private
     { Private declarations }
   protected
@@ -61,6 +63,7 @@ constructor TCE_OptionsPage_Display_Bookmarks.Create(AOwner: TComponent);
 begin
   inherited;
   LoadPageInfo;
+  fUseTheme:= True; // Claude: follow the skin's colors
 end;
 
 {-------------------------------------------------------------------------------

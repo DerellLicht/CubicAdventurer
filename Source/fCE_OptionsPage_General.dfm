@@ -9,7 +9,8 @@ inherited CEOptionsPage_General: TCEOptionsPage_General
     DesignSize = (
       201
       121)
-    object check_tray_enable: TCheckBox
+    object check_tray_enable: TSpTBXCheckBox
+      AutoSize = False
       Left = 11
       Top = 22
       Width = 187
@@ -19,7 +20,8 @@ inherited CEOptionsPage_General: TCEOptionsPage_General
       TabOrder = 0
       OnClick = HandleChange
     end
-    object check_tray_minimize: TCheckBox
+    object check_tray_minimize: TSpTBXCheckBox
+      AutoSize = False
       Left = 27
       Top = 45
       Width = 171
@@ -29,7 +31,8 @@ inherited CEOptionsPage_General: TCEOptionsPage_General
       TabOrder = 1
       OnClick = HandleChange
     end
-    object check_tray_close: TCheckBox
+    object check_tray_close: TSpTBXCheckBox
+      AutoSize = False
       Left = 27
       Top = 68
       Width = 171
@@ -39,7 +42,8 @@ inherited CEOptionsPage_General: TCEOptionsPage_General
       TabOrder = 2
       OnClick = HandleChange
     end
-    object check_tray_start: TCheckBox
+    object check_tray_start: TSpTBXCheckBox
+      AutoSize = False
       Left = 27
       Top = 91
       Width = 171
@@ -58,7 +62,7 @@ inherited CEOptionsPage_General: TCEOptionsPage_General
     Caption = 'Default File Manager'
     TabOrder = 2
     Visible = False
-    object but_dfm_register: TButton
+    object but_dfm_register: TSpTBXButton
       Left = 16
       Top = 30
       Width = 160
@@ -67,7 +71,7 @@ inherited CEOptionsPage_General: TCEOptionsPage_General
       TabOrder = 0
       OnClick = but_dfm_registerClick
     end
-    object but_dfm_unregister: TButton
+    object but_dfm_unregister: TSpTBXButton
       Left = 16
       Top = 70
       Width = 160
@@ -77,7 +81,8 @@ inherited CEOptionsPage_General: TCEOptionsPage_General
       OnClick = but_dfm_unregisterClick
     end
   end
-  object check_dfm: TCheckBox
+  object check_dfm: TSpTBXCheckBox
+    AutoSize = False
     Left = 233
     Top = 152
     Width = 192

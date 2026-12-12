@@ -17,7 +17,8 @@ inherited CEOptionsPage_Display: TCEOptionsPage_Display
     TabOrder = 0
     OnChange = combo_themeChange
   end
-  object check_path_in_title: TCheckBox
+  object check_path_in_title: TSpTBXCheckBox
+    AutoSize = False
     Left = 16
     Top = 71
     Width = 153
@@ -26,7 +27,7 @@ inherited CEOptionsPage_Display: TCEOptionsPage_Display
     TabOrder = 1
     OnClick = HandleChange
   end
-  object TntButton1: TButton
+  object TntButton1: TSpTBXButton
     Left = 16
     Top = 288
     Width = 145

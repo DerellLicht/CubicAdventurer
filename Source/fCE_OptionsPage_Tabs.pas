@@ -38,25 +38,25 @@ uses
 type
   TCEOptionsPage_Tabs = class(TCEOptionsCustomPage)
     NewTabGroup: TSpTBXGroupBox;
-    radio_newtab_1: TRadioButton;
-    radio_newtab_2: TRadioButton;
-    radio_newtab_3: TRadioButton;
+    radio_newtab_1: TSpTBXRadioButton;
+    radio_newtab_2: TSpTBXRadioButton;
+    radio_newtab_3: TSpTBXRadioButton;
     edit_newtab: TEdit;
-    but_newtab: TButton;
-    check_newtab_switch: TCheckBox;
-    check_opentab_switch: TCheckBox;
-    check_reusetabs_switch: TCheckBox;
-    check_nexttocur_switch: TCheckBox;
-    check_autofit_switch: TCheckBox;
-    check_dblclick_switch: TCheckBox;
-    check_exit: TCheckBox;
-    check_multirow: TCheckBox;
+    but_newtab: TSpTBXButton;
+    check_newtab_switch: TSpTBXCheckBox;
+    check_opentab_switch: TSpTBXCheckBox;
+    check_reusetabs_switch: TSpTBXCheckBox;
+    check_nexttocur_switch: TSpTBXCheckBox;
+    check_autofit_switch: TSpTBXCheckBox;
+    check_dblclick_switch: TSpTBXCheckBox;
+    check_exit: TSpTBXCheckBox;
+    check_multirow: TSpTBXCheckBox;
     group_startup: TSpTBXGroupBox;
-    radio_default: TRadioButton;
-    radio_lasttime: TRadioButton;
-    radio_session: TRadioButton;
+    radio_default: TSpTBXRadioButton;
+    radio_lasttime: TSpTBXRadioButton;
+    radio_session: TSpTBXRadioButton;
     combo_sessions: TComboBox;
-    check_multiwin: TCheckBox;
+    check_multiwin: TSpTBXCheckBox;
     procedure radio_newtab_1Click(Sender: TObject);
     procedure but_newtabClick(Sender: TObject);
     procedure check_multirowClick(Sender: TObject);
@@ -90,6 +90,7 @@ constructor TCEOptionsPage_Tabs.Create(AOwner: TComponent);
 begin
   inherited;
   LoadPageInfo;
+  fUseTheme:= True; // Claude: follow the skin's colors
 end;
 
 {-------------------------------------------------------------------------------
