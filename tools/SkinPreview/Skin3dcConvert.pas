@@ -221,6 +221,29 @@ begin
   end;
 end;
 
+{*------------------------------------------------------------------------------
+  Claude: CA-143. The mouse-over version of a fill: lighter if the fill is dark,
+  darker if it is light. A scheme file has no color for this, and the same fill
+  as Normal showed nothing under the mouse.
+-------------------------------------------------------------------------------}
+function HoverFill(C: Cardinal): Cardinal;
+const
+  STEP = 48;
+var
+  r, g, b, delta: Integer;
+begin
+  r:= C and $FF;
+  g:= (C shr 8) and $FF;
+  b:= (C shr 16) and $FF;
+  delta:= STEP;
+  if (299 * r + 587 * g + 114 * b) div 1000 >= 128 then
+  begin
+    delta:= -STEP;
+  end;
+  Result:= ColorRef(EnsureRange(r + delta, 0, 255), EnsureRange(g + delta, 0, 255),
+      EnsureRange(b + delta, 0, 255));
+end;
+
 // --- reading schemes ----------------------------------------------------------
 
 function IsDigits(const S: string): Boolean;
@@ -566,7 +589,7 @@ var
   i, k: Integer;
   st: TState;
   e: TEntry;
-  capText, plain: Cardinal;
+  capText, plain, hotFace, hotFaceText: Cardinal;
   name: string;
 
   procedure CheckPair(const ALabel: string; AText, ASurface: Cardinal);
@@ -667,7 +690,18 @@ begin
     // Push buttons
     t.Put('Button', stNormal, Solid(face), raised, btntext);
     t.Put('Button', stDisabled, Solid(face), raised, graytext);
-    t.Put('Button', stHotTrack, Solid(face), raised, btntext);
+    // Claude: keep the button text unless it is hard to read on the hover fill
+    hotFace:= HoverFill(face);
+    hotFaceText:= btntext;
+    if Contrast(btntext, hotFace) < 3.0 then
+    begin
+      hotFaceText:= ColorRef(255, 255, 255);
+      if Contrast(0, hotFace) > Contrast(hotFaceText, hotFace) then
+      begin
+        hotFaceText:= 0;
+      end;
+    end;
+    t.Put('Button', stHotTrack, Solid(hotFace), raised, hotFaceText);
     t.Put('Button', stPushed, Solid(face), sunken, btntext);
     t.Put('Button', stChecked, Solid(checked), sunken, btntext);
     t.Put('Button', stCheckedAndHotTrack, Solid(checked), sunken, btntext);
@@ -688,7 +722,8 @@ begin
       end;
       t.Put(name, stNormal, Solid(window), edge, btntext);
       t.Put(name, stDisabled, Solid(face), edge, graytext);
-      t.Put(name, stHotTrack, Solid(window), mark, btntext);
+      // Claude: text stays, because it also colors the label beside the box
+      t.Put(name, stHotTrack, Solid(HoverFill(window)), mark, btntext);
       t.Put(name, stPushed, Solid(face), edge, btntext);
       t.Put(name, stChecked, Solid(window), mark, btntext);
       t.Put(name, stCheckedAndHotTrack, Solid(window), mark, btntext);
@@ -697,7 +732,7 @@ begin
     // Edit boxes and their drop-down buttons
     t.Put('EditButton', stNormal, Solid(face), raised, btntext);
     t.Put('EditButton', stDisabled, Solid(face), raised, graytext);
-    t.Put('EditButton', stHotTrack, Solid(face), raised, btntext);
+    t.Put('EditButton', stHotTrack, Solid(hotFace), raised, hotFaceText);
     t.Put('EditButton', stPushed, Solid(face), sunken, btntext);
     t.Put('EditButton', stChecked, Solid(face), sunken, btntext);
     t.Put('EditButton', stCheckedAndHotTrack, Solid(face), sunken, btntext);
