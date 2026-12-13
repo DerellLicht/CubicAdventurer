@@ -70,9 +70,9 @@ type
     procedure PageTreeCompareNodes(Sender: TBaseVirtualTree; Node1, Node2:
         PVirtualNode; Column: TColumnIndex; var Result: Integer);
     procedure PageTreeGetNodeWidth(Sender: TBaseVirtualTree; HintCanvas: TCanvas;
-        Node: PVirtualNode; Column: TColumnIndex; var NodeWidth: Integer);
+        Node: PVirtualNode; Column: TColumnIndex; var NodeWidth: TDimension);
     procedure PageTreeMeasureItem(Sender: TBaseVirtualTree; TargetCanvas: TCanvas;
-        Node: PVirtualNode; var NodeHeight: Integer);
+        Node: PVirtualNode; var NodeHeight: TDimension);
   private
     fActivePage: TCEOptionsCustomPage;
     fModified: Boolean;
@@ -792,7 +792,7 @@ end;
 -------------------------------------------------------------------------------}
 procedure TCEOptionsDialog.PageTreeGetNodeWidth(Sender: TBaseVirtualTree;
     HintCanvas: TCanvas; Node: PVirtualNode; Column: TColumnIndex; var
-    NodeWidth: Integer);
+    NodeWidth: TDimension);
 begin
   NodeWidth:= Sender.ClientWidth-4;
   if GetNodeLevel(Node) > 0 then
@@ -803,7 +803,7 @@ end;
   On PageTree Measure Item
 -------------------------------------------------------------------------------}
 procedure TCEOptionsDialog.PageTreeMeasureItem(Sender: TBaseVirtualTree;
-    TargetCanvas: TCanvas; Node: PVirtualNode; var NodeHeight: Integer);
+    TargetCanvas: TCanvas; Node: PVirtualNode; var NodeHeight: TDimension);
 begin
   if GetNodeLevel(Node) = 0 then
   NodeHeight:= 36
