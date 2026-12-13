@@ -214,6 +214,30 @@ begin
 end;
 
 {-------------------------------------------------------------------------------
+  Claude: color of the strip behind the folder tabs, which is also the page
+  list's background. Some skins only define one of TabToolbar and TabBackground.
+-------------------------------------------------------------------------------}
+function PageListBackColor(AControl: TControl): TColor;
+begin
+  Result:= clNone;
+  if SkinManager.GetSkinType(AControl) = sknSkin then
+  begin
+    if not CurrentSkin.Options(skncTabToolbar, sknsNormal).Body.IsEmpty then
+    begin
+      Result:= CurrentSkin.Options(skncTabToolbar, sknsNormal).Body.Color1;
+    end;
+    if Result = clNone then
+    begin
+      Result:= CurrentSkin.Options(skncTabBackground, sknsNormal).Body.Color1;
+    end;
+  end;
+  if Result = clNone then
+  begin
+    Result:= clBtnFace;
+  end;
+end;
+
+{-------------------------------------------------------------------------------
   Claude: give the dialog's own panels and the themed pages the skin's colors.
   PageContainer stays button face, so pages that are not themed (Hotkeys,
   Advanced) look as before.
@@ -563,30 +587,6 @@ begin
 
   //if  then
   but_ok.Default:= not (ActivePage is TCEOptionsPage_Advanced);
-end;
-
-{-------------------------------------------------------------------------------
-  Claude: color of the strip behind the folder tabs, which is also the page
-  list's background. Some skins only define one of TabToolbar and TabBackground.
--------------------------------------------------------------------------------}
-function PageListBackColor(AControl: TControl): TColor;
-begin
-  Result:= clNone;
-  if SkinManager.GetSkinType(AControl) = sknSkin then
-  begin
-    if not CurrentSkin.Options(skncTabToolbar, sknsNormal).Body.IsEmpty then
-    begin
-      Result:= CurrentSkin.Options(skncTabToolbar, sknsNormal).Body.Color1;
-    end;
-    if Result = clNone then
-    begin
-      Result:= CurrentSkin.Options(skncTabBackground, sknsNormal).Body.Color1;
-    end;
-  end;
-  if Result = clNone then
-  begin
-    Result:= clBtnFace;
-  end;
 end;
 
 {-------------------------------------------------------------------------------
