@@ -22,6 +22,14 @@ git, the commit messages, `CHANGELOG.md` and the saved chats of this project. No
   CA-060 on is unique.
 - CA-016 once held four unrelated items. It was split on 2026-10-27 (see that day).
 
+## 2026-12-12
+
+### CA-143 [bug] Many skins show nothing when the mouse is over a button
+Opened 2026-12-12, closed 2026-12-12 (1.13). Closed by Derell.
+The skins' `HotTrack` colors were missing, the same as `Normal`, or too close to it. SkinPreview's
+`3dc` conversion now gives buttons and check boxes a visible hover. For skins already converted,
+Derell has the script `fix_skin_hover.py`, still to be run when this was closed.
+
 ## 2026-12-10
 
 ### CA-141 [bug] Installer forgot that "Launch CubicAdventurer" was unchecked

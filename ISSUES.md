@@ -13,12 +13,7 @@ Last updated: 2026-12-12 (version 1.13 in progress).
 
 ## Open bugs and gaps
 
-- **CA-143 [bug] Many skins show nothing when the mouse is over a button** (Derell, 2026-12-12, seen
-  on the new skinned Options buttons). The skin's `HotTrack` colors are missing, the same as
-  `Normal`, or too close to it to notice.
-  First look at the `[Button]` entries in `Skins` (colors compared, not seen on screen):
-  - Same as Normal: `LED - Aqua`, `Scheme035a`. Only the text color changes: `Eos`.
-  - Very faint change: `Chrome`, `Dream`, `Office 2003`, `Xito`.
+(none at the moment)
 
 ## Checks still owed
 
