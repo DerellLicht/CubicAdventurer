@@ -1,7 +1,7 @@
 # CubicAdventurer Changelog
 
-## [1.14] - 2026-12-10
-- placeholder message
+## [1.14] - 2026-12-12
+- Apply theme colors to controls in Options dialog pages
 
 ## [1.13] - 2026-12-10
 - merged PR15 - Update default font
