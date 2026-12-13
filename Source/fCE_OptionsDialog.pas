@@ -29,7 +29,7 @@ uses
   // VirtualTree
   VirtualTrees, VirtualTrees.Types, VirtualTrees.BaseTree, VirtualTrees.DrawTree,
   // SpTBXLib
-  SpTBXSkins, SpTBXControls, // Claude: SpTBXControls for the skinned buttons
+  SpTBXSkins, SpTBXControls, SpTBXTabs, // Claude: SpTBXControls for the skinned buttons
   // System Units
   Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
   Dialogs, ExtCtrls, StdCtrls, Contnrs, ImgList, PngImageList;
@@ -184,6 +184,8 @@ var
 begin
   inherited Create(AOwner);
   PageTree.NodeDataSize:= SizeOf(APageData);
+  // Claude: repaint the node under the mouse, for the tab hover colors
+  PageTree.TreeOptions.PaintOptions:= PageTree.TreeOptions.PaintOptions + [toHotTrack];
   PageList := TObjectList.Create(true);
   CreatePages;
   SkinManager.AddSkinNotification(Self); // Claude: repaint on a theme change
@@ -234,6 +236,7 @@ begin
   ColorPanel(PageTitlePanel, backColor);
   ColorPanel(BottomPanel, backColor);
   ColorPanel(PageContainer, clBtnFace);
+  PageTree.Color:= PageListBackColor(PageTree);
   PageTitlePanel.Font.Color:= SkinLabelColor(Self);
   for i:= 0 to PageList.Count - 1 do
   begin
@@ -563,57 +566,63 @@ begin
 end;
 
 {-------------------------------------------------------------------------------
+  Claude: color of the strip behind the folder tabs, which is also the page
+  list's background. Some skins only define one of TabToolbar and TabBackground.
+-------------------------------------------------------------------------------}
+function PageListBackColor(AControl: TControl): TColor;
+begin
+  Result:= clNone;
+  if SkinManager.GetSkinType(AControl) = sknSkin then
+  begin
+    if not CurrentSkin.Options(skncTabToolbar, sknsNormal).Body.IsEmpty then
+    begin
+      Result:= CurrentSkin.Options(skncTabToolbar, sknsNormal).Body.Color1;
+    end;
+    if Result = clNone then
+    begin
+      Result:= CurrentSkin.Options(skncTabBackground, sknsNormal).Body.Color1;
+    end;
+  end;
+  if Result = clNone then
+  begin
+    Result:= clBtnFace;
+  end;
+end;
+
+{-------------------------------------------------------------------------------
   On After PageTree Cell Paint
+  Claude: each page is drawn as a folder tab, by the same routine SpTBXLib uses
+  for those, so the skin's Tab colors and gradients apply.
 -------------------------------------------------------------------------------}
 procedure TCEOptionsDialog.PageTreeAfterCellPaint(Sender: TBaseVirtualTree;
     TargetCanvas: TCanvas; Node: PVirtualNode; Column: TColumnIndex; CellRect:
     TRect);
 var
-  c1,c2: TColor;
-  baseColor: TColor;
   r: TRect;
   NodeLevel,NextNodeLevel: Integer;
-  prevNode: PVirtualNode;
 begin
-  if Sender.Selected[Node] then
-  baseColor:= clHighlight
-  else
-  baseColor:= clWindow;
-  
+  // cover the tree's own selection rectangle
+  TargetCanvas.Brush.Style:= bsSolid;
+  TargetCanvas.Brush.Color:= PageListBackColor(PageTree);
+  TargetCanvas.FillRect(CellRect);
+
   r:= CellRect;
   NodeLevel:= GetNodeLevel(Node);
-  if NodeLevel = 0 then
-  begin
-    TargetCanvas.Brush.Color:= clBtnFace;
-    TargetCanvas.FrameRect(r);
-    r.Bottom:= r.Bottom - 1;
-    prevNode:= PageTree.GetPreviousSibling(Node);
-    if assigned(prevNode) then
-    begin
-      if PageTree.Expanded[prevNode] then
-      r.Top:= r.Top + 1;
-    end;
-    c1:= SpLighten(baseColor,20);
-    c2:= SpLighten(baseColor,-20);
-    SpGradientFill(TargetCanvas, r, c1, c2, true);
-  end
-  else
+  if NodeLevel > 0 then
   begin
     r.Left:= r.Left + Integer(PageTree.Indent);
     NextNodeLevel:= GetNodeLevel(PageTree.GetNextVisible(Node));
     if NextNodeLevel = 0 then
-    r.Bottom:= r.Bottom - 4;
-    TargetCanvas.Brush.Color:= clBtnFace;
-    TargetCanvas.FrameRect(r);
-    r.Left:= r.Left + 1;
-    if NextNodeLevel = 0 then
-    r.Bottom:= r.Bottom - 1;
-
-
-    c1:= SpLighten(baseColor,10);
-    c2:= SpLighten(baseColor,-10);
-    SpGradientFill(TargetCanvas, r, c1, c2, false);
+    begin
+      r.Bottom:= r.Bottom - 4; // gap before the next group
+    end;
   end;
+  r.Bottom:= r.Bottom - 1;
+
+  // used only when no skin is active
+  TargetCanvas.Brush.Color:= clBtnFace;
+  SpDrawXPTab(PageTree, TargetCanvas, r, True, Sender.Selected[Node],
+      Sender.HotNode = Node, False, ttpTop, PageTree.CurrentPPI);
 end;
 
 {-------------------------------------------------------------------------------
@@ -625,6 +634,7 @@ var
   data: PPageData;
   r: TRect;
   textColor: TColor;
+  state: TSpTBXSkinStatesType;
   NodeLevel,NextNodeLevel: Integer;
   ws: WideString;
 begin
@@ -632,10 +642,35 @@ begin
   if not assigned(data) then
   exit;
 
+  // Claude: text color chosen the way the folder tabs choose it
   if PageTree.Selected[Node] then
-  textColor:= clHighlightText
+  begin
+    if Sender.HotNode = Node then
+    begin
+      state:= sknsCheckedAndHotTrack;
+    end
+    else
+    begin
+      state:= sknsChecked;
+    end;
+  end
+  else if Sender.HotNode = Node then
+  begin
+    state:= sknsHotTrack;
+  end
   else
-  textColor:= clWindowText;
+  begin
+    state:= sknsNormal;
+  end;
+  textColor:= CurrentSkin.GetTextColor(PageTree, skncTabToolbar, state);
+  if textColor = clNone then
+  begin
+    textColor:= CurrentSkin.GetTextColor(PageTree, skncTab, state);
+  end;
+  if textColor = clNone then
+  begin
+    textColor:= clWindowText;
+  end;
 
   r:= ItemRect;
   NodeLevel:= GetNodeLevel(Node);
