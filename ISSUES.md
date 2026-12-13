@@ -6,7 +6,7 @@ once confirmed. When an item is fixed, dropped or closed, move it to `HISTORY.md
 first, with how it ended) and describe the fix in `CHANGELOG.md`.
 
 Entry format: `CA-nnn  [bug|feature|task]  short title`, then a few lines of detail.
-Numbers are never reused (highest used so far: CA-143). The exception is CA-051 to CA-059,
+Numbers are never reused (highest used so far: CA-144). The exception is CA-051 to CA-059,
 which were reused before 2026-10-30; `HISTORY.md` labels those.
 
 Last updated: 2026-12-12 (version 1.13 in progress).
@@ -23,7 +23,10 @@ Last updated: 2026-12-12 (version 1.13 in progress).
 
 Nice-to-have ideas, taken up when there is no bug list to work on.
 
-(none at the moment)
+- **CA-144 [feature] Script to copy control colors from one skin to another** (Derell, 2026-12-12).
+  For improving flat-looking skins (several tan-to-brown ones) by borrowing entries, buttons in
+  particular, from another skin. Python. First idea: a config file naming the source skin, the
+  destination skin, the output skin and the entries to copy. Details to be discussed before writing it.
 
 ## Deferred (not started)
 
