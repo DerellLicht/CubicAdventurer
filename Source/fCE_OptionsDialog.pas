@@ -591,15 +591,20 @@ end;
 
 {-------------------------------------------------------------------------------
   On After PageTree Cell Paint
-  Claude: each page is drawn as a folder tab, by the same routine SpTBXLib uses
-  for those, so the skin's Tab colors and gradients apply.
+  Claude: each page takes the skin's folder tab colors. A skin gradient is drawn
+  as the folder tabs draw it. Most skins only give one flat color (or none), and
+  then the entries would flow together, so a gradient and frame are made from it.
 -------------------------------------------------------------------------------}
 procedure TCEOptionsDialog.PageTreeAfterCellPaint(Sender: TBaseVirtualTree;
     TargetCanvas: TCanvas; Node: PVirtualNode; Column: TColumnIndex; CellRect:
     TRect);
 var
   r: TRect;
+  baseColor: TColor;
+  state: TSpTBXSkinStatesType;
+  selected, hot, skinned, skinGradient: Boolean;
   NodeLevel,NextNodeLevel: Integer;
+  amount: Integer;
 begin
   // cover the tree's own selection rectangle
   TargetCanvas.Brush.Style:= bsSolid;
@@ -619,10 +624,69 @@ begin
   end;
   r.Bottom:= r.Bottom - 1;
 
-  // used only when no skin is active
-  TargetCanvas.Brush.Color:= clBtnFace;
-  SpDrawXPTab(PageTree, TargetCanvas, r, True, Sender.Selected[Node],
-      Sender.HotNode = Node, False, ttpTop, PageTree.CurrentPPI);
+  selected:= Sender.Selected[Node];
+  hot:= Sender.HotNode = Node;
+  skinned:= SkinManager.GetSkinType(PageTree) = sknSkin;
+  skinGradient:= false;
+  if selected then
+  begin
+    baseColor:= clHighlight;
+  end
+  else
+  begin
+    baseColor:= clWindow;
+  end;
+
+  if skinned then
+  begin
+    if selected and hot then
+    begin
+      state:= sknsCheckedAndHotTrack;
+    end
+    else if selected then
+    begin
+      state:= sknsChecked;
+    end
+    else if hot then
+    begin
+      state:= sknsHotTrack;
+    end
+    else
+    begin
+      state:= sknsNormal;
+    end;
+    baseColor:= clNone;
+    if not CurrentSkin.Options(skncTab, state).Body.IsEmpty then
+    begin
+      baseColor:= CurrentSkin.Options(skncTab, state).Body.Color1;
+      skinGradient:= CurrentSkin.Options(skncTab, state).Body.SkinType > 0;
+    end;
+    if baseColor = clNone then
+    begin
+      baseColor:= PageListBackColor(PageTree);
+    end;
+  end;
+
+  if skinGradient then
+  begin
+    SpDrawXPTab(PageTree, TargetCanvas, r, True, selected, hot, False, ttpTop,
+        PageTree.CurrentPPI);
+  end
+  else
+  begin
+    if NodeLevel = 0 then
+    begin
+      amount:= 20;
+    end
+    else
+    begin
+      amount:= 10;
+    end;
+    SpGradientFill(TargetCanvas, r, SpLighten(baseColor, amount),
+        SpLighten(baseColor, -amount), NodeLevel = 0);
+    TargetCanvas.Brush.Color:= SpLighten(baseColor, -40);
+    TargetCanvas.FrameRect(r);
+  end;
 end;
 
 {-------------------------------------------------------------------------------
@@ -662,14 +726,25 @@ begin
   begin
     state:= sknsNormal;
   end;
-  textColor:= CurrentSkin.GetTextColor(PageTree, skncTabToolbar, state);
-  if textColor = clNone then
+  textColor:= clNone;
+  if SkinManager.GetSkinType(PageTree) = sknSkin then
   begin
-    textColor:= CurrentSkin.GetTextColor(PageTree, skncTab, state);
+    textColor:= CurrentSkin.GetTextColor(PageTree, skncTabToolbar, state);
+    if textColor = clNone then
+    begin
+      textColor:= CurrentSkin.GetTextColor(PageTree, skncTab, state);
+    end;
   end;
   if textColor = clNone then
   begin
-    textColor:= clWindowText;
+    if PageTree.Selected[Node] then
+    begin
+      textColor:= clHighlightText;
+    end
+    else
+    begin
+      textColor:= clWindowText;
+    end;
   end;
 
   r:= ItemRect;
