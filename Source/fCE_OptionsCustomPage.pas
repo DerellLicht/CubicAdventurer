@@ -72,7 +72,7 @@ implementation
 {$R *.dfm}
 
 uses
-  fCE_OptionsDialog, SpTBXSkins, SpTBXControls, StdCtrls;
+  fCE_OptionsDialog, SpTBXSkins, SpTBXControls, SpTBXTabs, StdCtrls;
 
 {-------------------------------------------------------------------------------
   Claude: the background for a themed dialog area: the skin's Panel fill, or the
@@ -115,17 +115,37 @@ end;
 -------------------------------------------------------------------------------}
 procedure TCEOptionsCustomPage.ApplyTheme;
 
-  procedure ColorChildren(AParent: TWinControl);
+  // Claude: ABack is the color behind AParent's children
+  procedure ColorChildren(AParent: TWinControl; ABack: TColor);
   var
     i: Integer;
     child: TControl;
+    childBack: TColor;
   begin
     for i:= 0 to AParent.ControlCount - 1 do
     begin
       child:= AParent.Controls[i];
+      childBack:= ABack;
       if child is TSpTBXGroupBox then
       begin
-        TSpTBXGroupBox(child).Color:= Self.Color;
+        TSpTBXGroupBox(child).Color:= ABack;
+      end
+      else if child is TSpTBXTabControl then
+      begin
+        TSpTBXTabControl(child).Color:= ABack;
+      end
+      else if child is TSpTBXTabSheet then
+      begin
+        // A tab sheet paints the skin's TabBackground over its Color
+        if SkinManager.GetSkinType(child) = sknSkin then
+        begin
+          childBack:= CurrentSkin.Options(skncTabBackground, sknsNormal).Body.Color1;
+        end;
+        if childBack = clNone then
+        begin
+          childBack:= ABack;
+        end;
+        TSpTBXTabSheet(child).Color:= childBack;
       end
       else if child is TLabel then
       begin
@@ -133,7 +153,7 @@ procedure TCEOptionsCustomPage.ApplyTheme;
       end;
       if child is TWinControl then
       begin
-        ColorChildren(TWinControl(child));
+        ColorChildren(TWinControl(child), childBack);
       end;
     end;
   end;
@@ -146,7 +166,7 @@ begin
   ParentColor:= False;
   ParentBackground:= False;
   Color:= SkinBackColor(Self);
-  ColorChildren(Self);
+  ColorChildren(Self, Color);
 end;
 
 {-------------------------------------------------------------------------------

@@ -1,14 +1,34 @@
 inherited CE_OptionsPage_Display_FileView: TCE_OptionsPage_Display_FileView
-  object TntPageControl1: TPageControl
+  object TntPageControl1: TSpTBXTabControl
     Left = 3
     Top = 3
     Width = 435
     Height = 330
-    ActivePage = sheet_options
-    TabOrder = 0
-    object sheet_options: TTabSheet
+    ActiveTabIndex = 0
+    OnActiveTabChange = TntPageControl1ActiveTabChange
+    HiddenItems = <>
+    object tab_options: TSpTBXTabItem
       Caption = 'Options'
-      object check_selectprev: TCheckBox
+      Checked = True
+    end
+    object tab_display: TSpTBXTabItem
+      Caption = 'Display'
+    end
+    object tab_colors: TSpTBXTabItem
+      Caption = 'Colors'
+    end
+    object tab_attrs: TSpTBXTabItem
+      Caption = 'Attributes'
+    end
+    object sheet_options: TSpTBXTabSheet
+      Left = 0
+      Top = 23
+      Width = 435
+      Height = 307
+      ImageIndex = -1
+      TabItem = 'tab_options'
+      object check_selectprev: TSpTBXCheckBox
+        AutoSize = False
         Left = 16
         Top = 11
         Width = 401
@@ -17,7 +37,8 @@ inherited CE_OptionsPage_Display_FileView: TCE_OptionsPage_Display_FileView
         TabOrder = 0
         OnClick = HandleChange
       end
-      object check_autoselect: TCheckBox
+      object check_autoselect: TSpTBXCheckBox
+        AutoSize = False
         Left = 16
         Top = 30
         Width = 401
@@ -26,7 +47,8 @@ inherited CE_OptionsPage_Display_FileView: TCE_OptionsPage_Display_FileView
         TabOrder = 1
         OnClick = HandleChange
       end
-      object check_autosize_liststyle: TCheckBox
+      object check_autosize_liststyle: TSpTBXCheckBox
+        AutoSize = False
         Left = 16
         Top = 49
         Width = 401
@@ -35,7 +57,8 @@ inherited CE_OptionsPage_Display_FileView: TCE_OptionsPage_Display_FileView
         TabOrder = 2
         OnClick = HandleChange
       end
-      object check_sortfoldersfirst: TCheckBox
+      object check_sortfoldersfirst: TSpTBXCheckBox
+        AutoSize = False
         Left = 16
         Top = 68
         Width = 401
@@ -44,7 +67,8 @@ inherited CE_OptionsPage_Display_FileView: TCE_OptionsPage_Display_FileView
         TabOrder = 3
         OnClick = HandleChange
       end
-      object check_infotips: TCheckBox
+      object check_infotips: TSpTBXCheckBox
+        AutoSize = False
         Left = 16
         Top = 87
         Width = 401
@@ -53,7 +77,8 @@ inherited CE_OptionsPage_Display_FileView: TCE_OptionsPage_Display_FileView
         TabOrder = 4
         OnClick = HandleChange
       end
-      object check_singleclick: TCheckBox
+      object check_singleclick: TSpTBXCheckBox
+        AutoSize = False
         Left = 16
         Top = 106
         Width = 401
@@ -62,7 +87,8 @@ inherited CE_OptionsPage_Display_FileView: TCE_OptionsPage_Display_FileView
         TabOrder = 5
         OnClick = HandleChange
       end
-      object check_perfolder: TCheckBox
+      object check_perfolder: TSpTBXCheckBox
+        AutoSize = False
         Left = 16
         Top = 125
         Width = 401
@@ -71,7 +97,8 @@ inherited CE_OptionsPage_Display_FileView: TCE_OptionsPage_Display_FileView
         TabOrder = 6
         OnClick = HandleChange
       end
-      object check_remember_thumbs: TCheckBox
+      object check_remember_thumbs: TSpTBXCheckBox
+        AutoSize = False
         Left = 16
         Top = 144
         Width = 401
@@ -80,7 +107,8 @@ inherited CE_OptionsPage_Display_FileView: TCE_OptionsPage_Display_FileView
         TabOrder = 8
         OnClick = HandleChange
       end
-      object check_hiddenfiles: TCheckBox
+      object check_hiddenfiles: TSpTBXCheckBox
+        AutoSize = False
         Left = 16
         Top = 163
         Width = 401
@@ -89,7 +117,8 @@ inherited CE_OptionsPage_Display_FileView: TCE_OptionsPage_Display_FileView
         TabOrder = 9
         OnClick = HandleChange
       end
-      object check_showext: TCheckBox
+      object check_showext: TSpTBXCheckBox
+        AutoSize = False
         Left = 16
         Top = 182
         Width = 401
@@ -99,9 +128,13 @@ inherited CE_OptionsPage_Display_FileView: TCE_OptionsPage_Display_FileView
         OnClick = HandleChange
       end
     end
-    object sheet_display: TTabSheet
-      Caption = 'Display'
-      OnShow = sheet_displayShow
+    object sheet_display: TSpTBXTabSheet
+      Left = 0
+      Top = 23
+      Width = 435
+      Height = 307
+      ImageIndex = -1
+      TabItem = 'tab_display'
       object TntLabel1: TLabel
         Left = 192
         Top = 74
@@ -138,7 +171,8 @@ inherited CE_OptionsPage_Display_FileView: TCE_OptionsPage_Display_FileView
         TabOrder = 1
         OnSelect = color_backgroundSelect
       end
-      object check_use_skin_colors: TCheckBox
+      object check_use_skin_colors: TSpTBXCheckBox
+        AutoSize = False
         Left = 16
         Top = 264
         Width = 400
@@ -166,7 +200,7 @@ inherited CE_OptionsPage_Display_FileView: TCE_OptionsPage_Display_FileView
           Height = 13
           Caption = 'Color:'
         end
-        object but_font: TButton
+        object but_font: TSpTBXButton
           Left = 16
           Top = 87
           Width = 127
@@ -174,7 +208,6 @@ inherited CE_OptionsPage_Display_FileView: TCE_OptionsPage_Display_FileView
           Anchors = [akLeft, akTop, akRight]
           Caption = 'Font'
           TabOrder = 0
-          WordWrap = True
           OnClick = but_fontClick
         end
         object color_font: TColorBox
@@ -204,7 +237,8 @@ inherited CE_OptionsPage_Display_FileView: TCE_OptionsPage_Display_FileView
           TabOrder = 2
         end
       end
-      object check_gridlines: TCheckBox
+      object check_gridlines: TSpTBXCheckBox
+        AutoSize = False
         Left = 192
         Top = 22
         Width = 232
@@ -213,7 +247,8 @@ inherited CE_OptionsPage_Display_FileView: TCE_OptionsPage_Display_FileView
         TabOrder = 3
         OnClick = HandleChange
       end
-      object check_fullrowselect: TCheckBox
+      object check_fullrowselect: TSpTBXCheckBox
+        AutoSize = False
         Left = 192
         Top = 45
         Width = 232
@@ -223,8 +258,13 @@ inherited CE_OptionsPage_Display_FileView: TCE_OptionsPage_Display_FileView
         OnClick = HandleChange
       end
     end
-    object sheet_colors: TTabSheet
-      Caption = 'Colors'
+    object sheet_colors: TSpTBXTabSheet
+      Left = 0
+      Top = 23
+      Width = 435
+      Height = 307
+      ImageIndex = -1
+      TabItem = 'tab_colors'
       object TntLabel2: TLabel
         Left = 16
         Top = 278
@@ -241,7 +281,7 @@ inherited CE_OptionsPage_Display_FileView: TCE_OptionsPage_Display_FileView
         ParentFont = False
         WordWrap = True
       end
-      object but_add: TButton
+      object but_add: TSpTBXButton
         Left = 16
         Top = 247
         Width = 81
@@ -250,7 +290,7 @@ inherited CE_OptionsPage_Display_FileView: TCE_OptionsPage_Display_FileView
         TabOrder = 0
         OnClick = but_addClick
       end
-      object but_delete: TButton
+      object but_delete: TSpTBXButton
         Left = 136
         Top = 247
         Width = 81
@@ -301,7 +341,8 @@ inherited CE_OptionsPage_Display_FileView: TCE_OptionsPage_Display_FileView
             Width = 197
           end>
       end
-      object check_ext_bold: TCheckBox
+      object check_ext_bold: TSpTBXCheckBox
+        AutoSize = False
         Left = 231
         Top = 52
         Width = 193
@@ -310,7 +351,8 @@ inherited CE_OptionsPage_Display_FileView: TCE_OptionsPage_Display_FileView
         TabOrder = 4
         OnClick = HandleExtColorChange
       end
-      object check_ext_italic: TCheckBox
+      object check_ext_italic: TSpTBXCheckBox
+        AutoSize = False
         Left = 231
         Top = 71
         Width = 193
@@ -319,7 +361,8 @@ inherited CE_OptionsPage_Display_FileView: TCE_OptionsPage_Display_FileView
         TabOrder = 5
         OnClick = HandleExtColorChange
       end
-      object check_ext_underline: TCheckBox
+      object check_ext_underline: TSpTBXCheckBox
+        AutoSize = False
         Left = 231
         Top = 90
         Width = 193
@@ -328,7 +371,8 @@ inherited CE_OptionsPage_Display_FileView: TCE_OptionsPage_Display_FileView
         TabOrder = 6
         OnClick = HandleExtColorChange
       end
-      object check_extension_colors: TCheckBox
+      object check_extension_colors: TSpTBXCheckBox
+        AutoSize = False
         Left = 16
         Top = 17
         Width = 408
@@ -337,7 +381,8 @@ inherited CE_OptionsPage_Display_FileView: TCE_OptionsPage_Display_FileView
         TabOrder = 7
         OnClick = HandleChange
       end
-      object check_ext_bg: TCheckBox
+      object check_ext_bg: TSpTBXCheckBox
+        AutoSize = False
         Left = 231
         Top = 150
         Width = 193
@@ -361,8 +406,13 @@ inherited CE_OptionsPage_Display_FileView: TCE_OptionsPage_Display_FileView
         OnSelect = HandleExtColorChange
       end
     end
-    object sheet_attrs: TTabSheet
-      Caption = 'Attributes'
+    object sheet_attrs: TSpTBXTabSheet
+      Left = 0
+      Top = 23
+      Width = 435
+      Height = 307
+      ImageIndex = -1
+      TabItem = 'tab_attrs'
       object label_attr_hint: TLabel
         Left = 16
         Top = 17

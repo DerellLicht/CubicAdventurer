@@ -31,7 +31,7 @@ uses
   // Virtual Trees
   VirtualTrees,
   // SpTBX
-  SpTBXControls,
+  SpTBXControls, SpTBXTabs, SpTBXItem, TB2Item,
   // System Units
   Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
   Dialogs, StdCtrls, ComCtrls, ExtCtrls;
@@ -49,43 +49,47 @@ type
   end;
 
   TCE_OptionsPage_Display_FileView = class(TCEOptionsCustomPage)
-    check_selectprev: TCheckBox;
-    check_autoselect: TCheckBox;
-    check_autosize_liststyle: TCheckBox;
-    check_sortfoldersfirst: TCheckBox;
-    check_infotips: TCheckBox;
-    check_singleclick: TCheckBox;
-    check_perfolder: TCheckBox;
-    TntPageControl1: TPageControl;
-    sheet_options: TTabSheet;
-    sheet_colors: TTabSheet;
+    check_selectprev: TSpTBXCheckBox;
+    check_autoselect: TSpTBXCheckBox;
+    check_autosize_liststyle: TSpTBXCheckBox;
+    check_sortfoldersfirst: TSpTBXCheckBox;
+    check_infotips: TSpTBXCheckBox;
+    check_singleclick: TSpTBXCheckBox;
+    check_perfolder: TSpTBXCheckBox;
+    TntPageControl1: TSpTBXTabControl;
+    tab_options: TSpTBXTabItem;
+    tab_display: TSpTBXTabItem;
+    tab_colors: TSpTBXTabItem;
+    tab_attrs: TSpTBXTabItem;
+    sheet_options: TSpTBXTabSheet;
+    sheet_colors: TSpTBXTabSheet;
     list_exts: TVirtualStringTree;
-    but_add: TButton;
-    but_delete: TButton;
-    check_ext_bold: TCheckBox;
-    check_ext_italic: TCheckBox;
-    check_ext_underline: TCheckBox;
+    but_add: TSpTBXButton;
+    but_delete: TSpTBXButton;
+    check_ext_bold: TSpTBXCheckBox;
+    check_ext_italic: TSpTBXCheckBox;
+    check_ext_underline: TSpTBXCheckBox;
     color_extension: TColorBox;
-    check_extension_colors: TCheckBox;
+    check_extension_colors: TSpTBXCheckBox;
     TntLabel2: TLabel;
-    sheet_display: TTabSheet;
+    sheet_display: TSpTBXTabSheet;
     TntLabel1: TLabel;
     combo_sizeformat: TComboBox;
     color_background: TColorBox;
     TntLabel3: TLabel;
     TntGroupBox1: TSpTBXGroupBox;
     TntLabel14: TLabel;
-    but_font: TButton;
+    but_font: TSpTBXButton;
     color_font: TColorBox;
     panel_font: TPanel;
     FontDlg: TFontDialog;
-    check_gridlines: TCheckBox;
-    check_fullrowselect: TCheckBox;
-    check_remember_thumbs: TCheckBox;
-    check_hiddenfiles: TCheckBox;
-    check_showext: TCheckBox;
-    check_use_skin_colors: TCheckBox;
-    sheet_attrs: TTabSheet;
+    check_gridlines: TSpTBXCheckBox;
+    check_fullrowselect: TSpTBXCheckBox;
+    check_remember_thumbs: TSpTBXCheckBox;
+    check_hiddenfiles: TSpTBXCheckBox;
+    check_showext: TSpTBXCheckBox;
+    check_use_skin_colors: TSpTBXCheckBox;
+    sheet_attrs: TSpTBXTabSheet;
     label_attr_hint: TLabel;
     label_folder_color: TLabel;
     color_folder: TColorBox;
@@ -100,7 +104,7 @@ type
     label_combined_bg: TLabel;
     color_attr_combined: TColorBox;
     label_attr_note: TLabel;
-    check_ext_bg: TCheckBox;
+    check_ext_bg: TSpTBXCheckBox;
     color_extension_bg: TColorBox;
     procedure HandleChange(Sender: TObject);
     procedure list_extsGetText(Sender: TBaseVirtualTree; Node: PVirtualNode;
@@ -121,7 +125,7 @@ type
     procedure color_fontSelect(Sender: TObject);
     procedure but_fontClick(Sender: TObject);
     procedure color_backgroundSelect(Sender: TObject);
-    procedure sheet_displayShow(Sender: TObject);
+    procedure TntPageControl1ActiveTabChange(Sender: TObject; TabIndex: Integer);
     procedure check_use_skin_colorsClick(Sender: TObject);
   private
     fUseSkinColors: Boolean;
@@ -157,6 +161,7 @@ constructor TCE_OptionsPage_Display_FileView.Create(AOwner: TComponent);
 begin
   inherited;
   LoadPageInfo;
+  fUseTheme:= True; // Claude: follow the skin's colors
   combo_sizeformat.Items.Add(_('Default'));
   combo_sizeformat.Items.Add(_('Explorer'));
   combo_sizeformat.Items.Add(_('Actual'));
@@ -409,10 +414,15 @@ end;
 
 {*------------------------------------------------------------------------------
   The Display tab was shown: the theme may have been changed on the Display page.
+  Claude: a skinned tab sheet has no OnShow, so the tab control tells us.
 -------------------------------------------------------------------------------}
-procedure TCE_OptionsPage_Display_FileView.sheet_displayShow(Sender: TObject);
+procedure TCE_OptionsPage_Display_FileView.TntPageControl1ActiveTabChange(
+  Sender: TObject; TabIndex: Integer);
 begin
-  UpdateSkinColorsControl;
+  if TntPageControl1.ActivePage = sheet_display then
+  begin
+    UpdateSkinColorsControl;
+  end;
 end;
 
 {-------------------------------------------------------------------------------
