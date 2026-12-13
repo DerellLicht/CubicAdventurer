@@ -8,6 +8,7 @@
 # and is git-ignored.
 #
 # Usage:  bash Components/tb2k/fetch.sh [DEST_DIR]
+# Windows PowerShell: fetch.ps1 (or fetch.cmd) does the same job.
 # Run it from anywhere; it locates the repo relative to its own path.
 # Idempotent: does nothing if the patched tree is already present.
 

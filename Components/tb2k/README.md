@@ -2,20 +2,32 @@
 
 This folder carries the **recipe** for Toolbar2000 (TB2K), not its source.
 TB2K is licensed **GPL or commercial**, so its source cannot be committed to
-this MPL project. Instead `fetch.sh` downloads the pinned upstream archive,
-verifies it, and applies the SpTBXLib patch locally; the result (`source/`,
+this MPL project. Instead `fetch.sh` (Git Bash) or `fetch.ps1` (PowerShell)
+downloads the pinned upstream archive, verifies it, and applies the SpTBXLib
+patch locally; the result (`source/`,
 `packages/`, the licences and the zip) is git-ignored.
 
 ## Run
+
+Git Bash:
 
 ```
 bash Components/tb2k/fetch.sh
 ```
 
-Git Bash is enough (`curl`, `sha256sum`, `patch` are built in; the zip is
-extracted with Windows' own `tar.exe`, falling back to `unzip`, `bsdtar` or
-Python's `zipfile` only if needed). Run it after a fresh clone and before
-building the `tb2k_d12` / `tb2kdsgn_d12` packages.
+Windows PowerShell (or cmd):
+
+```
+powershell -ExecutionPolicy Bypass -File Components\tb2k\fetch.ps1
+Components\tb2k\fetch.cmd
+```
+
+The Bash version needs Git Bash (`curl`, `sha256sum`, `patch` are built in;
+the zip is extracted with Windows' own `tar.exe`, falling back to `unzip`,
+`bsdtar` or Python's `zipfile` only if needed). The PowerShell version needs
+Windows PowerShell 5.1+ and Git (for `git apply`); it uses the built-in
+archive and hash cmdlets. Run either after a fresh clone and before building
+the `tb2k_d12` / `tb2kdsgn_d12` packages.
 
 ## What it does
 
@@ -28,9 +40,10 @@ building the `tb2k_d12` / `tb2kdsgn_d12` packages.
    copies the licences.
 4. Applies the SpTBXLib TB2K patch,
    `Components/sptbxlib/patch/tb2kdiff.txt` (MPL, the delta SpTBXLib requires),
-   into `source/`.
+   into `source/` (with `patch` in Bash, `git apply` in PowerShell).
 
-It is idempotent: if `source/TB2Acc.pas` already carries the patch, it stops.
+Both scripts are idempotent: if `source/TB2Acc.pas` already carries the patch,
+they stop.
 
 ## Legal
 

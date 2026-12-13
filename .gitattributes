@@ -2,6 +2,10 @@
 # turn fetch.sh into CRLF and bash would fail on it.
 *.sh text eol=lf
 
+# Windows-native scripts should be checked out with CRLF.
+*.ps1 text eol=crlf
+*.cmd text eol=crlf
+
 # The SpTBXLib TB2K patch is applied verbatim (CRLF on disk, matching the CRLF
 # source tree it patches). Do not let Git re-normalise it.
 Components/sptbxlib/patch/tb2kdiff.txt -text

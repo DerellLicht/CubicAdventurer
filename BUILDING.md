@@ -6,7 +6,8 @@ This guide takes you from a fresh clone to a running program, then covers the de
 
 - **Windows 10 or 11.**
 - **Delphi 13 Florence** (IDE 37.0). The Community Edition is enough; a trial or paid edition also works and can additionally build from the command line.
-- **Git for Windows**, which also provides the Bash shell used by `fetch.sh`.
+- **Git for Windows**, which provides the Bash shell and `git apply` used by the
+  TB2K fetch scripts (Windows PowerShell is built in if you prefer that route).
 - Nothing else for a normal build. Python 3 is needed only for packaging and a few maintenance scripts.
 
 Everything builds for **Win32** only. There are plans to add **Win64**.
@@ -20,13 +21,21 @@ cd CubicAdventurer
 
 ## Step 2 - Fetch Toolbar2000
 
-Most libraries are bundled in the repository, so the executable gets them through the project's own search path. The one exception is **Toolbar2000**: its licence is GPL-or-commercial, so this repository carries the recipe rather than the code. Fetch it once, after cloning:
+Most libraries are bundled in the repository, so the executable gets them through the project's own search path. The one exception is **Toolbar2000**: its licence is GPL-or-commercial, so this repository carries the recipe rather than the code. Fetch it once, after cloning.
+
+Git Bash:
 
 ```bash
 bash Components/tb2k/fetch.sh
 ```
 
-The script downloads the pinned official zip archive, verifies its SHA-256, applies the SpTBXLib patch, lays out `Components\tb2k\source` and `packages`, and deletes the archive on success. It is idempotent: running it again does nothing. Windows' built-in `tar.exe` is used, so no Python or `unzip` is required. See `Components\tb2k\README.md` for the details.
+Windows PowerShell (or `Components\tb2k\fetch.cmd`):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File Components\tb2k\fetch.ps1
+```
+
+Either script downloads the pinned official zip archive, verifies its SHA-256, applies the SpTBXLib patch, lays out `Components\tb2k\source` and `packages`, and deletes the archive on success. They are idempotent: running again does nothing. The Bash version uses Windows' built-in `tar.exe` (no Python or `unzip` needed); the PowerShell version uses built-in PowerShell 5.1 cmdlets and `git apply`. See `Components\tb2k\README.md` for the details.
 
 ## Step 3 - Build the components
 
