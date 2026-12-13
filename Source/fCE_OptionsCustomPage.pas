@@ -75,8 +75,8 @@ uses
   fCE_OptionsDialog, SpTBXSkins, SpTBXControls, SpTBXTabs, StdCtrls;
 
 {-------------------------------------------------------------------------------
-  Claude: the background for a themed dialog area: the skin's Panel fill, or the
-  TabBackground fill for skins that have no Panel fill. Windows button face when
+  Claude: the background for a themed dialog area: the skin's TabBackground fill
+  (what the File View tab pages show), or the Panel fill for skins without one. Windows button face when
   no skin file is in use. A gradient gives its first color.
 -------------------------------------------------------------------------------}
 function SkinBackColor(AControl: TControl): TColor;
@@ -84,10 +84,10 @@ begin
   Result:= clNone;
   if SkinManager.GetSkinType(AControl) = sknSkin then
   begin
-    Result:= CurrentSkin.Options(skncPanel, sknsNormal).Body.Color1;
+    Result:= CurrentSkin.Options(skncTabBackground, sknsNormal).Body.Color1;
     if Result = clNone then
     begin
-      Result:= CurrentSkin.Options(skncTabBackground, sknsNormal).Body.Color1;
+      Result:= CurrentSkin.Options(skncPanel, sknsNormal).Body.Color1;
     end;
   end;
   if Result = clNone then
