@@ -88,7 +88,7 @@
         <DCCReference Include="CE_SpTBXItems.pas"/>
         <DCCReference Include="CE_ToolbarEditorItems.pas"/>
         <DCCReference Include="CE_ToolbarReg.pas"/>
-        <DCCReference Include="..\Components\CEAction\CE_TBActions.pas"/>
+        <DCCReference Include="CE_TBActions.pas"/>
         <DCCReference Include="CE_ActionsReg.pas"/>
         <BuildConfiguration Include="Base">
             <Key>Base</Key>
