@@ -177,7 +177,7 @@ inherited CE_OptionsPage_Display_FileView: TCE_OptionsPage_Display_FileView
         Top = 264
         Width = 400
         Height = 17
-        Caption = 'Use colors from theme'
+        Caption = 'Use text colors from theme'
         ParentShowHint = False
         ShowHint = True
         TabOrder = 12

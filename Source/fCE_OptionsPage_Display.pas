@@ -36,12 +36,14 @@ type
   TCEOptionsPage_Display = class(TCEOptionsCustomPage)
     TntLabel1: TLabel;
     combo_theme: TComboBox;
+    check_theme_text_colors: TSpTBXCheckBox;
     check_path_in_title: TSpTBXCheckBox;
     TntButton1: TSpTBXButton;
     image_preview: TImage;
     procedure combo_themeChange(Sender: TObject);
   private
     procedure UpdateThemePreview;
+    procedure UpdateThemeColorsMark;
     procedure CreateMissingPreviews;
     { Private declarations }
   public
@@ -102,7 +104,8 @@ procedure TCEOptionsPage_Display.combo_themeChange(Sender: TObject);
 begin
   HandleChange(Sender);
   UpdateThemePreview;
-  // Claude: CA-123: File View > Display > "Use colors from theme" follows the choice
+  UpdateThemeColorsMark;
+  // Claude: CA-123: File View > Display > "Use text colors from theme" follows the choice
   CE_PendingSkinName:= combo_theme.Text;
 end;
 
@@ -158,6 +161,18 @@ begin
     files.Free;
     names.Free;
   end;
+end;
+
+{-------------------------------------------------------------------------------
+  Claude: check the (disabled) mark if the theme selected in the combo box has the
+  file list colors, so File View > "Use text colors from theme" can use them.
+-------------------------------------------------------------------------------}
+procedure TCEOptionsPage_Display.UpdateThemeColorsMark;
+var
+  back, text: TColor;
+begin
+  check_theme_text_colors.Checked:= CE_ReadSkinWindowColors(
+      MainForm.GetSkinFileName(combo_theme.Text), back, text);
 end;
 
 {-------------------------------------------------------------------------------
@@ -261,6 +276,7 @@ begin
   combo_theme.ItemIndex:= combo_theme.Items.IndexOf(ws);
   CreateMissingPreviews;
   UpdateThemePreview;
+  UpdateThemeColorsMark;
   check_path_in_title.Checked:= MainForm.Settings.PathInTitle;
   CE_PendingSkinName:= '';
 end;

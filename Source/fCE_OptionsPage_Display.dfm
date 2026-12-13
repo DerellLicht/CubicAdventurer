@@ -17,10 +17,23 @@ inherited CEOptionsPage_Display: TCEOptionsPage_Display
     TabOrder = 0
     OnChange = combo_themeChange
   end
+  object check_theme_text_colors: TSpTBXCheckBox
+    AutoSize = False
+    Left = 16
+    Top = 62
+    Width = 158
+    Height = 17
+    Hint = 'Shows whether this theme has colors for the file list'
+    Caption = 'Theme defines text colors'
+    Enabled = False
+    ParentShowHint = False
+    ShowHint = True
+    TabOrder = 3
+  end
   object check_path_in_title: TSpTBXCheckBox
     AutoSize = False
     Left = 16
-    Top = 71
+    Top = 95
     Width = 153
     Height = 17
     Caption = 'Show Path in Title bar'
