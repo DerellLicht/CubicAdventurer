@@ -22,6 +22,14 @@ git, the commit messages, `CHANGELOG.md` and the saved chats of this project. No
   CA-060 on is unique.
 - CA-016 once held four unrelated items. It was split on 2026-10-27 (see that day).
 
+## 2026-12-14
+
+### CA-144 [feature] Script to copy control colors from one skin to another
+Opened 2026-12-12, closed 2026-12-14 (1.13). Done; Derell: "this gives me everything that I want".
+`copy_skin_elements.py` follows a config file (source, destination and output skins, then the entries):
+whole groups, single lines, `From -> To`, `*` for every state, and `bevel` for button borders. A changed
+button fill gets a matching hover color. Like the other skin tools, it is kept outside the repo.
+
 ## 2026-12-12
 
 ### CA-143 [bug] Many skins show nothing when the mouse is over a button

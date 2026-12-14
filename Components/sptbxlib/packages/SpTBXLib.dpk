@@ -1,0 +1,52 @@
+package SpTBXLib;
+
+{$R *.res}
+{$ALIGN 8}
+{$ASSERTIONS ON}
+{$BOOLEVAL OFF}
+{$DEBUGINFO ON}
+{$EXTENDEDSYNTAX ON}
+{$IMPORTEDDATA ON}
+{$IOCHECKS ON}
+{$LOCALSYMBOLS ON}
+{$LONGSTRINGS ON}
+{$OPENSTRINGS ON}
+{$OPTIMIZATION ON}
+{$OVERFLOWCHECKS OFF}
+{$RANGECHECKS OFF}
+{$REFERENCEINFO ON}
+{$SAFEDIVIDE OFF}
+{$STACKFRAMES OFF}
+{$TYPEDADDRESS OFF}
+{$VARSTRINGCHECKS ON}
+{$WRITEABLECONST OFF}
+{$MINENUMSIZE 1}
+{$IMAGEBASE $4FC00000}
+{$DESCRIPTION 'Toolbar2000 -- SpTBXLib'}
+{$RUNONLY}
+{$IMPLICITBUILD ON}
+
+requires
+  vcl,
+  tb2k_d12,
+  rtl,
+  vclx,
+  vclwinx;
+
+contains
+  SpTBXItem in '..\source\SpTBXItem.pas',
+  SpTBXControls in '..\source\SpTBXControls.pas',
+  SpTBXTabs in '..\source\SpTBXTabs.pas',
+  SpTBXDkPanels in '..\source\SpTBXDkPanels.pas',
+  SpTBXEditors in '..\source\SpTBXEditors.pas',
+  SpTBXExtEditors in '..\source\SpTBXExtEditors.pas',
+  SpTBXColorPickerForm in '..\source\SpTBXColorPickerForm.pas',
+  SpTBXMDIMRU in '..\source\SpTBXMDIMRU.pas',
+  SpTBXFormPopupMenu in '..\source\SpTBXFormPopupMenu.pas',
+  SpTBXCustomizer in '..\source\SpTBXCustomizer.pas',
+  SpTBXCustomizerForm in '..\source\SpTBXCustomizerForm.pas',
+  SpTBXPageScroller in '..\source\SpTBXPageScroller.pas',
+  SpTBXSkins in '..\source\SpTBXSkins.pas',
+  SpTBXDefaultSkins in '..\source\SpTBXDefaultSkins.pas';
+
+end.

@@ -29,8 +29,8 @@ package CE_Design;
 {$DESIGNONLY}
 {$IMPLICITBUILD ON}
 
-// CubicAdventurer design-time package. Replaces the old Source\CEToolbar.dpk
-// and Components\CEAction\CE_Actions.dpk, which required obsolete BDS 2006
+// CubicAdventurer design-time package. Replaces the old CEToolbar and
+// CE_Actions packages, which required obsolete BDS 2006
 // package names (tb2k_d10, tb2kdsgn_d10, SpTBXLib_d10, TntUnicodeVcl).
 //
 // It exists only so the IDE can load the forms (dCE_Actions.dfm, Main.dfm, ...)
@@ -58,7 +58,7 @@ contains
   CE_SpTBXItems in 'CE_SpTBXItems.pas',
   CE_ToolbarEditorItems in 'CE_ToolbarEditorItems.pas',
   CE_ToolbarReg in 'CE_ToolbarReg.pas',
-  CE_TBActions in '..\Components\CEAction\CE_TBActions.pas',
+  CE_TBActions in 'CE_TBActions.pas',
   CE_ActionsReg in 'CE_ActionsReg.pas';
 
 end.

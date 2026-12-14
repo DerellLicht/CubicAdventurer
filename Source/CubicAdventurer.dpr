@@ -111,7 +111,7 @@ uses
   fCE_SessionManager in 'fCE_SessionManager.pas' {CESessionManager},
   fCE_SearchPage in 'fCE_SearchPage.pas' {CESearchPage: TFrame},
   CE_InfoBar in 'CE_InfoBar.pas',
-  FindFileW in 'Components\FindFile\FindFileW.pas',
+  FindFileW in '..\Components\findfile\FindFileW.pas',
   CE_ElevatedActions in 'CE_ElevatedActions.pas',
   CE_FileUtils in 'CE_FileUtils.pas',
   CE_FontFallback in 'CE_FontFallback.pas',
