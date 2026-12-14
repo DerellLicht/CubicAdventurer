@@ -35,7 +35,7 @@ Run from the repository root. Most are run for you by `make`.
 | `version_tool.py` | `sync` puts the CHANGELOG version into the Delphi project; `check-dproj` and `check-exe` verify it |
 | `release_notes.py VERSION` | Print one version's CHANGELOG section, for GitHub release notes |
 | `keyboard_doc.py` | Write `Documents/Keyboard.md` from the program's shortcuts (`--check`: is it current?) |
-| `sync_locale.py SRC DEST` | Make DEST an exact copy of SRC. **Deletes files that are only in DEST** |
+| `sync_portable.py portable` | Copy changed Skins, Locale and Documents into portable/. **Deletes files that are only in portable/Skins or portable/Locale** |
 | `stop_app.py NAME` | Force-close NAME.exe if it is running |
 | `make_default_res.py` | **By hand:** rebuild the built-in default layout and settings after editing `Source/Defaults` (`--check`) |
 

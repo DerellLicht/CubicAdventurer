@@ -11,8 +11,7 @@
 #   make install        install silently with the setup that "make installer" built (builds nothing)
 #   make dist           installer, zipped for upload
 #   make portable       portable edition (no installer), zipped for upload; see Build_instructions.md
-#   make sync-locale    make portable/Locale match Locale (make portable does it)
-#   make check-portable check that the committed portable/ folder matches Skins, Locale and Documents
+#   make sync-portable  copy changed Skins, Locale and Documents into portable/ (make portable does it)
 #   make skins-zip      zip the optional themes in Skins_3dc (release and update upload it)
 #   make keyboard       rewrite Documents/Keyboard.md (and its portable copy) from the source files
 #   make release        first release of this version: tag, push, create the GitHub release
@@ -50,7 +49,7 @@ MAP_FILE  = $(APP).map
 MAP_DIR   = map_files
 MAP_COPY  = $(MAP_DIR)/$(APP)V$(VERSION).map
 
-.PHONY: skins-zip keyboard check-keyboard all version sync-version check check-exe installer install install_raw do_inst dist portable sync-locale check-portable stop save-map release update retag re-release check-clean sha256 clean help
+.PHONY: skins-zip keyboard check-keyboard all version sync-version check check-exe installer install install_raw do_inst dist portable sync-portable stop save-map release update retag re-release check-clean sha256 clean help
 
 all: help
 
@@ -63,8 +62,7 @@ help:
 	@echo "make install_raw    install the built setup interactively"
 	@echo "make dist           the installer, zipped for upload"
 	@echo "make portable       the portable edition ($(PORTABLE_ZIP)), zipped for upload"
-	@echo "make sync-locale    make portable/Locale match Locale (make portable does it)"
-	@echo "make check-portable check portable/ matches Skins, Locale and Documents (make portable does it)"
+	@echo "make sync-portable  copy changed Skins, Locale and Documents into portable/ (make portable does it)"
 	@echo "make release        first release of $(TAG): tag, push, GitHub release"
 	@echo "make save-map       copy $(MAP_FILE) to $(MAP_COPY) (make release and update do it)"
 	@echo "make update         refresh the notes and zip of an existing release"
@@ -145,36 +143,21 @@ skins-zip:
 # clean installed program folder without the files that change with every version (and
 # without 7z.dll, which is large), and with a settings.path that holds just ".\".  The exe,
 # 7z.dll, README and CHANGELOG are copied in here, and .gitignore keeps them out of git.
-# Claude: sync-locale first brings portable/Locale up to date; then check-portable makes
-# sure the other committed copies have not fallen behind the repo.
+# Claude: sync-portable first brings the committed copies in portable/ up to date.
 # Settings files that a
 # test run inside portable/ may have written are left out of the zip.  The zip is left in
 # portable/ too; each run first deletes the zip files already there (and never packs them).
 # Independent of "dist": it reads nothing from installer/output and writes nothing there.
-portable: check sync-locale check-portable
+portable: check sync-portable
 	cp $(EXE) 7z.dll README.md CHANGELOG.md $(PORTABLE_DIR)/
 	rm -f $(PORTABLE_DIR)/*.zip
 	cd $(PORTABLE_DIR) && zip -r $(notdir $(PORTABLE_ZIP)) . -x 'unins*' settings.xml layout.xml sessions.xml bookmarks.xml perfolder.dat '*.zip'
 
-# Claude: makes portable/Locale an exact copy of Locale; files only in portable/Locale are
-# deleted.  The changes still have to be committed.
-sync-locale:
-	@$(PYTHON) tools/sync_locale.py Locale $(PORTABLE_DIR)/Locale
-
-# portable/ holds copies of repo files, so it can fall behind.  Skins and Locale are shipped whole,
-# so they are compared as folders.  The installer ships only some of Documents, so each file in
-# portable/Documents is compared with its twin in Documents; the README's image must be there.
-# Prints every difference, then fails.  Nothing is changed.
-check-portable:
-	@test -d $(PORTABLE_DIR) || { echo "$(PORTABLE_DIR)/ not found -- see 'Building the portable edition' in Build_instructions.md."; exit 1; }
-	@ok=1; \
-	diff -rq Skins $(PORTABLE_DIR)/Skins || { ok=0; echo "  fix: copy the changed files from Skins to $(PORTABLE_DIR)/Skins (delete any that are only in $(PORTABLE_DIR)/Skins)"; }; \
-	diff -rq Locale $(PORTABLE_DIR)/Locale || { ok=0; echo "  fix: run 'make sync-locale'"; }; \
-	for f in $(PORTABLE_DIR)/Documents/*; do \
-		cmp -s "$$f" "Documents/$$(basename "$$f")" || { echo "$$f differs from Documents/$$(basename "$$f")"; echo "  fix: copy Documents/$$(basename "$$f") to $(PORTABLE_DIR)/Documents"; ok=0; }; \
-	done; \
-	test -f $(PORTABLE_DIR)/Documents/CA.display.example.jpg || { echo "$(PORTABLE_DIR)/Documents/CA.display.example.jpg is missing (README.md shows it)"; echo "  fix: copy it from Documents"; ok=0; }; \
-	test $$ok = 1 || { echo "$(PORTABLE_DIR)/ is out of step with the repo.  Do each 'fix' above, commit the changes, then run this again."; exit 1; }
+# Claude: portable/ holds copies of repo files.  This copies over whatever has changed and lists
+# each file; files that are only in portable/Skins or portable/Locale are deleted.  The changes
+# still have to be committed.
+sync-portable:
+	@$(PYTHON) tools/sync_portable.py $(PORTABLE_DIR)
 
 sha256:
 	certutil -hashfile $(subst /,\,$(SETUP_ZIP)) SHA256
@@ -197,12 +180,12 @@ save-map:
 		echo Saved $(MAP_COPY); \
 	fi
 
-# Claude: release and update run check-portable first, before sync-locale can change anything,
-# so they never go ahead while the committed portable/ folder is out of date.
+# Claude: release and update run sync-portable before check-clean, so if it had to copy
+# anything they stop there; commit the copies and run again.
 # First release of a version: tag HEAD, push the tag, create the GitHub release with the notes
 # from CHANGELOG.md and the zipped installer.  Fails at "git tag" if the tag already exists;
 # use "make update" for that.  Needs the gh CLI, signed in.
-release: check-portable check-clean dist portable skins-zip save-map stop
+release: sync-portable check-clean dist portable skins-zip save-map stop
 	@echo Preparing GitHub release $(TAG)...
 	$(PYTHON) tools/release_notes.py $(VERSION) > temp_notes.md
 	git tag $(TAG)
@@ -213,7 +196,7 @@ release: check-portable check-clean dist portable skins-zip save-map stop
 
 # Refreshes an existing release: replaces the notes and (with --clobber) the uploaded zip; creates
 # the release if it does not exist yet.  Does not move the tag; see "retag".
-update: check-portable check-clean dist portable skins-zip save-map stop
+update: sync-portable check-clean dist portable skins-zip save-map stop
 	@echo Updating release $(TAG)...
 	$(PYTHON) tools/release_notes.py $(VERSION) > temp_notes.md
 	@if gh release view $(TAG) -R $(GH_REPO) >/dev/null 2>&1; then \
