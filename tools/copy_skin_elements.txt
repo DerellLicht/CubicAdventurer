@@ -1,0 +1,37 @@
+; comment: this is a config file for specifying how to copy 
+; color elements from one skin file to another.
+; the .skn extension is not required for these fields
+input_src=mist
+input_dest=desert
+output=desert_mist
+; elements to copy
+; elements bound in [square_brackets] specify an entire group...
+; example:
+; [Button]
+; 
+; elements without square brackets, specify individual fields:
+; example:
+; Button.Normal.TextColor
+; Button.Normal.Body
+; the selected (light green) tab, with and without the mouse over it
+TabToolbar.Normal.Body
+Tab.Checked.Body
+Tab.Checked.Borders
+Tab.CheckedAndHotTrack.Body
+Tab.CheckedAndHotTrack.Borders
+
+; other forms:
+;   From.State.Field -> To.State.Field     (left side: source skin)
+;   "*" in place of the state means every state
+;   bevel Button    (3D borders from each state's fill color)
+
+; buttons in the selected-tab color
+Tab.Checked.Body -> Button.*.Body
+bevel Button
+
+; optional: a disabled button caption that shows up better on that green
+; Button.Disabled.TextColor
+; optional: give unselected tabs their own fill
+; Tab.Checked.Body -> Tab.Normal.Body
+MenuBarItem.Normal.TextColor -> TabToolbar.Normal.TextColor
+
