@@ -67,3 +67,6 @@ internal/
 portable/Locale/English (dialect)/
 
 /AUDIT.md
+build/CubicAdventurerBuild.groupproj.local
+run_delphi.cmd
+test_build.md
