@@ -1,5 +1,5 @@
 [Skin]
-Name=desert_mist
+Name=Forest
 ColorBtnFace=$0093AEBD
 FloatingWindowBorderSize=4
 OfficeIcons=0
@@ -334,5 +334,5 @@ Pushed.Borders=0, $00808000, $00808000, clNone, clNone
 Pushed.TextColor=clNone
 
 [CubicAdventurer]
-WindowColor=$0080A7B3
-WindowTextColor=$00000000
+WindowColor=$00002F00
+WindowTextColor=$007A96E9
