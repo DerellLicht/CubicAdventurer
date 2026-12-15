@@ -6,13 +6,18 @@
 *.ps1 text eol=crlf
 *.cmd text eol=crlf
 
+# Delphi source and project files: LF in Git, CRLF on checkout.
+*.pas        text eol=crlf
+*.dpr        text eol=crlf
+*.dpk        text eol=crlf
+*.inc        text eol=crlf
+*.INC        text eol=crlf
+*.dfm        text eol=crlf
+*.dproj      text eol=crlf
+*.groupproj  text eol=crlf
+*.rc         text eol=crlf
+*.iss        text eol=crlf
+
 # The SpTBXLib TB2K patch is applied verbatim (CRLF on disk, matching the CRLF
 # source tree it patches). Do not let Git re-normalise it.
 Components/sptbxlib/patch/tb2kdiff.txt -text
-
-# Delphi package sources: the IDE mangles them in memory when they have LF endings.
-*.dpk text eol=crlf
-
-# RAD Studio warns about LF line endings in a project's main source.
-tools/SkinPreview/*.dpr text eol=crlf
-tools/SkinPreview/*.pas text eol=crlf
