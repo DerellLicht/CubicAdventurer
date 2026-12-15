@@ -201,7 +201,7 @@ def main():
     if "--check" in sys.argv[1:]:
         old = ""
         if os.path.exists(OUTPUT):
-            with open(OUTPUT, encoding="utf-8", newline="") as f:
+            with open(OUTPUT, encoding="utf-8") as f:
                 old = f.read()
         if old != text:
             print(OUTPUT + " is out of date: run \"make keyboard\" and commit it", file=sys.stderr)
