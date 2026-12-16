@@ -2,6 +2,7 @@
 
 ## [1.14] - 2026-12-12
 - Apply theme colors to controls in Options dialog pages
+- merged the new integrated libraries and BUILDING.md
 
 ## [1.13] - 2026-12-10
 - merged PR15 - Update default font
