@@ -61,6 +61,8 @@ build_portable.out
 /layout.xml
 /sessions.xml
 /bookmarks.xml
+perfolder.dat
+sessiongroup.xml
 installer/output/
 temp_notes.md
 internal/
