@@ -12,3 +12,7 @@ Components/sptbxlib/patch/tb2kdiff.txt -text
 
 # Delphi package sources: the IDE mangles them in memory when they have LF endings.
 *.dpk text eol=crlf
+
+# RAD Studio warns about LF line endings in a project's main source.
+tools/SkinPreview/*.dpr text eol=crlf
+tools/SkinPreview/*.pas text eol=crlf

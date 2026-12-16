@@ -33,9 +33,11 @@
   file is what the picture is named after. The Default skin is left out: it
   follows the Windows theme, so its look differs from machine to machine.
 
-  Build:  File > Open this .dpr in the Delphi IDE (the IDE makes the .dproj; the
-          SpTBXLib and Toolbar2000 packages that CubicAdventurer needs are all
-          this project needs), then Project > Build.
+  Build:  Claude: open SkinPreview.dproj in the Delphi IDE, then Project > Build.
+          It takes SpTBXLib and Toolbar2000 from the repository's Components
+          folder (the project's own search path), so nothing goes in the IDE
+          Library path. Toolbar2000 must have been fetched once: BUILDING.md,
+          step 2.
   Run:    Run > Parameters: the full path of the repository's Skins folder, e.g.
           C:\repos\CubicAdventurer\Skins   (optionally followed by  /force ),
           or no parameter for the folder SkinPreview.exe is in (see above)
