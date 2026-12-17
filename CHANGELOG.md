@@ -1,8 +1,9 @@
 # CubicAdventurer Changelog
 
-## [1.14] - 2026-12-12
+## [1.14] - 2026-12-17
 - Apply theme colors to controls in Options dialog pages
 - merged the new integrated libraries and BUILDING.md
+- Folders tree: folders with no subfolders no longer show a + box
 
 ## [1.13] - 2026-12-10
 - merged PR15 - Update default font
