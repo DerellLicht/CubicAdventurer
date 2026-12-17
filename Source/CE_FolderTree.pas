@@ -53,6 +53,7 @@ type
     fFixedLineHeight: Boolean;
     fSelectionTimer: TTimer;
     fViewFont: TFont;
+    function FolderMayHaveChildren(const APath: string): Boolean;
     procedure SetBrowseZipFolders(const Value: Boolean);
     procedure SetHiddenFiles(const Value: Boolean);
     procedure WMKeyDown(var Message: TWMKeyDown); message WM_KEYDOWN;
@@ -68,6 +69,8 @@ type
         override;
     procedure DoEnumFolder(const Namespace: TNamespace; var AllowAsChild: Boolean);
         override;
+    procedure DoInitNode(AParent, ANode: PVirtualNode; var AInitStates:
+        TVirtualNodeInitStates); override;
     function DoKeyAction(var CharCode: Word; var Shift: TShiftState): Boolean;
         override;
     procedure DoPaintText(Node: PVirtualNode; const Canvas: TCanvas; Column:
@@ -501,6 +504,77 @@ begin
   AllowAsChild:= Namespace.Folder
   else
   AllowAsChild:= Namespace.Folder and (StrIComp(PWideChar(Namespace.Extension), '.zip') <> 0);
+end;
+
+// Claude: Decides whether a folder gets a "+" box when it is first drawn.
+// Claude: With "Show zip files as folders" on, the library counts ANY item in
+// Claude: a folder (files too) as a child, so a folder holding only plain files
+// Claude: showed a "+" that did nothing when clicked. Here we take the "+" away
+// Claude: for ordinary file system folders that have nothing the tree would
+// Claude: list. Folders on removable or network drives are left alone (a scan
+// Claude: could be slow). The same flag set that the library uses is kept for
+// Claude: everything else, so the "+" is never removed from a folder that
+// Claude: could have children.
+procedure TCEFolderTree.DoInitNode(AParent, ANode: PVirtualNode; var AInitStates:
+    TVirtualNodeInitStates);
+var
+  ns: TNamespace;
+  path: string;
+begin
+  inherited;
+
+  if fBrowseZipFolders and (ivsHasChildren in AInitStates) and ValidateNamespace(ANode, ns) then
+  begin
+    if ns.FileSystem and ns.Folder and (not ns.Removable) and (not ns.Link) then
+    begin
+      path:= ns.NameForParsing;
+      if (Length(path) >= 3) and (Copy(path, 1, 2) <> '\\') then
+      begin
+        if not FolderMayHaveChildren(path) then
+        begin
+          Exclude(AInitStates, ivsHasChildren);
+        end;
+      end;
+    end;
+  end;
+end;
+
+// Claude: True if APath holds anything the folder tree could list as a child:
+// Claude: a subfolder, or (zip browsing) a .zip/.cab/.lnk, which the shell
+// Claude: treats as folders. Hidden items are ignored unless HiddenFiles is on.
+// Claude: If the folder cannot be read (access denied, etc.) the answer is
+// Claude: true, so the "+" stays and nothing is hidden by mistake.
+function TCEFolderTree.FolderMayHaveChildren(const APath: string): Boolean;
+var
+  rec: TSearchRec;
+  ext: string;
+begin
+  Result:= false;
+  if FindFirst(IncludeTrailingPathDelimiter(APath) + '*', faAnyFile, rec) <> 0 then
+  begin
+    Result:= true;
+    Exit;
+  end;
+
+  repeat
+    if (rec.Name <> '.') and (rec.Name <> '..') then
+    begin
+      if ((rec.Attr and faHidden) <> 0) and (not fHiddenFiles) then
+      begin
+        // hidden items are not listed, so they do not count
+      end
+      else if (rec.Attr and faDirectory) <> 0 then
+      begin
+        Result:= true;
+      end
+      else
+      begin
+        ext:= LowerCase(ExtractFileExt(rec.Name));
+        Result:= (ext = '.zip') or (ext = '.cab') or (ext = '.lnk');
+      end;
+    end;
+  until Result or (FindNext(rec) <> 0);
+  FindClose(rec);
 end;
 
 {*------------------------------------------------------------------------------
