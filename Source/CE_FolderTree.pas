@@ -559,7 +559,7 @@ begin
   repeat
     if (rec.Name <> '.') and (rec.Name <> '..') then
     begin
-      if ((rec.Attr and faHidden) <> 0) and (not fHiddenFiles) then
+      if ((rec.Attr and FILE_ATTRIBUTE_HIDDEN) <> 0) and (not fHiddenFiles) then
       begin
         // hidden items are not listed, so they do not count
       end
