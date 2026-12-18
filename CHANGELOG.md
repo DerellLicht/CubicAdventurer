@@ -1,5 +1,8 @@
 # CubicAdventurer Changelog
 
+## [1.16] - 2026-12-18
+- roll to new version
+
 ## [1.15] - 2026-12-18
 - Fixed: +/- signs in Folder tree lines, now gets consistent color
 - update skins with complete fill colors
