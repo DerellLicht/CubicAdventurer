@@ -2,6 +2,7 @@
 
 ## [1.15] - 2026-12-18
 - Fixed: +/- signs in Folder tree lines, now gets consistent color
+- update skins with complete fill colors
 
 ## [1.14] - 2026-12-17
 - Apply theme colors to controls in Options dialog pages
