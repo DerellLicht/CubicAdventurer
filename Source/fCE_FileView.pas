@@ -1613,7 +1613,7 @@ begin
       // CA-053: also covers startup, when the first view applies the settings
       if assigned(CEFolderPanel) and assigned(CEFolderPanel.FolderTree) then
       begin
-        CEFolderPanel.FolderTree.ApplyViewBackground(EffectiveBackgroundColor);
+        CEFolderPanel.FolderTree.ApplyViewBackground(EffectiveBackgroundColor, EffectiveFontColor);
         // CA-059, CA-065: same for the font (face, character set and size; the size unless
         // FolderPanel FontSize in settings.xml overrides it)
         CEFolderPanel.FolderTree.ApplyViewFont(fFont);
@@ -1927,7 +1927,7 @@ begin
   end;
   CEFolderPanel.FolderTree.HiddenFiles:= fHiddenFiles;
   // CA-053, CA-059, CA-065: the Folders tree follows the file view background color and font
-  CEFolderPanel.FolderTree.ApplyViewBackground(EffectiveBackgroundColor);
+  CEFolderPanel.FolderTree.ApplyViewBackground(EffectiveBackgroundColor, EffectiveFontColor);
   CEFolderPanel.FolderTree.ApplyViewFont(fFont);
 end;
 

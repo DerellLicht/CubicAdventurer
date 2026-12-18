@@ -53,6 +53,7 @@ type
     fFixedLineHeight: Boolean;
     fSelectionTimer: TTimer;
     fViewFont: TFont;
+    fSignColor: TColor;
     function FolderMayHaveChildren(const APath: string): Boolean;
     procedure SetBrowseZipFolders(const Value: Boolean);
     procedure SetHiddenFiles(const Value: Boolean);
@@ -88,7 +89,7 @@ type
   public
     constructor Create(AOwner: TComponent); override;
     destructor Destroy; override;
-    procedure ApplyViewBackground(AColor: TColor);
+    procedure ApplyViewBackground(AColor: TColor; ATextColor: TColor);
     procedure ApplySelectionColor(AColor: TColor);
     procedure ApplyRowHeight(AHeight: Integer);
     procedure ApplyViewFont(AFont: TFont);
@@ -138,6 +139,7 @@ constructor TCEFolderTree.Create(AOwner: TComponent);
 begin
   inherited;
   // the library defaults, put back when the selection color is turned off
+  fSignColor:= clWindowText;
   fSysFocusedSelColor:= Self.Colors.FocusedSelectionColor;
   fSysFocusedSelBorderColor:= Self.Colors.FocusedSelectionBorderColor;
   fSysUnfocusedSelColor:= Self.Colors.UnfocusedSelectionColor;
@@ -207,34 +209,37 @@ end;
   Called from TCEFileViewSettings.SendChanges whenever the file view settings
   change; repaints the tree so the other color settings show up too.
 
-  The expand/collapse button draws its + / - sign in the tree's Font.Color (the
-  default is black) and fills the box with the background color. On a dark
-  background the sign would vanish, so a dark background uses the tree-line
-  color for the sign (the box border already uses it). VT only reads these
-  colors while preparing its button bitmaps, so a change of ButtonFillMode
-  (to the other value and back) forces them to be redrawn.
+  The expand/collapse button draws its + / - sign in the tree's Font.Color and
+  fills the box with the background color. The sign always uses ATextColor, the
+  text color of the file list (the user's own choice, so it is readable on the
+  list's background, light or dark); clDefault / clNone mean the system text
+  color. VT only reads these colors while preparing its button bitmaps, so a
+  change of ButtonFillMode (to the other value and back) forces them to be
+  redrawn.
+
+  Claude: the color is remembered in fSignColor, because ReapplyViewFont copies
+  a whole font onto the tree, and that copy used to overwrite Font.Color with
+  whatever the font held. Which of the two colors VT had last drawn then
+  depended on timing, so the signs changed color with no change by the user.
 -------------------------------------------------------------------------------}
-procedure TCEFolderTree.ApplyViewBackground(AColor: TColor);
+procedure TCEFolderTree.ApplyViewBackground(AColor: TColor; ATextColor: TColor);
 var
-  rgb: Integer;
   glyph: TColor;
-  dark: Boolean;
 begin
   if (AColor = clDefault) or (AColor = clNone) then
   begin
     AColor:= clWindow;
   end;
 
-  rgb:= ColorToRGB(AColor);
-  dark:= ((GetRValue(rgb) * 299 + GetGValue(rgb) * 587 + GetBValue(rgb) * 114) div 1000) < 128;
-  if dark then
+  if (ATextColor = clDefault) or (ATextColor = clNone) then
   begin
-    glyph:= Self.Colors.TreeLineColor;
+    glyph:= clWindowText;
   end
   else
   begin
-    glyph:= clWindowText;
+    glyph:= ATextColor;
   end;
+  fSignColor:= glyph;
 
   if (Self.Color <> AColor) or (Self.Font.Color <> glyph) then
   begin
@@ -301,6 +306,14 @@ begin
       // Copying only the pixel Height left Pitch/Quality at the tree's own defaults,
       // which made the glyphs render very slightly differently from the file list.
       Self.Font.Assign(fViewFont);
+    end;
+    // Claude: Assign also copied the font's color; put back the sign color that
+    // ApplyViewBackground chose (see there)
+    if Self.Font.Color <> fSignColor then
+    begin
+      Self.Font.Color:= fSignColor;
+      Self.ButtonFillMode:= fmWindowColor;
+      Self.ButtonFillMode:= fmTreeColor;
     end;
   end;
   UpdateAutoRowHeight;
