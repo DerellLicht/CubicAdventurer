@@ -1841,7 +1841,28 @@ end;
 procedure TCECustomFileView.DoCustomColumnAdd;
 var
   col: TEasyColumn;
+  Extra: Integer;
 begin
+  // Claude: RebuildShellHeader can leave one stray, empty-caption column at
+  // index 0 (EasyListview's FixedSingleColumn getter adds it when the header
+  // is read right after Columns.Clear). It makes the header one column
+  // longer than the saved per-folder column data, and LoadStorageToRoot then
+  // runs off the end of that data (range check error, seen at 250% scaling).
+  // The stray column is the same class as the shell columns, so detect it by
+  // count: the shell reports how many columns it supports, and any surplus
+  // empty-caption columns at the front are strays. Remove them here, before
+  // our own column is added.
+  if Assigned(RootFolderNamespace) then
+  begin
+    Extra:= Header.Columns.Count - RootFolderNamespace.DetailsSupportedColumns;
+    while (Extra > 0) and (Header.Columns.Count > 0) and
+        (Header.Columns[0].Caption = '') do
+    begin
+      Header.Columns.Delete(0);
+      Dec(Extra);
+    end;
+  end;
+
   if Self.RootFolderNamespace.FileSystem then
   begin
     col:= AddColumnProc;

@@ -1,7 +1,7 @@
 # CubicAdventurer Changelog
 
-## [1.16] - 2026-12-18
-- roll to new version
+## [1.16] - 2026-12-20
+- Fix Issue #34 - crash when opening program at 250% 
 
 ## [1.15] - 2026-12-18
 - Fixed: +/- signs in Folder tree lines, now gets consistent color
