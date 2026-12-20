@@ -395,6 +395,9 @@ type
     procedure SetWow64Enabled(const Value: Boolean);
   public
     Form: TMainForm;
+    FirstRun: Boolean;
+    FirstRunScaleNum: Integer;
+    FirstRunScaleDen: Integer;
     constructor Create;
     procedure UpdatePositionInfo;
     procedure ApplyPositionInfo(AHideForm: Boolean = false; ACascade: Boolean = true);
@@ -507,6 +510,60 @@ begin
   //LockWindowUpdate(0);
   SendMessage(MainForm.DockHostForm.Handle, WM_SETREDRAW, 1,0);
   RedrawWindow(MainForm.Handle, nil, 0, RDW_ERASE or RDW_FRAME or RDW_INVALIDATE or RDW_ALLCHILDREN);
+end;
+
+{*------------------------------------------------------------------------------
+  Calculate a first-run scale factor from the display DPI, capped so the default
+  window fits the work area. It is applied to the bundled defaults only.
+-------------------------------------------------------------------------------}
+procedure CalculateDefaultScale(APPI, AWorkWidth, AWorkHeight, ADefaultWidth,
+    ADefaultHeight: Integer; out ANum, ADen: Integer);
+begin
+  if APPI <= 0 then
+    APPI:= 96;
+  ANum:= APPI;
+  ADen:= 96;
+  if (ADefaultWidth > 0) and (AWorkWidth > 0) and
+     (Int64(ADefaultWidth) * ANum > Int64(AWorkWidth) * ADen) then
+  begin
+    ANum:= AWorkWidth;
+    ADen:= ADefaultWidth;
+  end;
+  if (ADefaultHeight > 0) and (AWorkHeight > 0) and
+     (Int64(ADefaultHeight) * ANum > Int64(AWorkHeight) * ADen) then
+  begin
+    ANum:= AWorkHeight;
+    ADen:= ADefaultHeight;
+  end;
+  if (ANum <= 0) or (ADen <= 0) then
+  begin
+    ANum:= 96;
+    ADen:= 96;
+  end;
+end;
+
+{*------------------------------------------------------------------------------
+  Read the bundled default MainForm size. Used to scale the bundled default
+  layout whenever it is loaded, not only on the first run.
+-------------------------------------------------------------------------------}
+function GetDefaultMainFormSize(out AWidth, AHeight: Integer): Boolean;
+var
+  defaults: TCEAppSettings;
+begin
+  Result:= false;
+  AWidth:= 0;
+  AHeight:= 0;
+  defaults:= TCEAppSettings.Create;
+  try
+    if defaults.LoadFromResource(hInstance, 'DEFAULT_SETTINGS_DATA') then
+    begin
+      AWidth:= StrToIntDef(defaults.GetStoredValue('MainForm', 'Width', '0'), 0);
+      AHeight:= StrToIntDef(defaults.GetStoredValue('MainForm', 'Height', '0'), 0);
+      Result:= (AWidth > 0) and (AHeight > 0);
+    end;
+  finally
+    defaults.Free;
+  end;
 end;
 
 {*------------------------------------------------------------------------------
@@ -626,6 +683,7 @@ begin
   // Create Data Modules
   CEActions:= TCEActions.Create(self);
   CE_Images:= TCE_Images.Create(self);
+  CE_Images.ApplyPPI(Self.CurrentPPI);
   CEInput:= TCEInput.Create(self);
 
   // Assign settings
@@ -828,6 +886,8 @@ procedure TMainForm.StartUp;
 
 var
   i: Integer;
+  r, work: TRect;
+  defW, defH: Integer;
   TabsOpened: Boolean;
   ws: WideString;
 begin
@@ -868,7 +928,22 @@ begin
     else if FileExists(exePath + 'settings.xml') then
     GlobalAppSettings.LoadFromFile(exePath + 'settings.xml')
     else
-    GlobalAppSettings.LoadFromResource(hInstance, 'DEFAULT_SETTINGS_DATA');
+    begin
+      Settings.FirstRun:= true;
+      GlobalAppSettings.LoadFromResource(hInstance, 'DEFAULT_SETTINGS_DATA');
+      r.Left:= Settings.Left;
+      r.Top:= Settings.Top;
+      r.Right:= Settings.Left + Settings.Width;
+      r.Bottom:= Settings.Top + Settings.Height;
+      work:= Screen.MonitorFromRect(r, mdNearest).WorkareaRect;
+      CalculateDefaultScale(MainForm.CurrentPPI, work.Width, work.Height,
+        Settings.Width, Settings.Height,
+        Settings.FirstRunScaleNum, Settings.FirstRunScaleDen);
+      GlobalFileViewSettings.ScaleDefaultGeometry(
+        Settings.FirstRunScaleNum, Settings.FirstRunScaleDen);
+      Layouts.DefaultScaleNum:= Settings.FirstRunScaleNum;
+      Layouts.DefaultScaleDen:= Settings.FirstRunScaleDen;
+    end;
   finally
     GlobalFileViewSettings.EndUpdate(true);
   end;
@@ -908,6 +983,23 @@ begin
   CEBookmarkPanel.BookmarksPath:= exePath + 'bookmarks.xml';
   CEBookmarkPanel.LoadBookmarks;
   CEBookmarkPanel.BookmarksPath:= SettingsDirPath + 'bookmarks.xml';
+
+  // Scale the bundled default layout whenever it is used (missing/corrupt
+  // layout.xml or Restore Default Layout), even outside the first run.
+  if not Settings.FirstRun then
+  begin
+    if GetDefaultMainFormSize(defW, defH) then
+    begin
+      work:= Screen.MonitorFromWindow(MainForm.Handle, mdNearest).WorkareaRect;
+      CalculateDefaultScale(MainForm.CurrentPPI, work.Width, work.Height,
+        defW, defH, Layouts.DefaultScaleNum, Layouts.DefaultScaleDen);
+    end
+    else
+    begin
+      Layouts.DefaultScaleNum:= MainForm.CurrentPPI;
+      Layouts.DefaultScaleDen:= 96;
+    end;
+  end;
 
   // Load Layouts
   Layouts.AutoSave:= false;
@@ -2255,6 +2347,8 @@ begin
   fLeft:= 50;
   fTop:= 50;
   fHeight:= 480;
+  FirstRunScaleNum:= 96;
+  FirstRunScaleDen:= 96;
   fWidth:= 640;
   fShowCmd:= 1;
   fStartupType:= stNormal;
@@ -2468,11 +2562,42 @@ procedure TMainFormSettings.ApplyPositionInfo(AHideForm: Boolean = false; ACasca
 var
   Placement: TWindowPlacement;
   r: TRect;
+  work: TRect;
+  w, h: Integer;
 begin
   r.Left:= Left;
   r.Top:= Top;
-  r.Right:= Left + Max(Width, 50);
-  r.Bottom:= Top + Max(Height, 50);
+  if FirstRun and (MainForm <> nil) then
+  begin
+    // The embedded defaults are scaled once to the display DPI, capped to fit
+    // the work area; saved windows keep their stored pixel size.
+    r.Left:= MulDiv(Left, FirstRunScaleNum, FirstRunScaleDen);
+    r.Top:= MulDiv(Top, FirstRunScaleNum, FirstRunScaleDen);
+    w:= Max(MulDiv(Width, FirstRunScaleNum, FirstRunScaleDen), 50);
+    h:= Max(MulDiv(Height, FirstRunScaleNum, FirstRunScaleDen), 50);
+    r.Right:= r.Left + w;
+    r.Bottom:= r.Top + h;
+    work:= Screen.MonitorFromRect(r, mdNearest).WorkareaRect;
+    if w > work.Width then
+      w:= work.Width;
+    if h > work.Height then
+      h:= work.Height;
+    if r.Left + w > work.Right then
+      r.Left:= work.Right - w;
+    if r.Top + h > work.Bottom then
+      r.Top:= work.Bottom - h;
+    if r.Left < work.Left then
+      r.Left:= work.Left;
+    if r.Top < work.Top then
+      r.Top:= work.Top;
+    r.Right:= r.Left + w;
+    r.Bottom:= r.Top + h;
+  end
+  else
+  begin
+    r.Right:= Left + Max(Width, 50);
+    r.Bottom:= Top + Max(Height, 50);
+  end;
   // Claude: a window of a saved group goes exactly where it was (CA-114)
   if ACascade then
   CascadeFromOtherWindow(r);

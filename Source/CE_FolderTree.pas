@@ -78,6 +78,11 @@ type
         TColumnIndex; TextType: TVSTTextType); override;
     procedure DoSelectedChange(Node: PVirtualNode);
     procedure DoShellNotify(ShellEvent: TVirtualShellEvent); override;
+{$IF CompilerVersion >= 31}
+    procedure ChangeScale(M, D: Integer; isDpiChange: Boolean); override;
+{$ELSE}
+    procedure ChangeScale(M, D: Integer); override;
+{$IFEND}
     procedure HandleEnumFolder(Sender: TCustomVirtualExplorerTree; Namespace:
         TNamespace; var AllowAsChild: Boolean);
     procedure HandleMouseDblClick(var Message: TWMMouse; const HitInfo: THitInfo);
@@ -320,6 +325,31 @@ begin
 end;
 
 {*------------------------------------------------------------------------------
+  ChangeScale
+  VirtualTreeView rescales DefaultNodeHeight and Indent when VCL applies the
+  monitor DPI while the tree is created and parented. That briefly makes
+  DefaultNodeHeight the scaled value (41*240/96 = 103), so nodes created in that
+  window keep the oversized height until the font is changed by hand. Re-derive
+  the font and row height from the current settings after the scaling.
+-------------------------------------------------------------------------------}
+{$IF CompilerVersion >= 31}
+procedure TCEFolderTree.ChangeScale(M, D: Integer; isDpiChange: Boolean);
+{$ELSE}
+procedure TCEFolderTree.ChangeScale(M, D: Integer);
+{$IFEND}
+begin
+{$IF CompilerVersion >= 31}
+  inherited ChangeScale(M, D, isDpiChange);
+{$ELSE}
+  inherited ChangeScale(M, D);
+{$IFEND}
+  if M <> D then
+  begin
+    ReapplyViewFont;
+  end;
+end;
+
+{*------------------------------------------------------------------------------
   Row height that fits the tree's current font (CA-059): the text height of a
   string with ascenders and descenders plus 2 pixels, but never less than the
   small shell icon plus 1 pixel (the old fixed row height). The text is
@@ -345,30 +375,27 @@ begin
 end;
 
 {*------------------------------------------------------------------------------
-  Sets the row height and resizes the nodes that already exist (VT keeps a
-  height per initialized node, so changing DefaultNodeHeight alone would only
-  affect nodes created later). Does nothing when the height is unchanged.
+  Sets the row height on the tree and on every initialized node. The per-node
+  heights must always be rewritten: a node created while the default was
+  momentarily different (for example during a DPI rescale, when it briefly
+  becomes 103) keeps its own height, and changing only the default would leave
+  it oversized.
 -------------------------------------------------------------------------------}
 procedure TCEFolderTree.ApplyRowHeight(AHeight: Integer);
 var
-  c: Integer; // same type as VT's DefaultNodeHeight (avoids signed/unsigned W1023)
   node: PVirtualNode;
 begin
-  c:= Self.DefaultNodeHeight;
   Self.DefaultNodeHeight:= AHeight;
-  if c <> Self.DefaultNodeHeight then
-  begin
-    Self.BeginUpdate;
-    try
-      node:= Self.GetFirstInitialized;
-      while assigned(node) do
-      begin
-        Self.NodeHeight[node]:= Self.DefaultNodeHeight;
-        node:= Self.GetNextInitialized(node);
-      end;
-    finally
-      Self.EndUpdate;
+  Self.BeginUpdate;
+  try
+    node:= Self.GetFirstInitialized;
+    while assigned(node) do
+    begin
+      Self.NodeHeight[node]:= AHeight;
+      node:= Self.GetNextInitialized(node);
     end;
+  finally
+    Self.EndUpdate;
   end;
 end;
 

@@ -74,14 +74,14 @@ type
     fChecked: Boolean;
     fDropDownArrow: Boolean;
     fImageIndex: Integer;
-    fImageList: TImageList;
+    fImageList: TCustomImageList;
     procedure SetChecked(const Value: Boolean);
   public
     procedure Paint; override;
     property Checked: Boolean read fChecked write SetChecked;
     property DropDownArrow: Boolean read fDropDownArrow write fDropDownArrow;
     property ImageIndex: Integer read fImageIndex write fImageIndex;
-    property ImageList: TImageList read fImageList write fImageList;
+    property ImageList: TCustomImageList read fImageList write fImageList;
   end;
 
   TCE_AFormPopupMenu = class(TSpTBXFormPopupMenu)

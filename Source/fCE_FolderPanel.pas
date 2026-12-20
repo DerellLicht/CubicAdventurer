@@ -137,7 +137,6 @@ begin
 
   FolderTree.AutoCollapse:= true;
   FolderTree.AutoExpand:= true;
-  FolderTree.Indent:= 24;
   FolderTree.TabOrder:= 1;
 
   // Default settings

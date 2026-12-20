@@ -35,7 +35,7 @@ uses
 
 type
   TCESessionManager = class(TForm)
-    SpTBXLabel1: TSpTBXLabel;
+    SpTBXLabel1: TLabel;
     edit_name: TSpTBXEdit;
     but_delete: TSpTBXButton;
     SpTBXPanel2: TSpTBXPanel;
@@ -45,7 +45,7 @@ type
     SpTBXTabSheet1: TSpTBXTabSheet;
     list_sessions: TSpTBXListBox;
     SpTBXLabel2: TSpTBXLabel;
-    label_name_locked: TSpTBXLabel;
+    label_name_locked: TLabel;
     procedure but_deleteClick(Sender: TObject);
     procedure edit_nameChange(Sender: TObject);
     procedure FormCreate(Sender: TObject);

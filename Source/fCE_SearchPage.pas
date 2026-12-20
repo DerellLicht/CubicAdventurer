@@ -159,6 +159,7 @@ type
     procedure ResultViewHintCustomInfo(Sender: TCustomEasyListview;
       TargetObj: TEasyCollectionItem; Info: TEasyHintInfo);
     procedure edit_wordphraseChange(Sender: TObject);
+    procedure SearchPanelResize(Sender: TObject);
     procedure ResultViewItemPaintText(Sender: TCustomEasyListview;
         Item: TEasyItem; Position: NativeInt; ACanvas: TCanvas);
     procedure ResultViewItemSelectionsChanged(Sender: TCustomEasyListview);
@@ -172,6 +173,7 @@ type
     fShowItemContextMenu: Boolean;
     fStartTime: Cardinal;
     function GetAttributeStatus(CB: TSpTBXCheckBox): TFileAttributeStatus;
+    procedure LayoutSearchButtons;
     procedure WMSpSkinChange(var Message: TMessage); message WM_SPSKINCHANGE;
     { Private declarations }
   protected
@@ -181,6 +183,7 @@ type
         stdcall;
     procedure GlobalPIDLChanged(Sender: TObject; NewPIDL: PItemIDList); override;
         stdcall;
+    procedure SetParent(AParent: TWinControl); override;
     procedure UpdateTheme;
   public
     DestDlg: TCEDestDlg;
@@ -221,7 +224,7 @@ type
         TCustomVirtualExplorerEasyListview);
     procedure AssignColumnSettingsTo(FileView: TCustomVirtualExplorerEasyListview);
     procedure AssignSettingsFrom(FileSearch: TCESearchPage);
-    procedure AssignSettingsTo(FileSearch: TCESearchPage);
+    procedure AssignSettingsTo(FileSearch: TCESearchPage; AssignColumnSettings: Boolean = true);
   published
     property Columns: string read GetColumns write SetColumns;
     property FontSize: Integer read fFontSize write fFontSize;
@@ -295,6 +298,10 @@ uses
 constructor TCESearchPage.Create(AOwner: TComponent);
 begin
   inherited;
+  // The right anchor is mispositioned after the frame is scaled for high DPI,
+  // so the group is placed from LayoutSearchButtons when the panel resizes.
+  group_searchbuttons.Anchors:= [akTop];
+  SearchPanel.OnResize:= SearchPanelResize;
   TCEFileSearchPageSettings(Settings).FileSearchPage:= Self;
   Layout:= 'FileSearch';
   Find:= TFindFileW.Create(nil);
@@ -341,6 +348,23 @@ begin
 end;
 
 {-------------------------------------------------------------------------------
+  SetParent
+-------------------------------------------------------------------------------}
+procedure TCESearchPage.SetParent(AParent: TWinControl);
+begin
+  inherited SetParent(AParent);
+  // Claude: same as TCEFileViewPage (CA-108). A new search page gets its
+  // settings in Create, before it is in the window. VCL then scales the result
+  // view font again for a high-DPI display, making the item text much taller
+  // than its rows, so apply the settings again here (columns are left alone).
+  if (AParent <> nil) and (ResultView <> nil) and
+    not (csDestroying in ComponentState) then
+  begin
+    CEFileSearchSettings.AssignSettingsTo(Self, false);
+  end;
+end;
+
+{-------------------------------------------------------------------------------
   Destroy TCESearchPage
 -------------------------------------------------------------------------------}
 destructor TCESearchPage.Destroy;
@@ -359,6 +383,30 @@ end;
 procedure TCESearchPage.edit_wordphraseChange(Sender: TObject);
 begin
   UpdateCaption;
+end;
+
+{-------------------------------------------------------------------------------
+  Positions the search buttons at the right edge of the search panel. VCL's
+  right-anchor calculation pushes the group outside the panel after the page
+  is scaled for a high-DPI display, so place it explicitly on resize.
+-------------------------------------------------------------------------------}
+procedure TCESearchPage.LayoutSearchButtons;
+var
+  ppi: Integer;
+  margin: Integer;
+begin
+  if (SearchPanel = nil) or (group_searchbuttons = nil) then
+    Exit;
+  ppi:= SearchPanel.CurrentPPI;
+  if ppi <= 0 then
+    ppi:= 96;
+  margin:= MulDiv(8, ppi, 96);
+  group_searchbuttons.Left:= SearchPanel.ClientWidth - margin - group_searchbuttons.Width;
+end;
+
+procedure TCESearchPage.SearchPanelResize(Sender: TObject);
+begin
+  LayoutSearchButtons;
 end;
 
 {-------------------------------------------------------------------------------
@@ -1169,7 +1217,8 @@ end;
 {-------------------------------------------------------------------------------
   Assign Settings To
 -------------------------------------------------------------------------------}
-procedure TCEFileSearchSettings.AssignSettingsTo(FileSearch: TCESearchPage);
+procedure TCEFileSearchSettings.AssignSettingsTo(FileSearch: TCESearchPage;
+    AssignColumnSettings: Boolean);
 begin
   if not assigned(FileSearch) then
   Exit;
@@ -1186,6 +1235,7 @@ begin
   else
   FileSearch.ResultView.CellSizes.Report.RestoreDefaults;
 
+  if AssignColumnSettings then
   AssignColumnSettingsTo(FileSearch.ResultView);
 end;
 

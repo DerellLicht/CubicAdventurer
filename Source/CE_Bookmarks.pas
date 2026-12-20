@@ -40,7 +40,7 @@ type
     fExpanded: Boolean;
     fGhosted: Boolean;
     fTitle: WideString;
-    fImageList: TImageList;
+    fImageList: TCustomImageList;
     fSubMenuOnly: Boolean;
   public
     constructor Create; virtual;
@@ -64,7 +64,7 @@ type
     property Enabled: Boolean read fEnabled write fEnabled;
     property Expanded: Boolean read fExpanded write fExpanded;
     property Ghosted: Boolean read fGhosted write fGhosted;
-    property ImageList: TImageList read fImageList write fImageList;
+    property ImageList: TCustomImageList read fImageList write fImageList;
     property SubMenuOnly: Boolean read fSubMenuOnly write fSubMenuOnly;
     property Title: WideString read fTitle write fTitle;
   end;

@@ -13,6 +13,15 @@ not the whole library: 41 units from `run/`, which is what the program pulls in
   (line endings aside) to this upstream commit for all 41 units and every
   include/resource copied below. No version question.
 
+## Local deviations
+
+- `source/run/JvDockVSNetStyle.pas` (high DPI): the VS.NET auto-hide channel
+  (the strip of hidden panels on a dock edge) scaled its hard-coded 96-DPI
+  channel width, block widths, offsets, caption padding and active-pane cap
+  with `JvDockChannelPPI` / `MulDiv`. Upstream left them at 22/24/2/13/10 and
+  100 px, so at high DPI the strip was too narrow for the scaled caption and
+  the panel list did not fit. At 100% the values are unchanged.
+
 ## What is where
 
   source/run/        41 units + the three .dfm files JvDockControlForm.pas links
