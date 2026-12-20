@@ -12,6 +12,14 @@ Version check: the GetIt copies (CommonLibrary 2026.10, ListView 2026.10) are
 byte-identical to these upstream commits for the copied files; the Desktop
 VirtualShellTools clone is exactly `6712997`. No version question.
 
+## Local deviations
+
+- `source/easylistview/Source/EasyListview.pas`: `TEasyHeader.GetFixedSingleColumn`
+  only adds the fallback column when `FixedSingleColumn` is set. It used to add
+  one whenever the property was read while the header had no columns, even for
+  a normal multi-column header; a header rebuild could then leave a stray empty
+  column and break per-folder column restore (GitHub issue #34).
+
 ## Layout
 
   source/common/Source/            8 units
