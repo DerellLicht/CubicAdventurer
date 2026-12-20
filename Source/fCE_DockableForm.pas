@@ -32,7 +32,7 @@ uses
   TB2Dock, SpTBXItem,
   // System Units
   Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
-  Dialogs, ShlObj;
+  Dialogs, ShlObj, ImgList;
 
 type
   TCECustomDockableForm = class(TForm, ICEPathChangeHandler)
@@ -41,7 +41,7 @@ type
     BottomDock: TSpTBXDock;
   private
     fImageIndex: Integer;
-    fImageList: TImageList;
+    fImageList: TCustomImageList;
     fVisibleStatus: Boolean;
     procedure FormHide(Sender: TObject);
     procedure FormShow(Sender: TObject);
@@ -65,7 +65,7 @@ type
     procedure DoFormShow; virtual;
     procedure DoStartUp; virtual;
     property ImageIndex: Integer read fImageIndex write fImageIndex;
-    property ImageList: TImageList read fImageList write fImageList;
+    property ImageList: TCustomImageList read fImageList write fImageList;
     { Public declarations }
   end;
 

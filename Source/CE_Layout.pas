@@ -73,6 +73,7 @@ type
     fAutoSave: Boolean;
     fCurrentLayout: String;
     fFilePath: WideString;
+    fUsingDefaultLayout: Boolean;
     procedure InitSelf;
   protected
     CurrentFormLayout: string;
@@ -81,6 +82,8 @@ type
   public
     Layouts: TStrings;
     AppStorage: TJvAppXMLFileStorage;
+    DefaultScaleNum: Integer;
+    DefaultScaleDen: Integer;
     constructor Create(AOwner: TComponent); override;
     destructor Destroy; override;
     procedure LoadDefaultLayout;
@@ -105,7 +108,8 @@ type
   procedure SavePositionsForToolbars(AppStorage: TJvCustomAppStorage;
       AppStoragePath: String = ''; DockType: TCEToolbarDockType = tdtBoth);
   procedure LoadDockedForms(AppStorage: TJvCustomAppStorage; AppStoragePath:
-      String = ''; HandleMainForm: Boolean = false);
+      String = ''; HandleMainForm: Boolean = false; AScaleNum: Integer = 0;
+      AScaleDen: Integer = 0);
   procedure SaveDockedForms(AppStorage: TJvCustomAppStorage; AppStoragePath:
       String = '');
   procedure CE_DoFloatForm(DockForm: TControl);
@@ -159,6 +163,8 @@ begin
   AppStorage.AutoReload:= false;
   AppStorage.FlushOnDestroy:= false;
   AppStorage.Path:= 'Layouts';
+  DefaultScaleNum:= 0;
+  DefaultScaleDen:= 0;
 end;
 
 {*------------------------------------------------------------------------------
@@ -230,6 +236,7 @@ end;
 -------------------------------------------------------------------------------}
 procedure TCELayoutController.LoadDefaultLayout;
 begin
+  fUsingDefaultLayout:= true;
   AppStorage.BeginUpdate;
   try
     AppStorage.Xml.LoadFromResourceName(hInstance, 'DEFAULT_LAYOUT_DATA');
@@ -294,6 +301,7 @@ procedure TCELayoutController.LoadFromFile(AFilePath: WideString);
 var
   s: TStream;
 begin
+  fUsingDefaultLayout:= false;
   fFilePath:= AFilePath;
   AppStorage.BeginUpdate;
   try
@@ -306,6 +314,7 @@ begin
           AppStorage.Xml.LoadFromStream(s);
         except
           AppStorage.Xml.LoadFromResourceName(hInstance, 'DEFAULT_LAYOUT_DATA');
+          fUsingDefaultLayout:= true;
         end;
         // CA-014: heal files that already contain stray text nodes
         StripStrayTextNodes(AppStorage.Xml.Root);
@@ -316,6 +325,7 @@ begin
     else
     begin
       AppStorage.Xml.LoadFromResourceName(hInstance, 'DEFAULT_LAYOUT_DATA');
+      fUsingDefaultLayout:= true;
     end;
   finally
     AppStorage.EndUpdate;
@@ -365,7 +375,10 @@ begin
       s:= DefaultLayoutName;
       if (s <> CurrentFormLayout) or ForceReload then
       begin
-        LoadDockedForms(AppStorage, s);
+        if fUsingDefaultLayout then
+          LoadDockedForms(AppStorage, s, false, DefaultScaleNum, DefaultScaleDen)
+        else
+          LoadDockedForms(AppStorage, s);
         CurrentFormLayout:= s;
       end;
 
@@ -943,7 +956,8 @@ end;
   Load Dockable Forms
 -------------------------------------------------------------------------------}
 procedure LoadDockedForms(AppStorage: TJvCustomAppStorage; AppStoragePath:
-    String = ''; HandleMainForm: Boolean = false);
+    String = ''; HandleMainForm: Boolean = false; AScaleNum: Integer = 0;
+    AScaleDen: Integer = 0);
 var
   DockInfoTree: TCEDockInfoTree;
   form: TCustomForm;
@@ -959,6 +973,8 @@ begin
 
     DockInfoTree:= TCEDockInfoTree.Create(TCEDockInfoZone);
     DockInfoTree.HandleMainForm:= HandleMainForm;
+    DockInfoTree.ScaleNum:= AScaleNum;
+    DockInfoTree.ScaleDen:= AScaleDen;
 
     try
       DockInfoTree.AppStorage:= AppStorage;

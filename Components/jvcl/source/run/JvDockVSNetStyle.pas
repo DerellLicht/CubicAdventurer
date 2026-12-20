@@ -596,6 +596,18 @@ var
 
 //=== Local procedures =======================================================
 
+// CubicAdventurer local change (high DPI): the auto-hide channel and its panel
+// blocks use fixed 96-DPI pixels upstream. Derive them from the control DPI.
+function JvDockChannelPPI(AControl: TControl): Integer;
+begin
+  if (AControl <> nil) and (AControl.Parent <> nil) and (AControl.CurrentPPI > 0) then
+    Result := AControl.CurrentPPI
+  else if Screen.PixelsPerInch > 0 then
+    Result := Screen.PixelsPerInch
+  else
+    Result := 96;
+end;
+
 function PopupPanelAnimate: TPopupPanelAnimate;
 begin
   if GlobalPopupPanelAnimate = nil then
@@ -619,7 +631,7 @@ begin
         if Current.Align in [alTop, alBottom] then
         begin
           OldOffset := Current.BlockStartOffset;
-          Current.BlockStartOffset := 2 + LeftAlignArea;
+          Current.BlockStartOffset := MulDiv(2, JvDockChannelPPI(Current), 96) + LeftAlignArea;
           if OldOffset <> Current.BlockStartOffset then
             Current.Invalidate;
         end;
@@ -743,6 +755,8 @@ end;
 //=== { TJvDockVSBlock } =====================================================
 
 constructor TJvDockVSBlock.Create(AOwner: TJvDockVSChannel);
+var
+  lPPI: Integer;
 begin
   inherited Create;
   FVSChannel := AOwner;
@@ -751,8 +765,9 @@ begin
   {$IFDEF RTL200_UP}
   FImageList.ColorDepth := cd32Bit;
   {$ENDIF RTL200_UP}
-  FInactiveBlockWidth := 24;
-  FActiveBlockWidth := 24;
+  lPPI := JvDockChannelPPI(AOwner);
+  FInactiveBlockWidth := MulDiv(24, lPPI, 96);
+  FActiveBlockWidth := MulDiv(24, lPPI, 96);
 end;
 
 destructor TJvDockVSBlock.Destroy;
@@ -962,6 +977,7 @@ end;
 procedure TJvDockVSBlock.ResetActiveBlockWidth;
 var
   I: Integer;
+  lPPI: Integer;
   TextWidth: Integer;
   Canvas: TCanvas;
 begin
@@ -978,9 +994,10 @@ begin
 
     if Canvas <> nil then
     begin
+      lPPI := JvDockChannelPPI(VSChannel);
       for I := 0 to VSPaneCount - 1 do
       begin
-        TextWidth := Canvas.TextWidth(VSPane[I].FDockForm.Caption) + InactiveBlockWidth + 10;
+        TextWidth := Canvas.TextWidth(VSPane[I].FDockForm.Caption) + InactiveBlockWidth + MulDiv(10, lPPI, 96);
         if TextWidth >= VSChannel.ActivePaneSize then
         begin
           FActiveBlockWidth := VSChannel.ActivePaneSize;
@@ -1021,16 +1038,19 @@ end;
 //=== { TJvDockVSChannel } ===================================================
 
 constructor TJvDockVSChannel.Create(AOwner: TComponent);
+var
+  lPPI: Integer;
 begin
   inherited Create(AOwner);
   FStyleLink := TJvDockStyleLink.Create;
   FBlocks := TObjectList.Create;
   FActivePaneSize := MaxActivePaneWidth;
   FTabColor := clBtnFace;
-  FChannelWidth := 22;
-  FBlockStartOffset := 2;
-  FBlockUpOffset := 2;
-  FBlockInterval := 13;
+  lPPI := JvDockChannelPPI(Self);
+  FChannelWidth := MulDiv(22, lPPI, 96);
+  FBlockStartOffset := MulDiv(2, lPPI, 96);
+  FBlockUpOffset := MulDiv(2, lPPI, 96);
+  FBlockInterval := MulDiv(13, lPPI, 96);
   if AOwner is TJvDockVSNETPanel then
   begin
     FVSNETDockPanel := TJvDockVSNETPanel(AOwner);
@@ -1889,7 +1909,8 @@ procedure TJvDockVSChannel.SyncWithStyle;
 begin
   if DockStyle is TJvDockVSNetStyle then
   begin
-    ActivePaneSize := TJvDockVSNetStyle(DockStyle).ChannelOption.ActivePaneSize;
+    ActivePaneSize := MulDiv(TJvDockVSNetStyle(DockStyle).ChannelOption.ActivePaneSize,
+      JvDockChannelPPI(Self), 96);
     TabColor := TJvDockVSNetStyle(DockStyle).ChannelOption.TabColor;
   end;
 end;

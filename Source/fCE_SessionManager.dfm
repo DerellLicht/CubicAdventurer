@@ -99,15 +99,16 @@ object CESessionManager: TCESessionManager
         TabOrder = 1
         OnChange = edit_nameChange
       end
-      object SpTBXLabel1: TSpTBXLabel
+      object SpTBXLabel1: TLabel
         Left = 202
         Top = 12
         Width = 33
         Height = 19
         Caption = 'Name'
         Anchors = [akTop, akRight]
+        Transparent = True
       end
-      object label_name_locked: TSpTBXLabel
+      object label_name_locked: TLabel
         Left = 202
         Top = 66
         Width = 185
@@ -122,8 +123,9 @@ object CESessionManager: TCESessionManager
         Font.Name = 'Tahoma'
         Font.Style = [fsItalic]
         ParentFont = False
+        Transparent = True
         Visible = False
-        Wrapping = twWrap
+        WordWrap = True
       end
       object list_sessions: TSpTBXListBox
         Left = 12

@@ -24,22 +24,28 @@ unit dCE_Images;
 interface
 
 uses
-  // PNG Controls
-  PngImageList,
   // System Units
-  SysUtils, Classes, ImgList, Controls, GR32_Image;
+  SysUtils, Classes, ImgList, Controls, GR32_Image,
+  // Image lists
+  Vcl.ImageCollection, Vcl.VirtualImageList;
 
 type
   TCE_Images = class(TDataModule)
-    MediumIcons: TPngImageList;
-    SmallIcons: TPngImageList;
-    BookmarkImages: TPngImageList;
-    MiscImages: TPngImageList;
-    QuickViewImages: TPngImageList;
+    MediumIconsCollection: TImageCollection;
+    MediumIcons: TVirtualImageList;
+    SmallIconsCollection: TImageCollection;
+    SmallIcons: TVirtualImageList;
+    BookmarkImagesCollection: TImageCollection;
+    BookmarkImages: TVirtualImageList;
+    MiscImagesCollection: TImageCollection;
+    MiscImages: TVirtualImageList;
+    QuickViewImagesCollection: TImageCollection;
+    QuickViewImages: TVirtualImageList;
   private
     { Private declarations }
   public
     { Public declarations }
+    procedure ApplyPPI(APPI: Integer);
   end;
 
 var
@@ -47,6 +53,28 @@ var
 
 implementation
 
+uses
+  Winapi.Windows;
+
 {$R *.dfm}
+
+procedure TCE_Images.ApplyPPI(APPI: Integer);
+  procedure SetListSize(AList: TVirtualImageList; ABase: Integer);
+  var
+    Sz: Integer;
+  begin
+    if not Assigned(AList) then Exit;
+    Sz := MulDiv(ABase, APPI, 96);
+    AList.Width := Sz;
+    AList.Height := Sz;
+  end;
+begin
+  if APPI <= 0 then Exit;
+  SetListSize(MediumIcons, 24);
+  SetListSize(SmallIcons, 16);
+  SetListSize(BookmarkImages, 16);
+  SetListSize(MiscImages, 16);
+  SetListSize(QuickViewImages, 16);
+end;
 
 end.

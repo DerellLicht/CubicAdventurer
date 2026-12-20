@@ -314,6 +314,7 @@ type
     procedure ClearFilters;
     procedure EndUpdate(ASendChanges: Boolean = false);
     procedure LoadStorage;
+    procedure ScaleDefaultGeometry(ANum, ADen: Integer);
     procedure SaveStorage;
     property Storage: TRootNodeStorage read fStorage;
     property StorageFilePath: WideString read fStorageFilePath write
@@ -1387,6 +1388,55 @@ begin
   fReadOnlyBgColor:= clDefault;
   fHiddenBgColor:= clDefault;
   fCombinedBgColor:= clDefault;
+end;
+
+{*------------------------------------------------------------------------------
+  ScaleDefaultGeometry
+  Scale the bundled default geometry once for a first run. Saved geometry is
+  left as stored; this is only for the 96-DPI defaults loaded from resources.
+-------------------------------------------------------------------------------}
+procedure TCEFileViewSettings.ScaleDefaultGeometry(ANum, ADen: Integer);
+
+  function ScaleValue(AValue: Integer): Integer;
+  begin
+    if AValue > 0 then
+      Result:= MulDiv(AValue, ANum, ADen)
+    else
+      Result:= AValue;
+  end;
+
+  procedure ScaleColumns(var AColumns: TCEColSettings);
+  var
+    J: Integer;
+  begin
+    for J:= 0 to High(AColumns) do
+      if AColumns[J].Width > 0 then
+        AColumns[J].Width:= MulDiv(AColumns[J].Width, ANum, ADen);
+  end;
+
+begin
+  if (ANum <= 0) or (ADen <= 0) then
+    Exit;
+  ScaleColumns(fColumns.ControlPanelColSettings);
+  ScaleColumns(fColumns.DefaultColSettings);
+  ScaleColumns(fColumns.MyComputerColSettings);
+  ScaleColumns(fColumns.NetworkColSettings);
+  fCellSizes.LargeIcons_Height:= ScaleValue(fCellSizes.LargeIcons_Height);
+  fCellSizes.SmallIcons_Height:= ScaleValue(fCellSizes.SmallIcons_Height);
+  fCellSizes.List_Height:= ScaleValue(fCellSizes.List_Height);
+  fCellSizes.Details_Height:= ScaleValue(fCellSizes.Details_Height);
+  fCellSizes.Tiles_Height:= ScaleValue(fCellSizes.Tiles_Height);
+  fCellSizes.Thumbnails_Height:= ScaleValue(fCellSizes.Thumbnails_Height);
+  fCellSizes.Filmstrip_Height:= ScaleValue(fCellSizes.Filmstrip_Height);
+  fCellSizes.LargeIcons_Width:= ScaleValue(fCellSizes.LargeIcons_Width);
+  fCellSizes.SmallIcons_Width:= ScaleValue(fCellSizes.SmallIcons_Width);
+  fCellSizes.List_Width:= ScaleValue(fCellSizes.List_Width);
+  fCellSizes.Details_Width:= ScaleValue(fCellSizes.Details_Width);
+  fCellSizes.Tiles_Width:= ScaleValue(fCellSizes.Tiles_Width);
+  fCellSizes.Thumbnails_Width:= ScaleValue(fCellSizes.Thumbnails_Width);
+  fCellSizes.Filmstrip_Width:= ScaleValue(fCellSizes.Filmstrip_Width);
+  fFilmstrip.ThumbSize:= ScaleValue(fFilmstrip.ThumbSize);
+  fInfoBarSize:= ScaleValue(fInfoBarSize);
 end;
 
 {*------------------------------------------------------------------------------

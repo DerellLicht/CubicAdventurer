@@ -32,7 +32,8 @@ uses
   SpTBXSkins, SpTBXControls, SpTBXTabs, // Claude: SpTBXControls for the skinned buttons
   // System Units
   Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
-  Dialogs, ExtCtrls, StdCtrls, Contnrs, ImgList, PngImageList;
+  Dialogs, ExtCtrls, StdCtrls, Contnrs, ImgList,
+  Vcl.ImageCollection, Vcl.VirtualImageList;
 
 type
   PPageData = ^APageData;
@@ -54,9 +55,11 @@ type
     but_apply: TSpTBXButton;
     PageContainer: TPanel;
     PageTitlePanel: TPanel;
-    SmallImageList: TPngImageList;
+    SmallImageListCollection: TImageCollection;
+    SmallImageList: TVirtualImageList;
     PageTree: TVirtualDrawTree;
-    LargeImageList: TPngImageList;
+    LargeImageListCollection: TImageCollection;
+    LargeImageList: TVirtualImageList;
     procedure but_applyClick(Sender: TObject);
     procedure but_cancelClick(Sender: TObject);
     procedure but_okClick(Sender: TObject);
@@ -700,8 +703,10 @@ var
   textColor: TColor;
   state: TSpTBXSkinStatesType;
   NodeLevel,NextNodeLevel: Integer;
+  ppi: Integer;
   ws: WideString;
 begin
+  ppi:= PageTree.CurrentPPI;
   data:= Sender.GetNodeData(Node);
   if not assigned(data) then
   exit;
@@ -752,25 +757,25 @@ begin
   NextNodeLevel:= GetNodeLevel(PageTree.GetNextVisible(Node));
   if NodeLevel = 0 then
   begin
-    r.Left:= r.Left + 2;
-    r.Top:= r.Top + 2;
+    r.Left:= r.Left + MulDiv(2, ppi, 96);
+    r.Top:= r.Top + MulDiv(2, ppi, 96);
     LargeImageList.Draw(TargetCanvas, r.Left,r.Top, data.ImageIndex);
     TargetCanvas.Brush.Style:= bsClear;
     TargetCanvas.Font.Style:= [fsBold];
     TargetCanvas.Font.Size:= 10;
     TargetCanvas.Font.Color:= textColor;
     if data.ImageIndex > -1 then
-    r.Left:= r.Left + 34;
+    r.Left:= r.Left + LargeImageList.Width + MulDiv(2, ppi, 96);
     ws:= data.PageName;
     SpDrawXPText(TargetCanvas, ws, r, DT_VCENTER or DT_SINGLELINE or DT_END_ELLIPSIS);
   end
   else
   begin
-    r.Left:= r.Left + (NodeLevel * Integer(PageTree.Indent)) + 2;
-    r.Top:= r.Top + 2;
-    r.Bottom:= r.Bottom - 2;
+    r.Left:= r.Left + (NodeLevel * Integer(PageTree.Indent)) + MulDiv(2, ppi, 96);
+    r.Top:= r.Top + MulDiv(2, ppi, 96);
+    r.Bottom:= r.Bottom - MulDiv(2, ppi, 96);
     if NextNodeLevel = 0 then
-    r.Bottom:= r.Bottom - 4;
+    r.Bottom:= r.Bottom - MulDiv(4, ppi, 96);
     
     SmallImageList.Draw(TargetCanvas, r.Left,r.Top, data.ImageIndex);
     TargetCanvas.Brush.Style:= bsClear;
@@ -778,9 +783,9 @@ begin
     TargetCanvas.Font.Size:= 8;
     TargetCanvas.Font.Color:= textColor;
     if data.ImageIndex > -1 then
-    r.Left:= r.Left + 18
+    r.Left:= r.Left + SmallImageList.Width + MulDiv(2, ppi, 96)
     else
-    r.Left:= r.Left + 2;
+    r.Left:= r.Left + MulDiv(2, ppi, 96);
     
     ws:= data.PageName;
     SpDrawXPText(TargetCanvas, ws, r, DT_VCENTER or DT_SINGLELINE or DT_END_ELLIPSIS);
@@ -804,15 +809,18 @@ end;
 -------------------------------------------------------------------------------}
 procedure TCEOptionsDialog.PageTreeMeasureItem(Sender: TBaseVirtualTree;
     TargetCanvas: TCanvas; Node: PVirtualNode; var NodeHeight: TDimension);
+var
+  ppi: Integer;
 begin
+  ppi:= PageTree.CurrentPPI;
   if GetNodeLevel(Node) = 0 then
-  NodeHeight:= 36
+  NodeHeight:= MulDiv(36, ppi, 96)
   else
   begin
     if GetNodeLevel(PageTree.GetNextVisible(Node)) < 1 then
-    NodeHeight:= 24
+    NodeHeight:= MulDiv(24, ppi, 96)
     else
-    nodeHeight:= 20;
+    nodeHeight:= MulDiv(20, ppi, 96);
   end;
 end;
 

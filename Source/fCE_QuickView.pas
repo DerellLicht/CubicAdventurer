@@ -109,6 +109,9 @@ type
     procedure SetActiveFilePath(const Value: WideString);
     procedure SetCurrentFilePath(const Value: WideString); virtual;
     procedure SetLoopMode(const Value: TCEQuickViewLoopMode); virtual;
+    procedure ForceHideControl(AControl: TWinControl);
+    procedure CreateWnd; override;
+    procedure Resize; override;
     procedure UpdateControlStates(Sender: TObject); virtual;
     procedure WriteGlobalSettings; virtual;
     procedure UpdateSeekbarState(Sender: TObject; APosition: Int64; ADuration:
@@ -124,6 +127,7 @@ type
     procedure Detach; virtual;
     procedure OpenFile(AFilePath: WideString); virtual;
     procedure OpenFileInMediaPlayer(AFilePath: WideString); virtual;
+    procedure RefreshLayout;
     procedure PlayNextFile; virtual;
     procedure PopulateControlsToolbar(AToolbar: TCEToolbar); virtual;
     procedure PopulateSeekToolbar(AToolbar: TCEToolbar); virtual;
@@ -302,6 +306,63 @@ begin
   UpdateControlStates(Self);
   
   // translate
+end;
+
+{-------------------------------------------------------------------------------
+  ForceHideControl
+-------------------------------------------------------------------------------}
+procedure TCEQuickView.ForceHideControl(AControl: TWinControl);
+begin
+  if assigned(AControl) then
+  begin
+    if AControl.Visible then
+      AControl.Visible:= false;
+
+    // Hiding a control before its parent window is created can leave its own
+    // window visible; VCL does not re-hide it when Visible is already False.
+    if AControl.HandleAllocated and IsWindowVisible(AControl.Handle) then
+      ShowWindow(AControl.Handle, SW_HIDE);
+  end;
+end;
+
+{-------------------------------------------------------------------------------
+  RefreshLayout
+-------------------------------------------------------------------------------}
+procedure TCEQuickView.RefreshLayout;
+var
+  R: TRect;
+begin
+  if (csDesigning in ComponentState) or tabs_playlist.Visible then Exit;
+  ForceHideControl(tabs_playlist);
+  ForceHideControl(splitter_left);
+  ForceHideControl(splitter_right);
+  if HandleAllocated then
+  begin
+    R:= ClientRect;
+    AlignControls(nil, R);
+  end;
+end;
+
+{-------------------------------------------------------------------------------
+  CreateWnd
+-------------------------------------------------------------------------------}
+procedure TCEQuickView.CreateWnd;
+begin
+  inherited CreateWnd;
+  // When the parent window did not exist yet, the real bounds arrive with
+  // window creation; align the children to the final client size.
+  RefreshLayout;
+end;
+
+{-------------------------------------------------------------------------------
+  Resize
+-------------------------------------------------------------------------------}
+procedure TCEQuickView.Resize;
+begin
+  inherited;
+  // A frame that is resized while hidden (for example when a docked panel
+  // restores its layout) can keep its children at the old size until shown.
+  RefreshLayout;
 end;
 
 {-------------------------------------------------------------------------------
@@ -1027,6 +1088,7 @@ end;
 -------------------------------------------------------------------------------}
 procedure TCEQuickView.SetActive(const Value: Boolean);
 begin
+  if Value then RefreshLayout;
   if fActive <> Value then
   begin
     fActive:= Value;
@@ -1109,6 +1171,7 @@ var
   item: TSpTBXItem;
   status: TCVMediaPlayerStatus;
   loaded: Boolean;
+  R: TRect;
 begin
   // loaded, show toolbar(s)
   if assigned(fMediaPlayer) and fMediaPlayer.GetPlaybackEnabled then
@@ -1294,37 +1357,59 @@ begin
     if tabs_playlist.Visible <> fLastPlaylistVisible then
     begin
       tabs_playlist.Visible:= fLastPlaylistVisible;
+      // Hidden controls are skipped by alignment; reposition after showing.
+      if HandleAllocated then
+      begin
+        R:= ClientRect;
+        AlignControls(nil, R);
+      end;
       if fLastPlaylistVisible then
       begin
         if tabs_playlist.Align = alRight then
         begin
-          splitter_left.Visible:= false;
+          ForceHideControl(splitter_left);
           splitter_right.Visible:= true;
           splitter_right.Left:= tabs_playlist.Left - splitter_right.Width;
         end
         else if tabs_playlist.Align = alLeft then
         begin
           splitter_left.Visible:= true;
-          splitter_right.Visible:= false;
+          ForceHideControl(splitter_right);
           splitter_left.Left:= tabs_playlist.Width;
         end;
       end
       else
       begin
-        splitter_left.Visible:= false;
-        splitter_right.Visible:= false;
+        ForceHideControl(splitter_left);
+        ForceHideControl(splitter_right);
       end;
       WriteGlobalSettings;
-    end;  
+    end
+    else if not fLastPlaylistVisible then
+    begin
+      ForceHideControl(tabs_playlist);
+      ForceHideControl(splitter_left);
+      ForceHideControl(splitter_right);
+      if HandleAllocated then
+      begin
+        R:= ClientRect;
+        AlignControls(nil, R);
+      end;
+    end;
   end
   // not loaded, hide everything
   else
   begin
     toolbar_controls.Visible:= false;
     toolbar_seekbar.Visible:= false;
-    tabs_playlist.Visible:= false;
-    splitter_left.Visible:= false;
-    splitter_right.Visible:= false;
+    ForceHideControl(tabs_playlist);
+    ForceHideControl(splitter_left);
+    ForceHideControl(splitter_right);
+    if HandleAllocated then
+    begin
+      R:= ClientRect;
+      AlignControls(nil, R);
+    end;
   end;  
 end;
 

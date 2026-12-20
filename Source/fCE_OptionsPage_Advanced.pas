@@ -55,6 +55,7 @@ type
         out AImageIndex, APosition: Integer); override;
     procedure AddComponents;
     procedure ApplySettings; override;
+    procedure HandleShow; override;
     { Public declarations }
   end;
 
@@ -77,6 +78,66 @@ begin
   LoadPageInfo;
   AddComponents;
   Inspector.Root.ExpandItems(false);
+end;
+
+{-------------------------------------------------------------------------------
+  HandleShow: scale the inspector metrics from the control's PPI once it is
+  parented to the Options dialog. TJvInspector keeps fixed ItemHeight/Divider
+  values from the form file.
+-------------------------------------------------------------------------------}
+procedure TCEOptionsPage_Advanced.HandleShow;
+var
+  ppi, size: Integer;
+  bmp: TBitmap;
+
+  procedure BuildButton(AExpand: Boolean);
+  var
+    src: TBitmap;
+  begin
+    src:= TBitmap.Create;
+    try
+      src.SetSize(9, 9);
+      src.Canvas.Brush.Color:= clWhite;
+      src.Canvas.Pen.Color:= clBlack;
+      src.Canvas.Rectangle(0, 0, 9, 9);
+      src.Canvas.MoveTo(2, 4);
+      src.Canvas.LineTo(7, 4);
+      if AExpand then
+      begin
+        src.Canvas.MoveTo(4, 2);
+        src.Canvas.LineTo(4, 7);
+      end;
+      bmp.SetSize(size, size);
+      bmp.Canvas.Brush.Color:= clWhite;
+      bmp.Canvas.FillRect(Rect(0, 0, size, size));
+      bmp.Canvas.StretchDraw(Rect(0, 0, size, size), src);
+    finally
+      src.Free;
+    end;
+  end;
+
+begin
+  inherited;
+  ppi:= Inspector.CurrentPPI;
+  if ppi <= 0 then
+    ppi:= 96;
+  Inspector.ItemHeight:= MulDiv(17, ppi, 96);
+  Inspector.Divider:= MulDiv(200, ppi, 96);
+  size:= MulDiv(9, ppi, 96);
+  if size < 9 then
+    size:= 9;
+  if size > 9 then
+  begin
+    bmp:= TBitmap.Create;
+    try
+      BuildButton(false);
+      Inspector.CollapseButton:= bmp;
+      BuildButton(true);
+      Inspector.ExpandButton:= bmp;
+    finally
+      bmp.Free;
+    end;
+  end;
 end;
 
 {-------------------------------------------------------------------------------

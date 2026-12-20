@@ -42,8 +42,8 @@ type
     SpTBXTabItem1: TSpTBXTabItem;
     SpTBXTabSheet1: TSpTBXTabSheet;
     SpTBXPanel1: TSpTBXPanel;
-    SpTBXLabel1: TSpTBXLabel;
-    SpTBXLabel2: TSpTBXLabel;
+    SpTBXLabel1: TLabel;
+    SpTBXLabel2: TLabel;
     procedure TntFormCreate(Sender: TObject);
     procedure but_createClick(Sender: TObject);
     procedure edit_targetpathSubEditButton0Click(Sender: TObject);

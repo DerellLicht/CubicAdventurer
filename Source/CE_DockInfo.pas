@@ -64,6 +64,8 @@ type
     FCEDockInfoStyle: TCEDockInfoStyle;
     FDataStream: TMemoryStream;
     fHandleMainForm: Boolean;
+    FScaleNum: Integer;
+    FScaleDen: Integer;
     function FindDockForm(const FormName: string): TCustomForm;
     function CreateHostControl(ATreeZone: TJvDockInfoZone): TWinControl;
   protected
@@ -81,6 +83,8 @@ type
     property AppStorage: TJvCustomAppStorage read FAppStorage write FAppStorage;
     property AppStoragePath: string read FAppStoragePath write FAppStoragePath;
     property HandleMainForm: Boolean read fHandleMainForm write fHandleMainForm;
+    property ScaleNum: Integer read FScaleNum write FScaleNum;
+    property ScaleDen: Integer read FScaleDen write FScaleDen;
   end;
 
 implementation
@@ -455,6 +459,14 @@ var
     I: Integer;
     TreeZone: TCEDockInfoZone;
     r: TRect;
+
+    function ScaleValue(AValue: Integer): Integer;
+    begin
+      if (FScaleNum > 0) and (FScaleDen > 0) then
+        Result:= MulDiv(AValue, FScaleNum, FScaleDen)
+      else
+        Result:= AValue;
+    end;
   begin
     if FAppStorage.PathExists(FormList[Index]) then
     begin
@@ -468,18 +480,20 @@ var
         TreeZone.ParentName := ReadString('ParentName');
         TreeZone.LastDockSiteName := ReadString('LastDockSiteName');
         
-        TreeZone.DockRect:= StrToRect(ReadString('DockLoc', ' '),Rect(0,0,200,200));
+        r:= StrToRect(ReadString('DockLoc', ' '), Rect(0,0,200,200));
+        TreeZone.DockRect:= Rect(ScaleValue(r.Left), ScaleValue(r.Top),
+          ScaleValue(r.Right), ScaleValue(r.Bottom));
 
         r:= StrToRect(ReadString('UnDockRect', ' '), Rect(0,0,200,200));
-        TreeZone.UnDockLeft:= r.Left;
-        TreeZone.UnDockTop:= r.Top;
-        TreeZone.UnDockWidth:= r.Right;
-        TreeZone.UnDockHeight:= r.Bottom;
+        TreeZone.UnDockLeft:= ScaleValue(r.Left);
+        TreeZone.UnDockTop:= ScaleValue(r.Top);
+        TreeZone.UnDockWidth:= ScaleValue(r.Right);
+        TreeZone.UnDockHeight:= ScaleValue(r.Bottom);
 
 
-        TreeZone.LRDockWidth := ReadInteger('LRDockWidth');
-        TreeZone.TBDockHeight := ReadInteger('TBDockHeight');
-        TreeZone.VSPaneWidth := ReadInteger('VSPaneWidth');
+        TreeZone.LRDockWidth := ScaleValue(ReadInteger('LRDockWidth'));
+        TreeZone.TBDockHeight := ScaleValue(ReadInteger('TBDockHeight'));
+        TreeZone.VSPaneWidth := ScaleValue(ReadInteger('VSPaneWidth'));
         
         TreeZone.Visible := ReadBoolean('Visible');
         TreeZone.FormBorder := TFormBorderStyle(ReadEnumOrd('BorderStyle', Ord(High(TFormBorderStyle))));

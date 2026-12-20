@@ -2351,7 +2351,7 @@ var
   IL : IImageList;
 Const
   ImageFlag: array[TSysImageListSize] of Integer =
-    (SHIL_SMALL, SHIL_LARGE, SHIL_EXTRALARGE, SHIL_JUMBO);
+    (SHIL_SYSSMALL, SHIL_LARGE, SHIL_EXTRALARGE, SHIL_JUMBO);
 begin
   Handle := 0;
   if Succeeded(SHGetImageList(ImageFlag[FImageSize], IImageList, IL)) then

@@ -63,19 +63,21 @@ object CreateSymlinkDlg: TCreateSymlinkDlg
         EditButton.Align = alRight
         EditButton.OnClick = edit_targetpathSubEditButton0Click
       end
-      object SpTBXLabel1: TSpTBXLabel
+      object SpTBXLabel1: TLabel
         Left = 8
         Top = 7
         Width = 54
         Height = 19
         Caption = 'Link Name'
+        Transparent = True
       end
-      object SpTBXLabel2: TSpTBXLabel
+      object SpTBXLabel2: TLabel
         Left = 8
         Top = 55
         Width = 71
         Height = 19
         Caption = 'Target Folder'
+        Transparent = True
       end
     end
   end

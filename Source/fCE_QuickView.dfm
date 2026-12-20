@@ -24,6 +24,7 @@ object CEQuickView: TCEQuickView
       ShowHint = True
       Stretch = True
       TabOrder = 0
+      Visible = False
       Caption = 'Seekbar'
     end
     object toolbar_controls: TCEToolbar
@@ -37,6 +38,7 @@ object CEQuickView: TCEQuickView
       PopupMenu = QuickViewPopup
       Stretch = True
       TabOrder = 1
+      Visible = False
       Caption = 'Controls'
       ChevronVertical = False
     end
@@ -57,6 +59,7 @@ object CEQuickView: TCEQuickView
     Width = 214
     Height = 409
     Align = alRight
+    Visible = False
     ActiveTabIndex = 0
     TabAutofit = True
     TabPosition = ttpBottom
@@ -97,6 +100,7 @@ object CEQuickView: TCEQuickView
     Height = 409
     Cursor = crSizeWE
     GripSize = 0
+    Visible = False
   end
   object splitter_right: TSpTBXSplitter
     Left = 461
@@ -106,6 +110,7 @@ object CEQuickView: TCEQuickView
     Cursor = crSizeWE
     Align = alRight
     GripSize = 0
+    Visible = False
   end
   object QuickViewPopup: TSpTBXPopupMenu
     OnPopup = QuickViewPopupPopup

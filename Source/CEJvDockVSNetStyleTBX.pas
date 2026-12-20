@@ -373,19 +373,33 @@ end;
 
 { TJvDockVSNETTreeTBX }
 
+function DockPPI(AControl: TControl): Integer;
+begin
+  if (AControl <> nil) and (AControl.Parent <> nil) and (AControl.CurrentPPI > 0) then
+    Result:= AControl.CurrentPPI
+  else
+  if Screen.PixelsPerInch > 0 then
+    Result:= Screen.PixelsPerInch
+  else
+    Result:= 96;
+end;
+
 constructor TJvDockVSNETTreeTBX.Create(DockSite: TWinControl;
   DockZoneClass: TJvDockZoneClass; ADockStyle: TJvDockObservableStyle);
+var
+  ppi: Integer;
 begin
   inherited Create(DockSite, DockZoneClass, ADockStyle);;
-  ButtonHeight := 15;
-  ButtonWidth := 15; //15
-  LeftOffset := 0; //0
-  RightOffset := 3;
-  TopOffset := 2;
-  BottomOffset := 2;
-  ButtonSplitter := 0;
-  CaptionLeftOffset := 5;
-  CaptionRightOffset := 5;
+  ppi:= DockPPI(DockSite);
+  ButtonHeight := MulDiv(15, ppi, 96);
+  ButtonWidth := MulDiv(15, ppi, 96);
+  LeftOffset := MulDiv(0, ppi, 96);
+  RightOffset := MulDiv(3, ppi, 96);
+  TopOffset := MulDiv(2, ppi, 96);
+  BottomOffset := MulDiv(2, ppi, 96);
+  ButtonSplitter := MulDiv(0, ppi, 96);
+  CaptionLeftOffset := MulDiv(5, ppi, 96);
+  CaptionRightOffset := MulDiv(5, ppi, 96);
   GrabberBottomEdgeColor := clNone;
   SkinManager.AddSkinNotification(Self);
 end;
@@ -393,10 +407,24 @@ end;
 // Claude: panel title bar height. JVCL calls this after the constructor and
 // resets GrabberSize to its default of 18, so a value set in the constructor
 // never takes effect. Titles nearly touched the frame at 150% scaling.
+// Refresh all caption button metrics here too: at startup the dock tree can be
+// constructed before the dock site reports its final PPI.
 procedure TJvDockVSNETTreeTBX.SyncWithStyle;
+var
+  ppi: Integer;
 begin
   inherited SyncWithStyle;
-  GrabberSize := 20;
+  ppi:= DockPPI(DockSite);
+  ButtonHeight := MulDiv(15, ppi, 96);
+  ButtonWidth := MulDiv(15, ppi, 96);
+  LeftOffset := MulDiv(0, ppi, 96);
+  RightOffset := MulDiv(3, ppi, 96);
+  TopOffset := MulDiv(2, ppi, 96);
+  BottomOffset := MulDiv(2, ppi, 96);
+  ButtonSplitter := MulDiv(0, ppi, 96);
+  CaptionLeftOffset := MulDiv(5, ppi, 96);
+  CaptionRightOffset := MulDiv(5, ppi, 96);
+  GrabberSize := MulDiv(20, ppi, 96);
 end;
 
 Type
@@ -439,7 +467,9 @@ var
   R : TRect;
   ii: TSpTBXMenuItemInfo;
   c: TColor;
+  ppi: Integer;
 begin
+  ppi:= DockPPI(DockSite);
   if Zone <> nil then
   begin
     ADockClient := FindDockClient(Zone.ChildControl);
@@ -459,34 +489,34 @@ begin
     
     if DockSite.Align in [alLeft, alRight, alTop, alBottom] then
     begin
-      Dec(Left, 2);
-      Inc(Top, 1);
-      Canvas.MoveTo(Left + 9, Top + 10);
-      Canvas.LineTo(Left + 9, Top + 7);
-      Canvas.MoveTo(Left + 6, Top + 7);
-      Canvas.LineTo(Left + 13, Top + 7);
-      Canvas.MoveTo(Left + 7, Top + 6);
-      Canvas.LineTo(Left + 7, Top + 2);
-      Canvas.LineTo(Left + 10, Top + 2);
-      Canvas.LineTo(Left + 10, Top + 6);
-      Canvas.LineTo(Left + 11, Top + 6);
-      Canvas.LineTo(Left + 11, Top + 1);
+      Dec(Left, MulDiv(2, ppi, 96));
+      Inc(Top, MulDiv(1, ppi, 96));
+      Canvas.MoveTo(Left + MulDiv(9, ppi, 96), Top + MulDiv(10, ppi, 96));
+      Canvas.LineTo(Left + MulDiv(9, ppi, 96), Top + MulDiv(7, ppi, 96));
+      Canvas.MoveTo(Left + MulDiv(6, ppi, 96), Top + MulDiv(7, ppi, 96));
+      Canvas.LineTo(Left + MulDiv(13, ppi, 96), Top + MulDiv(7, ppi, 96));
+      Canvas.MoveTo(Left + MulDiv(7, ppi, 96), Top + MulDiv(6, ppi, 96));
+      Canvas.LineTo(Left + MulDiv(7, ppi, 96), Top + MulDiv(2, ppi, 96));
+      Canvas.LineTo(Left + MulDiv(10, ppi, 96), Top + MulDiv(2, ppi, 96));
+      Canvas.LineTo(Left + MulDiv(10, ppi, 96), Top + MulDiv(6, ppi, 96));
+      Canvas.LineTo(Left + MulDiv(11, ppi, 96), Top + MulDiv(6, ppi, 96));
+      Canvas.LineTo(Left + MulDiv(11, ppi, 96), Top + MulDiv(1, ppi, 96));
     end
     else
     if DockSite.Align in [alNone] then
     begin
-      Dec(Left, 2);
-      Inc(Top, 1);
-      Canvas.MoveTo(Left + 5, Top + 6);
-      Canvas.LineTo(Left + 8, Top + 6);
-      Canvas.MoveTo(Left + 8, Top + 3);
-      Canvas.LineTo(Left + 8, Top + 10);
-      Canvas.MoveTo(Left + 9, Top + 4);
-      Canvas.LineTo(Left + 12, Top + 4);
-      Canvas.LineTo(Left + 12, Top + 7);
-      Canvas.LineTo(Left + 9, Top + 7);
-      Canvas.LineTo(Left + 9, Top + 8);
-      Canvas.LineTo(Left + 13, Top + 8);
+      Dec(Left, MulDiv(2, ppi, 96));
+      Inc(Top, MulDiv(1, ppi, 96));
+      Canvas.MoveTo(Left + MulDiv(5, ppi, 96), Top + MulDiv(6, ppi, 96));
+      Canvas.LineTo(Left + MulDiv(8, ppi, 96), Top + MulDiv(6, ppi, 96));
+      Canvas.MoveTo(Left + MulDiv(8, ppi, 96), Top + MulDiv(3, ppi, 96));
+      Canvas.LineTo(Left + MulDiv(8, ppi, 96), Top + MulDiv(10, ppi, 96));
+      Canvas.MoveTo(Left + MulDiv(9, ppi, 96), Top + MulDiv(4, ppi, 96));
+      Canvas.LineTo(Left + MulDiv(12, ppi, 96), Top + MulDiv(4, ppi, 96));
+      Canvas.LineTo(Left + MulDiv(12, ppi, 96), Top + MulDiv(7, ppi, 96));
+      Canvas.LineTo(Left + MulDiv(9, ppi, 96), Top + MulDiv(7, ppi, 96));
+      Canvas.LineTo(Left + MulDiv(9, ppi, 96), Top + MulDiv(8, ppi, 96));
+      Canvas.LineTo(Left + MulDiv(13, ppi, 96), Top + MulDiv(8, ppi, 96));
     end;
   end;
 end;
@@ -501,7 +531,9 @@ var
   R : TRect;
   ii: TSpTBXMenuItemInfo;
   c: TColor;
+  ppi: Integer;
 begin
+  ppi:= DockPPI(DockSite);
   if Zone <> nil then
   begin
     ADockClient := FindDockClient(Zone.ChildControl);
@@ -529,19 +561,19 @@ begin
     c:= SkinManager.CurrentSkin.GetTextColor(DockSite, skncToolbarItem, ii.State);
     Canvas.Pen.Color:= c;
 
-    DrawRect.Left := Left + 4;
-    DrawRect.Right := DrawRect.Left + 7;
-    DrawRect.Top := Top + 4;
-    DrawRect.Bottom := DrawRect.Top + 7;
+    DrawRect.Left := Left + MulDiv(4, ppi, 96);
+    DrawRect.Right := DrawRect.Left + MulDiv(7, ppi, 96);
+    DrawRect.Top := Top + MulDiv(4, ppi, 96);
+    DrawRect.Bottom := DrawRect.Top + MulDiv(7, ppi, 96);
 
     Canvas.MoveTo(DrawRect.Left, DrawRect.Top);
     Canvas.LineTo(DrawRect.Right, DrawRect.Bottom);
 
-    Canvas.MoveTo(DrawRect.Left+1, DrawRect.Top);
-    Canvas.LineTo(DrawRect.Right+1, DrawRect.Bottom);
+    Canvas.MoveTo(DrawRect.Left + MulDiv(1, ppi, 96), DrawRect.Top);
+    Canvas.LineTo(DrawRect.Right + MulDiv(1, ppi, 96), DrawRect.Bottom);
 
-    Canvas.MoveTo(DrawRect.Right - 1, DrawRect.Top);
-    Canvas.LineTo(DrawRect.Left - 1, DrawRect.Bottom);
+    Canvas.MoveTo(DrawRect.Right - MulDiv(1, ppi, 96), DrawRect.Top);
+    Canvas.LineTo(DrawRect.Left - MulDiv(1, ppi, 96), DrawRect.Bottom);
     Canvas.MoveTo(DrawRect.Right, DrawRect.Top);
     Canvas.LineTo(DrawRect.Left, DrawRect.Bottom);
   end;
@@ -559,7 +591,9 @@ var
   {$ENDIF JVCL_DOCKING_NOTIFYLISTENERS}
   //dpi: TTBXDockPanelInfo;
   c: TColor;
+  ppi: Integer;
 begin
+  ppi:= DockPPI(DockSite);
   Assert(Assigned(Control));
   ShowCloseButtonOnGrabber := True;
 
@@ -601,10 +635,10 @@ begin
 
 
       DrawRect:= ARect;
-      Dec(DrawRect.Left,2);
-      Dec(DrawRect.Top, 2);
-      Inc(DrawRect.Right,4);
-      DrawRect.Bottom := DrawRect.Top + GrabberSize+2;
+      Dec(DrawRect.Left, MulDiv(2, ppi, 96));
+      Dec(DrawRect.Top, MulDiv(2, ppi, 96));
+      Inc(DrawRect.Right, MulDiv(4, ppi, 96));
+      DrawRect.Bottom := DrawRect.Top + GrabberSize + MulDiv(2, ppi, 96);
 
       if (DrawRect.Bottom <= DrawRect.Top) or (DrawRect.Right <= DrawRect.Left) then
       Exit;
@@ -616,9 +650,9 @@ begin
       //GetCaptionRect( CRect );
 
       CRect:= DrawRect;
-      Inc(CRect.Top,1);
-      Dec(CRect.Right, 40);
-      Inc(CRect.Left, 4);
+      Inc(CRect.Top, MulDiv(1, ppi, 96));
+      Dec(CRect.Right, MulDiv(40, ppi, 96));
+      Inc(CRect.Left, MulDiv(4, ppi, 96));
 //      PanelCaption := TruncateText(TForm(Control).Caption, Canvas,
 //                      (CRect.Right-CRect.Left), true);
 
@@ -640,7 +674,8 @@ begin
         Canvas.Brush.Style:= bsClear;
 
         if ShowCloseButtonOnGrabber then
-        DrawCloseButton(Canvas, FindControlZone(Control), Right - RightOffset - ButtonWidth - 1, Top + TopOffset);
+        DrawCloseButton(Canvas, FindControlZone(Control),
+          Right - RightOffset - ButtonWidth - MulDiv(1, ppi, 96), Top + TopOffset);
       end
       else
       begin
@@ -793,7 +828,7 @@ procedure TJvDockVSNETTabPageControlTBX.CreatePanel;
 begin
   inherited;
   TJvDockVSNETTabPanelTBX(Panel).TabBottomOffset := 1; // changed from 3 to match Tabbar
-  TJvDockVSNETTabPanelTBX(Panel).TabHeight := 24;
+  TJvDockVSNETTabPanelTBX(Panel).TabHeight := MulDiv(24, DockPPI(Self), 96);
   TJvDockVSNETTabPanelTBX(Panel).PaintBackground := True;
 end;
 
@@ -1165,8 +1200,10 @@ procedure TJvDockVSChannelTBX.MyGetBlockRect(Block: TJvDockVSBlock; Index:
 var
   BlockWidth: Integer;
   BlockHack: TCrackJvDockVSBlock;
+  ppi: Integer;
 begin
   BlockHack:= TCrackJvDockVSBlock(Block);
+  ppi:= DockPPI(Self);
 
 //  if Block.VSPane[Index] <> BlockHack.ActivePane then
 //    BlockWidth := BlockHack.InactiveBlockWidth
@@ -1174,7 +1211,7 @@ begin
 
   BlockWidth:= BlockHack.ActiveBlockWidth;
   // Add Separator size
-  BlockWidth:= BlockWidth + 4;
+  BlockWidth:= BlockWidth + MulDiv(4, ppi, 96);
 
   case Align of
     alLeft:
@@ -1207,13 +1244,14 @@ begin
       end;
   end;
 
-  CurrentPos:= CurrentPos + BlockWidth - 1;
+  CurrentPos:= CurrentPos + BlockWidth - MulDiv(1, ppi, 96);
 end;
 
 procedure TJvDockVSChannelTBX.Paint;
 var
   I: Integer;
   IsVertical: Boolean;
+  ppi: Integer;
 
   procedure DrawSingleBlock(Block: TJvDockVSBlock);
   var
@@ -1231,26 +1269,26 @@ var
     begin
       if Align = alLeft then
       begin
-        Inc(DrawRect.Left, 3);
-        Inc(DrawRect.Top, 4);
+        Inc(DrawRect.Left, MulDiv(3, ppi, 96));
+        Inc(DrawRect.Top, MulDiv(4, ppi, 96));
       end
       else
       if Align = alTop then
       begin
-        Inc(DrawRect.Left, 4);
-        Inc(DrawRect.Top, 2);
+        Inc(DrawRect.Left, MulDiv(4, ppi, 96));
+        Inc(DrawRect.Top, MulDiv(2, ppi, 96));
       end
       else
       if Align = alRight then
       begin
-        Inc(DrawRect.Left, 4);
-        Inc(DrawRect.Top, 4);
+        Inc(DrawRect.Left, MulDiv(4, ppi, 96));
+        Inc(DrawRect.Top, MulDiv(4, ppi, 96));
       end
       else
       if Align = alBottom then
       begin
-        Inc(DrawRect.Left, 4);
-        Inc(DrawRect.Top, 3);
+        Inc(DrawRect.Left, MulDiv(4, ppi, 96));
+        Inc(DrawRect.Top, MulDiv(3, ppi, 96));
       end;
     end;
 
@@ -1267,12 +1305,12 @@ var
       SepRect:= DrawRect;
       if IsVertical then
       begin
-        BlockRect.Bottom:= BlockRect.Bottom - 4;
+        BlockRect.Bottom:= BlockRect.Bottom - MulDiv(4, ppi, 96);
         SepRect.Top:= BlockRect.Bottom;
       end
       else
       begin
-        BlockRect.Right:= BlockRect.Right - 4;
+        BlockRect.Right:= BlockRect.Right - MulDiv(4, ppi, 96);
         SepRect.Left:= BlockRect.Right;
       end;
 
@@ -1330,16 +1368,16 @@ var
         if Align in [alLeft, alRight] then
         begin
           Inc(DrawRect.Top, TCrackJvDockVSBlock(Block).InactiveBlockWidth);
-          if Align = alLeft then
-            DrawRect.Left := 15
-          else
-            DrawRect.Left := 20;
+          // With escapement/orientation 2700, rotated DrawText centres the
+          // glyphs roughly 3/4 of the font height to the left of DrawRect.Left.
+          // Offset Left by that amount to centre the caption in the channel.
+          DrawRect.Left := (Width div 2) + MulDiv(Abs(Canvas.Font.Height), 3, 4);
           DrawRect.Right := DrawRect.Left + (DrawRect.Bottom - DrawRect.Top);
         end;
         //Canvas.Brush.Color := (DockServer.DockStyle as TJvDockVSNetStyleMod).ChannelOption.TabColor;
         //Canvas.Pen.Color := clBlack;
 
-        Dec(DrawRect.Right, 3);
+        Dec(DrawRect.Right, MulDiv(3, ppi, 96));
 
         OldGraphicsMode := SetGraphicsMode(Canvas.Handle, GM_ADVANCED);
         Canvas.Brush.Style := bsClear;
@@ -1357,6 +1395,7 @@ var
   end;
 
 begin
+  ppi:= DockPPI(Self);
   IsVertical:= (Align = alLeft) or (Align = alRight);
   // Paint background
   case SkinManager.GetSkinType(Self) of
