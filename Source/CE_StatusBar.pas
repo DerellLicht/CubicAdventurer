@@ -77,7 +77,7 @@ begin
   Self.Items.Add(TSpTBXSeparatorItem.Create(Self));
 
   SelectionSizeLabel:= TSpTBXLabelItem.Create(self);
-  SelectionSizeLabel.Caption:= '0/0 ' + _('KB');
+  SelectionSizeLabel.Caption:= '0/0 ' + _('Bytes');
   Self.Items.Add(SelectionSizeLabel);
 
   Self.Items.Add(TSpTBXSeparatorItem.Create(Self));
@@ -148,6 +148,32 @@ begin
 end;
 
 {*------------------------------------------------------------------------------
+  Formats a byte count using binary multiples (1024) with decimal-style unit
+  names (KB, MB, GB, TB, PB), matching Windows Explorer's size display.
+-------------------------------------------------------------------------------}
+function FormatSize(AValue: Int64): WideString;
+const
+  KB = Int64(1024);
+  MB = KB * 1024;
+  GB = MB * 1024;
+  TB = GB * 1024;
+  PB = TB * 1024;
+begin
+  if AValue >= PB then
+    Result:= FloatToStrF(AValue / PB, ffFixed, 8, 2) + ' ' + _('PB')
+  else if AValue >= TB then
+    Result:= FloatToStrF(AValue / TB, ffFixed, 8, 2) + ' ' + _('TB')
+  else if AValue >= GB then
+    Result:= FloatToStrF(AValue / GB, ffFixed, 8, 2) + ' ' + _('GB')
+  else if AValue >= MB then
+    Result:= FloatToStrF(AValue / MB, ffFixed, 8, 2) + ' ' + _('MB')
+  else if AValue >= KB then
+    Result:= FloatToStrF(AValue / KB, ffFixed, 4, 0) + ' ' + _('KB')
+  else
+    Result:= IntToStr(AValue) + ' ' + _('Bytes');
+end;
+
+{*------------------------------------------------------------------------------
   Update Labels
 -------------------------------------------------------------------------------}
 procedure TCEStatusBar.UpdateLabels(InvalidateParent: Boolean = false);
@@ -176,19 +202,8 @@ begin
 
     it:= fileView.RootFolderNamespace.FolderSize(InvalidateParent);
 
-    if (i > 1024) and (i < 1048576) then
-    si:= FloatToStrF(i / 1024, ffFixed, 4,0) + ' ' + _('KB')
-    else if i >= 1048576 then
-    si:= FloatToStrF(i / 1048576, ffFixed, 6,2) + ' ' + _('MB')
-    else
-    si:= IntToStr(i) + ' ' + _('Bytes');
-
-    if (it > 1024) and (it < 1048576) then
-    st:= FloatToStrF(it / 1024, ffFixed , 4,0) + ' ' + _('KB')
-    else if it >= 1048576 then
-    st:= FloatToStrF(it / 1048576, ffFixed , 6,2) + ' ' + _('MB')
-    else
-    st:= IntToStr(it) + ' ' + _('Bytes');
+    si:= FormatSize(i);
+    st:= FormatSize(it);
 
     SelectionSizeLabel.Caption:= si + ' / ' + st;
 
@@ -211,7 +226,7 @@ begin
   else
   begin
     SelectionLabel.Caption:= '0/0 ' + _('Selected');
-    SelectionSizeLabel.Caption:= '0/0 ' + _('KB');
+    SelectionSizeLabel.Caption:= '0/0 ' + _('Bytes');
   end;
 end;
 
