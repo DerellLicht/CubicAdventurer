@@ -1,5 +1,8 @@
 # CubicAdventurer Changelog
 
+## [1.17] - 2026-12-21
+- roll to new version number after release
+
 ## [1.16] - 2026-12-20
 - Fix Issue #34 - crash when opening program at 250% 
 
