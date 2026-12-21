@@ -260,6 +260,9 @@ type
     fPathInTitle: Boolean;
     fPosSaveTimer: TTimer;
     fAssocTimer: TTimer; // Claude: retries the file type change rebuild
+    // Claude: GitHub #45. Set once the window is shown, and once the user has been told
+    fDpiWarnArmed: Boolean;
+    fDpiWarned: Boolean;
     fSkinFiles: TStringList;
     fSaveSettingsOnClose: Boolean;
     fUpdatingCount: Integer;
@@ -296,6 +299,8 @@ type
     procedure WMHotkey(var Message: TMessage); message WM_HOTKEY;
     // Claude: receives the session group messages (CA-114)
     procedure WndProc(var Message: TMessage); override;
+    procedure FormAfterMonitorDpiChanged(Sender: TObject; OldDPI, NewDPI: Integer);
+    procedure WMDpiWarning(var Message: TMessage); message WM_APP + 145;
   public
     DockHostForm: TCEDockHostForm;
     Layouts: TCELayoutController;
@@ -571,6 +576,9 @@ end;
 -------------------------------------------------------------------------------}
 procedure TMainForm.FormCreate(Sender: TObject);
 begin
+  // Claude: GitHub #45
+  OnAfterMonitorDpiChanged:= FormAfterMonitorDpiChanged;
+
   // show curtain
   // - we added the curtain panel in design time because otherwise toolbars will
   //  flash on screen before the curtain is drawn.
@@ -1447,6 +1455,9 @@ end;
 -------------------------------------------------------------------------------}
 procedure TMainForm.FormShow(Sender: TObject);
 begin
+  // Claude: GitHub #45. Scaling changes during startup are not the user's doing.
+  fDpiWarnArmed:= true;
+
   if fUpdatingCount > 1 then
   Exit;
   
@@ -1461,6 +1472,28 @@ begin
     TabSet.Visible:= true;
     TabSet.Visible:= false;
   end;
+end;
+
+// Claude: GitHub #45. Windows changed this window's scaling (the setting was
+// changed, or the window moved to a monitor with other scaling). Only post a
+// message here: a message box must not open while the window is still resizing.
+procedure TMainForm.FormAfterMonitorDpiChanged(Sender: TObject; OldDPI,
+  NewDPI: Integer);
+begin
+  if fDpiWarnArmed and (not fDpiWarned) and (OldDPI <> NewDPI) then
+  begin
+    fDpiWarned:= true;
+    PostMessage(Handle, WM_APP + 145, 0, 0);
+  end;
+end;
+
+// Claude: GitHub #45. Ask for a restart, once per run.
+procedure TMainForm.WMDpiWarning(var Message: TMessage);
+begin
+  WideMessageBox(Handle,
+    _('The display scaling has changed.') + #13#10 +
+    _('Please close and reopen CubicAdventurer.'),
+    'CubicAdventurer', MB_ICONWARNING or MB_OK);
 end;
 
 {*------------------------------------------------------------------------------

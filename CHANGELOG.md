@@ -1,6 +1,7 @@
 # CubicAdventurer Changelog
 
 ## [1.17] - 2026-12-21
+- Added #45: a warning to restart the program when display scaling changes
 - Fixed #38: Extend status bar sizes to TB and PB
 - Fixed #37: Default new text files to UTF-8
 - Fixed #36: Normalise line endings and force CRLF checkout
