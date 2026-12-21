@@ -346,6 +346,10 @@ var
 begin
   inherited Create(AOwner);
 
+  // New text files default to UTF-8 without a byte order mark.
+  SynMemo.Lines.SetEncoding(TEncoding.UTF8);
+  SynMemo.Lines.WriteBOM:= false;
+
   // initialize values
   check_wrap_around.Checked:= true;
   toolbar_find.Visible:= false;
@@ -656,6 +660,8 @@ procedure TCETextEditor.Close;
 begin
   fActiveFilePath:= '';
   SynMemo.Clear;
+  SynMemo.Lines.SetEncoding(TEncoding.UTF8);
+  SynMemo.Lines.WriteBOM:= false;
   UpdateStats;
   StatusTimerTimer(self);
   UpdateCaption;

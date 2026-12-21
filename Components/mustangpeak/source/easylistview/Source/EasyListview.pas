@@ -19324,12 +19324,15 @@ end;
 
 function TEasyHeader.GetFixedSingleColumn: Boolean;
 begin
-  if OwnerListview.HandleAllocated then
+  // Create the placeholder column only for a single-column header. Creating
+  // it for any header leaves a stray empty column when this is read while
+  // Columns is temporarily empty during a rebuild (GitHub issue #34).
+  Result := FFixedSingleColumn;
+  if Result and OwnerListview.HandleAllocated then
   begin
     if Columns.Count = 0 then
       Columns.Add.Width := OwnerListview.ClientWidth - 1
   end;
-  Result := FFixedSingleColumn;
 end;
 
 function TEasyHeader.GetHeight: Integer;
