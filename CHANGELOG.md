@@ -2,6 +2,7 @@
 
 ## [1.17] - 2026-12-21
 - Fixed #38: Extend status bar sizes to TB and PB
+- Fixed #37: Default new text files to UTF-8
 
 ## [1.16] - 2026-12-20
 - Fix Issue #34 - crash when opening program at 250% 
