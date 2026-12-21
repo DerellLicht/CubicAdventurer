@@ -28,6 +28,11 @@ package CE_JvDesign;
 {$DESIGNONLY}
 {$IMPLICITBUILD ON}
 
+// This design-only package intentionally compiles the vendored JVCL/JCL subset
+// into the package (there are no runtime packages for it). Those units are
+// pulled in implicitly, so silence the per-unit W1033 warnings.
+{$WARN IMPLICIT_IMPORT OFF}
+
 // Registers the only two JVCL components the forms use, built from the
 // vendored JVCL/JCL runtime subset. Replaces the upstream JVCL and JCL
 // design packages (and their GetIt download and manual library paths).
