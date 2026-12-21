@@ -161,8 +161,8 @@ object CEPoEditor: TCEPoEditor
             BorderStyle = bsNone
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clGrayText
-            Font.Height = -11
-            Font.Name = 'Tahoma'
+            Font.Height = -12
+            Font.Name = 'Segoe UI'
             Font.Style = []
             ParentFont = False
             ReadOnly = True
@@ -223,8 +223,8 @@ object CEPoEditor: TCEPoEditor
           Header.DefaultHeight = 17
           Header.Font.Charset = DEFAULT_CHARSET
           Header.Font.Color = clWindowText
-          Header.Font.Height = -11
-          Header.Font.Name = 'Tahoma'
+          Header.Font.Height = -12
+          Header.Font.Name = 'Segoe UI'
           Header.Font.Style = []
           Header.MainColumn = 1
           Header.Options = [hoAutoResize, hoColumnResize, hoDrag, hoShowSortGlyphs, hoVisible]

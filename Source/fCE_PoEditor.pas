@@ -202,6 +202,7 @@ type
   public
     PoEditor: TCEPoEditor;
     constructor CreateNew(AOwner: TComponent; Dummy: Integer); override;
+    function GetTargetPPI: Integer;
     procedure RestoreLayout;
     procedure StoreLayout;
     procedure FormCloseQuery(Sender: TObject; var CanClose: Boolean);
@@ -213,7 +214,10 @@ var
 implementation
 
 uses
-  Main, CE_WideCompat;
+  Main, CE_WideCompat, CE_VistaFuncs;
+
+type
+  TCustomFormAccess = class(TCustomForm);
 
 
 
@@ -826,12 +830,16 @@ end;
 procedure TCEPoEditor.PoItemStrMsg_panelResize(Sender: TObject);
 var
   r: TRect;
+  ppi: Integer;
 begin
+  ppi:= TWinControl(Sender).CurrentPPI;
+  if ppi <= 0 then
+  ppi:= 96;
   r:= TWinControl(Sender).ClientRect;
-  r.Left:= r.Left + 5;
-  r.Top:= r.Top + 24;
-  r.Bottom:= r.Bottom - 5;
-  r.Right:= r.Right - 5;
+  r.Left:= r.Left + MulDiv(5, ppi, 96);
+  r.Top:= r.Top + MulDiv(24, ppi, 96);
+  r.Bottom:= r.Bottom - MulDiv(5, ppi, 96);
+  r.Right:= r.Right - MulDiv(5, ppi, 96);
   if Sender = PoItemStrMsg_panel then
   PoItemStrMsg.BoundsRect:= r
   else
@@ -1100,6 +1108,8 @@ end;
   CreateNew
 -------------------------------------------------------------------------------}
 constructor TCEPoEditorForm.CreateNew(AOwner: TComponent; Dummy: Integer);
+var
+  ppi: Integer;
 begin
   inherited;
   Self.OnClose:= FormClose;
@@ -1108,12 +1118,55 @@ begin
   Self.KeyPreview:= true;
   Self.Caption:= _('Language Editor');
   Self.Position:= poMainFormCenter;
+  // Claude: this form has no DFM; set the 96-DPI design font and size that a
+  // DFM form would carry (Segoe UI 9pt, the Windows default, or Tahoma 8pt if
+  // it is missing), then scale it to the monitor it opens on.
+  Self.Font.Name:= ResolveFontName(VistaFont, XPFont);
+  if SameText(Self.Font.Name, VistaFont) then
+  Self.Font.Height:= -12
+  else
+  Self.Font.Height:= -11;
   Self.Width:= 420;
   Self.Height:= 500;
   PoEditor:= TCEPoEditor.Create(self);
   PoEditor.Parent:= Self;
   PoEditor.Align:= alClient;
   PoEditor.TabControl.ActiveTabIndex:= 0;
+  ppi:= GetTargetPPI;
+  if ppi <> 96 then
+  TCustomFormAccess(Self).ScaleForPPI(ppi);
+  Self.Width:= MulDiv(420, ppi, 96);
+  Self.Height:= MulDiv(500, ppi, 96);
+end;
+
+{-------------------------------------------------------------------------------
+  Claude: DPI of the monitor the editor will open on (the saved position if it
+  is still on a monitor, otherwise the main window's monitor).
+-------------------------------------------------------------------------------}
+function TCEPoEditorForm.GetTargetPPI: Integer;
+var
+  monitor: TMonitor;
+  r: TRect;
+begin
+  monitor:= nil;
+  with GlobalPoEditorSettings do
+  begin
+    if (Width > 0) and (Height > 0) then
+    begin
+      r:= Bounds(Left, Top, Width, Height);
+      monitor:= Screen.MonitorFromRect(r, mdNull);
+    end;
+  end;
+  if monitor = nil then
+  monitor:= Screen.MonitorFromWindow(Application.MainFormHandle, mdNearest);
+  if monitor = nil then
+  monitor:= Screen.PrimaryMonitor;
+  if monitor <> nil then
+  Result:= monitor.PixelsPerInch
+  else
+  Result:= 96;
+  if Result <= 0 then
+  Result:= 96;
 end;
 
 {-------------------------------------------------------------------------------
