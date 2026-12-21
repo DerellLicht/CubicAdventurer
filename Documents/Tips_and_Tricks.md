@@ -3,6 +3,7 @@
 CubicAdventurer has no tooltips and no built-in help, so this is the closest thing to a manual.
 It explains the features that are easy to miss.
 
+- [**WARNING:** restart after changing display scaling](#warning-restart-after-changing-display-scaling)
 - [Small things worth knowing](#small-things-worth-knowing)
 - [Bookmarks and Sessions](#bookmarks-and-sessions): get back to where you were
 - [Managing open sessions as a group](#managing-open-sessions-as-a-group): several windows that
@@ -21,6 +22,15 @@ It explains the features that are easy to miss.
 - [The tray icon](#the-tray-icon)
 - [Where your settings live](#where-your-settings-live)
 - [Starting from the command line](#starting-from-the-command-line)
+
+## WARNING: restart after changing display scaling
+
+If you change **Scale** in Windows display settings while CubicAdventurer is open, **close it and
+start it again** before doing anything else. Carrying on can leave the panels far too large, hide
+the file list, or end in an "Out of system resources" error. The program shows a reminder when it
+notices the change, including when you move it to a monitor with different scaling.
+
+If a panel is missing or the layout looks wrong afterwards, use **View > Restore Default Layout**.
 
 ## Small things worth knowing
 

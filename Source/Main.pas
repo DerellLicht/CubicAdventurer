@@ -260,9 +260,9 @@ type
     fPathInTitle: Boolean;
     fPosSaveTimer: TTimer;
     fAssocTimer: TTimer; // Claude: retries the file type change rebuild
-    // Claude: GitHub #45. Set once the window is shown, and once the user has been told
+    // Claude: GitHub #45. Set once the window is shown, and while the warning is pending
     fDpiWarnArmed: Boolean;
-    fDpiWarned: Boolean;
+    fDpiWarnPending: Boolean;
     fSkinFiles: TStringList;
     fSaveSettingsOnClose: Boolean;
     fUpdatingCount: Integer;
@@ -1480,20 +1480,23 @@ end;
 procedure TMainForm.FormAfterMonitorDpiChanged(Sender: TObject; OldDPI,
   NewDPI: Integer);
 begin
-  if fDpiWarnArmed and (not fDpiWarned) and (OldDPI <> NewDPI) then
+  if fDpiWarnArmed and (not fDpiWarnPending) and (OldDPI <> NewDPI) then
   begin
-    fDpiWarned:= true;
+    fDpiWarnPending:= true;
     PostMessage(Handle, WM_APP + 145, 0, 0);
   end;
 end;
 
-// Claude: GitHub #45. Ask for a restart, once per run.
+// Claude: GitHub #45. Ask for a restart, after every scaling change. Changes made
+// while the box is already open do not stack up more boxes.
+// Note: WideMessageBox takes the title first, then the message.
 procedure TMainForm.WMDpiWarning(var Message: TMessage);
 begin
-  WideMessageBox(Handle,
+  WideMessageBox(Handle, 'CubicAdventurer',
     _('The display scaling has changed.') + #13#10 +
     _('Please close and reopen CubicAdventurer.'),
-    'CubicAdventurer', MB_ICONWARNING or MB_OK);
+    MB_ICONWARNING or MB_OK);
+  fDpiWarnPending:= false;
 end;
 
 {*------------------------------------------------------------------------------
