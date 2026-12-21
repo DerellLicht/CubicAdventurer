@@ -1,6 +1,25 @@
+# Blanket rules for Delphi source and project files: LF in Git, CRLF on
+# checkout. Specific rules below override these if they need to.
+*.pas        text eol=crlf
+*.dpr        text eol=crlf
+*.inc        text eol=crlf
+*.INC        text eol=crlf
+*.dfm        text eol=crlf
+*.dproj      text eol=crlf
+*.groupproj  text eol=crlf
+*.rc         text eol=crlf
+*.iss        text eol=crlf
+
+# Binary assets must never be normalised.
+*.res binary
+*.png binary
+*.ico binary
+*.dcr binary
+
 # Shell scripts must keep LF; Windows checkouts with autocrlf would otherwise
 # turn fetch.sh into CRLF and bash would fail on it.
 *.sh text eol=lf
+Makefile text eol=lf
 
 # Windows-native scripts should be checked out with CRLF.
 *.ps1 text eol=crlf

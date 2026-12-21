@@ -3,6 +3,7 @@ tnt_report.md
 handoff-next-session.md
 new-chat-starter.md
 *.dproj.local
+*.groupproj.local
 *.identcache
 *.dsk
 *.stat
