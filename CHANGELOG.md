@@ -4,6 +4,7 @@
 - Fixed #38: Extend status bar sizes to TB and PB
 - Fixed #37: Default new text files to UTF-8
 - Fixed #36: Normalise line endings and force CRLF checkout
+- Fixed #42: Fix high-DPI scaling in the Language Editor
 
 ## [1.16] - 2026-12-20
 - Fix Issue #34 - crash when opening program at 250% 
