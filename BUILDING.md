@@ -11,7 +11,7 @@ This guide takes you from a fresh clone to a running program, then covers the de
 - Nothing else for a normal build. Python 3 is needed only for packaging and a few maintenance scripts.
 
 Both **Win32** and **Win64** build from the same project; releases and the installer currently package the Win32 build.
-Win64 is experimental and needs a 64-bit `7z.dll` in `64\`.
+Win64 is experimental: copy `Components\7zip\64\7z.dll` into `64\` before running it.
 
 ## Step 1 - Get the source
 
@@ -51,7 +51,7 @@ The group builds, in order:
 5. `CE_Design`
 6. `CubicAdventurer`
 
-The Win32 executable is created in `32\` (`32\CubicAdventurer.exe`), with compiled units in `dcu\32\`. Win64 builds go to `64\` (`64\CubicAdventurer.exe`) with compiled units in `dcu\64\`. `7z.dll` must sit beside the executable: copy the 32-bit `7z.dll` from the repo root into `32\` (a Win64 build needs a 64-bit `7z.dll` in `64\`).
+The Win32 executable is created in `32\` (`32\CubicAdventurer.exe`), with compiled units in `dcu\32\`. Win64 builds go to `64\` (`64\CubicAdventurer.exe`) with compiled units in `dcu\64\`. `7z.dll` must sit beside the executable: copy `Components\7zip\32\7z.dll` into `32\`, or `Components\7zip\64\7z.dll` into `64\`.
 
 To build Win64, select the Win64 target in the Project Manager before **Build All Projects**.
 

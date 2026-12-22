@@ -27,6 +27,7 @@ GH_REPO  ?= DerellLicht/CubicAdventurer
 APP      := CubicAdventurer
 DPROJ    := Source/$(APP).dproj
 EXE      := 32/$(APP).exe
+SEVENZIP32 := Components/7zip/32/7z.dll
 TAG_PREFIX ?= ca-
 
 # The version lives only in CHANGELOG.md: the newest "## [x.yy]" header, for example 1.00.
@@ -149,7 +150,7 @@ skins-zip:
 # portable/ too; each run first deletes the zip files already there (and never packs them).
 # Independent of "dist": it reads nothing from installer/output and writes nothing there.
 portable: check sync-portable
-	cp $(EXE) 7z.dll README.md CHANGELOG.md $(PORTABLE_DIR)/
+	cp $(EXE) $(SEVENZIP32) README.md CHANGELOG.md $(PORTABLE_DIR)/
 	rm -f $(PORTABLE_DIR)/*.zip
 	cd $(PORTABLE_DIR) && zip -r $(notdir $(PORTABLE_ZIP)) . -x 'unins*' settings.xml layout.xml sessions.xml bookmarks.xml perfolder.dat '*.zip'
 
