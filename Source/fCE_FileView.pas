@@ -2146,12 +2146,13 @@ end;
 -------------------------------------------------------------------------------}
 procedure TCEFileViewSettings.LoadStorage;
 begin
+  fStorageIsLoaded:= true;
   try
-    fStorageIsLoaded:= true;
     if FileExists(StorageFilePath) then
-    Storage.LoadFromFile(StorageFilePath);
+      Storage.LoadFromFile(StorageFilePath);
   except
-    // catch exceptions
+    // Corrupt or truncated file: discard partial data instead of keeping garbage
+    Storage.Clear(true);
   end;
 end;
 
