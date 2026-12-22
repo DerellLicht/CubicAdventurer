@@ -58,7 +58,7 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 [Files]
 ; The program, its helper library (7-zip, for archives), and the folders it reads at run time.
 Source: "{#RepoRoot}\32\{#MyAppExeName}"; DestDir: "{app}"; Flags: ignoreversion
-Source: "{#RepoRoot}\7z.dll"; DestDir: "{app}"; Flags: ignoreversion
+Source: "{#RepoRoot}\Components\7zip\32\7z.dll"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#RepoRoot}\Skins\*"; DestDir: "{app}\Skins"; Flags: ignoreversion recursesubdirs createallsubdirs
 ; Claude: the master list of texts is always replaced.  A language file is installed only if the
 ; user has not changed or deleted it: see InstallLanguageFile in [Code].
