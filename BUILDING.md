@@ -10,7 +10,8 @@ This guide takes you from a fresh clone to a running program, then covers the de
   TB2K fetch scripts (Windows PowerShell is built in if you prefer that route).
 - Nothing else for a normal build. Python 3 is needed only for packaging and a few maintenance scripts.
 
-Everything builds for **Win32** only. There are plans to add **Win64**.
+Both **Win32** and **Win64** build from the same project; releases and the installer currently package the Win32 build.
+Win64 is experimental: it uses the classic Windows 64-bit (Win64) target, not Windows 64-bit Modern (Win64x), and needs a 64-bit `7z.dll` in `64\`.
 
 ## Step 1 - Get the source
 
@@ -51,6 +52,8 @@ The group builds, in order:
 6. `CubicAdventurer`
 
 The Win32 executable is created in `32\` (`32\CubicAdventurer.exe`), with compiled units in `dcu\32\`. Win64 builds go to `64\` (`64\CubicAdventurer.exe`) with compiled units in `dcu\64\`. `7z.dll` must sit beside the executable: copy the 32-bit `7z.dll` from the repo root into `32\` (a Win64 build needs a 64-bit `7z.dll` in `64\`).
+
+To build Win64, select the Win64 target in the Project Manager before **Build All Projects**; do not select Windows 64-bit Modern (Win64x).
 
 The Embarcadero Community Edition cannot compile from the command line, so build in the IDE as above. Professional and Architect editions can additionally compile from the command line with MSBuild.
 
