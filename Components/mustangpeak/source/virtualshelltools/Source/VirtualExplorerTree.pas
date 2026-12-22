@@ -2964,6 +2964,18 @@ begin
   Result := ExpandMarkThread
 end;
 
+function ReadStreamSize(S: TStream; const What: string; MinBytesPerItem: Integer): Integer;
+var
+  Remaining: Int64;
+begin
+  S.ReadBuffer(Result, SizeOf(Result));
+  if Result < 0 then
+    raise EReadError.Create('Invalid ' + What + ' in stream');
+  Remaining := S.Size - S.Position;
+  if (MinBytesPerItem > 0) and (Int64(Result) * MinBytesPerItem > Remaining) then
+    raise EReadError.Create('Invalid ' + What + ' in stream');
+end;
+
 procedure NodeNamespaceQuickSort(NodeArray: TNodeSearchArray;
   const ParentFolder: IShellFolder; L, R: NativeInt);
 ///
@@ -8604,7 +8616,7 @@ var
   NewViewIndex: NativeInt;
 begin
   inherited;
-  S.ReadBuffer(ViewCount, SizeOf(ViewCount));
+  ViewCount := ReadStreamSize(S, 'view count', 4);
   for i := 0 to ViewCount - 1 do
   begin
     NewViewIndex := Add(TView.Create(''));
@@ -8624,11 +8636,13 @@ procedure TViewList.SaveToStream(S: TStream; Version: integer = VETStreamStorage
   WriteVerToStream: Boolean = False);
 { Write the TView objects to the stream S                                       }
 var
-  i: NativeInt;
+  i: Integer;
+  C: Integer;
 begin
   inherited;
-  S.WriteBuffer(Count, SizeOf(Count));
-  for i := 0 to Count - 1 do
+  C := Count;
+  S.WriteBuffer(C, SizeOf(C));
+  for i := 0 to C - 1 do
     TView( Items[i]).SaveToStream(S, Version, WriteVerToStream);
 end;
 
@@ -8766,9 +8780,10 @@ var
   Len: integer;
 begin
   inherited;
-  S.ReadBuffer(Len, SizeOf(Len));
+  Len := ReadStreamSize(S, 'view name length', SizeOf(Char));
   SetLength(FViewName, Len);
-  S.ReadBuffer(PWideChar(FViewName)^, Len * 2);
+  if Len > 0 then
+    S.ReadBuffer(PWideChar(FViewName)^, Len * 2);
   { Add new stream data here }
   { if StreamVersion >= StreamStorageVer then }
   {   read new data                     }
@@ -8845,7 +8860,7 @@ var
   ItemCount: integer;
 begin
   inherited;
-  S.ReadBuffer(ItemCount, SizeOf(ItemCount));
+  ItemCount := ReadStreamSize(S, 'leaf node count', 5);
   for i := 0 to ItemCount - 1 do
   begin
     AddLeafNode(nil, False);
@@ -8865,7 +8880,7 @@ end;
 procedure TLeafNodeList.SaveToStream(S: TStream; Version: integer = VETStreamStorageVer; WriteVerToStream: Boolean = False);
 var
   i: NativeInt;
-  ItemCount: NativeInt;
+  ItemCount: Integer;
 begin
   inherited;
   ItemCount := Count;
@@ -10754,6 +10769,7 @@ procedure TNodeStorage.LoadFromStream(S: TStream; Version: integer = VETStreamSt
 var
   ChildNodes, StoreUserData: Boolean;
   Size: integer;
+  SortColumn: integer;
   i: NativeInt;
   Str: AnsiString;
   UserClass: TPersistentClass;
@@ -10763,7 +10779,7 @@ begin
   FAbsolutePIDL := PIDLMgr.LoadFromStream(S);
   FRelativePIDL := PIDLMgr.GetPointerToLastID(AbsolutePIDL);
 
-  S.read(ChildNodes, SizeOf(ChildNodes));
+  S.ReadBuffer(ChildNodes, SizeOf(ChildNodes));
   if ChildNodes then
   begin
     if not Assigned(ChildNodeList) then
@@ -10773,43 +10789,46 @@ begin
       ChildNodeList.Items[i].ParentNode := Self;
   end;
 
-  S.read(Storage.Types, SizeOf(Storage.Types));
+  S.ReadBuffer(Storage.Types, SizeOf(Storage.Types));
 
   // Upgraded the TCheckStorage to include the Checkbox type in Version 2 of the stream
   if StreamVersion > VETStreamStorageVer_1 then
-    S.read(Storage.Check, SizeOf(Storage.Check))
+    S.ReadBuffer(Storage.Check, SizeOf(Storage.Check))
   else
-    S.read(Storage.Check, SizeOf(TVer1CheckStorage));
+    S.ReadBuffer(Storage.Check, SizeOf(TVer1CheckStorage));
 
-  S.read(Size, SizeOf(Size));
+  Size := ReadStreamSize(S, 'column width count', SizeOf(Word));
   SetLength(Storage.Column.Width, Size);
   if Size > 0 then
-    S.read(Storage.Column.Width[0], Size * SizeOf(Word));
+    S.ReadBuffer(Storage.Column.Width[0], Size * SizeOf(Word));
 
-  S.read(Size, SizeOf(Size));
+  Size := ReadStreamSize(S, 'column position count', SizeOf(Word));
   SetLength(Storage.Column.Position, Size);
   if Size > 0 then
-    S.read(Storage.Column.Position[0], Size * SizeOf(Word));
+    S.ReadBuffer(Storage.Column.Position[0], Size * SizeOf(Word));
 
-  S.read(Size, SizeOf(Size));
+  Size := ReadStreamSize(S, 'column visible count', SizeOf(Boolean));
   SetLength(Storage.Column.Visible, Size);
   if Size > 0 then
-    S.read(Storage.Column.Visible[0], Size * SizeOf(Boolean));
+    S.ReadBuffer(Storage.Column.Visible[0], Size * SizeOf(Boolean));
 
   // New Stream Data added 03.01.02
   if StreamVersion >= VETStreamStorageVer_1 then
   begin
-    S.read(StoreUserData, SizeOf(StoreUserData));
+    S.ReadBuffer(StoreUserData, SizeOf(StoreUserData));
     if StoreUserData then
     begin
       // Read back the class Name
-      S.read(Size, SizeOf(Size));
+      Size := ReadStreamSize(S, 'user data class name length', 1);
       SetLength(Str, Size);
-      S.read(PAnsiChar(Str)^, Size);
+      if Size > 0 then
+        S.ReadBuffer(PAnsiChar(Str)^, Size);
       // Find it in the registered classes
       UserClass := FindClass(AsString(Str));
+      if (UserClass = nil) or (not UserClass.InheritsFrom(TUserDataStorage)) then
+        raise EReadError.Create('Unknown user data class in stream');
       // Create an instance of it and load it
-      Storage.UserData := TUserDataStorage( UserClass.Create);
+      Storage.UserData := TUserDataStorage(UserClass.Create);
       Storage.UserData.LoadFromStream(S, Version, ReadVerFromStream);
     end;
   end;
@@ -10819,7 +10838,8 @@ begin
     S.Read(Storage.Grouping.Enabled, SizeOf(Storage.Grouping));
     S.Read(Storage.Grouping.GroupColumn, SizeOf(Storage.Grouping.GroupColumn));
     S.Read(Storage.Grouping.View, SizeOf(Storage.Grouping.View));
-    S.Read(Storage.Column.SortColumn, SizeOf(Storage.Column.SortColumn));
+    S.Read(SortColumn, SizeOf(SortColumn));
+    Storage.Column.SortColumn := SortColumn;
     S.Read(Storage.Column.SortDir, SizeOf(Storage.Column.SortDir));
     S.Read(Storage.Column.DefaultSortDir, SizeOf(Storage.Column.DefaultSortDir));  // Depreciated
     S.Read(Storage.Tag, SizeOf(Storage.Tag));
@@ -10846,7 +10866,8 @@ procedure TNodeStorage.SaveToStream(S: TStream; Version: integer = VETStreamStor
   WriteVerToStream: Boolean = False);
 var
   ChildNodes, StoreUserData: Boolean;
-  Size: NativeInt;
+  Size: Integer;
+  SortColumn: Integer;
   Str: AnsiString;
 begin
   inherited;
@@ -10895,7 +10916,8 @@ begin
   S.Write(Storage.Grouping.Enabled, SizeOf(Storage.Grouping));
   S.Write(Storage.Grouping.GroupColumn, SizeOf(Storage.Grouping.GroupColumn));
   S.Write(Storage.Grouping.View, SizeOf(Storage.Grouping.View));
-  S.Write(Storage.Column.SortColumn, SizeOf(Storage.Column.SortColumn));
+  SortColumn := Storage.Column.SortColumn;
+  S.Write(SortColumn, SizeOf(SortColumn));
   S.Write(Storage.Column.SortDir, SizeOf(Storage.Column.SortDir));
   S.Write(Storage.Column.DefaultSortDir, SizeOf(Storage.Column.DefaultSortDir)); // Depreciated
   S.Write(Storage.Tag, SizeOf(Storage.Tag));
@@ -10939,12 +10961,17 @@ var
 begin
   inherited;
   SHGetDesktopFolder(Desktop);
-  S.read(C, SizeOf(C));
+  C := ReadStreamSize(S, 'node count', 8);
   Capacity := C;
   for i := 0 to C - 1 do
   begin
     Node := TNodeStorage.Create(nil, nil);
-    Node.LoadFromStream(S, Version, ReadVerFromStream);
+    try
+      Node.LoadFromStream(S, Version, ReadVerFromStream);
+    except
+      Node.Free;
+      raise;
+    end;
     Exists := True;
     if not PIDLMgr.IsDesktopFolder(Node.AbsolutePIDL) then
     begin
@@ -10990,7 +11017,8 @@ end;
 procedure TNodeStorageList.SaveToStream(S: TStream; Version: integer = VETStreamStorageVer;
   WriteVerToStream: Boolean = False);
 var
-  C, i: NativeInt;
+  C: Integer;
+  i: NativeInt;
 begin
   inherited;
   C := Count;

@@ -19,6 +19,12 @@ VirtualShellTools clone is exactly `6712997`. No version question.
   one whenever the property was read while the header had no columns, even for
   a normal multi-column header; a header rebuild could then leave a stray empty
   column and break per-folder column restore (GitHub issue #34).
+- `source/virtualshelltools/Source/VirtualExplorerTree.pas` and
+  `source/common/Source/MPCommonObjects.pas`: Win64 wrote per-folder storage
+  counts/lengths as 64-bit `NativeInt` while the loaders read 32-bit `Integer`,
+  corrupting `perfolder.dat` and causing huge allocations on reload. Stores now
+  write 32-bit values (including `SortColumn`), and the loader validates
+  count/size fields, PIDL lengths and user-data class names before allocating.
 
 ## Layout
 

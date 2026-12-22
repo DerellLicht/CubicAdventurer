@@ -1750,15 +1750,27 @@ function TCommonPIDLManager.LoadFromStream(Stream: TStream): PItemIDList;
 // Loads the PIDL from a Stream
 var
   Size: integer;
+  Remaining: Int64;
 begin
   Result := nil;
   if Assigned(Stream) then
   begin
     Stream.ReadBuffer(Size, SizeOf(Integer));
+    if Size < 0 then
+      raise EReadError.Create('Invalid PIDL size in stream');
+    Remaining := Stream.Size - Stream.Position;
+    if Size > Remaining then
+      raise EReadError.Create('Invalid PIDL size in stream');
     if Size > 0 then
     begin
       Result := FMalloc.Alloc(Size);
-      Stream.ReadBuffer(Result^, Size);
+      try
+        Stream.ReadBuffer(Result^, Size);
+      except
+        FMalloc.Free(Result);
+        Result := nil;
+        raise;
+      end;
     end
   end
 end;
