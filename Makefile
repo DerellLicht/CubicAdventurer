@@ -96,6 +96,9 @@ check-exe:
 # version never pile up; dist, release and update all go through this rule.
 installer: check check-keyboard stop clean
 	"$(ISCC)" /Qp /DMyAppVersion=$(VERSION) installer/$(APP).iss
+	
+copy64:
+	cmd /c "copy 64\* ."
 
 # Claude (CA-130): Documents/Keyboard.md lists the default keys, read from the actions in the
 # .dfm files by tools/keyboard_doc.py (the keys that are not actions come from
