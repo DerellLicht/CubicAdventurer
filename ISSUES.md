@@ -18,10 +18,6 @@ Last updated: 2026-12-14 (version 1.13 in progress).
 
 ## Checks still owed
 
-- **CA-147 [bug] 64-bit program closes instead of asking a question (GitHub #60).** Build, edit a text
-  file in a tab, close the tab: "Save before closing?" should appear. Try Cancel, No and Yes.
-  Then open a file and close it without editing: no question, and no "Modified" mark.
-
 - **CA-145 [task] Scaling-change warning (GitHub #45).** Build, then change the Windows scaling with
   the program open: a warning should appear, each time. It should not appear at a normal start. The cause of
   the oversized panels in `layout.xml` is not fixed; restarting is the workaround.

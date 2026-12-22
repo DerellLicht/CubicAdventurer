@@ -22,6 +22,13 @@ git, the commit messages, `CHANGELOG.md` and the saved chats of this project. No
   CA-060 on is unique.
 - CA-016 once held four unrelated items. It was split on 2026-10-27 (see that day).
 
+## 2026-12-22
+
+### CA-147 [bug] 64-bit program closed when closing a text file tab (GitHub #60)
+Opened 2026-12-22, closed 2026-12-22 (1.18). Fixed; Derell tested both parts.
+The question dialog passed its icon as a 32-bit number, which crashed the 64-bit program. It was only
+reached because opening a file marked it as modified.
+
 ## 2026-12-14
 
 ### CA-144 [feature] Script to copy control colors from one skin to another
