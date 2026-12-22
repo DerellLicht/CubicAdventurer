@@ -107,7 +107,7 @@ type
 
   TTargetPaths = class(TList)
   private
-    function GetItems(Index: Integer): TTargetPath;
+    function GetItems(Index: NativeInt): TTargetPath;
   protected
     procedure Notify(Ptr: Pointer; Action: TListNotification); override;
     function ExtractMeta(const Info: WideString; var Recursive: Boolean;
@@ -119,7 +119,7 @@ type
     function AddFolderAndMasks(const FolderInfo: WideString;
       FileMasks: TStringList; Recursive: Boolean;
       MinLevel, MaxLevel: Integer): TTargetPath;
-    property Items[Index: Integer]: TTargetPath read GetItems; default;
+    property Items[Index: NativeInt]: TTargetPath read GetItems; default;
   end;
 
   TCustomCriteria = class(TPersistent)
@@ -1051,7 +1051,7 @@ begin
   Result := IncludeTrailingPathDelimiter(Result); // revival: was TNT WideIncludeTrailingPathDelimiter
 end;
 
-function TTargetPaths.GetItems(Index: Integer): TTargetPath;
+function TTargetPaths.GetItems(Index: NativeInt): TTargetPath;
 begin
   Result := TTargetPath(Get(Index));
 end;

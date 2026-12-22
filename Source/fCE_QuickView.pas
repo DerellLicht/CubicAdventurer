@@ -890,7 +890,6 @@ procedure TCEQuickView.PopulateControlsToolbar(AToolbar: TCEToolbar);
 var
   item: TSpTBXItem;
   sub: TSpTBXSubmenuItem;
-  status: TSpTBXLabelItem;
   track: TCETrackBar;
 begin
   if assigned(AToolbar) then

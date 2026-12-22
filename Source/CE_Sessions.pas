@@ -219,8 +219,7 @@ type
     procedure FillList; virtual;
   public
     constructor Create(AOwner: TComponent); override;
-    constructor CreateForNewWindow(AOwner: TComponent);
-    constructor CreateForAppend(AOwner: TComponent);
+    constructor CreateWithMode(AOwner: TComponent; ANewWindow, AAppend: Boolean);
     procedure InitiateAction; override;
     procedure OnSessionClick(Sender: TObject);
     procedure Recreate; virtual;
@@ -2259,19 +2258,14 @@ begin
 end;
 
 {-------------------------------------------------------------------------------
-  Create an instance that lists the sessions for "Open in New Window"
+  Create an instance with a specific session-list mode
 -------------------------------------------------------------------------------}
-constructor TCESessionsMenuItem.CreateForNewWindow(AOwner: TComponent);
+constructor TCESessionsMenuItem.CreateWithMode(AOwner: TComponent; ANewWindow,
+    AAppend: Boolean);
 begin
   Create(AOwner);
-  fNewWindow:= true;
-end;
-
-// Claude: an instance that lists the sessions for "Append to Current Session"
-constructor TCESessionsMenuItem.CreateForAppend(AOwner: TComponent);
-begin
-  Create(AOwner);
-  fAppend:= true;
+  fNewWindow:= ANewWindow;
+  fAppend:= AAppend;
 end;
 
 {-------------------------------------------------------------------------------
