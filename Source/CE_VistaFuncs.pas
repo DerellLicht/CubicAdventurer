@@ -222,8 +222,8 @@ var
   Btns: Integer;
   DlgIcon: Integer;
   TaskDialogProc: function(HWND: THandle; hInstance: THandle; cTitle,
-    cDescription, cContent: pwidechar; Buttons: Integer; Icon: integer;
-    ResButton: pinteger): integer; cdecl stdcall;
+    cDescription, cContent: pwidechar; Buttons: Integer; Icon: PWideChar;
+    ResButton: pinteger): HRESULT; stdcall;
 begin                          
   Result:= 0;
   if IsWindowsVista then
@@ -235,8 +235,12 @@ begin
 
       if Assigned(TaskDialogProc) then
       begin
+        // Claude: Windows takes the icon as a pointer-sized resource ID (MAKEINTRESOURCE).
+        // Passing a 32-bit integer left garbage in the upper half on 64-bit: crash (#60).
+        // Claude: if the dialog fails, answer Cancel, so nothing is discarded or deleted.
+        res:= TD_RESULT_CANCEL;
         TaskDialogProc(AHandle, 0, PWideChar(ATitle), PWideChar(ADescription), PWideChar(AContent), Buttons,
-          Icon, @res);
+          PWideChar(NativeUInt(Word(Icon))), @res);
 
         Result:= mrOK;
 

@@ -6,7 +6,7 @@ once confirmed. When an item is fixed, dropped or closed, move it to `HISTORY.md
 first, with how it ended) and describe the fix in `CHANGELOG.md`.
 
 Entry format: `CA-nnn  [bug|feature|task]  short title`, then a few lines of detail.
-Numbers are never reused (highest used so far: CA-146). The exception is CA-051 to CA-059,
+Numbers are never reused (highest used so far: CA-147). The exception is CA-051 to CA-059,
 which were reused before 2026-10-30; `HISTORY.md` labels those.
 
 Last updated: 2026-12-14 (version 1.13 in progress).
@@ -17,6 +17,9 @@ Last updated: 2026-12-14 (version 1.13 in progress).
   the Tips entry should cover both cases: the installed copy (file points to %APPDATA%) and local use (.\ or no file), plus the warning about upgrades. 
 
 ## Checks still owed
+
+- **CA-147 [bug] 64-bit program closes instead of asking a question (GitHub #60).** Build, edit a text
+  file in a tab, close the tab: "Save before closing?" should appear. Try Cancel, No and Yes.
 
 - **CA-145 [task] Scaling-change warning (GitHub #45).** Build, then change the Windows scaling with
   the program open: a warning should appear, each time. It should not appear at a normal start. The cause of
