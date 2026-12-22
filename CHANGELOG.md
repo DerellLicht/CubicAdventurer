@@ -2,6 +2,7 @@
 
 ## [1.18] - 2026-12-22
 - begin 64-bit integration
+- Now 64-bit only; 1.17 is the last 32-bit version
 
 ## [1.17] - 2026-12-21
 - Fixed #45: a warning to restart the program when display scaling changes
