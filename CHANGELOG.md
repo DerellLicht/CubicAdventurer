@@ -1,5 +1,8 @@
 # CubicAdventurer Changelog
 
+## [1.18] - 2026-12-22
+- begin 64-bit integration
+
 ## [1.17] - 2026-12-21
 - Fixed #45: a warning to restart the program when display scaling changes
 - Fixed #38: Extend status bar sizes to TB and PB
