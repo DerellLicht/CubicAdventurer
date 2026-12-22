@@ -119,7 +119,7 @@ type
     procedure HandleMouseDown(Button: TCommonMouseButton; Msg: TWMMouse); override;
     procedure HandleMouseUp(Button: TCommonMouseButton; Msg: TWMMouse); override;
     procedure HistoryChange(Sender: TBaseVirtualShellPersistent; ItemIndex:
-        Integer; ChangeType: TVSHChangeType);
+        NativeInt; ChangeType: TVSHChangeType);
     procedure OnAfterFileCreate(Sender: TMenu; const NewMenuItem:
         TVirtualShellNewItem; const FileName: string);
     procedure OnCreateNewFile(Sender: TMenu; const NewMenuItem:
@@ -1278,7 +1278,7 @@ end;
   On History change
 -------------------------------------------------------------------------------}
 procedure TCEFileView.HistoryChange(Sender: TBaseVirtualShellPersistent;
-    ItemIndex: Integer; ChangeType: TVSHChangeType);
+    ItemIndex: NativeInt; ChangeType: TVSHChangeType);
 begin
   if fHistoryUpdateCount = 0 then
   begin

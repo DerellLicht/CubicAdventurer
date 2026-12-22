@@ -50,7 +50,7 @@ The group builds, in order:
 5. `CE_Design`
 6. `CubicAdventurer`
 
-The executable is created in the repository root (`CubicAdventurer.exe`), with compiled units in `dcu\`. `7z.dll` must sit beside it. A copy is already in the repo root.
+The Win32 executable is created in `32\` (`32\CubicAdventurer.exe`), with compiled units in `dcu\32\`. Win64 builds go to `64\` (`64\CubicAdventurer.exe`) with compiled units in `dcu\64\`. `7z.dll` must sit beside the executable: copy the 32-bit `7z.dll` from the repo root into `32\` (a Win64 build needs a 64-bit `7z.dll` in `64\`).
 
 The Embarcadero Community Edition cannot compile from the command line, so build in the IDE as above. Professional and Architect editions can additionally compile from the command line with MSBuild.
 
@@ -70,7 +70,7 @@ You can now open the main project file `Source\CubicAdventurer.dproj` with no er
 
 ## Run it
 
-Run `CubicAdventurer.exe` from the repository root, with `7z.dll` beside it. When run from the IDE or the repo, the program keeps `settings.xml`, `layout.xml` and `sessions.xml` next to the executable; these are git-ignored. An installed copy instead reads its settings from `%APPDATA%\CubicAdventurer\`.
+Run `32\CubicAdventurer.exe` (or `64\CubicAdventurer.exe`), with `7z.dll` beside it. When run from the IDE or the repo, the program keeps `settings.xml`, `layout.xml` and `sessions.xml` next to the executable; these are git-ignored. An installed copy instead reads its settings from `%APPDATA%\CubicAdventurer\`.
 
 A new user starts with the layout that is built into the executable: Folders on the left, the file list on the right, and the other panels closed.
 
@@ -78,7 +78,7 @@ A new user starts with the layout that is built into the executable: Folders on 
 
 - **Do not add any bundled library to the IDE Library path.** The project's `DCC_UnitSearchPath` already points at the `Components\` folders, and a second copy shadows the bundled one, possibly producing "unit not found" or a version mismatch.
 - **Never save forms in the IDE while a class is missing.** The files on disk are the truth; an IDE save rewrites them in its own formatting.
-- **Use Build, not Compile, after pulling changes.** The `dcu\` output is shared, and a plain Compile can leave stale units behind.
+- **Use Build, not Compile, after pulling changes.** The `dcu\32\` and `dcu\64\` outputs are shared per platform, and a plain Compile can leave stale units behind.
 
 ## Third-party libraries
 

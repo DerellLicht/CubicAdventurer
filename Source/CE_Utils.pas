@@ -653,7 +653,7 @@ end;
 function GetFileVersionBuild(Path: WideString): Integer;
 var
   Size, FixInfoLen: DWORD;
-  Handle: THandle;
+  Handle: DWORD;
   Buffer: WideString;
   FixInfoBuf: PVSFixedFileInfo;
 begin
