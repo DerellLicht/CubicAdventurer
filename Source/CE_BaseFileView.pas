@@ -1575,7 +1575,7 @@ begin
   if Assigned(FContextMenuItem) then
   begin
     if HiWord(Longword( TMessage( Msg).wParam)) and MF_POPUP <> 0 then
-      ChildMenu := GetSubMenu(LongWord( TMessage( Msg).lParam), LoWord(Longword( TMessage( Msg).wParam)))
+      ChildMenu := GetSubMenu(HMENU( TMessage( Msg).lParam), LoWord(Longword( TMessage( Msg).wParam)))
     else
       ChildMenu := 0;
     DoContextMenuSelect((FContextMenuItem as TExplorerItem).Namespace, LoWord(Longword( TMessage( Msg).wParam)), ChildMenu,

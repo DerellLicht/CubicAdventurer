@@ -31,7 +31,7 @@ function SetSuspendState(hibernate, forcecritical, disablewakeevent: boolean): b
 function IsHibernateAllowed: boolean; stdcall; external 'powrprof.dll' name 'IsPwrHibernateAllowed';
 function IsPwrSuspendAllowed: Boolean; stdcall; external 'powrprof.dll' name 'IsPwrSuspendAllowed';
 function IsPwrShutdownAllowed: Boolean; stdcall; external 'powrprof.dll' name 'IsPwrShutdownAllowed';
-function LockWorkStation: boolean; stdcall; external 'user32.dll' name 'LockWorkStation';
+function LockWorkStation: BOOL; stdcall; external 'user32.dll' name 'LockWorkStation';
 
 implementation
 

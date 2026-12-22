@@ -1892,7 +1892,7 @@ begin
     begin
       for i2:= 0 to act.SecondaryShortCuts.Count - 1 do
       begin
-        if TShortCut(act.SecondaryShortCuts.Objects[i2]) = AShortcut then
+        if TShortCut(NativeInt(act.SecondaryShortCuts.Objects[i2])) = AShortcut then
         begin
           Result:= act;
           break;
@@ -2145,7 +2145,7 @@ begin
       item:= BackgroundCMItems_up.CreateMenuItem;
       item.Caption:= col.Caption;
       item.OnClick:= DoAssigneByClick;
-      item.Tag:= Integer(col);
+      item.Tag:= NativeInt(col);
       item.RadioItem:= true;
       if col.SortDirection <> esdNone then
       item.Checked:= true;
@@ -2184,7 +2184,7 @@ begin
       item:= BackgroundCMItems_up.CreateMenuItem;
       item.Caption:= col.Caption;
       item.OnClick:= DoGroupByClick;
-      item.Tag:= Integer(col);
+      item.Tag:= NativeInt(col);
       item.RadioItem:= true;
       item.Checked:= page.FileView.GroupingColumn = col.Index;
       MenuItem_GroupBy.Add(item);
@@ -2394,7 +2394,7 @@ begin
             else
             begin
               if s <> 0 then
-              act.SecondaryShortCuts.AddObject(ShortCutToText(s), TObject(s));
+              act.SecondaryShortCuts.AddObject(ShortCutToText(s), TObject(NativeInt(s)));
             end;
           end;
         end;
@@ -2479,7 +2479,7 @@ begin
   if assigned(AAction) and (AHotkey <> 0) then
   begin
     Result:= fHotkeyActions.Add(AAction);
-    fHotkeys.Add(Pointer(AHotkey));
+    fHotkeys.Add(Pointer(NativeInt(AHotkey)));
   end;
 end;
 
@@ -2499,15 +2499,15 @@ begin
     // Check if hotkey is already on the list
     for i:= 0 to fHotkeys.Count - 1 do
     begin
-      if AHotkey = TShortcut(fHotkeys.Items[i]) then
+      if AHotkey = TShortcut(NativeInt(fHotkeys.Items[i])) then
       Exit;
     end;
     // Register Hotkey
     ShortCutToKey(AHotkey, key, shift);
-    if RegisterHotKey(MsgHandle, Integer(AAction), ShiftState2Modifier(shift), key) then
+    if RegisterHotKey(MsgHandle, Integer(NativeUInt(AAction) and $BFFF), ShiftState2Modifier(shift), key) then
     begin
       Result:= true;
-      UnregisterHotKey(MsgHandle, Integer(AAction));
+      UnregisterHotKey(MsgHandle, Integer(NativeUInt(AAction) and $BFFF));
     end;
   end;
 end;
@@ -2569,7 +2569,7 @@ end;
 -------------------------------------------------------------------------------}
 function TCEGlobalHotkeys.GetHotkey(AIndex: Integer): TShortcut;
 begin
-  Result:= Integer(fHotkeys.Items[AIndex]);
+  Result:= TShortcut(NativeInt(fHotkeys.Items[AIndex]));
 end;
 
 {-------------------------------------------------------------------------------
@@ -2582,7 +2582,7 @@ begin
   Result:= 0;
   i:= fHotkeyActions.IndexOf(AAction);
   if i > -1 then
-  Result:= TShortcut(fHotkeys.Items[i]);
+  Result:= TShortcut(NativeInt(fHotkeys.Items[i]));
 end;
 
 {-------------------------------------------------------------------------------
@@ -2601,7 +2601,7 @@ begin
     begin
       if AAction = fHotkeyActions.Items[i] then
       begin
-        AResults.AddObject(ShortCutToText(TShortcut(fHotkeys.Items[i])), TObject(i));
+        AResults.AddObject(ShortCutToText(TShortcut(NativeInt(fHotkeys.Items[i]))), TObject(NativeInt(i)));
       end;
     end;
   end;
@@ -2625,7 +2625,7 @@ begin
   Raise Exception.CreateFmt('Unregister hotkeys before modifying list!', []);
   
   fHotkeyActions.Items[AIndex]:= AAction;
-  fHotkeys.Items[AIndex]:= Pointer(AHotkey);
+  fHotkeys.Items[AIndex]:= Pointer(NativeInt(AHotkey));
 end;
 
 {-------------------------------------------------------------------------------
@@ -2682,7 +2682,7 @@ begin
     chNode:= AAppStorage.XML.CreateElement(TAction(fHotkeyActions.Items[i]).Name);
     ANode.AppendChild(chNode);
     // add hotkey to text content
-    chNode.TextContent:= IntToStr(Integer(fHotkeys.Items[i]));
+    chNode.TextContent:= IntToStr(Integer(NativeInt(fHotkeys.Items[i])));
   end;
 end;
 
@@ -2699,7 +2699,7 @@ begin
   begin
     for i:= 0 to fHotkeyActions.Count - 1 do
     begin
-      ShortCutToKey(TShortcut(fHotkeys.Items[i]), key, shift);
+      ShortCutToKey(TShortcut(NativeInt(fHotkeys.Items[i])), key, shift);
       RegisterHotKey(MsgHandle, i, ShiftState2Modifier(shift), key);
     end;
     fIsRegistered:= true;

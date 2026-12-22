@@ -328,7 +328,7 @@ begin
                             info.cbSize := SizeOf(info);
                             info.fMask := MIIM_ID;
                             if GetMenuItemInfo(subMenu, i, true, info) then
-                            SubMenuIDList.Add(Pointer(info.wID));
+                            SubMenuIDList.Add(Pointer(NativeUInt(info.wID)));
                           end;
 
                           try
@@ -346,7 +346,7 @@ begin
                                 info.fMask := MIIM_ID;
                                 if GetMenuItemInfo(subMenu, i, true, info) then
                                 begin
-                                  if SubMenuIDList.IndexOf(Pointer(info.wID)) = -1 then
+                                  if SubMenuIDList.IndexOf(Pointer(NativeUInt(info.wID))) = -1 then
                                   begin
                                     newitem:= TCEContextMenuItem.Create;
                                     newitem.Menu:= cm;

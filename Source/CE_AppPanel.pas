@@ -66,14 +66,14 @@ var
 {*------------------------------------------------------------------------------
   Enumerate Windows to find MMC's main window.
 -------------------------------------------------------------------------------}
-function GetWindowProc(Handle: HWND; LParam: longint): bool; stdcall;
+function GetWindowProc(Handle: HWND; LParam: LPARAM): BOOL; stdcall;
 var
   BufferW: array [0..255] of widechar;
-  tid: Integer;
+  tid: DWORD;
 begin
   Result := true;
   tid:= GetWindowThreadProcessID(Handle,nil);
-  if tid = LParam then
+  if tid = DWORD(LParam) then
   begin
     // CubicAdventurer: Win32PlatformIsUnicode (a TNT flag) is gone; Windows 9x
     // is not supported, so only the Unicode branch is kept.
@@ -199,7 +199,7 @@ begin
     // Get Main Form
     for i:= 0 to 30 do
     begin
-      EnumWindows(@GetWindowProc, ProcInfo.dwThreadId);
+      EnumWindows(@GetWindowProc, LPARAM(ProcInfo.dwThreadId));
       if tmpHandle = 0 then
       sleep(100)
       else

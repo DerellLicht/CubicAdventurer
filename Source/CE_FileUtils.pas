@@ -413,7 +413,7 @@ end;
 function CreateJunction(ALink: WideString; ATarget: WideString; ShowErrors:
     Boolean = true): Boolean;
 var
-  h: Cardinal;
+  h: THandle;
   proc: TCreateSymbolicLink;
   flag: Cardinal;
   s: String;

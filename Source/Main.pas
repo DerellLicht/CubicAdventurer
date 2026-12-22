@@ -849,10 +849,10 @@ begin
         else
           LargeIconSize := GetSystemMetrics(SM_CXICON);
         Reg.WriteString('Shell Icon Size', IntToStr(LargeIconSize + 1));
-        SendMessage(Handle, WM_SETTINGCHANGE, SPI_SETNONCLIENTMETRICS, Integer(PChar('WindowMetrics')));
+        SendMessage(Handle, WM_SETTINGCHANGE, SPI_SETNONCLIENTMETRICS, LPARAM(PChar('WindowMetrics')));
         FileIconInit(True); // Flush the cached Icons
         Reg.WriteString('Shell Icon Size', IntToStr(LargeIconSize));
-        SendMessage(Handle, WM_SETTINGCHANGE, SPI_SETNONCLIENTMETRICS, Integer(PChar('WindowMetrics')));
+        SendMessage(Handle, WM_SETTINGCHANGE, SPI_SETNONCLIENTMETRICS, LPARAM(PChar('WindowMetrics')));
         FileIconInit(True); // Flush the cached Icons
       end;
     except // Quiet failure
@@ -2107,7 +2107,7 @@ procedure TMainForm.FormShortCut(var Msg: TWMKey; var Handled: Boolean);
         begin
           for i2:= 0 to action.SecondaryShortCuts.Count - 1 do
           begin
-            if TShortCut(action.SecondaryShortCuts.Objects[i2]) = AShortcut then
+            if TShortCut(NativeInt(action.SecondaryShortCuts.Objects[i2])) = AShortcut then
             begin
               if ExecuteShortcut(action) then
               begin

@@ -95,7 +95,7 @@ begin
   GetLanguageNames(LanguageList.Items);
   for i:= 0 to LanguageList.Items.Count - 1 do
   begin
-    LanguageList.Items.Objects[i]:= Pointer(i);
+    LanguageList.Items.Objects[i]:= Pointer(NativeInt(i));
   end;
   LanguageList.Sorted:= true;
   LanguageListChange(nil);
@@ -144,7 +144,7 @@ begin
   s:= Trim(LanguageList.Text);
   i:= LanguageList.Items.IndexOf(s);
   if i > -1 then
-  s:= GetLanguageCode(Integer(LanguageList.Items.Objects[i]))
+  s:= GetLanguageCode(Integer(NativeInt(LanguageList.Items.Objects[i])))
   else if not IsValidLanguageName(s) then
   s:= '';
 

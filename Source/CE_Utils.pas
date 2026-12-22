@@ -199,7 +199,7 @@ type
   function IsWindows64: Boolean;
   function ShortCutToTextRaw(ShortCut: TShortCut): string;
   function GetSpecialName(ShortCut: TShortCut): string;
-  procedure SwitchToThisWindow(h1: hWnd; x: bool); stdcall;
+  procedure SwitchToThisWindow(h1: hWnd; x: BOOL); stdcall;
     external user32 Name 'SwitchToThisWindow';
   function ShiftState2Modifier(const Shift: TShiftState):Word;
   function GetShortCutKey(ShortCut: TShortCut):Word;
@@ -874,7 +874,7 @@ function GetIsWindows64: Boolean;
 type
   TIsWow64Process = function(AHandle:THandle; var AIsWow64: BOOL): BOOL; stdcall;
 var
-  fKernel32Handle: DWORD;
+  fKernel32Handle: HMODULE;
   fIsWow64Process: TIsWow64Process;
   fIsWow64       : BOOL;
 begin
@@ -1275,11 +1275,11 @@ begin
       begin
         // Code by Daniel P. Stasinski
         SystemParametersInfo(SPI_GETFOREGROUNDLOCKTIMEOUT, 0, @timeout, 0);
-        SystemParametersInfo(SPI_SETFOREGROUNDLOCKTIMEOUT, 0, TObject(0),
+        SystemParametersInfo(SPI_SETFOREGROUNDLOCKTIMEOUT, 0, nil,
           SPIF_SENDCHANGE);
         BringWindowToTop(hwnd); // IE 5.5 related hack
         SetForegroundWindow(hWnd);
-        SystemParametersInfo(SPI_SETFOREGROUNDLOCKTIMEOUT, 0, TObject(timeout), SPIF_SENDCHANGE);
+        SystemParametersInfo(SPI_SETFOREGROUNDLOCKTIMEOUT, 0, Pointer(NativeUInt(timeout)), SPIF_SENDCHANGE);
       end;
     end
     else
@@ -1323,7 +1323,7 @@ end;
 var
   fDlgWindow: HWND;
   
-  function EnumWindowsProc(hHwnd: HWND; lParam : integer): boolean; stdcall;
+  function EnumWindowsProc(hHwnd: HWND; lParam : LPARAM): BOOL; stdcall;
   var
     pid : DWORD;
     ClassName : string;
@@ -1367,7 +1367,7 @@ begin
   pid:= AProcessID
   else
   GetWindowThreadProcessId(Application.MainFormHandle, pid);
-  EnumWindows(@EnumWindowsProc, pid);
+  EnumWindows(@EnumWindowsProc, LPARAM(pid));
   Result:= fDlgWindow;
 end;
 
@@ -1563,8 +1563,8 @@ begin
   Items.Clear;
   for I := 0 to FItemList.Count - 1 do
   begin
-    if Integer(FItemList.Objects[I]) = FLanguageIndex then
-    Items.AddObject(FItemList[I], Pointer(FLanguages[FLanguageIndex].Pair));
+    if NativeInt(FItemList.Objects[I]) = FLanguageIndex then
+    Items.AddObject(FItemList[I], Pointer(NativeUInt(FLanguages[FLanguageIndex].Pair)));
   end;
 end;
 
@@ -1696,7 +1696,7 @@ var
         end;
         Inc(Data, Len - HeaderSize);
         Padding(Data); // String.Padding
-        FItemList.AddObject(Format('%s=%s', [Key, Value]), Pointer(LangIndex));
+        FItemList.AddObject(Format('%s=%s', [Key, Value]), Pointer(NativeInt(LangIndex)));
       end;
       Inc(LangIndex);
     end;

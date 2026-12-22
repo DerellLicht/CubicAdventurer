@@ -5424,7 +5424,7 @@ const
     Version: 401);
 begin
   ControlData := @CControlData;
-  TControlData2(CControlData).FirstEventOfs := Cardinal(@@FOnOpenStateChange) - Cardinal(Self);
+  TControlData2(CControlData).FirstEventOfs := UIntPtr(@@FOnOpenStateChange) - UIntPtr(Self);
 end;
 
 procedure TWindowsMediaPlayer.CreateControl;
