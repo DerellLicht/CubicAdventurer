@@ -1073,7 +1073,7 @@ end;
 
   The text shown in the main window title bar and on the taskbar button when
   "Show Path in Title bar" is off: the program name followed by the version of
-  the running exe, for example "CubicAdventurer v0.99". The version comes from
+  the running exe and the build platform, for example "CubicAdventurer v1.18-64". The version comes from
   the exe's version resource (same source as the About box). If the exe has no
   usable version resource, only the program name is returned.
 -------------------------------------------------------------------------------}
@@ -1089,7 +1089,12 @@ begin
   end;
   if ver <> '' then
   begin
-    Result:= Result + ' v' + ver;
+    // Claude: show the build platform, same as the About dialog
+    {$IFDEF WIN64}
+    Result:= Result + ' v' + ver + '-64';
+    {$ELSE}
+    Result:= Result + ' v' + ver + '-32';
+    {$ENDIF}
   end;
 end;
 
