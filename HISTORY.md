@@ -24,6 +24,10 @@ git, the commit messages, `CHANGELOG.md` and the saved chats of this project. No
 
 ## 2026-12-22
 
+### CA-148 [bug] Hidden system folders not listed (GitHub #59)
+Opened 2026-12-22, closed 2026-12-22 (1.18). Fixed; Derell reproduced it on Windows 10 and tested the fix.
+"Show hidden files" asked Windows for hidden items but not for hidden system items.
+
 ### CA-147 [bug] 64-bit program closed when closing a text file tab (GitHub #60)
 Opened 2026-12-22, closed 2026-12-22 (1.18). Fixed; Derell tested both parts.
 The question dialog passed its icon as a 32-bit number, which crashed the 64-bit program. It was only
