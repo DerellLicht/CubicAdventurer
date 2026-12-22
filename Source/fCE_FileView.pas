@@ -1616,8 +1616,9 @@ begin
     try
     // ==== Toggles ====
       fileView.SmoothScroll:= fSmoothScroll;
+      // Claude: hidden system items (hidden + system) need their own flag (#59)
       if fHiddenFiles then
-      fileView.FileObjects:= [foFolders,foNonFolders,foHidden] //,foShareable,foNetworkPrinters]
+      fileView.FileObjects:= [foFolders,foNonFolders,foHidden,foIncludeSuperHidden] //,foShareable,foNetworkPrinters]
       else
       fileView.FileObjects:= [foFolders,foNonFolders]; //,foShareable,foNetworkPrinters];
       fileView.Header.ShowInAllViews:= fShowHeaderAlways;
@@ -1969,7 +1970,7 @@ begin
     else if NotifyList.Items[i] is TVirtualExplorerTree then
     begin
       if fHiddenFiles then
-      TVirtualExplorerTree(NotifyList.Items[i]).FileObjects:= [foFolders,foNonFolders,foHidden] //,foShareable,foNetworkPrinters]
+      TVirtualExplorerTree(NotifyList.Items[i]).FileObjects:= [foFolders,foNonFolders,foHidden,foIncludeSuperHidden] //,foShareable,foNetworkPrinters]
       else
       TVirtualExplorerTree(NotifyList.Items[i]).FileObjects:= [foFolders,foNonFolders];
     end

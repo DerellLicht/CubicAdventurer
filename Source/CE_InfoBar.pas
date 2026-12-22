@@ -956,7 +956,8 @@ begin
     begin
       i:= 0;
       if CalculateHiddenItems then
-      Flags:= SHCONTF_FOLDERS or SHCONTF_NONFOLDERS or SHCONTF_INCLUDEHIDDEN
+      // Claude: $10000 = SHCONTF_INCLUDESUPERHIDDEN, hidden system items (#59)
+      Flags:= SHCONTF_FOLDERS or SHCONTF_NONFOLDERS or SHCONTF_INCLUDEHIDDEN or $10000
       else
       Flags:= SHCONTF_FOLDERS or SHCONTF_NONFOLDERS;
 

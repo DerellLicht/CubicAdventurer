@@ -979,7 +979,15 @@ var
 begin
   fHiddenFiles:= Value;
   obj:= FileObjects;
-  if fHiddenFiles then Include(obj, foHidden) else Exclude(obj, foHidden);
+  // Claude: hidden system items (hidden + system) need their own flag (#59)
+  if fHiddenFiles then
+  begin
+    obj:= obj + [foHidden, foIncludeSuperHidden];
+  end
+  else
+  begin
+    obj:= obj - [foHidden, foIncludeSuperHidden];
+  end;
   FileObjects:= obj;
 end;
 
