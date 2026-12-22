@@ -45,6 +45,8 @@ temp/
 skins.contrast.txt
 gitlog.txt
 SkinManager/
+CubicAdventurer.rsm
+xml_backup/
 
 # portable/ IS committed: Skins, Locale, Documents and settings.path.  What `make portable`
 # copies in (the exe, 7z.dll, README, CHANGELOG) or a test run writes there stays out of git:
