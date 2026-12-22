@@ -133,7 +133,7 @@ begin
     item:= BackgroundCMItems_up.CreateMenuItem;
     item.Caption:= col.Caption;
     item.OnClick:= DoAssigneByClick;
-    item.Tag:= Integer(col);
+    item.Tag:= NativeInt(col);
     item.RadioItem:= true;
     if col.SortDirection <> esdNone then
     item.Checked:= true;
@@ -172,7 +172,7 @@ begin
     item:= BackgroundCMItems_up.CreateMenuItem;
     item.Caption:= col.Caption;
     item.OnClick:= DoGroupByClick;
-    item.Tag:= Integer(col);
+    item.Tag:= NativeInt(col);
     item.RadioItem:= true;
     item.Checked:= FileView.GroupingColumn = col.Index;
     MenuItem_GroupBy.Add(item);
@@ -454,7 +454,7 @@ begin
       sub.Images:= data.BookComp.ImageList;
       sub.ImageIndex:= data.BookComp.GetImageIndex(false, false);
       sub.DropdownCombo:= false;
-      sub.Tag:= Integer(chNode);
+      sub.Tag:= NativeInt(chNode);
       sub.OnPopup:= DoOpenMenuBookmarkPopup;
       Sender.Add(sub);
     end
@@ -477,7 +477,7 @@ begin
         item.Caption:= data.BookComp.Title;
         item.Images:= data.BookComp.ImageList;
         item.ImageIndex:= data.BookComp.GetImageIndex(false, false);
-        item.Tag:= Integer(chNode);
+        item.Tag:= NativeInt(chNode);
         item.OnClick:= DoOpenMenuBookmarkClick;
         Sender.Add(item);
       end;
@@ -689,7 +689,7 @@ begin
         item.Alignment:= taLeftJustify;
         item.Images:= tab.Images;
         item.ImageIndex:= tab.ImageIndex;
-        item.Tag:= Integer(tab);
+        item.Tag:= NativeInt(tab);
         item.OnClick:= DoOpenMenuTabClick;
         AItem.Add(item);
       end;

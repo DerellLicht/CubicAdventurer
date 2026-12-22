@@ -802,8 +802,8 @@ begin
 
   // Add Session menu items
   sessionsMenuItem.Add(TCESessionsMenuItem.Create(self));
-  sessionNewWindowMenuItem.Add(TCESessionsMenuItem.CreateForNewWindow(self));
-  sessionAppendMenuItem.Add(TCESessionsMenuItem.CreateForAppend(self));
+  sessionNewWindowMenuItem.Add(TCESessionsMenuItem.CreateWithMode(self, true, false));
+  sessionAppendMenuItem.Add(TCESessionsMenuItem.CreateWithMode(self, false, true));
   sessionHistoryMenuItem.Add(TCESessionHistoryMenuItem.Create(self));
   // Claude: a menu entry shows its hint as a tooltip only with tboShowHint
   ShowMenuHints(sessionsMenuItem);
@@ -857,10 +857,10 @@ begin
         else
           LargeIconSize := GetSystemMetrics(SM_CXICON);
         Reg.WriteString('Shell Icon Size', IntToStr(LargeIconSize + 1));
-        SendMessage(Handle, WM_SETTINGCHANGE, SPI_SETNONCLIENTMETRICS, Integer(PChar('WindowMetrics')));
+        SendMessage(Handle, WM_SETTINGCHANGE, SPI_SETNONCLIENTMETRICS, LPARAM(PChar('WindowMetrics')));
         FileIconInit(True); // Flush the cached Icons
         Reg.WriteString('Shell Icon Size', IntToStr(LargeIconSize));
-        SendMessage(Handle, WM_SETTINGCHANGE, SPI_SETNONCLIENTMETRICS, Integer(PChar('WindowMetrics')));
+        SendMessage(Handle, WM_SETTINGCHANGE, SPI_SETNONCLIENTMETRICS, LPARAM(PChar('WindowMetrics')));
         FileIconInit(True); // Flush the cached Icons
       end;
     except // Quiet failure
@@ -2143,7 +2143,7 @@ procedure TMainForm.FormShortCut(var Msg: TWMKey; var Handled: Boolean);
         begin
           for i2:= 0 to action.SecondaryShortCuts.Count - 1 do
           begin
-            if TShortCut(action.SecondaryShortCuts.Objects[i2]) = AShortcut then
+            if TShortCut(NativeInt(action.SecondaryShortCuts.Objects[i2])) = AShortcut then
             begin
               if ExecuteShortcut(action) then
               begin
@@ -2382,10 +2382,10 @@ begin
   inherited;
   fLeft:= 50;
   fTop:= 50;
-  fHeight:= 480;
+  fHeight:= 540;
   FirstRunScaleNum:= 96;
   FirstRunScaleDen:= 96;
-  fWidth:= 640;
+  fWidth:= 960;
   fShowCmd:= 1;
   fStartupType:= stNormal;
   fMinimizeToTray:= false;

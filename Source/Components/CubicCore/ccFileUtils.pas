@@ -64,8 +64,8 @@ type
 {-------------------------------------------------------------------------------
   Public Functions
 -------------------------------------------------------------------------------}
-  function WideFileCreate(const FileName: WideString): Integer;
-  function WideFileOpen(const FileName: WideString; Mode: LongWord): Integer;
+  function WideFileCreate(const FileName: WideString): THandle;
+  function WideFileOpen(const FileName: WideString; Mode: LongWord): THandle;
   function WideExpandFileName(const FileName, BaseDir: WideString): WideString;
       overload;
   function WideFindFirst(const Path: WideString; Attr: LongInt; out Rslt:
@@ -230,28 +230,28 @@ end;
 {-------------------------------------------------------------------------------
   WideFileCreate
 -------------------------------------------------------------------------------}
-function WideFileCreate(const FileName: WideString): Integer;
+function WideFileCreate(const FileName: WideString): THandle;
 begin
 {$IFDEF MSWINDOWS}
   if WinIsUnicode then
   begin
-    Result:= Integer(CreateFileW(PWideChar(FileName),
-                                 GENERIC_READ or GENERIC_WRITE,
-                                 0,
-                                 nil,
-                                 CREATE_ALWAYS,
-                                 FILE_ATTRIBUTE_NORMAL,
-                                 0))
+    Result:= CreateFileW(PWideChar(FileName),
+                         GENERIC_READ or GENERIC_WRITE,
+                         0,
+                         nil,
+                         CREATE_ALWAYS,
+                         FILE_ATTRIBUTE_NORMAL,
+                         0)
   end
   else
   begin
-    Result:= Integer(CreateFileA(PAnsiChar(AnsiString(FileName)),
-                                 GENERIC_READ or GENERIC_WRITE,
-                                 0,
-                                 nil,
-                                 CREATE_ALWAYS,
-                                 FILE_ATTRIBUTE_NORMAL,
-                                 0))
+    Result:= CreateFileA(PAnsiChar(AnsiString(FileName)),
+                         GENERIC_READ or GENERIC_WRITE,
+                         0,
+                         nil,
+                         CREATE_ALWAYS,
+                         FILE_ATTRIBUTE_NORMAL,
+                         0)
   end;
 {$ELSE}
   Result:= FileCreate(UTF8Encode(FileName));
@@ -261,7 +261,7 @@ end;
 {-------------------------------------------------------------------------------
   WideFileOpen
 -------------------------------------------------------------------------------}
-function WideFileOpen(const FileName: WideString; Mode: LongWord): Integer;
+function WideFileOpen(const FileName: WideString; Mode: LongWord): THandle;
 {$IFDEF MSWINDOWS}
 const
   AccessMode: array[0..2] of LongWord = (
@@ -277,23 +277,23 @@ const
 begin
   if WinIsUnicode then
   begin
-    Result:= Integer(CreateFileW(PWideChar(FileName),
-                                 AccessMode[Mode and 3],
-                                 ShareMode[(Mode and $F0) shr 4],
-                                 nil,
-                                 OPEN_EXISTING,
-                                 FILE_ATTRIBUTE_NORMAL,
-                                 0))
+    Result:= CreateFileW(PWideChar(FileName),
+                         AccessMode[Mode and 3],
+                         ShareMode[(Mode and $F0) shr 4],
+                         nil,
+                         OPEN_EXISTING,
+                         FILE_ATTRIBUTE_NORMAL,
+                         0)
   end
   else
   begin
-    Result:= Integer(CreateFileA(PAnsiChar(AnsiString(FileName)),
-                                 AccessMode[Mode and 3],
-                                 ShareMode[(Mode and $F0) shr 4],
-                                 nil,
-                                 OPEN_EXISTING,
-                                 FILE_ATTRIBUTE_NORMAL,
-                                 0))
+    Result:= CreateFileA(PAnsiChar(AnsiString(FileName)),
+                         AccessMode[Mode and 3],
+                         ShareMode[(Mode and $F0) shr 4],
+                         nil,
+                         OPEN_EXISTING,
+                         FILE_ATTRIBUTE_NORMAL,
+                         0)
   end;
 end;
 {$ELSE}

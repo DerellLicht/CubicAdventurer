@@ -41,9 +41,11 @@ the `tb2k_d12` / `tb2kdsgn_d12` packages.
 4. Applies the SpTBXLib TB2K patch,
    `Components/sptbxlib/patch/tb2kdiff.txt` (MPL, the delta SpTBXLib requires),
    into `source/` (with `patch` in Bash, `git apply` in PowerShell).
+5. Applies the local `tb2k_win64_dproj.patch` to `packages/tb2k_d12.dproj`,
+   enabling the Win64 platform alongside Win32 in the runtime package.
 
-Both scripts are idempotent: if `source/TB2Acc.pas` already carries the patch,
-they stop.
+Both scripts are idempotent: if `source/TB2Acc.pas` already carries the patch
+and `packages/tb2k_d12.dproj` enables Win64, they stop.
 
 ## Legal
 

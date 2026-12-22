@@ -120,7 +120,7 @@ type
         View: TEasyViewItemClass); override;
     procedure DoItemCreateEditor(Item: TEasyItem; var Editor: IEasyCellEditor);
         override;
-    procedure DoItemEditBegin(Item: TEasyItem; var Column: Integer; var Allow:
+    procedure DoItemEditBegin(Item: TEasyItem; var Column: NativeInt; var Allow:
         Boolean); override;
     procedure DoItemEdited(Item: TEasyItem; var NewValue: Variant; var Accept:
         Boolean); override;
@@ -128,7 +128,7 @@ type
         string); override;
     procedure DoItemGetEditCaption(Item: TEasyItem; Column: TEasyColumn; var
         Caption: string); override;
-    procedure DoItemPaintText(Item: TEasyItem; Position: Integer; ACanvas:
+    procedure DoItemPaintText(Item: TEasyItem; Position: NativeInt; ACanvas:
         TCanvas); override;
     procedure DoItemSelectionsChanged; override;
     procedure DoItemSetCaption(Item: TEasyItem; Column: NativeInt; const Caption:
@@ -1026,7 +1026,7 @@ end;
 {*------------------------------------------------------------------------------
   Get's called when item text is being painted.
 -------------------------------------------------------------------------------}
-procedure TCECustomFileView.DoItemPaintText(Item: TEasyItem; Position: Integer;
+procedure TCECustomFileView.DoItemPaintText(Item: TEasyItem; Position: NativeInt;
     ACanvas: TCanvas);
 var
   folderColor: TColor;
@@ -1548,7 +1548,7 @@ end;
   Called on Item Edit Begin
 -------------------------------------------------------------------------------}
 procedure TCECustomFileView.DoItemEditBegin(Item: TEasyItem; var Column:
-    Integer; var Allow: Boolean);
+    NativeInt; var Allow: Boolean);
 var
   NS: TNamespace;
 begin
@@ -1575,7 +1575,7 @@ begin
   if Assigned(FContextMenuItem) then
   begin
     if HiWord(Longword( TMessage( Msg).wParam)) and MF_POPUP <> 0 then
-      ChildMenu := GetSubMenu(LongWord( TMessage( Msg).lParam), LoWord(Longword( TMessage( Msg).wParam)))
+      ChildMenu := GetSubMenu(HMENU( TMessage( Msg).lParam), LoWord(Longword( TMessage( Msg).wParam)))
     else
       ChildMenu := 0;
     DoContextMenuSelect((FContextMenuItem as TExplorerItem).Namespace, LoWord(Longword( TMessage( Msg).wParam)), ChildMenu,

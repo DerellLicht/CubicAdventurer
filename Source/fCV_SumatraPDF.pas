@@ -283,10 +283,13 @@ implementation
 
 {$R *.dfm}
 
+type
+  PSumatraWnd = ^HWND;
+
 {-------------------------------------------------------------------------------
   Show Properties Dlg
 -------------------------------------------------------------------------------}
-function Enum_ShowPropertiesDlg(Wnd: HWND; AProcessID: Integer): Boolean;
+function Enum_ShowPropertiesDlg(Wnd: HWND; AProcessID: LPARAM): BOOL;
     stdcall;
 var
   pPid: DWORD;
@@ -312,7 +315,7 @@ end;
 {-------------------------------------------------------------------------------
   Find Bookmarks Window
 -------------------------------------------------------------------------------}
-function Enum_FindBookmarksWnd(Wnd: HWND; AOutput: PCardinal): Boolean;
+function Enum_FindBookmarksWnd(Wnd: HWND; AOutput: LPARAM): BOOL;
     stdcall;
 var
   s: array [0..254] of Char;
@@ -328,7 +331,7 @@ begin
     GetWindowText(Wnd, s, 255);
     if s = 'TOC' then
     begin
-      AOutput^:= Wnd;
+      PSumatraWnd(AOutput)^:= Wnd;
       Result:= false; // stop enumeration
     end;
   end;
@@ -337,23 +340,25 @@ end;
 {-------------------------------------------------------------------------------
   Find Sumatra Window
 -------------------------------------------------------------------------------}
-function Enum_FindSumatraWnd(Wnd: HWND; ACaller: TSumatraPDF): Boolean;
+function Enum_FindSumatraWnd(Wnd: HWND; ACaller: LPARAM): BOOL;
     stdcall;
 var
   pPid: DWORD;
   s: array [0..254] of Char;
+  caller: TSumatraPDF;
 begin
   Result:= true;
+  caller:= TSumatraPDF(ACaller);
 
   GetWindowThreadProcessId(Wnd, pPid);
-  if pPid = ACaller.fProcessInfo.dwProcessId then
+  if pPid = caller.fProcessInfo.dwProcessId then
   begin
     // get class name
     FillChar(s, 255, #0);
     GetClassName(Wnd, s, 255);
     if s = 'SUMATRA_PDF_FRAME' then
     begin
-      ACaller.fSumatraWindow:= Wnd;
+      caller.fSumatraWindow:= Wnd;
       Result:= false; // stop enumeration
     end;
   end;
@@ -522,7 +527,7 @@ begin
       if APluginMode then
       fSumatraWindow:= FindWindowEx(Self.Handle, 0, 'SUMATRA_PDF_FRAME', nil)
       else
-      EnumWindows(@Enum_FindSumatraWnd, LongInt(Self));
+      EnumWindows(@Enum_FindSumatraWnd, LPARAM(Self));
 
       // time out if window is not found
       if (fSumatraWindow = 0) and ((GetTickCount - t) > DWORD(fTimeout)) then
@@ -536,7 +541,7 @@ begin
 
     // find bookmarks window
     fBookmarksWindow:= 0;
-    EnumChildWindows(fSumatraWindow, @Enum_FindBookmarksWnd, Longint(@fBookmarksWindow));
+    EnumChildWindows(fSumatraWindow, @Enum_FindBookmarksWnd, LPARAM(@fBookmarksWindow));
 
     // Setup window
     if not APluginMode then
@@ -686,7 +691,7 @@ begin
     // properties
     IDM_PROPERTIES: begin
       SendMessage(fSumatraWindow, WM_COMMAND, IDM_PROPERTIES, 0);
-      EnumWindows(@Enum_ShowPropertiesDlg, fProcessInfo.dwProcessId);
+      EnumWindows(@Enum_ShowPropertiesDlg, LPARAM(fProcessInfo.dwProcessId));
     end;
     // bookmarks
     IDM_VIEW_BOOKMARKS: ShowBookmarks:= not TAction(Sender).Checked;

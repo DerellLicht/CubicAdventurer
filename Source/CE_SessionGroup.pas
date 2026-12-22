@@ -97,7 +97,7 @@ procedure SetClosingMark(AClosing: Boolean);
 begin
   if AClosing then
   begin
-    SetProp(MainForm.Handle, ClosingPropName, 1);
+    SetProp(MainForm.Handle, ClosingPropName, THandle(1));
   end
   else
   begin
@@ -642,7 +642,7 @@ begin
   SetLength(ordered, ACount);
   for i:= 0 to High(windowList) do
   begin
-    position:= Integer(GetProp(windowList[i], RestoredPropName));
+    position:= Integer(NativeInt(GetProp(windowList[i], RestoredPropName)));
     if (position >= 1) and (position <= ACount) then
     begin
       ordered[position - 1]:= windowList[i];
@@ -678,7 +678,7 @@ procedure GroupWindowUp;
 begin
   if fRestoreIndex >= 0 then
   begin
-    SetProp(MainForm.Handle, RestoredPropName, fRestoreIndex + 1);
+    SetProp(MainForm.Handle, RestoredPropName, THandle(fRestoreIndex + 1));
     ArrangeRestoredWindows(fRestoreCount);
   end;
   fRestoreIndex:= -1;

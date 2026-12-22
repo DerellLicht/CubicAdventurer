@@ -1081,7 +1081,7 @@ var
   i: Integer;
   item: TJclCompressionItem;
   path: WideString;
-  h: Integer;
+  h: THandle;
   err: Integer;
 begin
   Result:= -1;
@@ -1108,8 +1108,8 @@ begin
           begin
             h:= FileOpen(path, fmOpenReadWrite);
             err:= GetLastError;
-            if h < 0 then
-            AConflictingPaths.AddObject(path, TObject(err))
+            if h = INVALID_HANDLE_VALUE then
+            AConflictingPaths.AddObject(path, TObject(NativeInt(err)))
             else
             FileClose(h);
           end
@@ -1117,10 +1117,10 @@ begin
           begin
             h:= FileCreate(path);
             err:= GetLastError;
-            if h < 0 then
+            if h = INVALID_HANDLE_VALUE then
             begin
               if err <> ERROR_PATH_NOT_FOUND then
-              AConflictingPaths.AddObject(path, TObject(err))
+              AConflictingPaths.AddObject(path, TObject(NativeInt(err)))
             end
             else
             FileClose(h);

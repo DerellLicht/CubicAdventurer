@@ -1507,7 +1507,7 @@ end;
 -------------------------------------------------------------------------------}
 constructor TCCFileStream.Create(const FileName: WideString; Mode: Word);
 var
-  CreateHandle: Integer;
+  CreateHandle: THandle;
   {$IFDEF DELPHI_7_UP}
   ErrorMessage: WideString;
   {$ENDIF}
@@ -1515,7 +1515,7 @@ begin
   if Mode = fmCreate then
   begin
     CreateHandle:= WideFileCreate(FileName);
-    if CreateHandle < 0 then
+    if CreateHandle = INVALID_HANDLE_VALUE then
     begin
       {$IFDEF DELPHI_7_UP}
       ErrorMessage:= WideSysErrorMessage(GetLastError);
@@ -1528,7 +1528,7 @@ begin
   else
   begin
     CreateHandle:= WideFileOpen(FileName, Mode);
-    if CreateHandle < 0 then
+    if CreateHandle = INVALID_HANDLE_VALUE then
     begin
       {$IFDEF DELPHI_7_UP}
       ErrorMessage:= WideSysErrorMessage(GetLastError);

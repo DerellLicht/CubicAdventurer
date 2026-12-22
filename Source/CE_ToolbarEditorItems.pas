@@ -957,9 +957,9 @@ var
                  (Msg.wParam <> VK_HANJA) then begin
                 IsKeypadDigit := False;
                 { This detect digits regardless of whether Num Lock is on: }
-                if Lo(LongRec(Msg.lParam).Hi) <> 0 then
+                if Byte(Msg.lParam shr 16) <> 0 then
                   for V := VK_NUMPAD0 to VK_NUMPAD9 do
-                    if MapVirtualKey(V, 0) = Lo(LongRec(Msg.lParam).Hi) then begin
+                    if MapVirtualKey(V, 0) = Byte(Msg.lParam shr 16) then begin
                       IsKeypadDigit := True;
                       Break;
                     end;

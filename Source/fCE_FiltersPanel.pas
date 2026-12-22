@@ -507,7 +507,7 @@ begin
 
       item.Caption:= Text;
       item.Checked:= Filters.CheckState[node] = csCheckedNormal;
-      item.Tag:= Integer(node);
+      item.Tag:= NativeInt(node);
       item.OnClick:= DoMenuItemClick;
       AItem.Add(item);
 

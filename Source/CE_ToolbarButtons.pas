@@ -530,7 +530,7 @@ begin
       item:= TSpTBXItem.Create(Sender);
       item.Caption:= col.Caption;
       item.OnClick:= OnSubClick;
-      item.Tag:= Integer(col);
+      item.Tag:= NativeInt(col);
       item.RadioItem:= true;
       if col.SortDirection <> esdNone then
       item.Checked:= true;
@@ -682,7 +682,7 @@ begin
       item:= TSpTBXItem.Create(Sender);
       item.Caption:= col.Caption;
       item.OnClick:= OnSubClick;
-      item.Tag:= Integer(col);
+      item.Tag:= NativeInt(col);
       item.RadioItem:= true;
       if fileView.GroupingColumn = col.Index then
       item.Checked:= true;
@@ -1000,7 +1000,7 @@ begin
   begin
     ns:= CERecycleBinCtrl.Items.Items[i];
     item:= TSpTBXItem.Create(Self);
-    item.Tag:= Integer(ns);
+    item.Tag:= NativeInt(ns);
     ws:= ns.NameInFolder + #9 + ns.DetailsOf(CERecycleBinCtrl.SortColumn);
     item.Caption:= ws;
     item.Images:= SmallSysImages;
@@ -1066,7 +1066,7 @@ begin
     begin
       ns:= CERecycleBinCtrl.Items.Items[i];
       item:= TSpTBXItem.Create(Self);
-      item.Tag:= Integer(ns);
+      item.Tag:= NativeInt(ns);
       ws:= ns.NameInFolder + #9 + ns.DetailsOf(CERecycleBinCtrl.SortColumn);
       item.Caption:= ws;
       item.Images:= SmallSysImages;
@@ -1311,7 +1311,7 @@ begin
       item.Alignment:= taLeftJustify;
       item.Images:= tab.Images;
       item.ImageIndex:= tab.ImageIndex;
-      item.Tag:= Integer(tab);
+      item.Tag:= NativeInt(tab);
       item.Checked:= tab.Checked;
       if item.Checked then
       item.FontSettings.Style:= [fsBold];

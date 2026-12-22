@@ -74,10 +74,10 @@ procedure TCEWndObject.DeallocHWnd(Wnd: HWND);
 var
   Instance: Pointer;
 begin
-  Instance := Pointer(GetWindowLong(Wnd, GWL_WNDPROC));
+  Instance := Pointer(GetWindowLongPtr(Wnd, GWLP_WNDPROC));
   if Instance <> @DefWindowProc then
   begin
-    SetWindowLong(Wnd, GWL_WNDPROC, Longint(@DefWindowProc));
+    SetWindowLongPtr(Wnd, GWLP_WNDPROC, LONG_PTR(@DefWindowProc));
     FreeObjectInstance(Instance);
   end;
   DestroyWindow(Wnd);

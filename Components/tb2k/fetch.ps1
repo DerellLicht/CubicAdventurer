@@ -32,6 +32,7 @@ if (-not $scriptDir) {
 }
 $repoRoot  = Split-Path (Split-Path $scriptDir -Parent) -Parent
 $patchFile = Join-Path $repoRoot 'Components\sptbxlib\patch\tb2kdiff.txt'
+$packagesPatchFile = Join-Path $scriptDir 'tb2k_win64_dproj.patch'
 $zipPath   = Join-Path $scriptDir $tb2kZipName
 
 function Say([string]$message) { Write-Host $message }
@@ -44,10 +45,13 @@ try {
     }
     $dest     = [IO.Path]::GetFullPath($Destination)
     $sentinel = Join-Path $dest 'source\TB2Acc.pas'
+    $packagesProj = Join-Path $dest 'packages\tb2k_d12.dproj'
 
     # Idempotent: the patched tree already has the marker in TB2Acc.pas.
     if (Test-Path -LiteralPath $sentinel) {
-        if (Select-String -LiteralPath $sentinel -Pattern 'Robert XE4' -Quiet) {
+        if ((Select-String -LiteralPath $sentinel -Pattern 'Robert XE4' -Quiet) -and
+            (Test-Path -LiteralPath $packagesProj) -and
+            (Select-String -LiteralPath $packagesProj -Pattern 'TargetedPlatforms' -Quiet)) {
             Say "Toolbar2000 already fetched and patched in: $dest"
             return
         }
@@ -55,6 +59,9 @@ try {
 
     if (-not (Test-Path -LiteralPath $patchFile)) {
         Die "SpTBXLib patch not found: $patchFile"
+    }
+    if (-not (Test-Path -LiteralPath $packagesPatchFile)) {
+        Die "TB2K package patch not found: $packagesPatchFile"
     }
     if (-not (Get-Command git -ErrorAction SilentlyContinue)) {
         Die 'git not found (needed to apply the SpTBXLib patch)'
@@ -136,6 +143,22 @@ jrsoftware may have updated tb2k.zip. Update the pin in this script deliberately
 
     if (-not (Select-String -LiteralPath $sentinel -Pattern 'Robert XE4' -Quiet)) {
         Die "patch did not apply (marker 'Robert XE4' missing in TB2Acc.pas)"
+    }
+
+    Say 'Applying Toolbar2000 Win64 package patch'
+    Push-Location $packagesDir
+    try {
+        git apply --binary --whitespace=nowarn -p0 $packagesPatchFile
+        if ($LASTEXITCODE -ne 0) {
+            Die "git apply failed for package patch (exit $LASTEXITCODE)"
+        }
+    }
+    finally {
+        Pop-Location
+    }
+    $packagesProj = Join-Path $packagesDir 'tb2k_d12.dproj'
+    if (-not (Select-String -LiteralPath $packagesProj -Pattern 'TargetedPlatforms' -Quiet)) {
+        Die "package patch did not apply (TargetedPlatforms missing in tb2k_d12.dproj)"
     }
 
     # The archive is only an intermediate artifact; free it on success.

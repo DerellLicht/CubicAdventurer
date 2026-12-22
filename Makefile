@@ -26,7 +26,7 @@ ISCC     ?= D:/InnoSetup7/iscc.exe
 GH_REPO  ?= DerellLicht/CubicAdventurer
 APP      := CubicAdventurer
 DPROJ    := Source/$(APP).dproj
-EXE      := $(APP).exe
+EXE      := 32/$(APP).exe
 TAG_PREFIX ?= ca-
 
 # The version lives only in CHANGELOG.md: the newest "## [x.yy]" header, for example 1.00.
@@ -45,7 +45,7 @@ PORTABLE_ZIP = $(PORTABLE_DIR)/$(APP)V$(VERSION).portable.zip
 SKINS_ZIP = installer/output/Skins_3dc.zip
 # Claude: the linker map of the released exe is kept, renamed with the version, in this local folder
 # (not in git), so a bug report that includes an error dialog can be matched to its map file.
-MAP_FILE  = $(APP).map
+MAP_FILE  = 32/$(APP).map
 MAP_DIR   = map_files
 MAP_COPY  = $(MAP_DIR)/$(APP)V$(VERSION).map
 

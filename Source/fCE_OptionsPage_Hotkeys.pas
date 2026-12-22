@@ -497,12 +497,12 @@ begin
 
     // Get shortcut list
     if fselectedAction.ShortCut <> 0 then
-    list_actionhotkeys.Items.AddObject(ShortCutToText(fselectedAction.ShortCut), TObject(fselectedAction.ShortCut));
+    list_actionhotkeys.Items.AddObject(ShortCutToText(fselectedAction.ShortCut), TObject(NativeInt(fselectedAction.ShortCut)));
 
     for i:= 0 to fselectedAction.SecondaryShortCuts.Count - 1 do
     begin
       list_actionhotkeys.Items.AddObject(ShortCutToText(fselectedAction.SecondaryShortCuts.ShortCuts[i]),
-                                         TObject(fselectedAction.SecondaryShortCuts.ShortCuts[i]));
+                                         TObject(NativeInt(fselectedAction.SecondaryShortCuts.ShortCuts[i])));
     end;
   end
   else
@@ -527,7 +527,7 @@ begin
   if CheckDuplicateHotkey(newHotkey, true) then
   begin
     list_actionhotkeys.ItemIndex:= list_actionhotkeys.Items.AddObject(ShortCutToText(newHotkey),
-                                                                      TObject(newHotkey));
+                                                                      TObject(NativeInt(newHotkey)));
     UpdateActionShortcuts;
     list_actionhotkeysClick(Self);
   end;
@@ -541,7 +541,7 @@ begin
   if (list_actionhotkeys.ItemIndex > -1) and CheckDuplicateHotkey(newHotkey, true) then
   begin
     list_actionhotkeys.Items.Strings[list_actionhotkeys.ItemIndex]:= ShortCutToText(newHotkey);
-    list_actionhotkeys.Items.Objects[list_actionhotkeys.ItemIndex]:= TObject(newHotkey);
+    list_actionhotkeys.Items.Objects[list_actionhotkeys.ItemIndex]:= TObject(NativeInt(newHotkey));
     UpdateActionShortcuts;
     list_actionhotkeysClick(Self);
   end;
@@ -645,7 +645,7 @@ begin
     selectedAction.ShortCut:= 0;
     selectedAction.SecondaryShortCuts.Clear;
     if list_actionhotkeys.Count > 0 then
-    selectedAction.ShortCut:= TShortcut(list_actionhotkeys.Items.Objects[0]);
+    selectedAction.ShortCut:= TShortcut(NativeInt(list_actionhotkeys.Items.Objects[0]));
 
     for i:= 1 to list_actionhotkeys.Count - 1 do
     begin

@@ -42,7 +42,7 @@ uses
   procedure WideWriteLn(const Line: WideString);
   function IsEqualGUID(const Guid1, Guid2: TGUID): Boolean;
 
-function WideLoadLibrary(AFilePath: WideString): Cardinal;
+function WideLoadLibrary(AFilePath: WideString): THandle;
 
 {$IFDEF MSWINDOWS}
 var
@@ -253,7 +253,7 @@ end;
 {-------------------------------------------------------------------------------
   WideLoadLibrary
 -------------------------------------------------------------------------------}
-function WideLoadLibrary(AFilePath: WideString): Cardinal;
+function WideLoadLibrary(AFilePath: WideString): THandle;
 begin
   {$IFDEF MSWINDOWS}
   Result:= LoadLibraryW(PWideChar(AFilePath));

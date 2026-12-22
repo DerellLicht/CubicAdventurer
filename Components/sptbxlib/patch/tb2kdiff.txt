@@ -126,6 +126,15 @@
  
  function ApplicationIsActive: Boolean;
  { Returns True if the application is in the foreground }
+@@ -167,7 +208,7 @@
+   {$ENDIF}
+   begin
+     { Skip window if it isn't a child/owned window of ParentWnd or isn't visible }
+-    if (HWND(GetWindowLong(Wnd, GWL_HWNDPARENT)) <> ParentWnd) or
++    if (HWND(GetWindowLongPtr(Wnd, GWL_HWNDPARENT)) <> ParentWnd) or
+        (GetWindowLong(Wnd, GWL_STYLE) and WS_VISIBLE = 0) then
+          { ^ don't use IsWindowVisible since it returns False if the window's
+            parent window is not visible }
 @@ -725,7 +766,7 @@
  end;
  
@@ -583,6 +592,26 @@
  function GetMDIParent(const Form: TTBCustomForm): TTBCustomForm;
  { Returns the parent of the specified MDI child form. But, if Form isn't a
    MDI child, it simply returns Form. }
+@@ -676,8 +679,8 @@
+ 
+ procedure SetWindowOwner(const Wnd, NewOwnerWnd: HWND);
+ begin
+-  SetWindowLong(Wnd, GWL_HWNDPARENT,
+-    {$IFDEF JR_D11} LONG_PTR {$ELSE} Longint {$ENDIF} (NewOwnerWnd));
++  SetWindowLongPtr(Wnd, GWL_HWNDPARENT,
++    LONG_PTR(NewOwnerWnd));
+ end;
+ 
+ procedure ToolbarHookProc(Code: THookProcCode; Wnd: HWND; WParam: WPARAM; LParam: LPARAM);
+@@ -727,7 +730,7 @@
+                 *before* the form gets destroyed, otherwise Windows will destroy
+                 the tool window's handle. }
+               if Assigned(Parent) and Parent.HandleAllocated and
+-                 (HWND(GetWindowLong(Parent.Handle, GWL_HWNDPARENT)) = Wnd) then
++                 (HWND(GetWindowLongPtr(Parent.Handle, GWL_HWNDPARENT)) = Wnd) then
+                 SetWindowOwner(Parent.Handle, Application.Handle);
+                 { ^ Restore GWL_HWNDPARENT back to Application.Handle }
+           end;
 @@ -1023,6 +1026,12 @@
    end;
  end;
@@ -708,6 +737,42 @@
        SendMessage(W, WM_PAINT, WPARAM(BmpDC), 0);
        BitBlt(DC, 0, 0, CR.Right, CR.Bottom, BmpDC, 0, 0, SRCCOPY);
      finally
+@@ -2757,7 +2792,7 @@
+     if not ApplicationIsActive then
+       Inactive := True
+     else if (FFloatingMode = fmOnTopOfParentForm) and
+-       (HWND(GetWindowLong(Parent.Handle, GWL_HWNDPARENT)) <> Application.Handle) then begin
++       (HWND(GetWindowLongPtr(Parent.Handle, GWL_HWNDPARENT)) <> Application.Handle) then begin
+       { Use inactive caption if the active window doesn't own the float parent
+         (directly or indirectly). Note: For compatibility with browser-embedded
+         TActiveForms, we use IsAncestorOfWindow instead of checking
+@@ -2848,7 +2883,7 @@
+     if FFloatingMode = fmOnTopOfAllForms then
+       ShouldBeTopmost := True
+     else
+-      ShouldBeTopmost := IsTopmost(HWND(GetWindowLong(Parent.Handle, GWL_HWNDPARENT)));
++      ShouldBeTopmost := IsTopmost(HWND(GetWindowLongPtr(Parent.Handle, GWL_HWNDPARENT)));
+     if ShouldBeTopmost <> IsTopmost(Parent.Handle) then
+       { ^ it must check if it already was topmost or non-topmost or else
+         it causes problems on Win95/98 for some reason }
+@@ -2875,7 +2910,7 @@
+           Done := False;
+           Break;
+         end;
+-        ParentWnd := HWND(GetWindowLong(ParentWnd, GWL_HWNDPARENT));
++        ParentWnd := HWND(GetWindowLongPtr(ParentWnd, GWL_HWNDPARENT));
+         if ParentWnd = W then begin
+           Done := False;
+           Break;
+@@ -2911,7 +2946,7 @@
+         if FFloatingMode = fmOnTopOfParentForm then begin
+           Form := GetMDIParent(TBGetToolWindowParentForm(Self));
+           if Assigned(Form) and Form.HandleAllocated and
+-             (HWND(GetWindowLong(Parent.Handle, GWL_HWNDPARENT)) <> Form.Handle) then begin
++             (HWND(GetWindowLongPtr(Parent.Handle, GWL_HWNDPARENT)) <> Form.Handle) then begin
+             SetWindowOwner(Parent.Handle, Form.Handle);
+             { Following is necessarily to make it immediately realize the
+               GWL_HWNDPARENT change }
 @@ -3256,6 +3291,14 @@
                SetWindowPos(SaveHandle, 0, 0, 0, 0, 0, SWP_FRAMECHANGED or
                  SWP_NOACTIVATE or SWP_NOMOVE or SWP_NOSIZE or SWP_NOZORDER);

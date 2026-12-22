@@ -13,6 +13,8 @@ __history/
 __recovery/
 Win32/
 Win64/
+/32/
+/64/
 # JCL bundles precompiled bzip2 objects in lower-case win32/win64 folders;
 # on case-insensitive filesystems the two lines above would hide them.
 !Components/jcl/source/windows/obj/bzip2/win32/

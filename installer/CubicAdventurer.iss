@@ -2,7 +2,7 @@
 ; Build it with "make installer" (which checks that CubicAdventurer.exe was built with the
 ; version from CHANGELOG.md and passes that version in), or compile it by hand:
 ;   D:\InnoSetup7\iscc.exe /DMyAppVersion=1.00 installer\CubicAdventurer.iss
-; The exe is built in the Delphi IDE (Shift-F9) and lands in the repo root.
+; The exe is built in the Delphi IDE (Shift-F9) and lands in 32\.
 ; Output: installer\output\CubicAdventurerV<version>.setup.exe
 
 #define MyAppName "CubicAdventurer"
@@ -57,7 +57,7 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 
 [Files]
 ; The program, its helper library (7-zip, for archives), and the folders it reads at run time.
-Source: "{#RepoRoot}\{#MyAppExeName}"; DestDir: "{app}"; Flags: ignoreversion
+Source: "{#RepoRoot}\32\{#MyAppExeName}"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#RepoRoot}\7z.dll"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#RepoRoot}\Skins\*"; DestDir: "{app}\Skins"; Flags: ignoreversion recursesubdirs createallsubdirs
 ; Claude: the master list of texts is always replaced.  A language file is installed only if the

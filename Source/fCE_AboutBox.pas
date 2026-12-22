@@ -100,7 +100,11 @@ var
 begin
   SetVistaFont(Font);
   ver:= TJclFileVersionInfo.Create(Application.ExeName);
-  BuildLabel.Caption:= _('Version:') + ' ' + ver.FileVersion;
+  {$IFDEF WIN64}
+  BuildLabel.Caption:= _('Version:') + ' ' + ver.FileVersion + '-64';
+  {$ELSE}
+  BuildLabel.Caption:= _('Version:') + ' ' + ver.FileVersion + '-32';
+  {$ENDIF}
   VersionLabel.Caption:= ver.ProductVersion;
   ver.Free;
   CEGlobalTranslator.TranslateComponent(Self);

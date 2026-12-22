@@ -379,7 +379,7 @@ begin
 
           // Allocate memory for sort value
           New(itemDate);
-          itemNS.Tag:= Integer(itemDate);
+          itemNS.Tag:= NativeInt(itemDate);
 
           // Get sort value
           d:= 0;
