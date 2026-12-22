@@ -780,8 +780,11 @@ begin
   if FileExists(AFilePath) then
   begin
     try
-      SynMemo.Modified:= false;
       SynMemo.Lines.LoadFromFile(AFilePath);
+      // Claude: loading is recorded as an edit, so forget it: the file is not
+      // modified, and Undo must not be able to empty it.
+      SynMemo.ClearUndo;
+      SynMemo.Modified:= false;
       fActiveFilePath:= AFilePath;
       Result:= true;
       StatusTimerTimer(self);

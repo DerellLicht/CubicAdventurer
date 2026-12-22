@@ -4,6 +4,7 @@
 - begin 64-bit integration
 - Now 64-bit only; 1.17 is the last 32-bit version
 - Fixed #60: 64-bit program closed instead of showing a question, such as "Save before closing?"
+- Fixed: a text file you only opened is no longer marked as modified
 
 ## [1.17] - 2026-12-21
 - Fixed #45: a warning to restart the program when display scaling changes
