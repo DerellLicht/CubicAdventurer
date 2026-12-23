@@ -24,6 +24,10 @@ git, the commit messages, `CHANGELOG.md` and the saved chats of this project. No
 
 ## 2026-12-23
 
+### CA-155 [bug] The box for renaming a file hid light text
+Done 2026-12-23 (1.19), confirmed by Derell: the rename box now uses the "Selected folder and file
+background" color and the normal file list text color.
+
 ### CA-154 [task] Finish configuring the Makefile for a 64-bit-only release
 Done 2026-12-23 (1.18): the installer, portable zip and release targets use the 64-bit files, and
 the Delphi project opens on Windows 64-bit. The 1.18 release itself waits for bliptron's approval.
