@@ -10,6 +10,7 @@
 - Changed #50: "Restore Default Layout" now also restores the default theme
 - Tips and Tricks: explains the `settings.path` file
 - Changed: the selected folder background color now also applies to selected files
+- Changed: the Fileview color lists show 16 colors at a time
 
 ## [1.17] - 2026-12-21
 - Fixed #45: a warning to restart the program when display scaling changes

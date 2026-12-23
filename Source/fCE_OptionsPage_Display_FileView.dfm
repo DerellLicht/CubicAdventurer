@@ -160,6 +160,7 @@ inherited CE_OptionsPage_Display_FileView: TCE_OptionsPage_Display_FileView
         OnChange = HandleChange
       end
       object color_background: TColorBox
+        DropDownCount = 16
         Left = 16
         Top = 231
         Width = 145
@@ -211,6 +212,7 @@ inherited CE_OptionsPage_Display_FileView: TCE_OptionsPage_Display_FileView
           OnClick = but_fontClick
         end
         object color_font: TColorBox
+          DropDownCount = 16
           Left = 24
           Top = 137
           Width = 119
@@ -306,6 +308,7 @@ inherited CE_OptionsPage_Display_FileView: TCE_OptionsPage_Display_FileView
         OnClick = but_deleteClick
       end
       object color_extension: TColorBox
+        DropDownCount = 16
         Left = 231
         Top = 113
         Width = 154
@@ -399,6 +402,7 @@ inherited CE_OptionsPage_Display_FileView: TCE_OptionsPage_Display_FileView
         OnClick = HandleExtColorChange
       end
       object color_extension_bg: TColorBox
+        DropDownCount = 16
         Left = 231
         Top = 172
         Width = 154
@@ -443,6 +447,7 @@ inherited CE_OptionsPage_Display_FileView: TCE_OptionsPage_Display_FileView
         Caption = 'Folder text color'
       end
       object color_folder: TColorBox
+        DropDownCount = 16
         Left = 231
         Top = 55
         Width = 154
@@ -462,6 +467,7 @@ inherited CE_OptionsPage_Display_FileView: TCE_OptionsPage_Display_FileView
         Caption = 'Selected folder and file background'
       end
       object color_folder_selbg: TColorBox
+        DropDownCount = 16
         Left = 231
         Top = 85
         Width = 154
@@ -481,6 +487,7 @@ inherited CE_OptionsPage_Display_FileView: TCE_OptionsPage_Display_FileView
         Caption = 'System attribute background'
       end
       object color_attr_system: TColorBox
+        DropDownCount = 16
         Left = 231
         Top = 120
         Width = 154
@@ -500,6 +507,7 @@ inherited CE_OptionsPage_Display_FileView: TCE_OptionsPage_Display_FileView
         Caption = 'Read-only attribute background'
       end
       object color_attr_readonly: TColorBox
+        DropDownCount = 16
         Left = 231
         Top = 155
         Width = 154
@@ -519,6 +527,7 @@ inherited CE_OptionsPage_Display_FileView: TCE_OptionsPage_Display_FileView
         Caption = 'Hidden attribute background'
       end
       object color_attr_hidden: TColorBox
+        DropDownCount = 16
         Left = 231
         Top = 190
         Width = 154
@@ -538,6 +547,7 @@ inherited CE_OptionsPage_Display_FileView: TCE_OptionsPage_Display_FileView
         Caption = 'Combined attribute background'
       end
       object color_attr_combined: TColorBox
+        DropDownCount = 16
         Left = 231
         Top = 225
         Width = 154
