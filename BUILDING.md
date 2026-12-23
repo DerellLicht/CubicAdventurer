@@ -53,7 +53,7 @@ The group builds, in order:
 
 The Win32 executable is created in `32\` (`32\CubicAdventurer.exe`), with compiled units in `dcu\32\`. Win64 builds go to `64\` (`64\CubicAdventurer.exe`) with compiled units in `dcu\64\`. `7z.dll` must sit beside the executable: copy `Components\7zip\32\7z.dll` into `32\`, or `Components\7zip\64\7z.dll` into `64\`.
 
-To build Win64, select the Win64 target in the Project Manager before **Build All Projects**.
+The project opens with the Win64 target selected. To build Win32 instead, select it in the Project Manager before **Build All Projects**.
 
 The Embarcadero Community Edition cannot compile from the command line, so build in the IDE as above. Professional and Architect editions can additionally compile from the command line with MSBuild.
 
