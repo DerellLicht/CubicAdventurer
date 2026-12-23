@@ -24,6 +24,10 @@ git, the commit messages, `CHANGELOG.md` and the saved chats of this project. No
 
 ## 2026-12-23
 
+### CA-146 [documents] Tips and Tricks - document `settings.path`
+Done 2026-12-23 (1.18): "Where your settings live" now says what the file holds in an installed
+and in a portable copy.
+
 - **CA-127 [feature] 64-bit (Win64) build** (user request, 2026-12-03).   
   This was fully implemented by user @bliptron via GitHub
 

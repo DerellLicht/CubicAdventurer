@@ -468,6 +468,9 @@ Explorer window to open it).
   Layout** does the same for panel and toolbar positions without closing the program.
 - **Backing up or moving.** Copy the whole settings folder. Files from an older CubicExplorer
   load too, and keys the program does not know are ignored.
+- **The `settings.path` file.** This small text file, next to `CubicAdventurer.exe`, tells the
+  program where to keep its settings. In an installed copy it says `%APPDATA%\CubicAdventurer\`.
+  In a portable copy it says `.\`, meaning the program's own folder; having no file does the same.
 - **A portable copy.** The Releases page offers a portable edition that is already set up this way
   (see the README). To make your own from an installed copy, copy the program folder and edit its
   `settings.path`. The first line names the settings folder, and `.\` means the folder the program

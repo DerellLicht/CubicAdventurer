@@ -13,10 +13,6 @@ Last updated: 2026-12-14 (version 1.13 in progress).
 
 ## Open bugs and gaps
 
-**CA-146 [documents] Tips & Tricks - document `settings.path`  
-  the Tips entry should cover both cases: the installed copy (file points to `%APPDATA%`) 
-  and local use (`.\` or no file)
-
 **CA-152 [task] make File list selected background color user-settable
 Maybe this is already available somewhere??
 If not, perhaps just make it the same as Folder background, which *is* settable?
