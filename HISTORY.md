@@ -24,6 +24,10 @@ git, the commit messages, `CHANGELOG.md` and the saved chats of this project. No
 
 ## 2026-12-22
 
+### CA-151 [bug] "Restore Default Layout" keeps the current theme (GitHub #50)
+Opened 2026-12-22, closed 2026-12-22 (1.18). Fixed; Derell tested it. It now also restores the default theme.
+Font and open tabs are kept, as in CubicExplorer. It is not a full "as first installed" reset.
+
 ### CA-150 [bug] "Highlight row completely" seems to do nothing (GitHub #51)
 Opened 2026-12-22, closed 2026-12-22 (1.18). Works as designed, in Details view only; tooltip added.
 

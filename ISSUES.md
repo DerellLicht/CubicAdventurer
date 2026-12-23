@@ -18,9 +18,6 @@ Last updated: 2026-12-14 (version 1.13 in progress).
 
 ## Checks still owed
 
-- **CA-151 [bug] "Restore Default Layout" keeps the current theme (GitHub #50).** Pick another theme, run
-  the command, answer Yes: the theme should be Chrome, also after a restart. No should change nothing.
-
 - **CA-145 [task] Scaling-change warning (GitHub #45).** Build, then change the Windows scaling with
   the program open: a warning should appear, each time. It should not appear at a normal start. The cause of
   the oversized panels in `layout.xml` is not fixed; restarting is the workaround.
