@@ -24,6 +24,12 @@ git, the commit messages, `CHANGELOG.md` and the saved chats of this project. No
 
 ## 2026-12-22
 
+### CA-150 [bug] "Highlight row completely" seems to do nothing (GitHub #51)
+Opened 2026-12-22, closed 2026-12-22 (1.18). Works as designed, in Details view only; tooltip added.
+
+### CA-149 [bug] "Show gridlines" seems to do nothing (GitHub #52)
+Opened 2026-12-22, closed 2026-12-22 (1.18). Works as designed, in Details view only; tooltip added.
+
 ### CA-148 [bug] Hidden system folders not listed (GitHub #59)
 Opened 2026-12-22, closed 2026-12-22 (1.18). Fixed; Derell reproduced it on Windows 10 and tested the fix.
 "Show hidden files" asked Windows for hidden items but not for hidden system items.

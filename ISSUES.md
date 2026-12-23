@@ -18,12 +18,6 @@ Last updated: 2026-12-14 (version 1.13 in progress).
 
 ## Checks still owed
 
-- **CA-150 [bug] "Highlight row completely" seems to do nothing (GitHub #51).** Hover over the box in
-  Options: the tooltip should appear. In Details view, a selected row should be highlighted all across.
-
-- **CA-149 [bug] "Show gridlines" seems to do nothing (GitHub #52).** Hover over the box in Options:
-  the tooltip "Applies to Details view only" should appear.
-
 - **CA-145 [task] Scaling-change warning (GitHub #45).** Build, then change the Windows scaling with
   the program open: a warning should appear, each time. It should not appear at a normal start. The cause of
   the oversized panels in `layout.xml` is not fixed; restarting is the workaround.
