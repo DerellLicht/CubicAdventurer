@@ -13,12 +13,7 @@ Last updated: 2026-12-14 (version 1.13 in progress).
 
 ## Open bugs and gaps
 
-**CA-154 [task] Finish configuring Makefile for 64-bit-only release
-After conferring with bliptron, I've decided to deprecate 32-bit build and
-proceed with 64-bit-only release; that will be v1.18, which will release shortly,
-pending approval from bliptron.
-
-So let's finish up all the remaining targets and prepare for release
+(none at the moment)
 
 ## Checks still owed
 

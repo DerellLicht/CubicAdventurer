@@ -24,6 +24,10 @@ git, the commit messages, `CHANGELOG.md` and the saved chats of this project. No
 
 ## 2026-12-23
 
+### CA-154 [task] Finish configuring the Makefile for a 64-bit-only release
+Done 2026-12-23 (1.18): the installer, portable zip and release targets use the 64-bit files, and
+the Delphi project opens on Windows 64-bit. The 1.18 release itself waits for bliptron's approval.
+
 ### CA-153 [task] Larger color dropdown lists
 Done 2026-12-23 (1.18): the color lists on the Fileview options page show 16 colors at a time.
 A pop-up grid of colors was considered and not taken up (much work, and it would need feedback
