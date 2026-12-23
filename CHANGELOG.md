@@ -4,6 +4,7 @@
 - roll version number after release of v1.18
 
 ## [1.18] - 2026-12-23
+- The box for renaming a file now uses the "Selected folder and file background" color, so the name stays readable
 - Now 64-bit only; 1.17 is the last 32-bit version
 - Tips and Tricks: explains the `settings.path` file
 
