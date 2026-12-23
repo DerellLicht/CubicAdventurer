@@ -2,13 +2,7 @@
 
 ## [1.18] - 2026-12-23
 - Now 64-bit only; 1.17 is the last 32-bit version
-- Fixed #60: 64-bit program closed instead of showing a question, such as "Save before closing?"
-- Fixed: a text file you only opened is no longer marked as modified
-- Fixed #59: "Show hidden files" now also shows hidden system files and folders
-- Changed #50: "Restore Default Layout" now also restores the default theme
 - Tips and Tricks: explains the `settings.path` file
-- Changed: the selected folder background color now also applies to selected files
-- Changed: the Fileview color lists show 16 colors at a time
 
 ## [1.17] - 2026-12-21
 - Fixed #45: a warning to restart the program when display scaling changes
