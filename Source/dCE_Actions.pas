@@ -915,6 +915,10 @@ begin
         // Claude: also go back to the theme of a new install (#50);
         // keep in step with <Skin> in Defaults\settings.xml
         SkinManager.SetSkin('Chrome');
+        if assigned(CEOptionsDialog) then
+        begin
+          CEOptionsDialog.ThemeReset;
+        end;
         MainForm.Layouts.LoadDefaultLayout;
         if assigned(MainForm.TabSet.ActiveTab) then
         begin

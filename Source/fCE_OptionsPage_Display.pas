@@ -52,6 +52,7 @@ type
         out AImageIndex, APosition: Integer); override;
     procedure ApplySettings; override;
     procedure RefreshSettings; override;
+    procedure ThemeReset; override;
     { Public declarations }
   end;
 
@@ -278,6 +279,15 @@ begin
   UpdateThemePreview;
   UpdateThemeColorsMark;
   check_path_in_title.Checked:= MainForm.Settings.PathInTitle;
+  CE_PendingSkinName:= '';
+end;
+
+// Claude: show the theme now in use, or OK would apply the old one again (#50)
+procedure TCEOptionsPage_Display.ThemeReset;
+begin
+  combo_theme.ItemIndex:= combo_theme.Items.IndexOf(MainForm.Settings.Skin);
+  UpdateThemePreview;
+  UpdateThemeColorsMark;
   CE_PendingSkinName:= '';
 end;
 

@@ -52,6 +52,8 @@ type
     procedure HandleShow; virtual;
     procedure LoadPageInfo;
     procedure RefreshSettings; virtual;
+    // Claude: the theme was changed from outside the dialog (#50)
+    procedure ThemeReset; virtual;
     procedure SetModified;
     property ImageIndex: Integer read fImageIndex write fImageIndex;
     property OptionsDialog: TForm read fOptionsDialog write fOptionsDialog;
@@ -248,6 +250,11 @@ begin
   fPagePath:= wsPath;
   fImageIndex:= iImage;
   fPageListPosition:= iPosition;
+end;
+
+// Claude: only the page that shows the theme needs to do anything
+procedure TCEOptionsCustomPage.ThemeReset;
+begin
 end;
 
 end.

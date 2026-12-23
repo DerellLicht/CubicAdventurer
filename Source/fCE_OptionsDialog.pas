@@ -99,6 +99,7 @@ type
     procedure ApplyAll;
     procedure PrepareToShow;
     procedure RefreshAll;
+    procedure ThemeReset;
     property ActivePage: TCEOptionsCustomPage read fActivePage write SetActivePage;
     property Modified: Boolean read fModified write SetModified;
   end;
@@ -883,6 +884,18 @@ begin
   begin
     page:= TCEOptionsCustomPage(Pagelist.Items[i]);
     page.RefreshSettings;
+  end;
+end;
+
+// Claude: tell the pages the theme changed, without reloading them, so that
+// choices not yet applied are kept (#50)
+procedure TCEOptionsDialog.ThemeReset;
+var
+  i: Integer;
+begin
+  for i:= 0 to PageList.Count - 1 do
+  begin
+    TCEOptionsCustomPage(PageList.Items[i]).ThemeReset;
   end;
 end;
 
