@@ -76,7 +76,8 @@ help:
 version:
 	@echo $(VERSION)
 
-# the exe cannot be replaced while it is running; this stops it only if it is running
+# the exe cannot be replaced while it is running; this asks it to close, if it is running
+# Claude: a clean close, so it saves its settings; see tools/stop_app.py
 stop:
 	@$(PYTHON) tools/stop_app.py $(APP)
 
