@@ -10,8 +10,8 @@ This guide takes you from a fresh clone to a running program, then covers the de
   TB2K fetch scripts (Windows PowerShell is built in if you prefer that route).
 - Nothing else for a normal build. Python 3 is needed only for packaging and a few maintenance scripts.
 
-Both **Win32** and **Win64** build from the same project; releases and the installer currently package the Win32 build.
-Win64 is experimental: copy `Components\7zip\64\7z.dll` into `64\` before running it.
+Both **Win32** and **Win64** build from the same project; releases and the installer package the Win64 build.
+To run a Win64 build from the repo, copy `Components\7zip\64\7z.dll` into `64\` before running it.
 
 ## Step 1 - Get the source
 

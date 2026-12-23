@@ -11,7 +11,7 @@ import os
 import shutil
 import sys
 
-README_IMAGE = "CA.display.example.jpg"
+README_IMAGE = "CA.main.window.multi-tab.jpg"
 
 
 def list_files(root):

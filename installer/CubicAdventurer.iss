@@ -73,7 +73,7 @@ Source: "{#RepoRoot}\installer\settings.path"; DestDir: "{app}"; Flags: onlyifdo
 ; The licence stays in a Documents subfolder, matching the Licenses shortcut below.
 Source: "{#RepoRoot}\Documents\License.txt"; DestDir: "{app}\Documents"; Flags: ignoreversion
 Source: "{#RepoRoot}\README.md"; DestDir: "{app}"; Flags: ignoreversion skipifsourcedoesntexist
-Source: "{#RepoRoot}\Documents\CA.display.example.jpg"; DestDir: "{app}\Documents"; Flags: ignoreversion skipifsourcedoesntexist
+Source: "{#RepoRoot}\Documents\CA.main.window.multi-tab.jpg"; DestDir: "{app}\Documents"; Flags: ignoreversion skipifsourcedoesntexist
 Source: "{#RepoRoot}\CHANGELOG.md"; DestDir: "{app}"; Flags: ignoreversion
 ; CA-130: the list of default keys, for reading offline (the Start Menu link opens it on GitHub)
 Source: "{#RepoRoot}\Documents\Keyboard.md"; DestDir: "{app}\Documents"; Flags: ignoreversion
@@ -96,6 +96,8 @@ Name: "{group}\Licenses"; Filename: "{app}\Documents\License.txt"
 Type: files; Name: "{group}\Readme.lnk"
 Type: files; Name: "{group}\Changelog.lnk"
 Type: files; Name: "{group}\Bookmarks and Sessions Guide.url"
+; Claude: the README picture used before 1.18
+Type: files; Name: "{app}\Documents\CA.display.example.jpg"
 ; Older installers put default layout.xml, bookmarks.xml and sessions.xml in the program folder.
 ; They would shadow the defaults now built into the exe, so remove them on upgrade.
 ; (Per-user copies live in %APPDATA%\CubicAdventurer and are not touched.)
