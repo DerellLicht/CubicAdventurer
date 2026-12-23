@@ -13,15 +13,6 @@ Last updated: 2026-12-14 (version 1.13 in progress).
 
 ## Open bugs and gaps
 
-**CA-153 [task] Make dropdown lists for colors larger
-In Options -> Display -> Fileview, Attributes tab;
-The color dropdown controls show 8 colors at a time, but that list is *huge* !!
-Could we make it larger?  Maybe 12 or 16 elements??
-It's okay if the dropdown list extends outside the Options dialog.
-
-What would be even *better*, for a huge list such as this, is if we could create some 
-kind of popup 2D matrix of colors??  Something that would make the huge list more accessible?
-
 **CA-154 [task] Finish configuring Makefile for 64-bit-only release
 After conferring with bliptron, I've decided to deprecate 32-bit build and
 proceed with 64-bit-only release; that will be v1.18, which will release shortly,

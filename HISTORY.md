@@ -24,6 +24,11 @@ git, the commit messages, `CHANGELOG.md` and the saved chats of this project. No
 
 ## 2026-12-23
 
+### CA-153 [task] Larger color dropdown lists
+Done 2026-12-23 (1.18): the color lists on the Fileview options page show 16 colors at a time.
+A pop-up grid of colors was considered and not taken up (much work, and it would need feedback
+from other users). Tested by Derell.
+
 ### CA-152 [task] User-settable background color for selected files
 Done 2026-12-23 (1.18): the file list now uses the same color as the selected folder, set in
 Options > Display > Fileview > Attributes, "Selected folder and file background". Tested by Derell.
