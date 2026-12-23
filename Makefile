@@ -16,6 +16,7 @@
 #   make keyboard       rewrite Documents/Keyboard.md (and its portable copy) from the source files
 #   make release        first release of this version: tag, push, create the GitHub release
 #                       (release and update also save CubicAdventurer.map as map_files/CubicAdventurerVx.yy.map)
+#   make _save-map      keep a copy of the map file, named with the version (release and update do it)
 #   make update         refresh the release notes and uploaded zip of an existing release
 #   make _retag         move the tag to HEAD (solo repo only);  make _re-release = retag + update
 #   make _clean         remove installer output
@@ -53,7 +54,7 @@ MAP_FILE  = 64/$(APP).map
 MAP_DIR   = map_files
 MAP_COPY  = $(MAP_DIR)/$(APP)V$(VERSION).map
 
-.PHONY: _skins-zip keyboard _check-keyboard all _version sync-version _check _check-exe installer install install_raw do_inst _dist _portable sync-portable stop save-map release update _retag _re-release _check-clean sha256 _clean help
+.PHONY: _skins-zip keyboard _check-keyboard all _version sync-version _check _check-exe installer install install_raw do_inst _dist _portable sync-portable stop _save-map release update _retag _re-release _check-clean sha256 _clean help
 
 all: help
 
@@ -64,7 +65,6 @@ help:
 	@echo "make install_raw    install the built setup interactively"
 	@echo "make sync-portable  copy changed Skins, Locale and Documents into portable/ (release and update do it)"
 	@echo "make release        first release of $(TAG): tag, push, GitHub release"
-	@echo "make save-map       copy $(MAP_FILE) to $(MAP_COPY) (make release and update do it)"
 	@echo "make update         refresh the notes and zip of an existing release"
 	@echo "make keyboard       rewrite Documents/Keyboard.md from the source files"
 
@@ -171,7 +171,7 @@ _check-clean:
 # Claude: copies $(MAP_FILE) to $(MAP_COPY).  "release" and "update" run it, so the map that matches
 # a released exe is never forgotten.  If there is no map file (a Release build makes none) it does
 # nothing, silently.  Run it by hand to redo it.
-save-map:
+_save-map:
 	@if [ -f "$(MAP_FILE)" ]; then \
 		mkdir -p $(MAP_DIR); \
 		cp $(MAP_FILE) $(MAP_COPY); \
@@ -183,7 +183,7 @@ save-map:
 # First release of a version: tag HEAD, push the tag, create the GitHub release with the notes
 # from CHANGELOG.md and the zipped installer.  Fails at "git tag" if the tag already exists;
 # use "make update" for that.  Needs the gh CLI, signed in.
-release: sync-portable _check-clean _dist _portable _skins-zip save-map stop
+release: sync-portable _check-clean _dist _portable _skins-zip _save-map stop
 	@echo Preparing GitHub release $(TAG)...
 	$(PYTHON) tools/release_notes.py $(VERSION) > temp_notes.md
 	git tag $(TAG)
@@ -194,7 +194,7 @@ release: sync-portable _check-clean _dist _portable _skins-zip save-map stop
 
 # Refreshes an existing release: replaces the notes and (with --clobber) the uploaded zip; creates
 # the release if it does not exist yet.  Does not move the tag; see "_retag".
-update: sync-portable _check-clean _dist _portable _skins-zip save-map stop
+update: sync-portable _check-clean _dist _portable _skins-zip _save-map stop
 	@echo Updating release $(TAG)...
 	$(PYTHON) tools/release_notes.py $(VERSION) > temp_notes.md
 	@if gh release view $(TAG) -R $(GH_REPO) >/dev/null 2>&1; then \
