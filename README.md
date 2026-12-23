@@ -25,7 +25,7 @@ Copyright 2006-2012 Marko Savolainen
 
 Download the latest installer (a zip file) from [Releases](https://github.com/DerellLicht/CubicAdventurer/releases/latest); a portable edition is available there too (see below).  
 CubicAdventurer is a 64-bit Windows program.  
-The 32-bit package is no longer supported; the last version is 
+The 32-bit package is no longer supported; the last version is available 
 [here](https://github.com/DerellLicht/CubicAdventurer/releases/tag/ca-1.17)
 
 See [Changelog](https://github.com/DerellLicht/CubicAdventurer/blob/master/CHANGELOG.md) for the current version and the full revision history.  
