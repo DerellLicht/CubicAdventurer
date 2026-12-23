@@ -315,7 +315,7 @@ to misread:
   **Refresh** (F5) rebuilds them.
 
 The **Colors** tab sets text colors for file types, and the **Attributes** tab sets a color for
-folder names, a background for the selected folder in the Folders panel, and background colors
+folder names, a background for the selected folder in the Folders panel and selected files in the file list, and background colors
 for files with the System, Read-only or Hidden attribute.
 - **Extension colors:** type a comma separated list of extensions (for example `txt,doc,rtf`), pick
   a color, and choose Bold, Italic or Underline if you want. Tick **Enable background color** to

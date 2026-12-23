@@ -1661,6 +1661,8 @@ begin
 
       // Claude: CA-123: the skin's color when "Use colors from theme" is on
       fileView.Color:= EffectiveBackgroundColor;
+      // Claude: CA-152: selected files use the selected folder's background
+      fileView.ApplySelectionColor(fFolderSelBgColor);
       // CA-053: also covers startup, when the first view applies the settings
       if assigned(CEFolderPanel) and assigned(CEFolderPanel.FolderTree) then
       begin

@@ -459,7 +459,7 @@ inherited CE_OptionsPage_Display_FileView: TCE_OptionsPage_Display_FileView
         Top = 89
         Width = 200
         Height = 13
-        Caption = 'Selected folder background'
+        Caption = 'Selected folder and file background'
       end
       object color_folder_selbg: TColorBox
         Left = 231

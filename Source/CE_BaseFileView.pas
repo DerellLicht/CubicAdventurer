@@ -65,6 +65,10 @@ type
   private
     fCheckBoxSelection: Boolean;
     fCheckChanging: Boolean;
+    // Claude: CA-152: the library's own selection colors, and whether ours are in use
+    fSysSelColor, fSysSelBorderColor: TColor;
+    fSysInactiveColor, fSysInactiveBorderColor: TColor;
+    fCustomSelColor: Boolean;
     fExtColumnIndex: Integer;
     FContextMenuItem: TEasyItem;
     fContextMenuShowing: Boolean;
@@ -191,6 +195,7 @@ type
     procedure OnScrollAnimTimer(Sender: TObject);
     procedure ResizeColumns(ChangingColumn: TEasyColumn = nil; NewSize: Integer =
         0);
+    procedure ApplySelectionColor(AColor: TColor);
     procedure ShowHeaderSelector;
     property CheckBoxSelection: Boolean read fCheckBoxSelection write
         SetCheckBoxSelection;
@@ -364,6 +369,10 @@ begin
   self.Selection.MultiSelect:= true;
   self.Selection.EnableDragSelect:= true;
   self.Selection.FullRowSelect:= true;
+  fSysSelColor:= self.Selection.Color;
+  fSysSelBorderColor:= self.Selection.BorderColor;
+  fSysInactiveColor:= self.Selection.InactiveColor;
+  fSysInactiveBorderColor:= self.Selection.InactiveBorderColor;
   self.ThumbsManager.UseFoldersShellExtraction:= true;
   self.ThumbsManager.UseShellExtraction:= true;
   self.ThumbsManager.UseExifThumbnail:= true;
@@ -1024,6 +1033,30 @@ begin
 end;
 
 {*------------------------------------------------------------------------------
+  Claude: CA-152: background of the selected items, with or without the focus.
+  clDefault / clNone put the library's colors back.
+-------------------------------------------------------------------------------}
+procedure TCECustomFileView.ApplySelectionColor(AColor: TColor);
+begin
+  fCustomSelColor:= CE_IsColorSet(AColor);
+  if fCustomSelColor then
+  begin
+    Selection.Color:= AColor;
+    Selection.BorderColor:= AColor;
+    Selection.InactiveColor:= AColor;
+    Selection.InactiveBorderColor:= AColor;
+  end
+  else
+  begin
+    Selection.Color:= fSysSelColor;
+    Selection.BorderColor:= fSysSelBorderColor;
+    Selection.InactiveColor:= fSysInactiveColor;
+    Selection.InactiveBorderColor:= fSysInactiveBorderColor;
+  end;
+  Invalidate;
+end;
+
+{*------------------------------------------------------------------------------
   Get's called when item text is being painted.
 -------------------------------------------------------------------------------}
 procedure TCECustomFileView.DoItemPaintText(Item: TEasyItem; Position: NativeInt;
@@ -1034,6 +1067,12 @@ begin
   if assigned(Item) and assigned(TExplorerItem(Item).Namespace) then
   begin
     inherited;
+    // Claude: CA-152: on our own selection color keep the list's text color, as the
+    // Folders tree does; the system's selected-text white is unreadable on light colors
+    if fCustomSelColor and (Item.Selected or Item.Hilighted) then
+    begin
+      ACanvas.Font.Color:= Font.Color;
+    end;
     // use a fallback font when the current font lacks glyphs for the name
     CE_ApplyFontFallback(ACanvas, Item.Caption);
     // folder text color (set last, so it wins over an extension color).
