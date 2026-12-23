@@ -35,11 +35,11 @@ and the configuration file `installer/CubicAdventurer.iss`.  The installer will 
 
 ## installing the program locally
 
-- to install it via the interactive installer GUI:
-`make install_raw`
+- to install it via the interactive installer GUI:  
+`make install_raw`  
 This will prompt for desired destination folder and some other options.
 
-- to install it quietly, using previously-specified information:
+- to install it quietly, using previously-specified information:  
 `make install`
 
 ## releasing a package to the repo
