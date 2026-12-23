@@ -13,10 +13,6 @@ Last updated: 2026-12-14 (version 1.13 in progress).
 
 ## Open bugs and gaps
 
-**CA-152 [task] make File list selected background color user-settable
-Maybe this is already available somewhere??
-If not, perhaps just make it the same as Folder background, which *is* settable?
-
 **CA-153 [task] Make dropdown lists for colors larger
 In Options -> Display -> Fileview, Attributes tab;
 The color dropdown controls show 8 colors at a time, but that list is *huge* !!

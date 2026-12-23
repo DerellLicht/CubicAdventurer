@@ -24,6 +24,10 @@ git, the commit messages, `CHANGELOG.md` and the saved chats of this project. No
 
 ## 2026-12-23
 
+### CA-152 [task] User-settable background color for selected files
+Done 2026-12-23 (1.18): the file list now uses the same color as the selected folder, set in
+Options > Display > Fileview > Attributes, "Selected folder and file background". Tested by Derell.
+
 ### CA-146 [documents] Tips and Tricks - document `settings.path`
 Done 2026-12-23 (1.18): "Where your settings live" now says what the file holds in an installed
 and in a portable copy.
