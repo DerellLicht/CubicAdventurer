@@ -10,6 +10,8 @@ CubicAdventurer is a file manager aimed for basic and advanced users.
 - Tabs - Have multiple folders open at the same time 
 - Bookmarks - Open previous folder(s) in tabs without having to navigate to them<br>
 - Sessions - collections of tabs 
+- 64-bit build 
+- DPI-aware, desktop scaling supported
 - Filtering, file previews, search and many more features 
 - Language editor for creating translation files for the program
 
@@ -22,7 +24,9 @@ Copyright 2006-2012 Marko Savolainen
 ---
 
 Download the latest installer (a zip file) from [Releases](https://github.com/DerellLicht/CubicAdventurer/releases/latest); a portable edition is available there too (see below).  
-CubicAdventurer is a 32-bit Windows program; it runs on both 32-bit and 64-bit Windows.
+CubicAdventurer is a 64-bit Windows program.  
+The 32-bit package is no longer supported; the last version is 
+[here](https://github.com/DerellLicht/CubicAdventurer/releases/tag/ca-1.17)
 
 See [Changelog](https://github.com/DerellLicht/CubicAdventurer/blob/master/CHANGELOG.md) for the current version and the full revision history.  
 
@@ -38,7 +42,8 @@ then copy your old `settings.xml`, `layout.xml` and `sessions.xml` into the sett
 
 ## Portable edition
 
-The release page also offers a portable edition, `CubicAdventurerV<version>.portable.zip`. It needs no installation: unzip it into any folder, including one on a USB stick, and run `CubicAdventurer.exe`.  It keeps its settings (`settings.xml`, `layout.xml`, `sessions.xml` and so on) in the program's own folder and writes nothing to `%APPDATA%`, so the whole folder can be copied or moved as one.  To bring the settings of an installed copy along, close both programs and copy the files from
+The release page also offers a portable edition, `CubicAdventurerV<version>.portable.zip`.  
+It needs no installation: unzip it into any folder, including one on a USB stick, and run `CubicAdventurer.exe`.  It keeps its settings (`settings.xml`, `layout.xml`, `sessions.xml` and so on) in the program's own folder and writes nothing to `%APPDATA%`, so the whole folder can be copied or moved as one.  To bring the settings of an installed copy along, close both programs and copy the files from
 `%APPDATA%\CubicAdventurer\` into the portable folder.
 
 ## Extra themes

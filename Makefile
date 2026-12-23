@@ -98,12 +98,6 @@ check-exe:
 installer: check check-keyboard stop clean
 	"$(ISCC)" /Qp /DMyAppVersion=$(VERSION) installer/$(APP).iss
 	
-copy64:
-	cmd /c "copy 64\* ."
-
-copy32:
-	cmd /c "copy 32\* ."
-
 # Claude (CA-130): Documents/Keyboard.md lists the default keys, read from the actions in the
 # .dfm files by tools/keyboard_doc.py (the keys that are not actions come from
 # tools/keyboard_fixed.md).  "keyboard" rewrites it and the copy in portable/Documents; both

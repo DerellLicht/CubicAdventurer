@@ -6,7 +6,7 @@ once confirmed. When an item is fixed, dropped or closed, move it to `HISTORY.md
 first, with how it ended) and describe the fix in `CHANGELOG.md`.
 
 Entry format: `CA-nnn  [bug|feature|task]  short title`, then a few lines of detail.
-Numbers are never reused (highest used so far: CA-151). The exception is CA-051 to CA-059,
+Numbers are never reused (highest used so far: CA-153). The exception is CA-051 to CA-059,
 which were reused before 2026-10-30; `HISTORY.md` labels those.
 
 Last updated: 2026-12-14 (version 1.13 in progress).
@@ -16,6 +16,26 @@ Last updated: 2026-12-14 (version 1.13 in progress).
 **CA-146 [documents] Tips & Tricks - document `settings.path`  
   the Tips entry should cover both cases: the installed copy (file points to %APPDATA%) 
   and local use (.\ or no file), plus the warning about upgrades. 
+
+**CA-152 [task] make File list selected background color user-settable
+Maybe this is already available somewhere??
+If not, perhaps just make it the same as Folder background, which *is* settable?
+
+**CA-153 [task] Make dropdown lists for colors larger
+In Options -> Display -> Fileview, Attributes tab;
+The color dropdown controls show 8 colors at a time, but that list is *huge* !!
+Could we make it larger?  Maybe 12 or 16 elements??
+It's okay if the dropdown list extends outside the Options dialog.
+
+What would be even *better*, for a huge list such as this, is if we could create some 
+kind of popup 2D matrix of colors??  Something that would make the huge list more accessible?
+
+**CA-154 [task] Finish configuring Makefile for 64-bit-only release
+After conferring with bliptron, I've decided to deprecate 32-bit build and
+proceed with 64-bit-only release; that will be v1.18, which will release shortly,
+pending approval from bliptron.
+
+So let's finish up all the remaining targets and prepare for release
 
 ## Checks still owed
 
