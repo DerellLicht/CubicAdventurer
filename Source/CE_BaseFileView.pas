@@ -835,7 +835,19 @@ begin
       Editor := TCEMemoEditor.Create
     else
       Editor := TCEStringEditor.Create;
+  end;
+  // Claude: CA-155: the rename box uses the same colors as a selected item; clWindow
+  // can be too bright for a light text color.  The library applies these right after this.
+  if fCustomSelColor then
+  begin
+    EditManager.Color:= Selection.Color;
+    EditManager.Font.Color:= Font.Color;
   end
+  else
+  begin
+    EditManager.Color:= clWindow;
+    EditManager.Font.Color:= clWindowText;
+  end;
 end;
 
 {*------------------------------------------------------------------------------
