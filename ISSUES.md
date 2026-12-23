@@ -13,7 +13,8 @@ Last updated: 2026-12-23 (version 1.18 in progress).
 
 ## Open bugs and gaps
 
-(none at the moment)
+**CA-155 [bug]** The box for renaming a file has a bright background that hides light text.
+Changed 2026-12-23; waiting for Derell to try it.
 
 ## Checks still owed
 
