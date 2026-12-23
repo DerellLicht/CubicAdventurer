@@ -54,7 +54,7 @@ MAP_FILE  = 64/$(APP).map
 MAP_DIR   = map_files
 MAP_COPY  = $(MAP_DIR)/$(APP)V$(VERSION).map
 
-.PHONY: _skins-zip keyboard _check-keyboard all _version sync-version _check _check-exe installer install install_raw do_inst _dist _portable sync-portable stop _save-map release update _retag _re-release _check-clean sha256 _clean help
+.PHONY: _skins-zip keyboard _check-keyboard all _version sync-version _check _check-exe installer install install_raw do_inst _dist _portable sync-portable stop _save-map release update _retag _re-release _check-clean _clean help
 
 all: help
 
@@ -156,9 +156,6 @@ _portable: _check sync-portable
 # still have to be committed.
 sync-portable:
 	@$(PYTHON) tools/sync_portable.py $(PORTABLE_DIR)
-
-sha256:
-	certutil -hashfile $(subst /,\,$(SETUP_ZIP)) SHA256
 
 # Refuses to release from a tree with uncommitted changes, so the tag matches what was built.
 _check-clean:
