@@ -6,7 +6,7 @@
 - Fixed #60: 64-bit program closed instead of showing a question, such as "Save before closing?"
 - Fixed: a text file you only opened is no longer marked as modified
 - Fixed #59: "Show hidden files" now also shows hidden system files and folders
-- Fixed #52: "Show gridlines" now has a tooltip saying it applies to Details view
+- Fixed #51, #52: "Highlight row completely" and "Show gridlines" now have tooltips saying they apply to Details view
 
 ## [1.17] - 2026-12-21
 - Fixed #45: a warning to restart the program when display scaling changes

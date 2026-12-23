@@ -6,7 +6,7 @@ once confirmed. When an item is fixed, dropped or closed, move it to `HISTORY.md
 first, with how it ended) and describe the fix in `CHANGELOG.md`.
 
 Entry format: `CA-nnn  [bug|feature|task]  short title`, then a few lines of detail.
-Numbers are never reused (highest used so far: CA-149). The exception is CA-051 to CA-059,
+Numbers are never reused (highest used so far: CA-150). The exception is CA-051 to CA-059,
 which were reused before 2026-10-30; `HISTORY.md` labels those.
 
 Last updated: 2026-12-14 (version 1.13 in progress).
@@ -17,6 +17,9 @@ Last updated: 2026-12-14 (version 1.13 in progress).
   the Tips entry should cover both cases: the installed copy (file points to %APPDATA%) and local use (.\ or no file), plus the warning about upgrades. 
 
 ## Checks still owed
+
+- **CA-150 [bug] "Highlight row completely" seems to do nothing (GitHub #51).** Hover over the box in
+  Options: the tooltip should appear. In Details view, a selected row should be highlighted all across.
 
 - **CA-149 [bug] "Show gridlines" seems to do nothing (GitHub #52).** Hover over the box in Options:
   the tooltip "Applies to Details view only" should appear.

@@ -257,6 +257,9 @@ inherited CE_OptionsPage_Display_FileView: TCE_OptionsPage_Display_FileView
         Width = 232
         Height = 17
         Caption = 'Highlight row completely'
+        Hint = 'Applies to Details view only'
+        ParentShowHint = False
+        ShowHint = True
         TabOrder = 4
         OnClick = HandleChange
       end
