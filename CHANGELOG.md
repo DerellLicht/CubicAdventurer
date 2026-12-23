@@ -8,6 +8,7 @@
 - Fixed #59: "Show hidden files" now also shows hidden system files and folders
 - Fixed #51, #52: "Highlight row completely" and "Show gridlines" now have tooltips saying they apply to Details view
 - Changed #50: "Restore Default Layout" now also restores the default theme
+- Tips and Tricks: how to get a fresh start, and where settings are kept
 
 ## [1.17] - 2026-12-21
 - Fixed #45: a warning to restart the program when display scaling changes
