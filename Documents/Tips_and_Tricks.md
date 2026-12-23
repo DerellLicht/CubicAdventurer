@@ -1,6 +1,6 @@
 # CubicAdventurer: Tips and Tricks
 
-CubicAdventurer has very few tooltips and no built-in help, so this is the closest thing to a manual.
+CubicAdventurer has no tooltips and no built-in help, so this is the closest thing to a manual.
 It explains the features that are easy to miss.
 
 - [**WARNING:** restart after changing display scaling](#warning-restart-after-changing-display-scaling)
@@ -20,7 +20,6 @@ It explains the features that are easy to miss.
 - [Language files: copy, rename or delete](#language-files-copy-rename-or-delete)
 - [Commands with no menu item](#commands-with-no-menu-item)
 - [The tray icon](#the-tray-icon)
-- [If CubicAdventurer misbehaves](#if-cubicadventurer-misbehaves): start fresh without losing anything
 - [Where your settings live](#where-your-settings-live)
 - [Starting from the command line](#starting-from-the-command-line)
 
@@ -246,7 +245,7 @@ you a dual-pane file manager, like XTree or Total Commander.
 to start from the same place.
 
 The layout is remembered when you close the program. To put everything back the way it was
-installed, use **View > Restore Default Layout**. It also goes back to the default theme.
+installed, use **View > Restore Default Layout**.
 
 ## The address bar: breadcrumbs or typing
 
@@ -445,23 +444,6 @@ is hidden in the tray also brings the window back.
 If the icon does not appear after a restart, Windows may be keeping it in the overflow area (the
 small arrow in the taskbar); you can drag it out from there.
 
-## If CubicAdventurer misbehaves
-
-If something has gone badly wrong (a garbled window, a theme you cannot read, or a program that
-will not start), give it a fresh start:
-
-1. Close CubicAdventurer (**File > Exit**). Close every window if you have more than one.
-2. Open the settings folder: with the installed copy, type `%APPDATA%\CubicAdventurer` into the
-   address bar of an Explorer window.
-3. **Rename**, do not delete, these files: `settings.xml`, `layout.xml` and `perfolder.dat`. For
-   example, `settings.xml` becomes `settings.xml.bak`. Some may not exist.
-4. Start CubicAdventurer. It starts with the default options, layout and theme.
-
-Your bookmarks and saved sessions are not touched. If the problem is still there, do the same
-with `sessions.xml` and `bookmarks.xml`.
-
-To go back, close the program, delete the new file and remove `.bak` from the old one.
-
 ## Where your settings live
 
 Everything the program remembers is kept as small text files in one **settings folder**. With the
@@ -480,23 +462,17 @@ Explorer window to open it).
   (**File > Exit**, or the window's Close button when Close to tray is off). Sessions and
   bookmarks are written as soon as you change them. If the program is ended from outside (the
   Task Manager, a crash, a power cut), changes made since it started are lost.
-- **Starting fresh.** See [If CubicAdventurer misbehaves](#if-cubicadventurer-misbehaves). If only
-  the toolbars and panels are wrong, **View > Restore Default Layout** is enough; it also goes
-  back to the default theme and keeps your other settings.
+- **Starting fresh.** Close the program, rename a file (for example `layout.xml` to
+  `layout.xml.bak`), and start it again: it rebuilds that file from its defaults. This is also
+  the way to try a clean start without losing your old settings. **View > Restore Default
+  Layout** does the same for panel and toolbar positions without closing the program.
 - **Backing up or moving.** Copy the whole settings folder. Files from an older CubicExplorer
   load too, and keys the program does not know are ignored.
-- **Choosing the folder.** A file named `settings.path`, next to the program, says where the
-  settings are kept. Its first line that does not start with `;` names the folder.
-  - **Installed copy:** the line is `%APPDATA%\CubicAdventurer\`.
-  - **Local use:** the line is `.\`, meaning the program's own folder. Having no `settings.path`
-    file at all does the same.
-  - Starting the line with `[READONLY]` makes the program read the settings but never write them.
-- **A portable copy.** The Releases page offers a portable edition that is already set up for
-  local use (see the README). Use it if you want the settings to stay with the program.
-- **WARNING: upgrades and local use.** Do not switch an *installed* copy to local use. The next
-  upgrade **deletes** `bookmarks.xml`, `sessions.xml` and `layout.xml` from the program folder.
-  It also puts `settings.path` back if you removed it, which sends the program to `%APPDATA%`
-  again.
+- **A portable copy.** The Releases page offers a portable edition that is already set up this way
+  (see the README). To make your own from an installed copy, copy the program folder and edit its
+  `settings.path`. The first line names the settings folder, and `.\` means the folder the program
+  is in. Deleting the file has the same effect. Starting the line with `[READONLY]` makes the
+  program read the settings but never write them.
 
 ## Starting from the command line
 

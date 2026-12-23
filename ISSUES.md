@@ -13,7 +13,8 @@ Last updated: 2026-12-14 (version 1.13 in progress).
 
 ## Open bugs and gaps
 
-(none at the moment)
+**CA-146 [documents] Tips & Tricks - document `settings.path`  
+  the Tips entry should cover both cases: the installed copy (file points to %APPDATA%) and local use (.\ or no file), plus the warning about upgrades. 
 
 ## Checks still owed
 
