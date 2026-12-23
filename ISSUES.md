@@ -9,7 +9,7 @@ Entry format: `CA-nnn  [bug|feature|task]  short title`, then a few lines of det
 Numbers are never reused (highest used so far: CA-154). The exception is CA-051 to CA-059,
 which were reused before 2026-10-30; `HISTORY.md` labels those.
 
-Last updated: 2026-12-14 (version 1.13 in progress).
+Last updated: 2026-12-23 (version 1.18 in progress).
 
 ## Open bugs and gaps
 

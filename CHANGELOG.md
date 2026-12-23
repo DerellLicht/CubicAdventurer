@@ -1,12 +1,10 @@
 # CubicAdventurer Changelog
 
-## [1.18] - 2026-12-22
-- begin 64-bit integration
+## [1.18] - 2026-12-23
 - Now 64-bit only; 1.17 is the last 32-bit version
 - Fixed #60: 64-bit program closed instead of showing a question, such as "Save before closing?"
 - Fixed: a text file you only opened is no longer marked as modified
 - Fixed #59: "Show hidden files" now also shows hidden system files and folders
-- Fixed #51, #52: "Highlight row completely" and "Show gridlines" now have tooltips saying they apply to Details view
 - Changed #50: "Restore Default Layout" now also restores the default theme
 - Tips and Tricks: explains the `settings.path` file
 - Changed: the selected folder background color now also applies to selected files
