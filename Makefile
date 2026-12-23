@@ -4,22 +4,24 @@
 # compiler): File > Close All, git pull, Shift-F9.  Everything after that is here, and only
 # needs CubicAdventurer.exe to exist and to carry the current version.
 #
-#   make version        show the version (the newest "## [x.yy]" header in CHANGELOG.md)
+#   make _version       show the version (the newest "## [x.yy]" header in CHANGELOG.md)
 #   make sync-version   write that version into Source/CubicAdventurer.dproj (then rebuild in the IDE)
-#   make check          check the project and the exe both carry the version
+#   make _check         check the project and the exe both carry the version
 #   make installer      build the Inno Setup installer from the existing exe
 #   make install        install silently with the setup that "make installer" built (builds nothing)
-#   make dist           installer, zipped for upload
-#   make portable       portable edition (no installer), zipped for upload; see Build_instructions.md
-#   make sync-portable  copy changed Skins, Locale and Documents into portable/ (make portable does it)
-#   make skins-zip      zip the optional themes in Skins_3dc (release and update upload it)
+#   make _dist          installer, zipped for upload
+#   make _portable      portable edition (no installer), zipped for upload; see Build_instructions.md
+#   make sync-portable  copy changed Skins, Locale and Documents into portable/ (make _portable does it)
+#   make _skins-zip     zip the optional themes in Skins_3dc (release and update upload it)
 #   make keyboard       rewrite Documents/Keyboard.md (and its portable copy) from the source files
 #   make release        first release of this version: tag, push, create the GitHub release
 #                       (release and update also save CubicAdventurer.map as map_files/CubicAdventurerVx.yy.map)
 #   make update         refresh the release notes and uploaded zip of an existing release
-#   make retag          move the tag to HEAD (solo repo only);  make re-release = retag + update
-#   make clean          remove installer output
+#   make _retag         move the tag to HEAD (solo repo only);  make _re-release = retag + update
+#   make _clean         remove installer output
 #   make help           list the targets
+#
+# Claude: a leading underscore marks a target that other targets use; "make help" leaves those out.
 
 PYTHON   ?= python
 ISCC     ?= D:/InnoSetup7/iscc.exe
@@ -39,7 +41,7 @@ endif
 TAG       = $(TAG_PREFIX)$(VERSION)
 SETUP     = installer/output/$(APP)V$(VERSION).setup.exe
 SETUP_ZIP = installer/output/$(APP)V$(VERSION).setup.zip
-# The portable edition is zipped from the portable/ folder, see "portable" below.
+# The portable edition is zipped from the portable/ folder, see "_portable" below.
 PORTABLE_DIR = portable
 PORTABLE_ZIP = $(PORTABLE_DIR)/$(APP)V$(VERSION).portable.zip
 # The optional themes (CA-126).  No version in the name, so the link in Skins_3dc/README.md,
@@ -51,29 +53,22 @@ MAP_FILE  = 64/$(APP).map
 MAP_DIR   = map_files
 MAP_COPY  = $(MAP_DIR)/$(APP)V$(VERSION).map
 
-.PHONY: skins-zip keyboard check-keyboard all version sync-version check check-exe installer install install_raw do_inst dist portable sync-portable stop save-map release update retag re-release check-clean sha256 clean help
+.PHONY: _skins-zip keyboard _check-keyboard all _version sync-version _check _check-exe installer install install_raw do_inst _dist _portable sync-portable stop save-map release update _retag _re-release _check-clean sha256 _clean help
 
 all: help
 
 help:
-	@echo "make version        show the version from CHANGELOG.md ($(VERSION))"
 	@echo "make sync-version   write it into $(DPROJ); then rebuild in the Delphi IDE"
-	@echo "make check          check the project and $(EXE) carry $(VERSION)"
 	@echo "make installer      build the installer ($(SETUP)) from the existing $(EXE)"
 	@echo "make install        install the built setup silently (builds nothing)"
 	@echo "make install_raw    install the built setup interactively"
-	@echo "make dist           the installer, zipped for upload"
-	@echo "make portable       the portable edition ($(PORTABLE_ZIP)), zipped for upload"
-	@echo "make sync-portable  copy changed Skins, Locale and Documents into portable/ (make portable does it)"
+	@echo "make sync-portable  copy changed Skins, Locale and Documents into portable/ (release and update do it)"
 	@echo "make release        first release of $(TAG): tag, push, GitHub release"
 	@echo "make save-map       copy $(MAP_FILE) to $(MAP_COPY) (make release and update do it)"
 	@echo "make update         refresh the notes and zip of an existing release"
-	@echo "make retag          move $(TAG) to HEAD;  make re-release = retag + update"
-	@echo "make skins-zip      zip the optional themes in Skins_3dc ($(SKINS_ZIP))"
 	@echo "make keyboard       rewrite Documents/Keyboard.md from the source files"
-	@echo "make clean          remove installer output"
 
-version:
+_version:
 	@echo $(VERSION)
 
 # the exe cannot be replaced while it is running; this asks it to close, if it is running
@@ -87,28 +82,28 @@ sync-version:
 
 # The project and the exe must both carry the changelog version, so an installer or a
 # release can never package an exe from before a version bump.
-check: check-exe
+_check: _check-exe
 	@$(PYTHON) tools/version_tool.py check-dproj $(VERSION) $(DPROJ)
 
-check-exe:
+_check-exe:
 	@$(PYTHON) tools/version_tool.py check-exe $(VERSION) $(EXE)
 
-# "clean" runs last among the prerequisites: if "check" fails (exe has the wrong version) make
+# "_clean" runs last among the prerequisites: if "_check" fails (exe has the wrong version) make
 # stops before anything is deleted.  This empties installer/output so files of an earlier
 # version never pile up; dist, release and update all go through this rule.
-installer: check check-keyboard stop clean
+installer: _check _check-keyboard stop _clean
 	"$(ISCC)" /Qp /DMyAppVersion=$(VERSION) installer/$(APP).iss
 	
 # Claude (CA-130): Documents/Keyboard.md lists the default keys, read from the actions in the
 # .dfm files by tools/keyboard_doc.py (the keys that are not actions come from
 # tools/keyboard_fixed.md).  "keyboard" rewrites it and the copy in portable/Documents; both
-# still have to be committed.  "check-keyboard" changes nothing: it fails if the committed file
+# still have to be committed.  "_check-keyboard" changes nothing: it fails if the committed file
 # no longer matches the source, so an installer never ships an out-of-date list.
 keyboard:
 	@$(PYTHON) tools/keyboard_doc.py
 	cp Documents/Keyboard.md $(PORTABLE_DIR)/Documents/
 
-check-keyboard:
+_check-keyboard:
 	@$(PYTHON) tools/keyboard_doc.py --check
 
 # Only runs the setup program that "make installer" already built; it does not build anything.
@@ -130,14 +125,14 @@ install_raw: stop
 
 do_inst: installer install
 
-dist: installer
+_dist: installer
 	zip -j $(SETUP_ZIP) $(SETUP)
 
 # Claude (CA-126): the optional themes in Skins_3dc (each .skn with its .png, plus the contact
 # sheet) zipped as one file, uploaded by "release" and "update" as its own download next to the
 # installer; it is not part of the installer.  The old zip is deleted first, so a theme removed
 # from the folder is not left behind in it.
-skins-zip:
+_skins-zip:
 	@mkdir -p $(dir $(SKINS_ZIP))
 	rm -f $(SKINS_ZIP)
 	cd Skins_3dc && zip -q ../$(SKINS_ZIP) *.skn *.png contact_sheet.jpg
@@ -150,8 +145,8 @@ skins-zip:
 # Settings files that a
 # test run inside portable/ may have written are left out of the zip.  The zip is left in
 # portable/ too; each run first deletes the zip files already there (and never packs them).
-# Independent of "dist": it reads nothing from installer/output and writes nothing there.
-portable: check sync-portable
+# Independent of "_dist": it reads nothing from installer/output and writes nothing there.
+_portable: _check sync-portable
 	cp $(EXE) $(SEVENZIP) README.md CHANGELOG.md $(PORTABLE_DIR)/
 	rm -f $(PORTABLE_DIR)/*.zip
 	cd $(PORTABLE_DIR) && zip -r $(notdir $(PORTABLE_ZIP)) . -x 'unins*' settings.xml layout.xml sessions.xml bookmarks.xml perfolder.dat '*.zip'
@@ -166,7 +161,7 @@ sha256:
 	certutil -hashfile $(subst /,\,$(SETUP_ZIP)) SHA256
 
 # Refuses to release from a tree with uncommitted changes, so the tag matches what was built.
-check-clean:
+_check-clean:
 	@if [ -n "$$(git status --porcelain)" ]; then \
 		echo "ERROR: uncommitted changes present -- commit before releasing."; \
 		git status --short; \
@@ -188,7 +183,7 @@ save-map:
 # First release of a version: tag HEAD, push the tag, create the GitHub release with the notes
 # from CHANGELOG.md and the zipped installer.  Fails at "git tag" if the tag already exists;
 # use "make update" for that.  Needs the gh CLI, signed in.
-release: sync-portable check-clean dist portable skins-zip save-map stop
+release: sync-portable _check-clean _dist _portable _skins-zip save-map stop
 	@echo Preparing GitHub release $(TAG)...
 	$(PYTHON) tools/release_notes.py $(VERSION) > temp_notes.md
 	git tag $(TAG)
@@ -198,8 +193,8 @@ release: sync-portable check-clean dist portable skins-zip save-map stop
 	@echo Release $(TAG) uploaded to GitHub!
 
 # Refreshes an existing release: replaces the notes and (with --clobber) the uploaded zip; creates
-# the release if it does not exist yet.  Does not move the tag; see "retag".
-update: sync-portable check-clean dist portable skins-zip save-map stop
+# the release if it does not exist yet.  Does not move the tag; see "_retag".
+update: sync-portable _check-clean _dist _portable _skins-zip save-map stop
 	@echo Updating release $(TAG)...
 	$(PYTHON) tools/release_notes.py $(VERSION) > temp_notes.md
 	@if gh release view $(TAG) -R $(GH_REPO) >/dev/null 2>&1; then \
@@ -215,7 +210,7 @@ update: sync-portable check-clean dist portable skins-zip save-map stop
 
 # Recovery for "released, then committed more": force-moves the tag to HEAD and re-pushes.
 # Solo repo only (force-pushing a moved tag is unsafe once anyone else has fetched it).
-retag: check-clean
+_retag: _check-clean
 	@if git rev-parse $(TAG) >/dev/null 2>&1; then \
 		echo "Retagging existing tag $(TAG)."; \
 	else \
@@ -224,8 +219,8 @@ retag: check-clean
 	git tag -f $(TAG)
 	git push origin $(TAG) --force
 
-re-release: retag update
+_re-release: _retag update
 	@echo Release $(TAG) retagged and re-released.
 
-clean:
+_clean:
 	rm -rf installer/output

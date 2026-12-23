@@ -118,8 +118,8 @@ The default layout and settings are embedded in the executable from `Source\Defa
 Packaging and publishing are documented in `release_procedure.md`. In short:
 
 - Put the new version at the top of `CHANGELOG.md`, then `make sync-version`.
-- Rebuild, and optionally `make check`.
-- `make dist` builds the Inno Setup installer; `make portable` builds the portable zip and checks that the `portable\` skeleton still matches the repository.
+- Rebuild, and optionally `make _check`.
+- `make installer` builds the Inno Setup installer; `make _portable` builds the portable zip and checks that the `portable\` skeleton still matches the repository.
 - `make release` tags and publishes; `make update` refreshes an existing release.
 
 Run `make help` for the full list. These targets need GNU make (Cygwin), Inno Setup 7, Python 3 and the `gh` command-line tool.
