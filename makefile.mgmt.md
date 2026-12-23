@@ -21,8 +21,8 @@ You will then be prompted to rebuild the project in Delphi
 
 ## updating the portable distribution
 There is a make command to verify that the `Locale`, `Skins`, `Documents` folders
-in the `portable` folder tree, to build the portable distribution.  That command is:
-`make sync-portable`
+in the `portable` folder tree match the base copies, to build the portable distribution.  
+That command is: `make sync-portable`
 
 ## building the installer
 This requires that the program be built in Delphi, and stored in the `.\64` folder
