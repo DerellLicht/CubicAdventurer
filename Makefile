@@ -6,21 +6,22 @@
 #
 #   make _version       show the version (the newest "## [x.yy]" header in CHANGELOG.md)
 #   make sync-version   write that version into Source/CubicAdventurer.dproj (then rebuild in the IDE)
-#   make _check         check the project and the exe both carry the version
 #   make installer      build the Inno Setup installer from the existing exe
 #   make install        install silently with the setup that "make installer" built (builds nothing)
-#   make _dist          installer, zipped for upload
-#   make _portable      portable edition (no installer), zipped for upload; see Build_instructions.md
 #   make sync-portable  copy changed Skins, Locale and Documents into portable/ (make _portable does it)
-#   make _skins-zip     zip the optional themes in Skins_3dc (release and update upload it)
 #   make keyboard       rewrite Documents/Keyboard.md (and its portable copy) from the source files
 #   make release        first release of this version: tag, push, create the GitHub release
 #                       (release and update also save CubicAdventurer.map as map_files/CubicAdventurerVx.yy.map)
-#   make _save-map      keep a copy of the map file, named with the version (release and update do it)
 #   make update         refresh the release notes and uploaded zip of an existing release
+#   make help           list the targets
+# 
+#   make _check         check the project and the exe both carry the version
+#   make _dist          installer, zipped for upload
+#   make _portable      portable edition (no installer), zipped for upload; see Build_instructions.md
+#   make _skins-zip     zip the optional themes in Skins_3dc (release and update upload it)
+#   make _save-map      keep a copy of the map file, named with the version (release and update do it)
 #   make _retag         move the tag to HEAD (solo repo only);  make _re-release = retag + update
 #   make _clean         remove installer output
-#   make help           list the targets
 #
 # Claude: a leading underscore marks a target that other targets use; "make help" leaves those out.
 
