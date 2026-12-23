@@ -253,6 +253,11 @@ The address bar has two modes. In **breadcrumb** mode it shows the path as a row
 parts (for example `This PC > Documents > Projects`): click any part to jump to that folder.
 In **typing** mode it is an ordinary text box.
 
+**To turn breadcrumbs on or off**, click the small button with three dots and an arrowhead
+(**...>**) near the right end of the address bar, just left of the drop-down button. It looks
+pressed in while breadcrumbs are on, and your choice is remembered. The program starts out in
+typing mode. This setting is not in the Options dialog.
+
 - **To type a path**, click the empty space to the right of the breadcrumbs, or use the toggle
   button. The text is selected, so you can type or paste a path straight away. As you type, it
   suggests matching folder names.
