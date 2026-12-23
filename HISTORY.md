@@ -22,6 +22,15 @@ git, the commit messages, `CHANGELOG.md` and the saved chats of this project. No
   CA-060 on is unique.
 - CA-016 once held four unrelated items. It was split on 2026-10-27 (see that day).
 
+## 2026-12-23
+
+- **CA-127 [feature] 64-bit (Win64) build** (user request, 2026-12-03).   
+  This was fully implemented by user @bliptron via GitHub
+
+- **CA-145 [task] Scaling-change warning (GitHub #45).** Build, then change the Windows scaling with
+  the program open: a warning should appear, each time. It should not appear at a normal start. 
+  The cause of the oversized panels in `layout.xml` is not determined; restarting is the workaround.
+
 ## 2026-12-22
 
 ### CA-151 [bug] "Restore Default Layout" keeps the current theme (GitHub #50)
