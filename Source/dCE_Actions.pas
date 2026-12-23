@@ -909,9 +909,12 @@ begin
       else
       h:= MainForm.Handle;
       if WideMessageBox(h, _('Restore Default Layout'),
-                        _('Are you sure you want to restore default layout?'),
+                        _('Restore the default layout and theme? Your other settings are kept.'),
                         MB_ICONQUESTION or MB_YESNO) = idYes then
       begin
+        // Claude: also go back to the theme of a new install (#50);
+        // keep in step with <Skin> in Defaults\settings.xml
+        SkinManager.SetSkin('Chrome');
         MainForm.Layouts.LoadDefaultLayout;
         if assigned(MainForm.TabSet.ActiveTab) then
         begin
