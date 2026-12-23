@@ -1,7 +1,6 @@
 # CubicAdventurer Changelog
 
 ## [1.19] - 2026-12-23
-- roll version number after release of v1.18
 - The box for renaming a file now uses the "Selected folder and file background" color, so the name stays readable
 
 ## [1.18] - 2026-12-23
