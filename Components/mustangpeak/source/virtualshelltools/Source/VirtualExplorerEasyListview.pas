@@ -3069,9 +3069,6 @@ begin
                 Header.Columns[i].Width := StorageNode.Storage.Column.Width[i];
             end;
             DoLoadStorageToRoot(StorageNode);
-            // Claude: temporary trace
-            OutputDebugString(PChar('CA156 apply view=' + IntToStr(Ord(View)) + ' columns=' +
-                IntToStr(Header.Columns.Count) + ' ' + string(RootFolderNamespace.NameForParsing)));
             TestVisiblilityForSingleColumn;
             Result := True;
           finally
@@ -6558,9 +6555,6 @@ begin
       StorageNode := Storage.Store(RootFolderNamespace.AbsolutePIDL, [stGrouping, stColumns])
     else
       StorageNode := Storage.Find(RootFolderNamespace.AbsolutePIDL, [stGrouping, stColumns]);
-    // Claude: temporary trace
-    OutputDebugString(PChar('CA156 remember view=' + IntToStr(Ord(View)) + ' columns=' +
-        IntToStr(Header.Columns.Count) + ' ' + string(RootFolderNamespace.NameForParsing)));
     SaveRootToStorage(StorageNode);
   end
 end;
