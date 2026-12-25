@@ -13,8 +13,7 @@ Last updated: 2026-12-25 (version 1.19 in progress).
 
 ## Open bugs and gaps
 
-- **CA-156 [bug] A restored session window opens all tabs in Large Icons.** Three sessions, grouped, with
-  "Use per folder settings" on. Fix pushed 2026-12-25, waiting for Derell's test.
+(none at the moment)
 
 ## Checks still owed
 

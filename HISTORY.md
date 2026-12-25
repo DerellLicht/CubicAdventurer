@@ -22,6 +22,13 @@ git, the commit messages, `CHANGELOG.md` and the saved chats of this project. No
   CA-060 on is unique.
 - CA-016 once held four unrelated items. It was split on 2026-10-27 (see that day).
 
+## 2026-12-25
+
+### CA-156 [bug] A restored session window opened all tabs in Large Icons
+Opened and done 2026-12-25 (1.19), tested by Derell over 3 reloads. With three grouped sessions and "Use
+per folder settings" on, the windows that start together could not all read `perfolder.dat`, because it
+was opened for one reader only. They can now read it at the same time.
+
 ## 2026-12-23
 
 ### CA-155 [bug] The box for renaming a file hid light text
