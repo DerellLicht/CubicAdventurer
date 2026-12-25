@@ -460,7 +460,8 @@ uses
   {$IFDEF madExcept}madExcept,{$ENDIF} Clipbrd, CE_Stacks, MPResources,
   fCE_OptionsDialog, fCE_StackPanel, CE_Consts, CE_CommonObjects,
   CE_ElevatedActions, CE_FileUtils, CE_WideCompat, fCE_TextEditorOptions,
-  fCE_WorkspacePanel, CE_SessionGroup, ComCtrls, System.Generics.Collections;
+  fCE_WorkspacePanel, CE_SessionGroup, ComCtrls, System.Generics.Collections,
+  System.UITypes;
 
 {$R *.dfm}
 
@@ -1808,7 +1809,6 @@ function SameFileBytes(const AFile1, AFile2: string): Boolean;
 var
   one, two: TMemoryStream;
 begin
-  Result:= false;
   one:= TMemoryStream.Create;
   two:= TMemoryStream.Create;
   try
