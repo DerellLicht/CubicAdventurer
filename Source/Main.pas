@@ -279,6 +279,8 @@ type
     procedure GetLanguageList;
     procedure GetSkinsFromFolder(AFolderPath: WideString);
     function AddSkinFile(const AFileName: string): string;
+    procedure ForgetSkinFile(const ASkinName: string);
+    function CopySkinToFolder(const ASource, ASkinName: string): string;
     procedure ConvertCustomActions(Root: TTBCustomItem; Recursive: Boolean = true);
     procedure InitLanguage;
     procedure LanguageItemClick(Sender: TObject);
@@ -458,7 +460,7 @@ uses
   {$IFDEF madExcept}madExcept,{$ENDIF} Clipbrd, CE_Stacks, MPResources,
   fCE_OptionsDialog, fCE_StackPanel, CE_Consts, CE_CommonObjects,
   CE_ElevatedActions, CE_FileUtils, CE_WideCompat, fCE_TextEditorOptions,
-  fCE_WorkspacePanel, CE_SessionGroup, ComCtrls;
+  fCE_WorkspacePanel, CE_SessionGroup, ComCtrls, System.Generics.Collections;
 
 {$R *.dfm}
 
@@ -1777,27 +1779,183 @@ begin
   IsIgnored:= TSpTBXItem(Obj).Action <> nil;  
 end;
 
+// Claude: the Name= value in a skin file, or '' if it has none or cannot be read
+function ReadSkinName(const AFileName: string): string;
+var
+  lines: TStringList;
+begin
+  Result:= '';
+  lines:= TStringList.Create;
+  try
+    try
+      lines.LoadFromFile(AFileName);
+      Result:= lines.Values['Name '];
+      if Result = '' then
+      begin
+        Result:= lines.Values['Name'];
+      end;
+      Result:= Trim(Result);
+    except
+      Result:= '';
+    end;
+  finally
+    lines.Free;
+  end;
+end;
+
+// Claude: true if both files can be read and hold the same bytes
+function SameFileBytes(const AFile1, AFile2: string): Boolean;
+var
+  one, two: TMemoryStream;
+begin
+  Result:= false;
+  one:= TMemoryStream.Create;
+  two:= TMemoryStream.Create;
+  try
+    try
+      one.LoadFromFile(AFile1);
+      two.LoadFromFile(AFile2);
+      Result:= (one.Size = two.Size) and CompareMem(one.Memory, two.Memory, one.Size);
+    except
+      Result:= false;
+    end;
+  finally
+    two.Free;
+    one.Free;
+  end;
+end;
+
+// Claude: forget a theme that came from a file, so it can be read again (SpTBXLib
+// ignores a name it already has). Built-in themes are left alone.
+procedure TMainForm.ForgetSkinFile(const ASkinName: string);
+var
+  entry: TSpTBXSkinsListEntry;
+  i: Integer;
+begin
+  if not SkinManager.SkinsList.TryGetValue(ASkinName, entry) or
+      Assigned(entry.SkinClass) then
+  begin
+    Exit;
+  end;
+  // switch away first: SetSkin does nothing if the name is already current
+  if SameText(SkinManager.CurrentSkinName, ASkinName) then
+  begin
+    SkinManager.SetSkin('Default');
+  end;
+  SkinManager.SkinsList.Remove(ASkinName);
+  if fSkinFiles <> nil then
+  begin
+    i:= fSkinFiles.IndexOfName(ASkinName);
+    if i >= 0 then
+    begin
+      fSkinFiles.Delete(i);
+    end;
+  end;
+end;
+
+// Claude: copy a theme file and its picture (if any) into the Skins folder, the
+// only folder read at startup. Returns the file to load: the copy, or ASource if
+// copying failed. Returns '' if the user chose not to replace an existing file.
+function TMainForm.CopySkinToFolder(const ASource, ASkinName: string): string;
+var
+  folder, target, targetName, picSource, picTarget: string;
+  changed: Boolean;
+begin
+  folder:= exePath + 'Skins\';
+  // a theme already in the folder under another file name keeps that file
+  target:= GetSkinFileName(ASkinName);
+  if not SameText(ExtractFilePath(target), folder) then
+  begin
+    target:= folder + ExtractFileName(ASource);
+  end;
+  Result:= target;
+  if SameText(ASource, target) then
+  begin
+    Exit;
+  end;
+
+  targetName:= '';
+  changed:= not SameFileBytes(ASource, target);
+  if changed and FileExists(target) then
+  begin
+    targetName:= ReadSkinName(target);
+    if MessageDlg(Format(_('Replace "%s" (theme "%s") in the Skins folder?'),
+        [ExtractFileName(target), targetName]), mtConfirmation,
+        [mbYes, mbNo], 0) <> mrYes then
+    begin
+      Result:= '';
+      Exit;
+    end;
+  end;
+
+  ForceDirectories(folder);
+  if changed and not Windows.CopyFile(PChar(ASource), PChar(target), false) then
+  begin
+    MessageDlg(_('The theme could not be copied to the Skins folder, so it will not be remembered after a restart.'),
+        mtWarning, [mbOK], 0);
+    Result:= ASource;
+    Exit;
+  end;
+
+  picSource:= ChangeFileExt(ASource, '.png');
+  picTarget:= ChangeFileExt(target, '.png');
+  if FileExists(picSource) then
+  begin
+    Windows.CopyFile(PChar(picSource), PChar(picTarget), false);
+  end
+  else if changed then
+  begin
+    // an old picture would be wrong; Options > Display makes a new one
+    SysUtils.DeleteFile(picTarget);
+  end;
+
+  // the replaced file held a different theme, which is now gone
+  if (targetName <> '') and not SameText(targetName, ASkinName) then
+  begin
+    ForgetSkinFile(targetName);
+  end;
+end;
+
 {-------------------------------------------------------------------------------
   OpenSkin
+  Claude: the chosen theme is copied into the Skins folder and loaded from there.
 -------------------------------------------------------------------------------}
 procedure TMainForm.OpenSkin;
 var
   open: TOpenDialog;
-  skinName: string;
+  skinName, fileName: string;
+  entry: TSpTBXSkinsListEntry;
 begin
   open:= TOpenDialog.Create(nil);
   open.InitialDir:= exePath + 'Skins\';
   open.Filter:= 'Skin File|*.skn|All Files|*.*';
   try
-    if open.Execute then
+    if not open.Execute then
     begin
-      skinName:= AddSkinFile(open.FileName);
-      if skinName <> '' then
-      begin
-        SkinManager.SetSkin(skinName);
-        SkinGroupItem.Recreate;
-      end;
+      Exit;
     end;
+    skinName:= ReadSkinName(open.FileName);
+    if skinName = '' then
+    begin
+      Exit;
+    end;
+    if SkinManager.SkinsList.TryGetValue(skinName, entry) and
+        Assigned(entry.SkinClass) then
+    begin
+      MessageDlg(Format(_('"%s" is a built-in theme, which a file cannot replace.'),
+          [skinName]), mtInformation, [mbOK], 0);
+    end
+    else begin
+      fileName:= CopySkinToFolder(open.FileName, skinName);
+      if fileName = '' then
+      begin
+        Exit;
+      end;
+      ForgetSkinFile(skinName);
+      skinName:= AddSkinFile(fileName);
+    end;
+    SkinManager.SetSkin(skinName);
+    SkinGroupItem.Recreate;
   finally
     open.Free;
   end;
