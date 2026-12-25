@@ -323,6 +323,7 @@ type
     procedure MenuItemTranslateHandler(Obj:TObject; var IsIgnored: Boolean);
     procedure OpenSkin;
     function GetSkinFileName(const ASkinName: string): string;
+    procedure ApplySharedSkin(const ASkinName, AFileName: string);
     procedure SaveSettingsNow;
     procedure Shutdown;
     procedure UpdateTitle;
@@ -1916,6 +1917,19 @@ begin
   end;
 end;
 
+// Claude: switch to the theme another window chose. Its file is read again, so a
+// newly loaded or changed theme is picked up too.
+procedure TMainForm.ApplySharedSkin(const ASkinName, AFileName: string);
+begin
+  if (AFileName <> '') and FileExists(AFileName) then
+  begin
+    ForgetSkinFile(ASkinName);
+    AddSkinFile(AFileName);
+  end;
+  SkinManager.SetSkin(ASkinName);
+  SkinGroupItem.Recreate;
+end;
+
 {-------------------------------------------------------------------------------
   OpenSkin
   Claude: the chosen theme is copied into the Skins folder and loaded from there.
@@ -2221,6 +2235,7 @@ begin
   begin
     Exit;
   end;
+  GroupThemeChanged;
   if Assigned(GlobalFileViewSettings) and Assigned(CEFolderPanel) then
   begin
     GlobalFileViewSettings.SendChanges;

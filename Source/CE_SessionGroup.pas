@@ -27,6 +27,8 @@ function GroupBeforeClose: Boolean;
 procedure GroupCloseCancelled;
 // handles the messages the windows send each other; true if Msg was one of them
 function GroupHandleMessage(var Msg: TMessage): Boolean;
+// this window's theme changed: tell the other open windows
+procedure GroupThemeChanged;
 // Start-up: decides whether this window restores a record of the saved group
 procedure GroupStartUp;
 function GroupRestoring: Boolean;
@@ -46,7 +48,9 @@ uses
   DOM, XMLRead, XMLWrite, WideSupport,
   // CE units
   Main, CE_Sessions, CE_Utils, CE_WideCompat, CE_LanguageEngine, dCE_Actions,
-  fCE_PoEditor, ShellAPI;
+  fCE_PoEditor, ShellAPI, Controls, ExtCtrls,
+  // theme sharing
+  SpTBXSkins, EasyListview, VirtualTrees.BaseTree;
 
 const
   GroupFileName = 'sessiongroup.xml';
@@ -477,8 +481,175 @@ begin
   SetClosingMark(false);
 end;
 
+// Claude: keeping the theme the same in all open windows. Each window is its own
+// process and they share one settings file, so without this the theme found at the
+// next start is that of whichever window saved last.
+type
+  TThemeShare = class
+    class procedure SendTick(Sender: TObject);
+    class procedure ApplyTick(Sender: TObject);
+  end;
+
+const
+  // marks our WM_COPYDATA messages
+  ThemeDataId = $43415448;
+
+var
+  fSendTimer: TTimer = nil;
+  fApplyTimer: TTimer = nil;
+  fThemeText: string = '';        // received: name, line feed, skin file
+  fApplyingTheme: Boolean = false;
+
+// true while a name is being edited in a list or tree inside AControl
+function HasOpenEditor(AControl: TWinControl): Boolean;
+var
+  i: Integer;
+  child: TControl;
+begin
+  Result:= false;
+  for i:= 0 to AControl.ControlCount - 1 do
+  begin
+    child:= AControl.Controls[i];
+    if ((child is TCustomEasyListview) and TCustomEasyListview(child).EditManager.Editing) or
+        ((child is TBaseVirtualTree) and TBaseVirtualTree(child).IsEditing) or
+        ((child is TWinControl) and HasOpenEditor(TWinControl(child))) then
+    begin
+      Result:= true;
+      Break;
+    end;
+  end;
+end;
+
+// true when a new theme has to wait: see ThisWindowBusy, plus a name being
+// edited or the mouse in use (dragging, or a menu open)
+function ThemeMustWait: Boolean;
+var
+  i: Integer;
+begin
+  Result:= ThisWindowBusy or (GetCapture <> 0);
+  i:= 0;
+  while (not Result) and (i < Screen.FormCount) do
+  begin
+    Result:= HasOpenEditor(Screen.Forms[i]);
+    Inc(i);
+  end;
+end;
+
+function NewTimer(AInterval: Integer; AOnTimer: TNotifyEvent): TTimer;
+begin
+  Result:= TTimer.Create(MainForm);
+  Result.Enabled:= false;
+  Result.Interval:= AInterval;
+  Result.OnTimer:= AOnTimer;
+end;
+
+// Called on every theme change in this window. The sending is left to a timer, so
+// that several changes in a row (reloading a theme file) are sent once.
+procedure GroupThemeChanged;
+begin
+  if fApplyingTheme or (not assigned(MainForm)) or (not MainForm.IsReady) then
+  begin
+    Exit;
+  end;
+  // a choice made here is newer than one still waiting to be applied
+  if assigned(fApplyTimer) then
+  begin
+    fApplyTimer.Enabled:= false;
+  end;
+  if not assigned(fSendTimer) then
+  begin
+    fSendTimer:= NewTimer(100, TThemeShare.SendTick);
+  end;
+  fSendTimer.Enabled:= false;
+  fSendTimer.Enabled:= true;
+end;
+
+class procedure TThemeShare.SendTick(Sender: TObject);
+var
+  windows: TWindowArray;
+  data: TCopyDataStruct;
+  text: string;
+  reply: DWORD_PTR;
+  i: Integer;
+begin
+  fSendTimer.Enabled:= false;
+  windows:= GetGroupWindows;
+  if Length(windows) < 2 then
+  begin
+    Exit;
+  end;
+  text:= SkinManager.CurrentSkinName;
+  text:= text + #10 + MainForm.GetSkinFileName(text);
+  data.dwData:= ThemeDataId;
+  data.cbData:= (Length(text) + 1) * SizeOf(Char);
+  data.lpData:= PChar(text);
+  for i:= 0 to High(windows) do
+  begin
+    if windows[i] <> MainForm.Handle then
+    begin
+      SendMessageTimeout(windows[i], WM_COPYDATA, WPARAM(MainForm.Handle),
+          LPARAM(@data), SMTO_ABORTIFHUNG or SMTO_NORMAL, ReplyTimeout, @reply);
+    end;
+  end;
+  // so that a window opened from now on starts with this theme
+  MainForm.SaveSettingsNow;
+end;
+
+// a theme sent by another window: remember it, and apply it from a timer
+function ReceiveTheme(var Msg: TMessage): Boolean;
+var
+  data: PCopyDataStruct;
+begin
+  Result:= false;
+  if Msg.Msg <> WM_COPYDATA then
+  begin
+    Exit;
+  end;
+  data:= PCopyDataStruct(Msg.LParam);
+  if (data.dwData <> ThemeDataId) or (data.cbData < SizeOf(Char)) then
+  begin
+    Exit;
+  end;
+  SetString(fThemeText, PChar(data.lpData), data.cbData div SizeOf(Char) - 1);
+  if not assigned(fApplyTimer) then
+  begin
+    fApplyTimer:= NewTimer(250, TThemeShare.ApplyTick);
+  end;
+  fApplyTimer.Enabled:= true;
+  Msg.Result:= 1;
+  Result:= true;
+end;
+
+// tries again on each tick until this window is free
+class procedure TThemeShare.ApplyTick(Sender: TObject);
+var
+  p: Integer;
+begin
+  if ThemeMustWait then
+  begin
+    Exit;
+  end;
+  fApplyTimer.Enabled:= false;
+  p:= Pos(#10, fThemeText);
+  if p = 0 then
+  begin
+    Exit;
+  end;
+  fApplyingTheme:= true;
+  try
+    MainForm.ApplySharedSkin(Copy(fThemeText, 1, p - 1), Copy(fThemeText, p + 1, MaxInt));
+  finally
+    fApplyingTheme:= false;
+  end;
+end;
+
 function GroupHandleMessage(var Msg: TMessage): Boolean;
 begin
+  if ReceiveTheme(Msg) then
+  begin
+    Result:= true;
+    Exit;
+  end;
   Result:= (fGroupMessage <> 0) and (Msg.Msg = fGroupMessage);
   if not Result then
   begin
