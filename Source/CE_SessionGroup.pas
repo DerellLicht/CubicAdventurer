@@ -485,6 +485,9 @@ end;
 // process and they share one settings file, so without this the theme found at the
 // next start is that of whichever window saved last.
 type
+  // EditManager is protected in TCustomEasyListview; this gives access to it
+  TEasyListviewAccess = class(TCustomEasyListview);
+
   TThemeShare = class
     class procedure SendTick(Sender: TObject);
     class procedure ApplyTick(Sender: TObject);
@@ -510,7 +513,7 @@ begin
   for i:= 0 to AControl.ControlCount - 1 do
   begin
     child:= AControl.Controls[i];
-    if ((child is TCustomEasyListview) and TCustomEasyListview(child).EditManager.Editing) or
+    if ((child is TCustomEasyListview) and TEasyListviewAccess(child).EditManager.Editing) or
         ((child is TBaseVirtualTree) and TBaseVirtualTree(child).IsEditing) or
         ((child is TWinControl) and HasOpenEditor(TWinControl(child))) then
     begin
