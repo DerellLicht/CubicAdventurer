@@ -2161,13 +2161,18 @@ begin
       stream:= TFileStream.Create(StorageFilePath, fmOpenRead or fmShareDenyWrite);
       try
         Storage.LoadFromStream(stream, VETStreamStorageVer, false);
+        OutputDebugString(PChar('CA156 perfolder.dat read, bytes=' + IntToStr(stream.Size))); // Claude: temporary
       finally
         stream.Free;
       end;
     end;
   except
     // Corrupt or truncated file: discard partial data instead of keeping garbage
-    Storage.Clear(true);
+    on E: Exception do
+    begin
+      OutputDebugString(PChar('CA156 perfolder.dat read FAILED: ' + E.Message)); // Claude: temporary
+      Storage.Clear(true);
+    end;
   end;
 end;
 
@@ -2178,8 +2183,13 @@ procedure TCEFileViewSettings.SaveStorage;
 begin
   try
     Storage.SaveToFile(StorageFilePath);
+    OutputDebugString('CA156 perfolder.dat saved'); // Claude: temporary
   except
     // catch exceptions
+    on E: Exception do
+    begin
+      OutputDebugString(PChar('CA156 perfolder.dat save FAILED: ' + E.Message)); // Claude: temporary
+    end;
   end;
 end;
 
@@ -2661,6 +2671,8 @@ begin
 end;
 procedure TCEFileViewPageSettings.SetViewStyle(const Value: TEasyListStyle);
 begin
+  // Claude: temporary trace
+  OutputDebugString(PChar('CA156 tab saved view=' + IntToStr(Ord(Value)) + ' ' + string(Path)));
   FileViewPage.ViewStyle:= Value;
 end;
 
