@@ -322,7 +322,7 @@ implementation
 uses
   System.Types,
   Main, dCE_Actions, fCE_FileView, CE_LanguageEngine, dCE_Images, Math,
-  CE_VistaFuncs, CE_SessionGroup, CE_SkinColors;
+  CE_VistaFuncs, CE_SessionGroup;
 
 {##############################################################################}
 
@@ -2063,10 +2063,62 @@ begin
   Result:= lastPos + 1;
 end;
 
+// Claude: true if the two colors differ by no more than ATolerance in each of
+// red, green and blue. clNone matches nothing.
+function ColorsMatch(A, B: TColor; ATolerance: Integer): Boolean;
+var
+  ca, cb, shift: Integer;
+begin
+  Result:= false;
+  if (A = clNone) or (B = clNone) then
+  begin
+    Exit;
+  end;
+  ca:= ColorToRGB(A);
+  cb:= ColorToRGB(B);
+  Result:= true;
+  shift:= 0;
+  while shift <= 16 do
+  begin
+    if Abs(((ca shr shift) and $FF) - ((cb shr shift) and $FF)) > ATolerance then
+    begin
+      Result:= false;
+    end;
+    shift:= shift + 8;
+  end;
+end;
+
+// Claude: should the selected tab run down into the line under the tabs? Yes if
+// the current skin draws the two as one piece: the bottom of the selected tab
+// has the line's fill color, or the two have (nearly) the same outline color.
+// Otherwise the line shows as a separate bar, and the tab should stop on top of it.
+function SelectedTabJoinsLine: Boolean;
+var
+  tab, line: TSpTBXSkinOptionCategory;
+  tabBottom: TColor;
+begin
+  tab:= CurrentSkin.Options(skncTab, sknsChecked);
+  line:= CurrentSkin.Options(skncTabBackground, sknsNormal);
+
+  tabBottom:= tab.Body.Color1;
+  if tab.Body.SkinType in [1, 2] then // gradient: the second color is at the bottom
+  begin
+    tabBottom:= tab.Body.Color2;
+  end;
+  // a tab with no fill of its own shows the line through it: leave it alone
+  Result:= (tabBottom = clNone) or ColorsMatch(tabBottom, line.Body.Color1, 0);
+
+  // border types 3 and up draw no outline
+  if (not Result) and (tab.Borders.SkinType < 3) and (line.Borders.SkinType < 3) then
+  begin
+    Result:= ColorsMatch(tab.Borders.Color1, line.Borders.Color1, 40);
+  end;
+end;
+
 // Claude: SpTBXLib leaves a gap in the line under the tabs below the active tab.
 // Draw the line unbroken instead if the active tab is in an upper row (the gap
-// would be under some other tab), or if the skin says TabOverlap=0. All other
-// cases use SpTBXLib's drawing.
+// would be under some other tab), or if the skin's tab and line do not match
+// (see SelectedTabJoinsLine). All other cases use SpTBXLib's drawing.
 procedure TCESpTabToolbar.InternalDrawBackground(ACanvas: TCanvas; ARect: TRect;
     PaintOnNCArea: Boolean; PaintBorders: Boolean = True);
 var
@@ -2077,12 +2129,8 @@ begin
   unbroken:= false;
   if PaintOnNCArea and assigned(FOwnerTabControl) then
   begin
-    unbroken:= IsActiveTabAboveBottomRow;
-    if (not unbroken) and (SkinManager.GetSkinType(Self) = sknSkin) and assigned(MainForm) then
-    begin
-      unbroken:= not CE_ReadSkinTabOverlap(
-          MainForm.GetSkinFileName(SkinManager.CurrentSkinName));
-    end;
+    unbroken:= IsActiveTabAboveBottomRow or
+        ((SkinManager.GetSkinType(Self) = sknSkin) and (not SelectedTabJoinsLine));
   end;
   if not unbroken then
   begin
