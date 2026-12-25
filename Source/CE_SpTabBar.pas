@@ -322,7 +322,7 @@ implementation
 uses
   System.Types,
   Main, dCE_Actions, fCE_FileView, CE_LanguageEngine, dCE_Images, Math,
-  CE_VistaFuncs, CE_SessionGroup;
+  CE_VistaFuncs, CE_SessionGroup, CE_SkinColors;
 
 {##############################################################################}
 
@@ -2064,15 +2064,27 @@ begin
 end;
 
 // Claude: SpTBXLib leaves a gap in the line under the tabs below the active tab.
-// With the active tab in an upper row that gap would be under some other tab, so
-// in that case draw the line unbroken. All other cases use SpTBXLib's drawing.
+// Draw the line unbroken instead if the active tab is in an upper row (the gap
+// would be under some other tab), or if the skin says TabOverlap=0. All other
+// cases use SpTBXLib's drawing.
 procedure TCESpTabToolbar.InternalDrawBackground(ACanvas: TCanvas; ARect: TRect;
     PaintOnNCArea: Boolean; PaintBorders: Boolean = True);
 var
   bmp: TBitmap;
   r, lineRect: TRect;
+  unbroken: Boolean;
 begin
-  if not (PaintOnNCArea and assigned(FOwnerTabControl) and IsActiveTabAboveBottomRow) then
+  unbroken:= false;
+  if PaintOnNCArea and assigned(FOwnerTabControl) then
+  begin
+    unbroken:= IsActiveTabAboveBottomRow;
+    if (not unbroken) and (SkinManager.GetSkinType(Self) = sknSkin) and assigned(MainForm) then
+    begin
+      unbroken:= not CE_ReadSkinTabOverlap(
+          MainForm.GetSkinFileName(SkinManager.CurrentSkinName));
+    end;
+  end;
+  if not unbroken then
   begin
     inherited InternalDrawBackground(ACanvas, ARect, PaintOnNCArea, PaintBorders);
     Exit;

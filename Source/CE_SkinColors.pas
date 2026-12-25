@@ -18,6 +18,13 @@
   are never changed, so turning the check box off, or choosing a skin without these
   colors, brings them back.
 
+  Claude: the same section may also carry
+
+    TabOverlap=0
+
+  which keeps the line under the tabs unbroken below the selected tab. Without
+  it the selected tab runs down into that line.
+
   This unit uses no other CubicAdventurer unit.
 -------------------------------------------------------------------------------}
 unit CE_SkinColors;
@@ -40,6 +47,7 @@ var
 
 function CE_ReadSkinWindowColors(const ASkinFile: string; out ABackColor,
     ATextColor: TColor): Boolean;
+function CE_ReadSkinTabOverlap(const ASkinFile: string): Boolean;
 
 implementation
 
@@ -53,6 +61,10 @@ var
   gCachedFound: Boolean = false;
   gCachedBack: TColor = clDefault;
   gCachedText: TColor = clDefault;
+  // Claude: the same kind of cache for TabOverlap
+  gTabFile: string = '';
+  gTabAge: TDateTime = 0;
+  gTabOverlap: Boolean = true;
 
 {*------------------------------------------------------------------------------
   Read WindowColor and WindowTextColor from the [CubicAdventurer] section of a skin
@@ -120,6 +132,38 @@ begin
   ABackColor:= gCachedBack;
   ATextColor:= gCachedText;
   Result:= gCachedFound;
+end;
+
+// Claude: false only if the skin file says TabOverlap=0 in [CubicAdventurer].
+// A missing or unreadable file means true. Cached, because it is asked on every
+// repaint of the tab bar.
+function CE_ReadSkinTabOverlap(const ASkinFile: string): Boolean;
+var
+  ini: TMemIniFile;
+  age: TDateTime;
+begin
+  Result:= true;
+  if (ASkinFile = '') or (not FileAge(ASkinFile, age)) then
+  begin
+    Exit;
+  end;
+  if (ASkinFile <> gTabFile) or (age <> gTabAge) then
+  begin
+    gTabFile:= ASkinFile;
+    gTabAge:= age;
+    gTabOverlap:= true;
+    try
+      ini:= TMemIniFile.Create(ASkinFile);
+      try
+        gTabOverlap:= Trim(ini.ReadString('CubicAdventurer', 'TabOverlap', '1')) <> '0';
+      finally
+        ini.Free;
+      end;
+    except
+      gTabOverlap:= true;
+    end;
+  end;
+  Result:= gTabOverlap;
 end;
 
 end.

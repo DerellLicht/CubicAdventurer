@@ -336,3 +336,4 @@ Pushed.TextColor=clNone
 [CubicAdventurer]
 WindowColor=$00002F00
 WindowTextColor=$007A96E9
+TabOverlap=0
