@@ -182,6 +182,7 @@ type
     act_sessions_append: TAction;
     act_sessions_autosave: TAction;
     act_sessions_group: TAction;
+    act_sessions_close: TAction;
     act_sessions_save: TAction;
     act_sessions_manage: TAction;
     act_view_dropstack: TAction;
@@ -1390,6 +1391,7 @@ begin
     858: GlobalSessions.UpdateActiveSession;
     861: GlobalSessions.ToggleAutoSave;
     862: GlobalSessions.ToggleGroupMode;
+    863: GroupCloseThisWindow;
   end;
 end;
 
@@ -1408,6 +1410,11 @@ begin
   begin
     TargetAction.Enabled:= MultipleWindowsAllowed;
     TargetAction.Checked:= GlobalSessions.GroupMode and MultipleWindowsAllowed;
+  end;
+  // Claude: same as File > Close This Window Only, under the session name
+  if ActionID = 863 then
+  begin
+    TargetAction.Enabled:= GroupModeActive;
   end;
   if (ActionID = 857) or (ActionID = 858) then
   begin

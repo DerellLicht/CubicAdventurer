@@ -495,6 +495,13 @@ object CEActions: TCEActions
       Hint = 'Closing one window closes all of them; the next start brings them back.'
       OnExecute = ActionExecute
     end
+    object act_sessions_close: TAction
+      Tag = 863
+      Category = 'Sessions'
+      Caption = 'Close This Session Only'
+      Hint = 'Close this window and leave the others open.'
+      OnExecute = ActionExecute
+    end
     object act_sessions_save: TAction
       Tag = 851
       Category = 'Sessions'
