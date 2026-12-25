@@ -1,6 +1,6 @@
 # CubicAdventurer Changelog
 
-## [1.19] - 2026-12-23
+## [1.19] - 2026-12-25
 - Fixed: with "Use per folder settings" on, a restored session window could open its tabs in Large Icons view
 - The box for renaming a file now uses the "Selected folder and file background" color, so the name stays readable
 
