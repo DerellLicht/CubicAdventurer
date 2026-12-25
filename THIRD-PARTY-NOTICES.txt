@@ -126,8 +126,8 @@ Savolainen, under the MPL.
 
 Skins (the .skn files in the Skins folder)
   These skins came with CubicExplorer. The files name these authors where they give
-  one: OldDays1.2 by "badloginname", Paint It Black by "PirateMonkey" (made with
-  http://www.kolorgenerator.godula.com), gBW v1.1 by "g..". Gold, Greener, Hacker BW and
+  one: OldDays1.2 by "badloginname", Purple Rain (originally "Paint It Black")
+  by "PirateMonkey" (made with http://www.kolorgenerator.godula.com), gBW v1.1 by "g..". Gold, Greener, Hacker BW and
   Vista Blue refer to http://www.mytreedb.com. For the others no author is recorded.
 
 Icons and images (toolbar icons, application icon, about banner, options dialog and

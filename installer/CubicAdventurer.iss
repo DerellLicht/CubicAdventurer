@@ -93,6 +93,9 @@ Name: "{group}\Licenses"; Filename: "{app}\Documents\License.txt"
 
 ; Active: the Readme and Changelog shortcuts used to be .lnk files to local .md files.
 [InstallDelete]
+; Claude: theme renamed to Purple Rain in 1.19; drop the old copy on upgrade
+Type: files; Name: "{app}\Skins\Paint_It_Black.skn"
+Type: files; Name: "{app}\Skins\Paint_It_Black.png"
 Type: files; Name: "{group}\Readme.lnk"
 Type: files; Name: "{group}\Changelog.lnk"
 Type: files; Name: "{group}\Bookmarks and Sessions Guide.url"

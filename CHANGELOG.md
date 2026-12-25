@@ -3,6 +3,7 @@
 ## [1.19] - 2026-12-25
 - Fixed: with "Use per folder settings" on, a restored session window could open its tabs in Large Icons view
 - The box for renaming a file now uses the "Selected folder and file background" color, so the name stays readable
+- The "Paint It Black" theme is now named "Purple Rain"; if you use it, select it again on Options > Display
 
 ## [1.18] - 2026-12-23
 - Now 64-bit only; 1.17 is the last 32-bit version
