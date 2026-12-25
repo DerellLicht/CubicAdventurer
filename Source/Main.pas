@@ -167,6 +167,7 @@ type
     sessionAppendMenuItem: TSpTBXSubmenuItem;
     sessionAutoSaveItem: TSpTBXItem;
     sessionGroupItem: TSpTBXItem;
+    sessionCloseWindowItem: TSpTBXItem;
     SpTBXItem51: TSpTBXItem;
     SpTBXSeparatorItem18: TSpTBXSeparatorItem;
     SpTBXItem72: TSpTBXItem;

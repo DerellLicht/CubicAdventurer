@@ -185,7 +185,7 @@ each window's session (if it has one), its tabs as they are then, and its size a
 next time you start the program, all the windows come back, including after Windows restarts.
 Start it normally for this, without a folder name or other switch.
 
-- **To close just one window**, use **File > Close This Window Only**. That window is no longer in
+- **To close just one window**, use **Sessions > Close This Window Only** (also in the File menu). That window is no longer in
   the group the next time it is saved. If it is the only window, this works like **Exit**.
 - **To add a window**, just open it. Every window that is open when the group is closed is saved.
 - **On Startup** (Tools > Options > Tabs) is not used, so it is greyed out.

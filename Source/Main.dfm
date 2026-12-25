@@ -397,6 +397,9 @@ object MainForm: TMainForm
         object sessionGroupItem: TSpTBXItem
           Action = CEActions.act_sessions_group
         end
+        object sessionCloseWindowItem: TSpTBXItem
+          Action = CEActions.act_gen_closewindow
+        end
         object SpTBXSeparatorItem26: TSpTBXSeparatorItem
         end
         object sessionHistoryMenuItem: TSpTBXSubmenuItem
