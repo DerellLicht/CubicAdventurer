@@ -2147,12 +2147,24 @@ end;
 {-------------------------------------------------------------------------------
   Load Storage
 -------------------------------------------------------------------------------}
+// Claude: Storage.LoadFromFile opens the file exclusively. Session group windows
+// start together, so one could fail to read it and showed Large Icons (CA-156).
+// Read it through a stream that lets other windows read at the same time.
 procedure TCEFileViewSettings.LoadStorage;
+var
+  stream: TFileStream;
 begin
   fStorageIsLoaded:= true;
   try
     if FileExists(StorageFilePath) then
-      Storage.LoadFromFile(StorageFilePath);
+    begin
+      stream:= TFileStream.Create(StorageFilePath, fmOpenRead or fmShareDenyWrite);
+      try
+        Storage.LoadFromStream(stream, VETStreamStorageVer, false);
+      finally
+        stream.Free;
+      end;
+    end;
   except
     // Corrupt or truncated file: discard partial data instead of keeping garbage
     Storage.Clear(true);

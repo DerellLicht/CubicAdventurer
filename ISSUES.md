@@ -6,14 +6,15 @@ once confirmed. When an item is fixed, dropped or closed, move it to `HISTORY.md
 first, with how it ended) and describe the fix in `CHANGELOG.md`.
 
 Entry format: `CA-nnn  [bug|feature|task]  short title`, then a few lines of detail.
-Numbers are never reused (highest used so far: CA-155). The exception is CA-051 to CA-059,
+Numbers are never reused (highest used so far: CA-156). The exception is CA-051 to CA-059,
 which were reused before 2026-10-30; `HISTORY.md` labels those.
 
-Last updated: 2026-12-23 (version 1.19 in progress).
+Last updated: 2026-12-25 (version 1.19 in progress).
 
 ## Open bugs and gaps
 
-(none at the moment)
+- **CA-156 [bug] A restored session window opens all tabs in Large Icons.** Three sessions, grouped, with
+  "Use per folder settings" on. Fix pushed 2026-12-25, waiting for Derell's test.
 
 ## Checks still owed
 
