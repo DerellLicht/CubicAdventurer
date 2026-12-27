@@ -37,9 +37,7 @@ Users may present such feature requests on the
 page, which would make such ideas visible for anyone wishing to pick up the project after me,
 but I will not be acting on them.
 
----
-
-## Installing
+## Installing CubicAdventurer
 
 Download the latest installer (a zip file) from [Releases](https://github.com/DerellLicht/CubicAdventurer/releases/latest); a portable edition is available there too (see below).  
 CubicAdventurer is a 64-bit Windows program.  
