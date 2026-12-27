@@ -113,7 +113,7 @@ for modern Delphi, converting existing code to modern Unicode support, and reorg
 
 Early in December 2026, a new user, [bliptron](https://github.com/bliptron), 
 opened a discussion about this project and its predecessor.  He has a masterful knowledge 
-of the Delphi development environment, and was able to complete several critical elements 
+of the Delphi development environment, and was able to contribute several critical elements 
 to the program.  His contributions included:
 - refactoring the build process, so anyone can pick it up now
 - high-DPI scaling support 
