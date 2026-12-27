@@ -18,19 +18,33 @@ CubicAdventurer is a file manager aimed for basic and advanced users.
 
 ![CubicAdventurer showing a file list with color settings and a floating Quickview panel](Documents/CA.main.window.multi-tab.jpg)
 
-Copyright 2026 Derell Licht  
+Copyright 2026-2027 Derell Licht  
 Copyright 2006-2012 Marko Savolainen
 
+## NOTE regarding project status
+
+I have accomplished all of the tasks and revisions that I had planned on this program,  
+and consider that development completed.  
+  
+I will continue to address any bugs or issues that develop with the program;  
+Such issues should be reported on the 
+[Issues](https://github.com/DerellLicht/CubicAdventurer/issues)
+page of this repository.  
+
+However, *I do not plan to address any new features*.  
+Users may present such feature requests on the 
+[Discussions](https://github.com/DerellLicht/CubicAdventurer/discussions)
+page, which would make such ideas visible for anyone wishing to pick up the project after me,
+but I will not be acting on them.
+
 ---
+
+## Installing
 
 Download the latest installer (a zip file) from [Releases](https://github.com/DerellLicht/CubicAdventurer/releases/latest); a portable edition is available there too (see below).  
 CubicAdventurer is a 64-bit Windows program.  
 The 32-bit package is no longer supported; the last version is available 
 [here](https://github.com/DerellLicht/CubicAdventurer/releases/tag/ca-1.17)
-
-See [Changelog](https://github.com/DerellLicht/CubicAdventurer/blob/master/CHANGELOG.md) for the current version and the full revision history.  
-
-## Installing
 
 Unzip the download and run the setup program inside it. It installs for the current user only
 (no administrator rights needed), by default under `%LocalAppData%\Programs\CubicAdventurer`.
@@ -39,6 +53,8 @@ To uninstall, use Windows Settings > Apps.
 
 If you used CubicExplorer before, you can bring your settings along: close CubicAdventurer,
 then copy your old `settings.xml`, `layout.xml` and `sessions.xml` into the settings folder.
+
+See [Changelog](https://github.com/DerellLicht/CubicAdventurer/blob/master/CHANGELOG.md) for the current version and the full revision history.  
 
 ## Portable edition
 
@@ -65,22 +81,6 @@ The libraries built into the program, and their authors and licenses, are listed
 - [Tips and Tricks](https://github.com/DerellLicht/CubicAdventurer/blob/master/Documents/Tips_and_Tricks.md): bookmarks, sessions, the Workspace panel, toolbar buttons and hotkeys
 - [Keyboard shortcuts](https://github.com/DerellLicht/CubicAdventurer/blob/master/Documents/Keyboard.md): every default key, in one list
 - [Build instructions](https://github.com/DerellLicht/CubicAdventurer/blob/master/Build_instructions.md), if you want to build it yourself or fork it
-
-## NOTE regarding project status
-
-I have completed the development that I had planned on this program,  
-and consider that development completed.  
-  
-I will continue to address any issues that develop with the program;  
-Such issues and errors should be reported on the 
-[Issues](https://github.com/DerellLicht/CubicAdventurer/issues)
-page of this repository.  
-
-However, I do not plan to address any new features.  
-Users may present such feature requests on the 
-[Discussions](https://github.com/DerellLicht/CubicAdventurer/discussions)
-page, which would make such ideas visible for anyone wishing to pick up the project after me,
-but I will not be acting on them.
 
 ## Taking over the existing project
 Anyone who wishes to take over this project and add further developments to it, 
