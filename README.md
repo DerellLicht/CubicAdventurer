@@ -68,18 +68,28 @@ The libraries built into the program, and their authors and licenses, are listed
 
 ## NOTE regarding project status
 
-***This is an early release of this program***
-
-I have tested what I can think of, but new users can always find more !!  
-Please report any such errors, and any other issues you observe, on the
+I have completed the development that I had planned on this program,  
+and consider that development completed.  
+  
+I will continue to address any issues that develop with the program;  
+Such issues and errors should be reported on the 
 [Issues](https://github.com/DerellLicht/CubicAdventurer/issues)
 page of this repository.  
-Questions, ideas and general discussion are welcome on the
-[Discussions](https://github.com/DerellLicht/CubicAdventurer/discussions)
-page.  
 
-A useful report includes the text of the error dialog (for example "Range check error"),
-what you were doing when it appeared, and your version of Windows.
+However, I do not plan to address any new features.  
+Users may present such feature requests on the 
+[Discussions](https://github.com/DerellLicht/CubicAdventurer/discussions)
+page, which would make such ideas visible for anyone wishing to pick up the project after me,
+but I will not be acting on them.
+
+## Taking over the existing project
+Anyone who wishes to take over this project and add further developments to it, 
+is *welcome* to do so!!  
+
+Thanks to the incredible contributions of [bliptron](https://github.com/bliptron),  
+the process of setting up the project and getting it built is now *incredibly* easy!!  
+The `BUILDING.md` file in the repo clearly documents the process of getting the project
+cloned and buildable.
 
 ## Source code locations
 

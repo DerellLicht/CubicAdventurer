@@ -1,6 +1,7 @@
 # CubicAdventurer Changelog
 
 ## [1.19] - 2026-12-25
+- Updated `README.md` to disclose that the project is no longer under active development.
 - Fixed: with "Use per folder settings" on, a restored session window could open its tabs in Large Icons view
 - The box for renaming a file now uses the "Selected folder and file background" color, so the name stays readable
 - The "Paint It Black" theme is now named "Purple Rain"; if you use it, select it again on Options > Display
