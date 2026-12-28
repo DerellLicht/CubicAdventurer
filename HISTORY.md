@@ -22,6 +22,13 @@ git, the commit messages, `CHANGELOG.md` and the saved chats of this project. No
   CA-060 on is unique.
 - CA-016 once held four unrelated items. It was split on 2026-10-27 (see that day).
 
+## 2026-12-28
+
+### CA-158 [feature] Attributes shown in fixed positions, like `ndir`
+Opened and done 2026-12-28 (after 1.19), tested by Derell. The Attributes column shows `d a s h r l`, with `_`
+for each one not set, one position per character. `l` marks links, shortcuts included. Other attributes are not
+shown.
+
 ## 2026-12-25
 
 ### CA-156 [bug] A restored session window opened all tabs in Large Icons
