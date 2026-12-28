@@ -290,7 +290,7 @@ begin
   // CA-058: watch the folder only while the panel is shown
   FileView.UseKernelNotification:= FileView.Active;
   if FileView.PerFolderSettings and FileView.Active then
-  FileView.LoadFolderFromPropertyBag(true);
+  FileView.LoadFolderSettings;
   combo_path.Active:= FileView.Active;
 end;
 

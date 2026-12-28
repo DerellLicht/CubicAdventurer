@@ -96,6 +96,7 @@ type
     fHistoryUpdateCount: Integer;
     fLastPaste: Integer;
     fPerFolderSettings: Boolean;
+    fLoadingFolderSettings: Boolean;
     fPrevFolderPIDL: PItemIDList;
     fSingleClickBrowsing: Boolean;
     fTopNodePIDL: PItemIDList;
@@ -137,6 +138,7 @@ type
     History: TVirtualShellHistory;
     ShellNewMenu: TVirtualShellNewMenu;
     constructor Create(AOwner: TComponent); override;
+    procedure LoadFolderSettings;
     destructor Destroy; override;
     function AddCustomItem(Group: TEasyGroup; NS: TNamespace; LockoutSort:
         Boolean): TExplorerItem; override;
@@ -1014,7 +1016,7 @@ begin
 
   // per folder settings
   if PerFolderSettings and Active then
-  LoadFolderFromPropertyBag(true);
+  LoadFolderSettings;
 
   // Select first item
   if AutoSelectFirstItem and not (eloThreadedEnumeration in Options) and (Selection.Count = 0) then
@@ -1071,7 +1073,7 @@ end;
 procedure TCEFileView.DoViewChange;
 begin
   inherited;
-  if PerFolderSettings and Active then
+  if PerFolderSettings and Active and not fLoadingFolderSettings then
   StoreFolderToPropertyBag(true, true);  
 end;
 
@@ -1516,6 +1518,21 @@ begin
 end;
 
 {-------------------------------------------------------------------------------
+  Claude: CA-157. Apply the current folder's saved settings. The library sets
+  the view before the columns; DoViewChange must not save then, or the old
+  columns would replace the ones about to be loaded.
+-------------------------------------------------------------------------------}
+procedure TCEFileView.LoadFolderSettings;
+begin
+  fLoadingFolderSettings:= true;
+  try
+    LoadFolderFromPropertyBag(true);
+  finally
+    fLoadingFolderSettings:= false;
+  end;
+end;
+
+{-------------------------------------------------------------------------------
   Set PerFolderSettings
 -------------------------------------------------------------------------------}
 procedure TCEFileView.SetPerFolderSettings(const Value: Boolean);
@@ -1524,7 +1541,7 @@ begin
   begin
     fPerFolderSettings:= Value;
     if fPerFolderSettings then
-    LoadFolderFromPropertyBag(true);
+    LoadFolderSettings;
   end;
 end;
 
