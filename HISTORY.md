@@ -24,6 +24,11 @@ git, the commit messages, `CHANGELOG.md` and the saved chats of this project. No
 
 ## 2026-12-28
 
+### CA-157 [bug] Column choice and column widths were not remembered
+Opened and done 2026-12-28 (1.20), tested by Derell with "Use per folder settings" both on and off. Loading a
+folder's settings applied the view first, which saved the current default columns over the stored ones before
+they were read. The `perfolder.dat` format is unchanged.
+
 ### CA-158 [feature] Attributes shown in fixed positions, like `ndir`
 Opened and done 2026-12-28 (after 1.19), tested by Derell. The Attributes column shows `d a s h r l`, with `_`
 for each one not set, one position per character. `l` marks links, shortcuts included. Other attributes are not

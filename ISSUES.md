@@ -9,15 +9,12 @@ Entry format: `CA-nnn  [bug|feature|task]  short title`, then a few lines of det
 Numbers are never reused (highest used so far: CA-159). The exception is CA-051 to CA-059,
 which were reused before 2026-10-30; `HISTORY.md` labels those.
 
-Last updated: 2026-12-28 (version 1.19 in progress).
+Last updated: 2026-12-28 (version 1.20 in progress).
 
 ## Open bugs and gaps
 
-- **CA-157 [bug] Column choice and column widths are not remembered.** After closing and reopening, an added
-  "Attributes" column is gone, and a resized date/time column is back to its old width. Reported by Derell
-  2026-12-28.
 - **CA-159 [feature] Always show the "Attributes" column in Details view.** Explorer does not, but Derell is used
-  to it from `ndir`. To be taken up after CA-157.
+  to it from `ndir`.
 
 ## Checks still owed
 

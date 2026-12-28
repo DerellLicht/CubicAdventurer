@@ -1,5 +1,8 @@
 # CubicAdventurer Changelog
 
+## [1.20] - 2026-12-28
+- Fixed: added columns and column widths in Details view are now remembered after a restart
+
 ## [1.19] - 2026-12-25
 - Updated `README.md` to disclose that the project is no longer under active development.
 - Fixed: with "Use per folder settings" on, a restored session window could open its tabs in Large Icons view
