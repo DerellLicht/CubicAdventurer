@@ -2190,7 +2190,7 @@ begin
     Exit;
   end;
   s:= GetAppTitleStr;
-  if assigned(GlobalSessions) and assigned(GlobalSessions.ActiveSession) and not GlobalSessions.ActiveSessionIsHistory then
+  if assigned(GlobalSessions.ActiveSession) and not GlobalSessions.ActiveSessionIsHistory then
   begin
     s:= GlobalSessions.ActiveSession.Name + ' - ' + s;
   end;
