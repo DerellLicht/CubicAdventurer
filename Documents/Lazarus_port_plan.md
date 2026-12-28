@@ -1,5 +1,15 @@
 # CubicAdventurer: plan for a Lazarus port (specification only)
 
+> **Status update (2026-12-28):** This plan is parked. CubicAdventurer is in
+> maintenance mode on Delphi (bug fixes only), and no one is currently pursuing a
+> Lazarus port. Since this plan was written, the independent MIT-licensed **Cubx**
+> component library has been published; it provides LCL replacements for the
+> Toolbar2000/SpTBXLib layer, so sections 4 and 5.2 below are superseded in part.
+> Cubx targets **Win64** (the plan assumed Win32), and the Mustangpeak shell layer
+> described in section 5.1 remains unsolved. See [`Lazarus_Cubx.md`](Lazarus_Cubx.md)
+> for the current findings, what Cubx does, how to integrate it and where to obtain
+> it. The text below is the original 2026-11-04 specification, kept for history.
+
 Written 2026-11-04, updated the same day after Derell's decisions (Win32 only; the Lazarus
 version would be an independent fork under a different name). Nothing in this document has
 been built or compiled. It is a plan to decide on, not a commitment. Claims are marked **[verified]** (seen in the repo or on a web
