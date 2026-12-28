@@ -5,6 +5,8 @@ unit CE_FileViewColors;
 // (CubicAdventurer addition; modeled on the ndir32 lister.)
 //
 //   * Folders get their own text (foreground) color.
+//   * Claude: the Attributes column of the Report views shows d a s h r l in
+//     fixed positions, '_' where not set.
 //   * Files with the System, Read-only or Hidden attribute get a background
 //     color; a file with more than one of those attributes set gets the
 //     "combined" background color.
@@ -64,6 +66,9 @@ type
 
   TCEViewReportItem = class(TEasyViewReportItem)
   public
+    procedure PaintText(AItem: TEasyItem; AColumn: TEasyColumn; const ACaption:
+        string; ARectArray: TEasyRectArrayObject; ACanvas: TCanvas; ALinesToDraw:
+        Integer); override;
     procedure PaintBefore(Item: TEasyItem; Column: TEasyColumn; const Caption:
         string; ACanvas: TCanvas; RectArray: TEasyRectArrayObject; var Handled:
         Boolean); override;
@@ -73,6 +78,9 @@ type
 
   TCEViewReportThumbItem = class(TEasyViewReportThumbItem)
   public
+    procedure PaintText(AItem: TEasyItem; AColumn: TEasyColumn; const ACaption:
+        string; ARectArray: TEasyRectArrayObject; ACanvas: TCanvas; ALinesToDraw:
+        Integer); override;
     procedure PaintBefore(Item: TEasyItem; Column: TEasyColumn; const Caption:
         string; ACanvas: TCanvas; RectArray: TEasyRectArrayObject; var Handled:
         Boolean); override;
@@ -165,7 +173,7 @@ procedure CE_ColorizeGroupView(var View: TEasyViewGroupClass);
 implementation
 
 uses
-  Controls, StdCtrls, SpTBXSkins;
+  Controls, StdCtrls, Math, SpTBXSkins, MPShellTypes;
 
 type
   // Gives this unit access to the protected check-box properties of TEasyItem.
@@ -477,6 +485,100 @@ begin
   ACanvas.FillRect(r);
 end;
 
+{*------------------------------------------------------------------------------
+  Claude: True if Column is the shell's Attributes column. It is found by the
+  Windows property ID (System.FileAttributes), so it does not depend on the
+  column's position or on the Windows language.
+-------------------------------------------------------------------------------}
+function IsAttributesColumn(AListview: TControl; Column: TEasyColumn): Boolean;
+const
+  StorageSet: TGUID = '{B725F130-47EF-101A-A5F1-02608C9EEBAC}';
+  AttributesPid = 13;
+var
+  root: TNamespace;
+  scid: tagSHCOLUMNID;
+begin
+  Result:= false;
+  if (not (Column is TExplorerColumn)) or TExplorerColumn(Column).IsCustom or
+      (not (AListview is TCustomVirtualExplorerEasyListview)) then
+  begin
+    Exit;
+  end;
+  root:= TCustomVirtualExplorerEasyListview(AListview).RootFolderNamespace;
+  if Assigned(root) and Assigned(root.ShellFolder2) and
+      Succeeded(root.ShellFolder2.MapColumnToSCID(Column.Index, scid)) then
+  begin
+    Result:= (scid.pid = AttributesPid) and IsEqualGUID(scid.fmtid, StorageSet);
+  end;
+end;
+
+{*------------------------------------------------------------------------------
+  Claude: attributes in fixed positions, like the ndir lister: d a s h r l,
+  with '_' for each one that is not set. Returns '' if Item is not a file
+  system object; the library's own text is drawn then.
+-------------------------------------------------------------------------------}
+function AttributeText(Item: TEasyItem): string;
+var
+  ns: TNamespace;
+
+  function Flag(IsSet: Boolean; Letter: Char): string;
+  begin
+    if IsSet then
+    begin
+      Result:= Letter;
+    end
+    else
+    begin
+      Result:= '_';
+    end;
+  end;
+
+begin
+  Result:= '';
+  ns:= ItemNamespace(Item);
+  if Assigned(ns) and ns.FileSystem then
+  begin
+    Result:= Flag(ns.Directory, 'd') + Flag(ns.Archive, 'a') +
+        Flag(ns.SystemFile, 's') + Flag(ns.Hidden, 'h') +
+        Flag(ns.ReadOnlyFile, 'r') + Flag(ns.ReparsePoint, 'l');
+  end;
+end;
+
+{*------------------------------------------------------------------------------
+  Claude: width of one attribute position in the canvas's current font. The
+  file view font is usually proportional, so plain text would not line up;
+  every character gets a slot as wide as the widest one.
+-------------------------------------------------------------------------------}
+function AttributeSlotWidth(ACanvas: TCanvas): Integer;
+var
+  c: Char;
+begin
+  Result:= 0;
+  for c in 'dashrl_' do
+  begin
+    Result:= Max(Result, ACanvas.TextWidth(c));
+  end;
+  Inc(Result);
+end;
+
+{*------------------------------------------------------------------------------
+  Claude: the rectangles for character number Index (from 1) of the attribute
+  text, centered in its slot. False if it does not fit in the column.
+  The extra 3 pixels keep italic characters from being clipped.
+-------------------------------------------------------------------------------}
+function AttributeCharRect(ACanvas: TCanvas; const Cell: TEasyRectArrayObject;
+    Index, SlotWidth: Integer; C: Char; out R: TEasyRectArrayObject): Boolean;
+var
+  charWidth: Integer;
+begin
+  R:= Cell;
+  charWidth:= ACanvas.TextWidth(C);
+  R.TextRect.Left:= Cell.TextRect.Left + (Index - 1) * SlotWidth +
+      (SlotWidth - charWidth) div 2;
+  R.TextRect.Right:= R.TextRect.Left + charWidth + 3;
+  Result:= R.TextRect.Left + charWidth <= Cell.TextRect.Right;
+end;
+
 { TCEViewSmallIconItem }
 
 procedure TCEViewSmallIconItem.PaintCheckBox(Item: TEasyItem; Column: TEasyColumn;
@@ -534,6 +636,40 @@ begin
   PaintAttrBackground(Item, ACanvas, RectArray, true);
 end;
 
+{*------------------------------------------------------------------------------
+  Claude: the Attributes column is drawn one character per slot; every other
+  column is drawn by the library.
+-------------------------------------------------------------------------------}
+procedure TCEViewReportItem.PaintText(AItem: TEasyItem; AColumn: TEasyColumn;
+    const ACaption: string; ARectArray: TEasyRectArrayObject; ACanvas: TCanvas;
+    ALinesToDraw: Integer);
+var
+  text: string;
+  i, slot: Integer;
+  r: TEasyRectArrayObject;
+begin
+  text:= '';
+  if IsAttributesColumn(OwnerListview, AColumn) then
+  begin
+    text:= AttributeText(AItem);
+  end;
+  if text = '' then
+  begin
+    inherited PaintText(AItem, AColumn, ACaption, ARectArray, ACanvas, ALinesToDraw);
+    Exit;
+  end;
+  // load the font first so that the characters can be measured
+  LoadTextFont(AItem, AColumn.Index, ACanvas, false);
+  slot:= AttributeSlotWidth(ACanvas);
+  for i:= 1 to Length(text) do
+  begin
+    if AttributeCharRect(ACanvas, ARectArray, i, slot, text[i], r) then
+    begin
+      inherited PaintText(AItem, AColumn, text[i], r, ACanvas, ALinesToDraw);
+    end;
+  end;
+end;
+
 { TCEViewReportThumbItem }
 
 procedure TCEViewReportThumbItem.PaintCheckBox(Item: TEasyItem; Column: TEasyColumn;
@@ -551,6 +687,40 @@ procedure TCEViewReportThumbItem.PaintBefore(Item: TEasyItem; Column:
 begin
   inherited PaintBefore(Item, Column, Caption, ACanvas, RectArray, Handled);
   PaintAttrBackground(Item, ACanvas, RectArray, true);
+end;
+
+{*------------------------------------------------------------------------------
+  Claude: the Attributes column is drawn one character per slot; every other
+  column is drawn by the library.
+-------------------------------------------------------------------------------}
+procedure TCEViewReportThumbItem.PaintText(AItem: TEasyItem; AColumn: TEasyColumn;
+    const ACaption: string; ARectArray: TEasyRectArrayObject; ACanvas: TCanvas;
+    ALinesToDraw: Integer);
+var
+  text: string;
+  i, slot: Integer;
+  r: TEasyRectArrayObject;
+begin
+  text:= '';
+  if IsAttributesColumn(OwnerListview, AColumn) then
+  begin
+    text:= AttributeText(AItem);
+  end;
+  if text = '' then
+  begin
+    inherited PaintText(AItem, AColumn, ACaption, ARectArray, ACanvas, ALinesToDraw);
+    Exit;
+  end;
+  // load the font first so that the characters can be measured
+  LoadTextFont(AItem, AColumn.Index, ACanvas, false);
+  slot:= AttributeSlotWidth(ACanvas);
+  for i:= 1 to Length(text) do
+  begin
+    if AttributeCharRect(ACanvas, ARectArray, i, slot, text[i], r) then
+    begin
+      inherited PaintText(AItem, AColumn, text[i], r, ACanvas, ALinesToDraw);
+    end;
+  end;
 end;
 
 { TCEViewIconItem }
