@@ -114,6 +114,7 @@ type
     procedure DoRootChanging(const NewRoot: TRootFolder; Namespace: TNamespace; var
         Allow: Boolean); override;
     procedure DoRootRebuild; override;
+    procedure DoRebuiltShellHeader; override;
     procedure DoShellNotify(ShellEvent: TVirtualShellEvent); override;
     procedure DoViewChange; override;
     procedure HandleDblClick(Button: TCommonMouseButton; Msg: TWMMouse); override;
@@ -1056,6 +1057,63 @@ procedure TCEFileView.DoRootRebuild;
 begin
   fLastPaste:= 0;
   inherited;
+end;
+
+{-------------------------------------------------------------------------------
+  Claude: the library's default widths are fixed pixel counts, so the date
+  columns (modified, created, accessed) are cut off with a larger list font.
+  Widen them to fit a date and time in the current font. Widths the user has
+  saved are applied after this and still win.
+-------------------------------------------------------------------------------}
+procedure TCEFileView.DoRebuiltShellHeader;
+const
+  StorageSet: TGUID = '{B725F130-47EF-101A-A5F1-02608C9EEBAC}';
+  FirstDatePid = 14;   // modified; 15 is created, 16 is accessed
+  LastDatePid = 16;
+var
+  i, needed: Integer;
+  k: Integer;
+  sample: string;
+  bmp: TBitmap;
+  scid: tagSHCOLUMNID;
+begin
+  inherited;
+  if not Assigned(RootFolderNamespace) or
+      not Assigned(RootFolderNamespace.ShellFolder2) then
+  begin
+    Exit;
+  end;
+
+  // A late December evening in the user's own format, with every digit made
+  // an '8' so no real date is wider
+  sample:= FormatDateTime(FormatSettings.ShortDateFormat + ' ' +
+      FormatSettings.ShortTimeFormat, EncodeDate(2028, 12, 28) + EncodeTime(22, 48, 0, 0));
+  for k:= 1 to Length(sample) do
+  begin
+    if CharInSet(sample[k], ['0'..'9']) then
+    begin
+      sample[k]:= '8';
+    end;
+  end;
+
+  // A bitmap, so measuring does not force this window to be created (CA-111)
+  bmp:= TBitmap.Create;
+  try
+    bmp.Canvas.Font.Assign(Self.Font);
+    needed:= bmp.Canvas.TextWidth(sample) + MulDiv(20, CurrentPPI, 96);
+  finally
+    bmp.Free;
+  end;
+
+  for i:= 0 to Header.Columns.Count - 1 do
+  begin
+    if Succeeded(RootFolderNamespace.ShellFolder2.MapColumnToSCID(i, scid)) and
+        (scid.pid >= FirstDatePid) and (scid.pid <= LastDatePid) and
+        IsEqualGUID(scid.fmtid, StorageSet) and (Header.Columns[i].Width < needed) then
+    begin
+      Header.Columns[i].Width:= needed;
+    end;
+  end;
 end;
 
 {-------------------------------------------------------------------------------
