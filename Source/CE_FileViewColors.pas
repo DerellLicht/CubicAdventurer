@@ -179,6 +179,8 @@ type
   // Gives this unit access to the protected check-box properties of TEasyItem.
   TCEItemCracker = class(TEasyItem);
   TCEGroupCracker = class(TEasyGroup);
+  // Claude: RootFolderNamespace is protected in the library's base class.
+  TCEListCracker = class(TCustomVirtualExplorerEasyListview);
   // Font and Color are protected properties of TControl.
   TCEControlCracker = class(TControl);
 
@@ -504,7 +506,7 @@ begin
   begin
     Exit;
   end;
-  root:= TCustomVirtualExplorerEasyListview(AListview).RootFolderNamespace;
+  root:= TCEListCracker(AListview).RootFolderNamespace;
   if Assigned(root) and Assigned(root.ShellFolder2) and
       Succeeded(root.ShellFolder2.MapColumnToSCID(Column.Index, scid)) then
   begin
