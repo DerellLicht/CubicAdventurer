@@ -140,6 +140,7 @@ type
     ShellNewMenu: TVirtualShellNewMenu;
     constructor Create(AOwner: TComponent); override;
     procedure LoadFolderSettings;
+    procedure ApplyAttributesColumn;
     destructor Destroy; override;
     function AddCustomItem(Group: TEasyGroup; NS: TNamespace; LockoutSort:
         Boolean): TExplorerItem; override;
@@ -1158,6 +1159,7 @@ begin
       Header.Columns[i].Width:= needed;
     end;
   end;
+  ApplyAttributesColumn;
 end;
 
 {-------------------------------------------------------------------------------
@@ -1631,6 +1633,29 @@ begin
     LoadFolderFromPropertyBag(true);
   finally
     fLoadingFolderSettings:= false;
+  end;
+  ApplyAttributesColumn;
+end;
+
+{-------------------------------------------------------------------------------
+  Claude: CA-159. Show the Attributes column if the option asks for it. Called
+  after anything that sets up the columns, so it wins over saved layouts.
+-------------------------------------------------------------------------------}
+procedure TCEFileView.ApplyAttributesColumn;
+var
+  i: Integer;
+begin
+  if not CE_AttributesAlways then
+  begin
+    Exit;
+  end;
+  for i:= 0 to Header.Columns.Count - 1 do
+  begin
+    if (not Header.Columns[i].Visible) and
+        (ShellColumnPid(Self, Header.Columns[i]) = 13) then
+    begin
+      Header.Columns[i].Visible:= true;
+    end;
   end;
 end;
 

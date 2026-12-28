@@ -215,6 +215,8 @@ type
     fGroupBy: TCEGroupBySettings;
     fInfoBarSize: Integer;
     fShowInfoTips: Boolean;
+    fAttributesAlways: Boolean;
+    fNdirAttributes: Boolean;
     fRememberPanelLayout: Boolean;
     fRememberInnerToolbarLayout: Boolean;
     fRememberOuterToolbarLayout: Boolean;
@@ -245,6 +247,8 @@ type
     procedure SetFullRowDblClick(const Value: Boolean);
     procedure SetSelectPasted(const Value: Boolean);
     procedure SetShowInfoTips(const Value: Boolean);
+    procedure SetAttributesAlways(const Value: Boolean);
+    procedure SetNdirAttributes(const Value: Boolean);
     procedure SetShowExtensions(const Value: Boolean);
     procedure SetShowGridLines(const Value: Boolean);
     procedure SetShowHeaderAlways(const Value: Boolean);
@@ -379,6 +383,9 @@ type
         true;
     property ShowCaptionsInFilmstrip: Boolean read fShowCaptionsInFilmstrip write
         SetShowCaptionsInFilmstrip default true;
+    property AttributesAlways: Boolean read fAttributesAlways write
+        SetAttributesAlways;
+    property NdirAttributes: Boolean read fNdirAttributes write SetNdirAttributes;
     property ShowExtensions: Boolean read fShowExtensions write SetShowExtensions;
     property ShowGridLines: Boolean read fShowGridLines write SetShowGridLines;
     property ShowHeaderAlways: Boolean read fShowHeaderAlways write
@@ -1939,6 +1946,11 @@ begin
   finally
     FileView.Header.Columns.EndUpdate(true);
   end;
+  // Claude: CA-159
+  if FileView is TCEFileView then
+  begin
+    TCEFileView(FileView).ApplyAttributesColumn;
+  end;
 end;
 
 {*------------------------------------------------------------------------------
@@ -1964,6 +1976,9 @@ begin
       
       doRebuild:= fileView.ShowExtension <> ShowExtensions;
       AssignSettingsTo(NotifyList.Items[i], false);
+      // Claude: CA-159
+      fileView.ApplyAttributesColumn;
+      fileView.Invalidate;
       if CellSizes.IsChanged(fileView) then
       fileView.Groups.Rebuild;
       if doRebuild then
@@ -2446,6 +2461,22 @@ end;
 procedure TCEFileViewSettings.SetShowInfoBar(const Value: Boolean);
 begin
   fShowInfoBar:= Value;
+  SendChanges;
+end;
+
+// Claude: CA-159. The column code and painting read these two from
+// CE_FileViewColors.
+procedure TCEFileViewSettings.SetAttributesAlways(const Value: Boolean);
+begin
+  fAttributesAlways:= Value;
+  CE_AttributesAlways:= Value;
+  SendChanges;
+end;
+
+procedure TCEFileViewSettings.SetNdirAttributes(const Value: Boolean);
+begin
+  fNdirAttributes:= Value;
+  CE_NdirAttributes:= Value;
   SendChanges;
 end;
 

@@ -175,6 +175,11 @@ procedure CE_ColorizeGroupView(var View: TEasyViewGroupClass);
 function ShellColumnPid(AListview: TCustomVirtualExplorerEasyListview;
     Column: TEasyColumn): Integer;
 
+var
+  // Claude: CA-159. Copies of the two Attributes options (TCEFileViewSettings)
+  CE_AttributesAlways: Boolean = false;  // always show the column
+  CE_NdirAttributes: Boolean = false;    // draw it like the ndir lister
+
 implementation
 
 uses
@@ -666,7 +671,7 @@ var
   r: TEasyRectArrayObject;
 begin
   text:= '';
-  if IsAttributesColumn(OwnerListview, AColumn) then
+  if CE_NdirAttributes and IsAttributesColumn(OwnerListview, AColumn) then
   begin
     text:= AttributeText(AItem, ACaption);
   end;
@@ -719,7 +724,7 @@ var
   r: TEasyRectArrayObject;
 begin
   text:= '';
-  if IsAttributesColumn(OwnerListview, AColumn) then
+  if CE_NdirAttributes and IsAttributesColumn(OwnerListview, AColumn) then
   begin
     text:= AttributeText(AItem, ACaption);
   end;
