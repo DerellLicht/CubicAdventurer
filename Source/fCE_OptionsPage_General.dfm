@@ -54,6 +54,16 @@ inherited CEOptionsPage_General: TCEOptionsPage_General
       OnClick = HandleChange
     end
   end
+  object check_debuginfo: TSpTBXCheckBox
+    AutoSize = False
+    Left = 27
+    Top = 152
+    Width = 190
+    Height = 17
+    Caption = 'Show debug info'
+    TabOrder = 3
+    OnClick = HandleChange
+  end
   object group_dfm: TSpTBXGroupBox
     Left = 233
     Top = 12

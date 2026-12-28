@@ -13,9 +13,6 @@ Last updated: 2026-12-28 (version 1.20 in progress).
 
 ## Open bugs and gaps
 
-- **CA-159 [feature] Options for the Attributes column.** Two checkboxes on Options > Display > Fileview, both
-  off by default: "Always show Attributes column in Details view" and "NDIR-compatible attributes display"
-  (the CA-158 layout; off gives Explorer's). Pushed 2026-12-28, awaiting Derell's test.
 
 ## Checks still owed
 

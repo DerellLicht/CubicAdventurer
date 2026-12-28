@@ -259,6 +259,7 @@ type
     fOldWindowState: TWindowState;
     fPanels: TComponentList;
     fPathInTitle: Boolean;
+    fShowDebugInfo: Boolean;
     fPosSaveTimer: TTimer;
     fAssocTimer: TTimer; // Claude: retries the file type change rebuild
     // Claude: GitHub #45. Set once the window is shown, and while the warning is pending
@@ -327,6 +328,7 @@ type
     procedure SaveSettingsNow;
     procedure Shutdown;
     procedure UpdateTitle;
+    procedure SetShowDebugInfo(const Value: Boolean);
     procedure CloseOtherWindows;
     procedure StartUp;
     procedure ToggleVisibility;
@@ -383,6 +385,8 @@ type
     procedure SetAlwaysOnTop(const Value: Boolean);
     procedure SetLanguage(const Value: WideString);
     procedure SetPathInTitle(const Value: Boolean);
+    function GetShowDebugInfo: Boolean;
+    procedure SetShowDebugInfo(const Value: Boolean);
     procedure SetShowHint(const Value: Boolean);
     procedure SetSkin(const Value: string);
     procedure SetUseSkinColors(const Value: Boolean);
@@ -422,6 +426,7 @@ type
     property Language: WideString read GetLanguage write SetLanguage;
     property PathInTitle: Boolean read GetPathInTitle write SetPathInTitle;
     property ShowCmd: Integer read fShowCmd write fShowCmd;
+    property ShowDebugInfo: Boolean read GetShowDebugInfo write SetShowDebugInfo;
     property ShowHint: Boolean read GetShowHint write SetShowHint;
     property Skin: string read GetSkin write SetSkin;
     property UseSkinColors: Boolean read GetUseSkinColors write SetUseSkinColors;
@@ -462,7 +467,7 @@ uses
   fCE_OptionsDialog, fCE_StackPanel, CE_Consts, CE_CommonObjects,
   CE_ElevatedActions, CE_FileUtils, CE_WideCompat, fCE_TextEditorOptions,
   fCE_WorkspacePanel, CE_SessionGroup, ComCtrls, System.Generics.Collections,
-  System.UITypes;
+  System.UITypes, DateUtils;
 
 {$R *.dfm}
 
@@ -2135,6 +2140,39 @@ begin
   end;
 end;
 
+{-------------------------------------------------------------------------------
+  Claude: when this program was built, as local time. The linker stamps it into
+  the program's own header; the file date is used if that stamp is not a real one.
+-------------------------------------------------------------------------------}
+function BuildDateTimeStr: string;
+const
+  FirstValidStamp = 1577836800;  // 2020-01-01
+var
+  nt: PImageNtHeaders;
+  built: TDateTime;
+begin
+  nt:= PImageNtHeaders(PByte(HInstance) + PImageDosHeader(HInstance)^._lfanew);
+  if nt^.FileHeader.TimeDateStamp >= FirstValidStamp then
+  begin
+    built:= UnixToDateTime(nt^.FileHeader.TimeDateStamp, false);
+  end
+  else if not FileAge(ParamStr(0), built) then
+  begin
+    Result:= 'build date unknown';
+    Exit;
+  end;
+  Result:= 'built ' + FormatDateTime('yyyy-mm-dd hh:nn:ss', built);
+end;
+
+procedure TMainForm.SetShowDebugInfo(const Value: Boolean);
+begin
+  if fShowDebugInfo <> Value then
+  begin
+    fShowDebugInfo:= Value;
+    UpdateTitle;
+  end;
+end;
+
 {*------------------------------------------------------------------------------
   Window title when "Show Path in Title bar" is off: the program name and
   version, with the name of the active saved session in front of it
@@ -2152,9 +2190,13 @@ begin
     Exit;
   end;
   s:= GetAppTitleStr;
-  if assigned(GlobalSessions.ActiveSession) and not GlobalSessions.ActiveSessionIsHistory then
+  if assigned(GlobalSessions) and assigned(GlobalSessions.ActiveSession) and not GlobalSessions.ActiveSessionIsHistory then
   begin
     s:= GlobalSessions.ActiveSession.Name + ' - ' + s;
+  end;
+  if fShowDebugInfo then
+  begin
+    s:= s + ' (' + BuildDateTimeStr + ')';
   end;
   Caption:= s;
   Application.Title:= s;
@@ -2883,6 +2925,17 @@ end;
 procedure TMainFormSettings.SetShowHint(const Value: Boolean);
 begin
   MainForm.ShowHint:= Value;
+end;
+
+// Claude: Options > General > Show debug info
+function TMainFormSettings.GetShowDebugInfo: Boolean;
+begin
+  Result:= MainForm.fShowDebugInfo;
+end;
+
+procedure TMainFormSettings.SetShowDebugInfo(const Value: Boolean);
+begin
+  MainForm.SetShowDebugInfo(Value);
 end;
 
 {-------------------------------------------------------------------------------

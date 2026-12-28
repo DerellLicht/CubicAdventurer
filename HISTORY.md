@@ -24,6 +24,10 @@ git, the commit messages, `CHANGELOG.md` and the saved chats of this project. No
 
 ## 2026-12-28
 
+### CA-159 [feature] Options for the Attributes column
+Opened and done 2026-12-28 (1.20), tested by Derell. Two checkboxes on Options > Display > Fileview, both off by
+default: "Always show Attributes column in Details view" and "NDIR-compatible attributes display".
+
 ### CA-160 [bug] Details view columns were lost after switching view style
 Opened and done 2026-12-28 (1.20), tested by Derell, including switching tabs after a resize. The library
 rebuilds default columns on every view change; CA now puts the previous ones back. The `perfolder.dat`
