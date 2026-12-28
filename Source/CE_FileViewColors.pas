@@ -170,6 +170,11 @@ procedure CE_ColorizeItemView(ViewStyle: TEasyListStyle; var View:
 // Replaces the standard group view with the themed one (see TCEViewGroup).
 procedure CE_ColorizeGroupView(var View: TEasyViewGroupClass);
 
+// Claude: the Windows property number of a shell column (13 attributes,
+// 14 modified, 15 created, 16 accessed), or -1 for any other column.
+function ShellColumnPid(AListview: TCustomVirtualExplorerEasyListview;
+    Column: TEasyColumn): Integer;
+
 implementation
 
 uses
@@ -487,31 +492,37 @@ begin
   ACanvas.FillRect(r);
 end;
 
-{*------------------------------------------------------------------------------
-  Claude: True if Column is the shell's Attributes column. It is found by the
-  Windows property ID (System.FileAttributes), so it does not depend on the
-  column's position or on the Windows language.
+{-------------------------------------------------------------------------------
+  Claude: see the declaration. Columns are identified by their Windows property
+  ID, so this does not depend on their position or on the Windows language.
 -------------------------------------------------------------------------------}
-function IsAttributesColumn(AListview: TControl; Column: TEasyColumn): Boolean;
+function ShellColumnPid(AListview: TCustomVirtualExplorerEasyListview;
+    Column: TEasyColumn): Integer;
 const
   StorageSet: TGUID = '{B725F130-47EF-101A-A5F1-02608C9EEBAC}';
-  AttributesPid = 13;
 var
   root: TNamespace;
   scid: tagSHCOLUMNID;
 begin
-  Result:= false;
-  if (not (Column is TExplorerColumn)) or TExplorerColumn(Column).IsCustom or
-      (not (AListview is TCustomVirtualExplorerEasyListview)) then
+  Result:= -1;
+  if (not (Column is TExplorerColumn)) or TExplorerColumn(Column).IsCustom then
   begin
     Exit;
   end;
   root:= TCEListCracker(AListview).RootFolderNamespace;
   if Assigned(root) and Assigned(root.ShellFolder2) and
-      Succeeded(root.ShellFolder2.MapColumnToSCID(Column.Index, scid)) then
+      Succeeded(root.ShellFolder2.MapColumnToSCID(Column.Index, scid)) and
+      IsEqualGUID(scid.fmtid, StorageSet) then
   begin
-    Result:= (scid.pid = AttributesPid) and IsEqualGUID(scid.fmtid, StorageSet);
+    Result:= scid.pid;
   end;
+end;
+
+// Claude: true for the shell's "Attributes" column of a list view.
+function IsAttributesColumn(AListview: TControl; Column: TEasyColumn): Boolean;
+begin
+  Result:= (AListview is TCustomVirtualExplorerEasyListview) and
+      (ShellColumnPid(TCustomVirtualExplorerEasyListview(AListview), Column) = 13);
 end;
 
 {*------------------------------------------------------------------------------

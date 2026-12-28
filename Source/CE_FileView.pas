@@ -303,7 +303,7 @@ procedure StringToColSettings(AString: String; var ColSettings: TCEColSettings);
 implementation
 
 uses
-  CE_GlobalCtrl, CE_Utils, dCE_Actions, Main, CE_FileUtils;
+  CE_GlobalCtrl, CE_Utils, dCE_Actions, Main, CE_FileUtils, CE_FileViewColors;
 
 {##############################################################################}
 
@@ -1066,24 +1066,13 @@ end;
   saved are applied after this and still win.
 -------------------------------------------------------------------------------}
 procedure TCEFileView.DoRebuiltShellHeader;
-const
-  StorageSet: TGUID = '{B725F130-47EF-101A-A5F1-02608C9EEBAC}';
-  FirstDatePid = 14;   // modified; 15 is created, 16 is accessed
-  LastDatePid = 16;
 var
   i, needed: Integer;
   k: Integer;
   sample: string;
   bmp: TBitmap;
-  scid: tagSHCOLUMNID;
 begin
   inherited;
-  if not Assigned(RootFolderNamespace) or
-      not Assigned(RootFolderNamespace.ShellFolder2) then
-  begin
-    Exit;
-  end;
-
   // A late December evening in the user's own format, with every digit made
   // an '8' so no real date is wider
   sample:= FormatDateTime(FormatSettings.ShortDateFormat + ' ' +
@@ -1107,9 +1096,9 @@ begin
 
   for i:= 0 to Header.Columns.Count - 1 do
   begin
-    if Succeeded(RootFolderNamespace.ShellFolder2.MapColumnToSCID(i, scid)) and
-        (scid.pid >= FirstDatePid) and (scid.pid <= LastDatePid) and
-        IsEqualGUID(scid.fmtid, StorageSet) and (Header.Columns[i].Width < needed) then
+    // 14 modified, 15 created, 16 accessed
+    if (ShellColumnPid(Self, Header.Columns[i]) in [14..16]) and
+        (Header.Columns[i].Width < needed) then
     begin
       Header.Columns[i].Width:= needed;
     end;
