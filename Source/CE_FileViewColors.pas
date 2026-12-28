@@ -518,9 +518,9 @@ end;
   Claude: attributes in fixed positions, like the ndir lister: d a s h r l,
   with '_' for each one that is not set. Returns '' if Item is not a file
   system object; the library's own text is drawn then.
-  'l' marks any kind of link: a .lnk shortcut, or a reparse point (symbolic
-  link, junction). ShellText is Windows' own attribute text, whose 'L' is
-  checked because the cached file data may not carry the reparse flag.
+  'l' marks a reparse point (symbolic link, junction and the like). ShellText
+  is Windows' own attribute text, whose 'L' is checked too because the cached
+  file data may not carry the reparse flag.
 -------------------------------------------------------------------------------}
 function AttributeText(Item: TEasyItem; const ShellText: string): string;
 var
@@ -545,7 +545,7 @@ begin
   begin
     Result:= Flag(ns.Directory, 'd') + Flag(ns.Archive, 'a') +
         Flag(ns.SystemFile, 's') + Flag(ns.Hidden, 'h') +
-        Flag(ns.ReadOnlyFile, 'r') + Flag(ns.Link or ns.ReparsePoint or (Pos('L', ShellText) > 0), 'l');
+        Flag(ns.ReadOnlyFile, 'r') + Flag(ns.ReparsePoint or (Pos('L', ShellText) > 0), 'l');
   end;
 end;
 
