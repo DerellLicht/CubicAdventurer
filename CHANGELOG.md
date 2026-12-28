@@ -2,6 +2,7 @@
 
 ## [1.20] - 2026-12-28
 - Fixed: added columns and column widths in Details view are now remembered after a restart
+- Fixed: Details view columns are no longer reset after switching to another view style and back
 
 ## [1.19] - 2026-12-25
 - Updated `README.md` to disclose that the project is no longer under active development.

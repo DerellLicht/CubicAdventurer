@@ -24,6 +24,11 @@ git, the commit messages, `CHANGELOG.md` and the saved chats of this project. No
 
 ## 2026-12-28
 
+### CA-160 [bug] Details view columns were lost after switching view style
+Opened and done 2026-12-28 (1.20), tested by Derell, including switching tabs after a resize. The library
+rebuilds default columns on every view change; CA now puts the previous ones back. The `perfolder.dat`
+format is unchanged.
+
 ### CA-157 [bug] Column choice and column widths were not remembered
 Opened and done 2026-12-28 (1.20), tested by Derell with "Use per folder settings" both on and off. Loading a
 folder's settings applied the view first, which saved the current default columns over the stored ones before

@@ -13,11 +13,6 @@ Last updated: 2026-12-28 (version 1.20 in progress).
 
 ## Open bugs and gaps
 
-- **CA-160 [bug] Details view columns are lost after switching view style.** With "Use per folder settings"
-  on, switching a folder to List and back to Details loses the added columns and widths (Explorer keeps them).
-  Reported by Derell 2026-12-28. Likely cause, from reading the code: the view switch rebuilds default columns,
-  which then get saved over the folder's layout. Idea: save columns only in Details view and restore them on
-  switching back; no change to the `perfolder.dat` format.
 - **CA-159 [feature] Always show the "Attributes" column in Details view.** Explorer does not, but Derell is used
   to it from `ndir`.
 
