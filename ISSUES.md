@@ -13,6 +13,7 @@ Last updated: 2026-12-28 (version 1.20 in progress).
 
 ## Open bugs and gaps
 
+(none at the moment)
 
 ## Checks still owed
 
