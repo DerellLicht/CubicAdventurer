@@ -2147,121 +2147,12 @@ end;
 {-------------------------------------------------------------------------------
   Load Storage
 -------------------------------------------------------------------------------}
-// Claude: CA-157. perfolder.dat is read and written here, not by the library.
-// Its 64-bit build writes the column counts as 8 bytes and reads them back as 4,
-// so its file could not be read after a restart. All counts here are 4 bytes.
-// A file without the marker (the old library format) is ignored.
-const
-  PerFolderMarker: Cardinal = $31464143; // 'CAF1'
-
-procedure WriteInt(S: TStream; Value: Integer);
-begin
-  S.WriteBuffer(Value, SizeOf(Value));
-end;
-
-function ReadInt(S: TStream): Integer;
-begin
-  S.ReadBuffer(Result, SizeOf(Result));
-end;
-
-// Claude: writes Node's folder settings, if it has any, then its subfolders'.
-// One entry: PIDL, column count, width/position/visible per column, sort
-// column and direction, group on/column, view.
-procedure WriteFolderNode(S: TStream; Node: TNodeStorage);
-var
-  i, count: Integer;
-begin
-  count:= Length(Node.Storage.Column.Width);
-  if (stColumns in Node.Storage.Types) and (count > 0) and
-      (Length(Node.Storage.Column.Position) = count) and
-      (Length(Node.Storage.Column.Visible) = count) and
-      Assigned(Node.AbsolutePIDL) then
-  begin
-    PIDLMgr.SaveToStream(S, Node.AbsolutePIDL);
-    WriteInt(S, count);
-    S.WriteBuffer(Node.Storage.Column.Width[0], count * SizeOf(Word));
-    S.WriteBuffer(Node.Storage.Column.Position[0], count * SizeOf(Word));
-    S.WriteBuffer(Node.Storage.Column.Visible[0], count * SizeOf(Boolean));
-    WriteInt(S, Node.Storage.Column.SortColumn);
-    WriteInt(S, Node.Storage.Column.SortDir);
-    WriteInt(S, Ord(Node.Storage.Grouping.Enabled));
-    WriteInt(S, Node.Storage.Grouping.GroupColumn);
-    WriteInt(S, Node.Storage.Grouping.View);
-  end;
-  if Assigned(Node.ChildNodeList) then
-  begin
-    for i:= 0 to Node.ChildNodeList.Count - 1 do
-    begin
-      WriteFolderNode(S, Node.ChildNodeList.Items[i]);
-    end;
-  end;
-end;
-
-// Claude: true if the folder can still be opened. A deleted folder must not be
-// put back into the storage tree (the library drops them too).
-function FolderStillExists(PIDL: PItemIDList): Boolean;
-var
-  desktop, folder: IShellFolder;
-begin
-  Result:= PIDLMgr.IsDesktopFolder(PIDL) or
-      (Succeeded(SHGetDesktopFolder(desktop)) and
-       Succeeded(desktop.BindToObject(PIDL, nil, IID_IShellFolder, Pointer(folder))));
-end;
-
-// Claude: reads one entry written by WriteFolderNode into Storage.
-procedure ReadFolderNode(S: TStream; Storage: TRootNodeStorage);
-var
-  pidl: PItemIDList;
-  node: TNodeStorage;
-  count: Integer;
-  width, position: TColumnWidths;
-  visible: TBooleanArray;
-  sortColumn, sortDir, grouped, groupColumn, view: Integer;
-begin
-  pidl:= PIDLMgr.LoadFromStream(S);
-  try
-    count:= ReadInt(S);
-    if (pidl = nil) or (count < 1) or (count > 4096) then
-    begin
-      raise EReadError.Create('Bad perfolder.dat');
-    end;
-    SetLength(width, count);
-    SetLength(position, count);
-    SetLength(visible, count);
-    S.ReadBuffer(width[0], count * SizeOf(Word));
-    S.ReadBuffer(position[0], count * SizeOf(Word));
-    S.ReadBuffer(visible[0], count * SizeOf(Boolean));
-    sortColumn:= ReadInt(S);
-    sortDir:= ReadInt(S);
-    grouped:= ReadInt(S);
-    groupColumn:= ReadInt(S);
-    view:= ReadInt(S);
-    if FolderStillExists(pidl) then
-    begin
-      node:= Storage.Store(pidl, [stColumns, stGrouping]);
-      if Assigned(node) then
-      begin
-        node.Storage.Column.Width:= width;
-        node.Storage.Column.Position:= position;
-        node.Storage.Column.Visible:= visible;
-        node.Storage.Column.SortColumn:= sortColumn;
-        node.Storage.Column.SortDir:= sortDir;
-        node.Storage.Grouping.Enabled:= grouped <> 0;
-        node.Storage.Grouping.GroupColumn:= groupColumn;
-        node.Storage.Grouping.View:= view;
-      end;
-    end;
-  finally
-    PIDLMgr.FreePIDL(pidl);
-  end;
-end;
-
-// Claude: session group windows start together, so the file is opened in a way
-// that lets the other windows read it at the same time (CA-156).
+// Claude: Storage.LoadFromFile opens the file exclusively. Session group windows
+// start together, so one could fail to read it and showed Large Icons (CA-156).
+// Read it through a stream that lets other windows read at the same time.
 procedure TCEFileViewSettings.LoadStorage;
 var
   stream: TFileStream;
-  marker: Cardinal;
 begin
   fStorageIsLoaded:= true;
   try
@@ -2269,15 +2160,7 @@ begin
     begin
       stream:= TFileStream.Create(StorageFilePath, fmOpenRead or fmShareDenyWrite);
       try
-        marker:= 0;
-        if (stream.Read(marker, SizeOf(marker)) = SizeOf(marker)) and
-            (marker = PerFolderMarker) then
-        begin
-          while stream.Position < stream.Size do
-          begin
-            ReadFolderNode(stream, Storage);
-          end;
-        end;
+        Storage.LoadFromStream(stream, VETStreamStorageVer, false);
       finally
         stream.Free;
       end;
@@ -2292,17 +2175,9 @@ end;
   Save Storage
 -------------------------------------------------------------------------------}
 procedure TCEFileViewSettings.SaveStorage;
-var
-  stream: TFileStream;
 begin
   try
-    stream:= TFileStream.Create(StorageFilePath, fmCreate);
-    try
-      stream.WriteBuffer(PerFolderMarker, SizeOf(PerFolderMarker));
-      WriteFolderNode(stream, Storage);
-    finally
-      stream.Free;
-    end;
+    Storage.SaveToFile(StorageFilePath);
   except
     // catch exceptions
   end;
