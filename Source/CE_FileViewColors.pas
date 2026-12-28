@@ -568,7 +568,8 @@ end;
 
 {*------------------------------------------------------------------------------
   Claude: the rectangles for character number Index (from 1) of the attribute
-  text, centered in its slot. False if it does not fit in the column.
+  text, centered in its slot. False if it does not fit in the column. The limit
+  is LabelRect (the column): TextRect is only as wide as Windows' own text.
   The extra 3 pixels keep italic characters from being clipped.
 -------------------------------------------------------------------------------}
 function AttributeCharRect(ACanvas: TCanvas; const Cell: TEasyRectArrayObject;
@@ -581,7 +582,7 @@ begin
   R.TextRect.Left:= Cell.TextRect.Left + (Index - 1) * SlotWidth +
       (SlotWidth - charWidth) div 2;
   R.TextRect.Right:= R.TextRect.Left + charWidth + 3;
-  Result:= R.TextRect.Left + charWidth <= Cell.TextRect.Right;
+  Result:= R.TextRect.Left + charWidth <= Cell.LabelRect.Right;
 end;
 
 { TCEViewSmallIconItem }
