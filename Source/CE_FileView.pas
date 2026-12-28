@@ -581,9 +581,64 @@ end;
 -------------------------------------------------------------------------------}
 procedure TCEFileView.SetView(Value: TEasyListStyle);
 var
-  i: Integer;
+  i, p, count, focused: Integer;
+  visible: array of Boolean;
+  positions, widths: array of Integer;
+  sorts: array of TEasySortDirection;
 begin
+  // Claude: CA-160. The library rebuilds default columns on every view change,
+  // so remember the current ones and put them back afterwards.
+  count:= Header.Columns.Count;
+  focused:= -1;
+  SetLength(visible, count);
+  SetLength(positions, count);
+  SetLength(widths, count);
+  SetLength(sorts, count);
+  for i:= 0 to count - 1 do
+  begin
+    visible[i]:= Header.Columns[i].Visible;
+    positions[i]:= Header.Columns[i].Position;
+    widths[i]:= Header.Columns[i].Width;
+    sorts[i]:= Header.Columns[i].SortDirection;
+    if Header.Columns[i] = Selection.FocusedColumn then
+    begin
+      focused:= i;
+    end;
+  end;
+
   inherited;
+
+  // A different column count means a different kind of folder: leave it alone
+  if (count > 0) and (Header.Columns.Count = count) then
+  begin
+    BeginUpdate;
+    try
+      for i:= 0 to count - 1 do
+      begin
+        Header.Columns[i].Visible:= visible[i];
+        Header.Columns[i].Width:= widths[i];
+        Header.Columns[i].SortDirection:= sorts[i];
+      end;
+      // Lowest position first, so later moves do not disturb earlier ones
+      for p:= 0 to count - 1 do
+      begin
+        for i:= 0 to count - 1 do
+        begin
+          if positions[i] = p then
+          begin
+            Header.Columns[i].Position:= p;
+          end;
+        end;
+      end;
+      if focused >= 0 then
+      begin
+        Selection.FocusedColumn:= Header.Columns[focused];
+      end;
+    finally
+      EndUpdate;
+    end;
+  end;
+
   if Value = elsList then
   begin
     if AutosizeListViewStyle then
