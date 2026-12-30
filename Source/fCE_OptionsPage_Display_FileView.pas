@@ -56,8 +56,6 @@ type
     check_infotips: TSpTBXCheckBox;
     check_singleclick: TSpTBXCheckBox;
     check_perfolder: TSpTBXCheckBox;
-    check_attr_always: TSpTBXCheckBox;
-    check_attr_ndir: TSpTBXCheckBox;
     TntPageControl1: TSpTBXTabControl;
     tab_options: TSpTBXTabItem;
     tab_display: TSpTBXTabItem;
@@ -251,8 +249,6 @@ begin
     // the file views and the folder tree when EndUpdate sends the changes
     GlobalFileViewSettings.HiddenFiles:= check_hiddenfiles.Checked;
     GlobalFileViewSettings.ShowExtensions:= check_showext.Checked;
-    GlobalFileViewSettings.AttributesAlways:= check_attr_always.Checked;
-    GlobalFileViewSettings.NdirAttributes:= check_attr_ndir.Checked;
 
     // display
     GlobalFileViewSettings.BackgroundColor:= color_background.Selected;
@@ -613,8 +609,6 @@ begin
   check_remember_thumbs.Checked:= GlobalFileViewSettings.Thumbnails.UseStorage;
   check_hiddenfiles.Checked:= GlobalFileViewSettings.HiddenFiles;
   check_showext.Checked:= GlobalFileViewSettings.ShowExtensions;
-  check_attr_always.Checked:= GlobalFileViewSettings.AttributesAlways;
-  check_attr_ndir.Checked:= GlobalFileViewSettings.NdirAttributes;
 
   // display
   color_background.Handle; // <-- hack around bug in TColorBox (http://qc.embarcadero.com/wc/qcmain.aspx?d=85895).

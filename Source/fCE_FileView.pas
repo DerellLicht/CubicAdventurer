@@ -383,6 +383,8 @@ type
         true;
     property ShowCaptionsInFilmstrip: Boolean read fShowCaptionsInFilmstrip write
         SetShowCaptionsInFilmstrip default true;
+    // Claude: AttributesAlways and NdirAttributes are deliberately set only on
+    // Options > Advanced > Fileview; they have no checkbox on the Fileview page.
     property AttributesAlways: Boolean read fAttributesAlways write
         SetAttributesAlways;
     property NdirAttributes: Boolean read fNdirAttributes write SetNdirAttributes;

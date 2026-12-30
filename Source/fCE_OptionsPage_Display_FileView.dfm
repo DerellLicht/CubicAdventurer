@@ -127,26 +127,6 @@ inherited CE_OptionsPage_Display_FileView: TCE_OptionsPage_Display_FileView
         TabOrder = 10
         OnClick = HandleChange
       end
-      object check_attr_always: TSpTBXCheckBox
-        AutoSize = False
-        Left = 16
-        Top = 201
-        Width = 401
-        Height = 17
-        Caption = 'Always show Attributes column in Details view'
-        TabOrder = 11
-        OnClick = HandleChange
-      end
-      object check_attr_ndir: TSpTBXCheckBox
-        AutoSize = False
-        Left = 16
-        Top = 220
-        Width = 401
-        Height = 17
-        Caption = 'NDIR-compatible attributes display'
-        TabOrder = 12
-        OnClick = HandleChange
-      end
     end
     object sheet_display: TSpTBXTabSheet
       Left = 0
