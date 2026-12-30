@@ -85,7 +85,7 @@ Anyone who wishes to take over this project and add further developments to it,
 is *welcome* to do so!!  
 
 Thanks to the incredible contributions of [bliptron](https://github.com/bliptron),  
-the process of setting up the project and getting it built is now *incredibly* easy!!  
+the process of setting up the project and getting it built is now *amazingly* easy!!  
 The `BUILDING.md` file in the repo clearly documents the process of getting the project
 cloned and buildable.
 
