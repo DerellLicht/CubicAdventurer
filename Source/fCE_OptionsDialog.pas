@@ -555,6 +555,8 @@ begin
           Modified:= false;
         end;
       end;
+      // Claude: also after answering No, so Apply is disabled on Advanced
+      Modified:= false;
     end;
     
     fActivePage:= Value;

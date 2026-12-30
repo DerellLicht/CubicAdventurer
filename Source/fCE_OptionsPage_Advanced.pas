@@ -161,12 +161,15 @@ end;
 
 {-------------------------------------------------------------------------------
   On Inspector.ItemValueChanged
+  Claude: the value is already set, so refresh the views and save it here. The
+  page never marks the dialog modified, which leaves Apply disabled.
 -------------------------------------------------------------------------------}
 procedure TCEOptionsPage_Advanced.InspectorItemValueChanged(Sender: TObject;
   Item: TJvCustomInspectorItem);
 begin
   inherited;
-  Self.HandleChange(Self);
+  ApplySettings;
+  MainForm.SaveSettingsNow;
 end;
 
 {-------------------------------------------------------------------------------
