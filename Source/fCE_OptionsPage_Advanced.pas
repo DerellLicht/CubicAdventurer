@@ -30,7 +30,7 @@ uses
   JvExControls, JvInspector, JvComponentBase, 
   // System Units
   Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
-  Dialogs, StdCtrls, ExtCtrls, SpTBXItem, SpTBXControls;
+  Dialogs, StdCtrls, ExtCtrls, SpTBXItem, SpTBXControls, SpTBXEditors;
 
 type
   TJvCustomInspectorHack = class(TJvCustomInspector);
@@ -44,10 +44,15 @@ type
   TCEOptionsPage_Advanced = class(TCEOptionsCustomPage)
     Inspector: TJvInspector;
     SpTBXLabel1: TSpTBXLabel;
+    label_search: TSpTBXLabel;
+    edit_search: TSpTBXEdit;
+    procedure edit_searchChange(Sender: TObject);
     procedure InspectorItemValueChanged(Sender: TObject;
       Item: TJvCustomInspectorItem);
   private
     Painter: TCEInspector_Painter;
+    function FilterItem(AItem: TJvCustomInspectorItem; const AText: string;
+        AParentMatched: Boolean; ADepth: Integer): Boolean;
     { Private declarations }
   public
     constructor Create(AOwner: TComponent); override;
@@ -179,6 +184,55 @@ begin
     if item.ShowInEditor then
     Inspector.AddComponent(item.ObjectToSave, item.NodeName);
   end;
+end;
+
+{-------------------------------------------------------------------------------
+  Claude: hide AItem unless its name, a parent's name or a child's name contains
+  AText (already lower case; empty matches everything). Returns True if shown.
+  Hidden items must also be collapsed, or the inspector still lists their children.
+-------------------------------------------------------------------------------}
+function TCEOptionsPage_Advanced.FilterItem(AItem: TJvCustomInspectorItem;
+    const AText: string; AParentMatched: Boolean; ADepth: Integer): Boolean;
+var
+  i: Integer;
+  matched, childShown: Boolean;
+begin
+  matched:= AParentMatched or (AText = '') or
+      (Pos(AText, AnsiLowerCase(AItem.DisplayName)) > 0);
+  childShown:= false;
+  for i:= 0 to AItem.Count - 1 do
+  begin
+    if FilterItem(AItem.Items[i], AText, matched, ADepth + 1) then
+    begin
+      childShown:= true;
+    end;
+  end;
+  Result:= matched or childShown;
+  AItem.Hidden:= not Result;
+  // Open a matching section, and whatever leads to a match further down
+  AItem.Expanded:= (AText <> '') and childShown and ((ADepth = 0) or not matched);
+end;
+
+{-------------------------------------------------------------------------------
+  Claude: filter the list as the user types in the Search box
+-------------------------------------------------------------------------------}
+procedure TCEOptionsPage_Advanced.edit_searchChange(Sender: TObject);
+var
+  i: Integer;
+  search: string;
+begin
+  search:= AnsiLowerCase(Trim(edit_search.Text));
+  Inspector.SelectedIndex:= -1;
+  Inspector.BeginUpdate;
+  try
+    for i:= 0 to Inspector.Root.Count - 1 do
+    begin
+      FilterItem(Inspector.Root.Items[i], search, false, 0);
+    end;
+  finally
+    Inspector.EndUpdate;
+  end;
+  Inspector.TopIndex:= 0;
 end;
 
 {-------------------------------------------------------------------------------
