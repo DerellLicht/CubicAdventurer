@@ -2927,7 +2927,7 @@ begin
   MainForm.ShowHint:= Value;
 end;
 
-// Claude: Options > General > Show debug info
+// Claude: Options > Advanced > MainForm > ShowDebugInfo (no checkbox)
 function TMainFormSettings.GetShowDebugInfo: Boolean;
 begin
   Result:= MainForm.fShowDebugInfo;

@@ -40,7 +40,6 @@ type
     but_dfm_register: TSpTBXButton;
     but_dfm_unregister: TSpTBXButton;
     check_dfm: TSpTBXCheckBox;
-    check_debuginfo: TSpTBXCheckBox;
     label_dfm_warning: TSpTBXLabel;
     TntGroupBox1: TSpTBXGroupBox;
     procedure HandleChange(Sender: TObject);
@@ -101,7 +100,6 @@ begin
   MainForm.Settings.MinimizeToTray:= check_tray_minimize.Checked;
   MainForm.Settings.CloseToTray:= check_tray_close.Checked;
   MainForm.Settings.StartInTray:= check_tray_start.Checked;
-  MainForm.Settings.ShowDebugInfo:= check_debuginfo.Checked;
 end;
 
 {-------------------------------------------------------------------------------
@@ -125,7 +123,6 @@ begin
   check_tray_minimize.Checked:= MainForm.Settings.MinimizeToTray;
   check_tray_close.Checked:= MainForm.Settings.CloseToTray;
   check_tray_start.Checked:= MainForm.Settings.StartInTray;
-  check_debuginfo.Checked:= MainForm.Settings.ShowDebugInfo;
 
   // Default File Manager: the group is hidden every time the page is shown (this check box
   // is not a setting; it only guards the Register and Unregister buttons).
