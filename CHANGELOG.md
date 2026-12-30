@@ -1,6 +1,6 @@
 # CubicAdventurer Changelog
 
-## [1.20] - 2026-12-28
+## [1.20] - 2026-12-30
 - Fixed: added columns and column widths in Details view are now remembered after a restart
 - Modified a variety of operations in Details view, added some options
 
