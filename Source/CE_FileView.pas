@@ -141,6 +141,7 @@ type
     constructor Create(AOwner: TComponent); override;
     procedure LoadFolderSettings;
     procedure ApplyAttributesColumn;
+    procedure FitDateColumns;
     destructor Destroy; override;
     function AddCustomItem(Group: TEasyGroup; NS: TNamespace; LockoutSort:
         Boolean): TExplorerItem; override;
@@ -667,6 +668,13 @@ begin
 
   if assigned(fOnViewStyleChange) then
   fOnViewStyleChange(self);
+
+  // Claude: the widths carried over from the old view (or loaded just now)
+  // may be too narrow for a date, so check again on entering Details
+  if Value = elsReport then
+  begin
+    FitDateColumns;
+  end;
 end;
 
 {-------------------------------------------------------------------------------
@@ -1118,17 +1126,25 @@ end;
 {-------------------------------------------------------------------------------
   Claude: the library's default widths are fixed pixel counts, so the date
   columns (modified, created, accessed) are cut off with a larger list font.
-  Widen them to fit a date and time in the current font. Widths the user has
-  saved are applied after this and still win.
+  Widen them to fit a date and time in the current font. Saved widths are
+  applied after the header is built, so this is also called after loading
+  them. It only widens.
 -------------------------------------------------------------------------------}
 procedure TCEFileView.DoRebuiltShellHeader;
+begin
+  inherited;
+  FitDateColumns;
+  ApplyAttributesColumn;
+end;
+
+// Claude: widen any date column that is too narrow for a date and time
+procedure TCEFileView.FitDateColumns;
 var
   i, needed: Integer;
   k: Integer;
   sample: string;
   bmp: TBitmap;
 begin
-  inherited;
   // A late December evening in the user's own format, with every digit made
   // an '8' so no real date is wider
   sample:= FormatDateTime(FormatSettings.ShortDateFormat + ' ' +
@@ -1159,7 +1175,6 @@ begin
       Header.Columns[i].Width:= needed;
     end;
   end;
-  ApplyAttributesColumn;
 end;
 
 {-------------------------------------------------------------------------------
@@ -1635,6 +1650,10 @@ begin
     fLoadingFolderSettings:= false;
   end;
   ApplyAttributesColumn;
+  if View = elsReport then
+  begin
+    FitDateColumns;
+  end;
 end;
 
 {-------------------------------------------------------------------------------

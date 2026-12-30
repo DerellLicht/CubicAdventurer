@@ -1952,6 +1952,11 @@ begin
   if FileView is TCEFileView then
   begin
     TCEFileView(FileView).ApplyAttributesColumn;
+    // Claude: a saved date column may be too narrow for Details view
+    if TCEFileView(FileView).View = elsReport then
+    begin
+      TCEFileView(FileView).FitDateColumns;
+    end;
   end;
 end;
 
